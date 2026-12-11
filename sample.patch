@@ -1,0 +1,12 @@
+diff --git a/sample.py b/sample.py
+index 1111111..2222222 100644
+--- a/sample.py
++++ b/sample.py
+@@ -1,5 +1,8 @@
+ def confirmed_heroes(slots):
+-    return [slot["hero_id"] for slot in slots]
++    return [
++        slot["hero_id"]
++        for slot in slots
++        if slot["selection_confirmation"] == "Confirmed"
++    ]
