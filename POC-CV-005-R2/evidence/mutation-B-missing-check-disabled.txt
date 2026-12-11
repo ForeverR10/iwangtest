@@ -1,0 +1,44 @@
+MUTATION: CV005-R2-MUT-B.txt
+missing-field check disabled in _require_exact (all three levels)
+command: python tools/test_cv005.py
+exit=1
+======================================================================
+
+== T1_contract ==
+  [PASS] contract_document_shape_is_fixed
+  [PASS] enums_are_closed
+  [PASS] presence_state_mirrors_the_recogniser
+  [PASS] confirmation_is_unknown_on_every_archived_slot
+  [PASS] confirmed_roster_is_empty_on_every_archived_frame
+  [PASS] raw_records_stay_free_of_confirmation_fields
+  [PASS] presence_and_identity_matrix_is_enforced
+  [PASS] raw_records_cannot_supply_a_confirmation
+  [PASS] confirmation_requires_an_occupied_identified_slot
+  [PASS] slot_identity_is_validated_and_unique
+  [PASS] unknown_raw_state_is_refused
+
+== T2_serialisation ==
+  [PASS] round_trip_preserves_every_field
+  [PASS] dump_is_deterministic
+  [FAIL] load_refuses_to_infer_confirmation  {'message': "KeyError: 'selection_confirmation'", 'note': 'Occupied + hero_id without a confirmation is rejected, not promoted to Confirmed and not silently downgraded: the producer must say'}
+  [PASS] load_refuses_unknown_presence
+  [PASS] load_refuses_unknown_confirmation
+  [PASS] load_refuses_a_foreign_contract_version
+  [PASS] load_refuses_input_that_is_not_a_document
+  [PASS] load_enforces_the_same_rules_as_build
+  [FAIL] load_refuses_missing_frame_fields  {'refused': {'source': False, 'size': False, 'scale': False, 'scale_source': False}, 'undetected': ['source', 'size', 'scale', 'scale_source'], 'empty_frame_message': '', 'build_frame_keys': ['scale', 'scale_source', 'size', 'source'], 'note': 'each of the four provenance fields is required, so a frame cannot be silently read as four Nones -- including the empty `{"frame": {}}` that passed in R1.  build() still fills all four from a sparse info dict, which is why normal output is unaffected'}
+  [PASS] load_refuses_extra_document_fields
+  [PASS] load_refuses_extra_slot_fields
+  [PASS] load_refuses_extra_frame_fields
+
+== T3_consumers ==
+  [PASS] raw_recognition_records_cannot_be_read_as_a_roster
+  [PASS] no_other_module_touches_the_confirmation_field
+  [PASS] the_bypass_scan_actually_fires
+  [PASS] there_is_exactly_one_public_confirmed_roster_function
+  [PASS] the_accessor_returns_an_empty_roster_on_the_archive
+
+26/28 passed -> C:\Users\Mr_da\WorkBuddy\选人插件\repo\DotaBpAssistant\poc\POC-CV-001\testdata\cv005-report.json
+evidence: {'structural': 21, 'dev_regression': 4, 'synthetic': 3}
+commit=a30bbd7 worktree_dirty=True
+[warn] report was generated from a dirty worktree; the commit above does not describe this code -- commit, then re-run

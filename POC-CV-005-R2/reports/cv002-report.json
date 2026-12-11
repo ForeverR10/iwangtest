@@ -1,0 +1,600 @@
+{
+  "task": "POC-CV-002",
+  "generated_at": "2026-12-12T00:08:37",
+  "commit": "cb9ba46",
+  "commit_subject": "docs(cv005): field_set_evidence 的缺失用例也改为显式列表",
+  "worktree_dirty": false,
+  "client_available": true,
+  "index": "data\\client_assets_index.json",
+  "index_manifest_sha256": "32d9f239fd5ad440c2f5bb94a906c71f61d0b2192727be45abeec817995e1d7f",
+  "summary": {
+    "passed": 64,
+    "failed": 0,
+    "skipped": 0,
+    "total": 64
+  },
+  "results": {
+    "G1_index_structure": [
+      {
+        "name": "schema_is_client_assets_1",
+        "ok": true,
+        "skipped": false,
+        "schema": "client-assets/1"
+      },
+      {
+        "name": "index_validates_clean",
+        "ok": true,
+        "skipped": false,
+        "problems": [],
+        "summary": {
+          "heroes": 128,
+          "art_only_extras": 6,
+          "families": {
+            "head": 134,
+            "selection": 128,
+            "icon": 128
+          },
+          "panorama_files": "13/13",
+          "geometry_facts": 8,
+          "state_classes": 6,
+          "manifest_sha256": "32d9f239fd5ad440"
+        }
+      },
+      {
+        "name": "client_carries_build_and_fingerprint",
+        "ok": true,
+        "skipped": false,
+        "ClientVersion": 7026,
+        "tree": "32d9f239fd5ad440"
+      }
+    ],
+    "G2_hero_mapping": [
+      {
+        "name": "hero_count_is_128",
+        "ok": true,
+        "skipped": false,
+        "count": 128
+      },
+      {
+        "name": "hero_ids_unique",
+        "ok": true,
+        "skipped": false,
+        "duplicates": 0
+      },
+      {
+        "name": "numeric_ids_unique_and_positive",
+        "ok": true,
+        "skipped": false,
+        "duplicates": 0
+      },
+      {
+        "name": "every_hero_has_ids_and_selection_art",
+        "ok": true,
+        "skipped": false
+      },
+      {
+        "name": "heroes_sorted_by_numeric_id",
+        "ok": true,
+        "skipped": false
+      }
+    ],
+    "G3_non_hero_units": [
+      {
+        "name": "six_non_hero_units_isolated",
+        "ok": true,
+        "skipped": false,
+        "got": [
+          "npc_dota_hero_creep_dire",
+          "npc_dota_hero_creep_radiant",
+          "npc_dota_hero_roshan",
+          "npc_dota_hero_spirit_bear",
+          "npc_dota_hero_tower_dire",
+          "npc_dota_hero_tower_radiant"
+        ],
+        "expected": [
+          "npc_dota_hero_creep_dire",
+          "npc_dota_hero_creep_radiant",
+          "npc_dota_hero_roshan",
+          "npc_dota_hero_spirit_bear",
+          "npc_dota_hero_tower_dire",
+          "npc_dota_hero_tower_radiant"
+        ]
+      },
+      {
+        "name": "extras_have_no_numeric_id",
+        "ok": true,
+        "skipped": false
+      },
+      {
+        "name": "extras_are_head_art_only",
+        "ok": true,
+        "skipped": false
+      },
+      {
+        "name": "extras_absent_from_heroes",
+        "ok": true,
+        "skipped": false
+      }
+    ],
+    "G4_art_paths": [
+      {
+        "name": "art_paths_under_declared_dirs",
+        "ok": true,
+        "skipped": false,
+        "violations": []
+      },
+      {
+        "name": "art_paths_match_family_pattern",
+        "ok": true,
+        "skipped": false,
+        "bad": []
+      }
+    ],
+    "G5_deterministic_rebuild": [
+      {
+        "name": "rebuild_is_deterministic",
+        "ok": true,
+        "skipped": false,
+        "differing_sections": []
+      },
+      {
+        "name": "committed_index_matches_live_client",
+        "ok": true,
+        "skipped": false,
+        "committed": "32d9f239fd5ad440",
+        "live": "32d9f239fd5ad440"
+      }
+    ],
+    "G6_crosscheck": [
+      {
+        "name": "hero_set_matches_heroes_json",
+        "ok": true,
+        "skipped": false,
+        "only_index": [],
+        "only_heroes_json": []
+      },
+      {
+        "name": "numeric_ids_match_heroes_json",
+        "ok": true,
+        "skipped": false,
+        "mismatches": {}
+      },
+      {
+        "name": "selection_fingerprint_matches_live_client",
+        "ok": true,
+        "skipped": false,
+        "index": "7b76e559d8130c07",
+        "live": "7b76e559d8130c07"
+      }
+    ],
+    "G7_drift_detection": [
+      {
+        "name": "diff_empty_for_identical_index",
+        "ok": true,
+        "skipped": false,
+        "diff": {
+          "build": {},
+          "heroes": {},
+          "art": {},
+          "panorama": {}
+        }
+      },
+      {
+        "name": "diff_detects_added_hero",
+        "ok": true,
+        "skipped": false,
+        "diff": {
+          "added": [
+            "npc_dota_hero_fake_new"
+          ]
+        }
+      },
+      {
+        "name": "diff_detects_art_crc_change",
+        "ok": true,
+        "skipped": false,
+        "family": "head",
+        "hero": "abaddon"
+      },
+      {
+        "name": "diff_detects_build_change",
+        "ok": true,
+        "skipped": false,
+        "build": {
+          "ClientVersion": {
+            "old": 7026,
+            "new": 1
+          },
+          "manifest_sha256": {
+            "old": "32d9f239fd5ad440",
+            "new": "0000000000000000"
+          }
+        }
+      },
+      {
+        "name": "diff_detects_hero_order_change",
+        "ok": true,
+        "skipped": false,
+        "field": "hero_order",
+        "diff": {
+          "old": 1,
+          "new": 2
+        }
+      },
+      {
+        "name": "diff_detects_role_change",
+        "ok": true,
+        "skipped": false,
+        "field": "role",
+        "diff": {
+          "old": "Carry,Escape,Nuker",
+          "new": "Carry,Escape,Nuker|changed"
+        }
+      },
+      {
+        "name": "diff_detects_cm_enabled_change",
+        "ok": true,
+        "skipped": false,
+        "field": "cm_enabled",
+        "diff": {
+          "old": "1",
+          "new": "1|changed"
+        }
+      },
+      {
+        "name": "diff_detects_guide_name_change",
+        "ok": true,
+        "skipped": false,
+        "field": "guide_name",
+        "diff": {
+          "old": "Anti-Mage",
+          "new": "Anti-Mage|changed"
+        }
+      }
+    ],
+    "G8_damaged_index": [
+      {
+        "name": "missing_selection_art_fails_validation",
+        "ok": true,
+        "skipped": false,
+        "problems": [
+          "npc_dota_hero_antimage: no selection art path",
+          "family selection: base_heroes=128 but 127 entries reference it"
+        ]
+      },
+      {
+        "name": "duplicate_hero_id_fails_validation",
+        "ok": true,
+        "skipped": false,
+        "problems": [
+          "duplicate hero_id: ['npc_dota_hero_antimage']",
+          "family head: base_heroes=134 but 135 entries reference it",
+          "family selection: base_heroes=128 but 129 entries reference it"
+        ]
+      },
+      {
+        "name": "path_outside_family_dir_fails_validation",
+        "ok": true,
+        "skipped": false,
+        "problems": [
+          "npc_dota_hero_antimage: head path 'panorama/images/wrong/place.png' not under panorama/images/heroes"
+        ]
+      },
+      {
+        "name": "malformed_fingerprint_fails_validation",
+        "ok": true,
+        "skipped": false,
+        "problems": [
+          "manifest_sha256 is not a sha256 hex digest: 'short'"
+        ]
+      },
+      {
+        "name": "missing_panorama_file_fails_validation",
+        "ok": true,
+        "skipped": false,
+        "problems": [
+          "panorama files missing on this client: ['panorama/layout/hud/dota_hud_pregame.vxml_c']"
+        ]
+      }
+    ],
+    "G9_state_grading": [
+      {
+        "name": "every_state_class_is_graded",
+        "ok": true,
+        "skipped": false,
+        "count": 6
+      },
+      {
+        "name": "tentative_dim_is_client_defined",
+        "ok": true,
+        "skipped": false,
+        "effect": "#HeroImage saturation 0.0, contrast 0.85, brightness .3, wash-color #ACBFDD"
+      },
+      {
+        "name": "tentative_not_described_as_ban",
+        "ok": true,
+        "skipped": false,
+        "meaning": "hero tentatively picked, not yet locked in"
+      },
+      {
+        "name": "state_classes_are_runtime_rendering",
+        "ok": true,
+        "skipped": false,
+        "kinds": [
+          "runtime-class"
+        ]
+      }
+    ],
+    "G10_geometry_facts": [
+      {
+        "name": "border_width_explains_pitch",
+        "ok": true,
+        "skipped": false,
+        "border": 128,
+        "image": 118,
+        "pitch": 123.6
+      },
+      {
+        "name": "colour_bar_y_is_68",
+        "ok": true,
+        "skipped": false
+      },
+      {
+        "name": "colour_bar_height_is_measured_8_not_pickbar_14",
+        "ok": true,
+        "skipped": false,
+        "value": 8
+      },
+      {
+        "name": "colour_bar_source_does_not_claim_pickbar",
+        "ok": true,
+        "skipped": false,
+        "check": "R2 measured the same y=68.  The band's colour is the slot colour (#3375FF for sl"
+      },
+      {
+        "name": "every_geometry_fact_names_its_source",
+        "ok": true,
+        "skipped": false
+      },
+      {
+        "name": "ten_unique_slot_colours",
+        "ok": true,
+        "skipped": false,
+        "count": 10
+      },
+      {
+        "name": "unmeasured_slot5_declared_as_unmeasured",
+        "ok": true,
+        "skipped": false,
+        "slot5": {
+          "slot": 5,
+          "hex": "#FE86C2",
+          "best_dist": null,
+          "measured_on": null,
+          "observations": 0,
+          "note": "no matched colour bar for this slot in any of the 5 archived frames; not measured. A missing match is not evidence that the slot was not drawn -- it may be covered by a portrait, occluded, or missed by this method, so whether it is drawn cannot be determined here"
+        }
+      },
+      {
+        "name": "unmeasured_rows_say_presence_is_undetermined",
+        "ok": true,
+        "skipped": false,
+        "slots": [
+          5
+        ],
+        "notes": [
+          "no matched colour bar for this slot in any of the 5 archived"
+        ]
+      }
+    ],
+    "G11_unresolved_documented": [
+      {
+        "name": "unresolved_list_not_empty",
+        "ok": true,
+        "skipped": false,
+        "count": 3
+      },
+      {
+        "name": "every_unresolved_names_scope_and_result",
+        "ok": true,
+        "skipped": false,
+        "topics": [
+          "hero display name in localisation",
+          "All-Pick candidate grid layout file",
+          "ban / unavailable static art"
+        ]
+      },
+      {
+        "name": "unresolved_marks_inference_as_unverified",
+        "ok": true,
+        "skipped": false
+      }
+    ],
+    "G12_measurement_provenance": [
+      {
+        "name": "measured_slot_names_a_frame_that_matched_it",
+        "ok": true,
+        "skipped": false,
+        "bad": []
+      },
+      {
+        "name": "slot_colour_records_equal_live_measurement",
+        "ok": true,
+        "skipped": false,
+        "slots": [],
+        "fields": {}
+      },
+      {
+        "name": "no_bar_frames_are_never_cited",
+        "ok": true,
+        "skipped": false,
+        "empty_frames": [
+          "native-1440p-01.png"
+        ],
+        "cited": [
+          "lobby-ap-picker-01.jpg",
+          "lobby-ap-picker-02.jpg",
+          "steam-ap-02.jpg"
+        ]
+      },
+      {
+        "name": "pitch_record_equals_live_measurement",
+        "ok": true,
+        "skipped": false,
+        "fields": [],
+        "diff": {}
+      },
+      {
+        "name": "every_frame_is_used_with_gaps_or_excluded_with_reason",
+        "ok": true,
+        "skipped": false,
+        "used": [
+          "lobby-ap-picker-01.jpg/radiant",
+          "lobby-ap-picker-02.jpg/radiant"
+        ],
+        "excluded": 7,
+        "frames": 5
+      },
+      {
+        "name": "every_frame_side_is_used_or_excluded",
+        "ok": true,
+        "skipped": false,
+        "missing": [],
+        "sides": 10,
+        "named": 10
+      },
+      {
+        "name": "pitch_value_is_mean_of_recorded_gaps",
+        "ok": true,
+        "skipped": false,
+        "value": 123.6,
+        "gaps": [
+          123.5,
+          123.5,
+          125.0,
+          123.0,
+          122.5,
+          124.5,
+          123.0,
+          124.0
+        ]
+      },
+      {
+        "name": "slot_pitch_fact_equals_measured_pitch",
+        "ok": true,
+        "skipped": false,
+        "fact": 123.6,
+        "measured": 123.6
+      },
+      {
+        "name": "empty_side_is_recorded_as_excluded",
+        "ok": true,
+        "skipped": false,
+        "excluded": [
+          "dire"
+        ],
+        "value": 123.6,
+        "count": 4
+      },
+      {
+        "name": "measurement_records_have_expected_fields",
+        "ok": true,
+        "skipped": false,
+        "measured": [
+          [
+            "best_dist",
+            "hex",
+            "measured_on",
+            "observations",
+            "samples",
+            "slot"
+          ]
+        ],
+        "unmeasured": [
+          [
+            "best_dist",
+            "hex",
+            "measured_on",
+            "note",
+            "observations",
+            "slot"
+          ]
+        ],
+        "pitch": [
+          "count",
+          "excluded",
+          "frames_used",
+          "gaps",
+          "method",
+          "range",
+          "unit",
+          "value"
+        ]
+      },
+      {
+        "name": "tampered_observation_count_is_detected",
+        "ok": true,
+        "skipped": false,
+        "fields": {
+          "0": [
+            "observations"
+          ]
+        }
+      },
+      {
+        "name": "tampered_sample_distance_is_detected",
+        "ok": true,
+        "skipped": false,
+        "fields": {
+          "0": [
+            "samples"
+          ]
+        }
+      },
+      {
+        "name": "tampered_sample_frame_is_detected",
+        "ok": true,
+        "skipped": false,
+        "fields": {
+          "0": [
+            "samples"
+          ]
+        }
+      },
+      {
+        "name": "tampered_slot_hex_is_detected",
+        "ok": true,
+        "skipped": false,
+        "fields": {
+          "0": [
+            "hex"
+          ]
+        }
+      },
+      {
+        "name": "tampered_gap_with_unchanged_mean_is_detected",
+        "ok": true,
+        "skipped": false,
+        "fields": [
+          "gaps"
+        ]
+      },
+      {
+        "name": "tampered_exclusion_reason_is_detected",
+        "ok": true,
+        "skipped": false,
+        "fields": [
+          "excluded"
+        ]
+      },
+      {
+        "name": "tampered_dropped_exclusion_is_detected",
+        "ok": true,
+        "skipped": false,
+        "fields": [
+          "excluded"
+        ]
+      }
+    ]
+  }
+}

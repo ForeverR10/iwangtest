@@ -1,0 +1,658 @@
+{
+  "task": "POC-CV-004-S1",
+  "generated_at": "2026-12-12T00:08:29",
+  "commit": "cb9ba46",
+  "commit_subject": "docs(cv005): field_set_evidence 的缺失用例也改为显式列表",
+  "worktree_dirty": false,
+  "dirty_paths": [],
+  "evidence_policy": {
+    "dev_regression": "the five archived captures; all part of the dev set, spanning three owner-attributed scenes; every frame is a 4v5 lobby",
+    "structural": "state vocabulary, source literals, record schema, thresholds",
+    "synthetic": "uniform frames that isolate the presence boundary; they prove the state machine, not real-game accuracy",
+    "independent_acceptance_set": "absent -- no frame outside the dev set exists",
+    "what_a_pass_means": "current behaviour is unchanged and pinned; it is not a statement about accuracy on new scenes",
+    "scenes": {
+      "with_occupied_slots": [
+        "lobby-ap-picker-01",
+        "lobby-ap-picker-02",
+        "steam-ap-02"
+      ],
+      "count": 3,
+      "attribution": {
+        "kind": "recorded sample provenance",
+        "confirmed_in": "POC-CV-004-S0 / S1 review, 2026-12-11",
+        "frozen_in": "SCENES",
+        "not_derived_from": "recognised hero ids or portrait differences; an Occupied slot is an identified portrait, not a confirmed pick, so one slot id showing two heroes would not by itself prove two lobbies",
+        "re_shoot": {
+          "frames": [
+            "lobby-ap-picker-02.jpg",
+            "native-1440p-01.png"
+          ],
+          "scene": "lobby-ap-picker-02"
+        },
+        "corroboration": "the two lobby frames render different heroes at dire:0 (necrolyte 0.6627 / chaos_knight 0.6307); consistent with the attribution, not evidence for it"
+      },
+      "re_shoot": {
+        "frames": [
+          "lobby-ap-picker-02.jpg",
+          "native-1440p-01.png"
+        ],
+        "scene": "lobby-ap-picker-02",
+        "note": "one lobby captured twice, not two scenes"
+      }
+    }
+  },
+  "frozen": {
+    "frame_counts": {
+      "steam-ap-01.jpg": {
+        "Empty": 9,
+        "Occupied": 0,
+        "Unknown": 0,
+        "NotDrawn": 1
+      },
+      "steam-ap-02.jpg": {
+        "Empty": 2,
+        "Occupied": 6,
+        "Unknown": 1,
+        "NotDrawn": 1
+      },
+      "lobby-ap-picker-01.jpg": {
+        "Empty": 8,
+        "Occupied": 1,
+        "Unknown": 0,
+        "NotDrawn": 1
+      },
+      "lobby-ap-picker-02.jpg": {
+        "Empty": 8,
+        "Occupied": 1,
+        "Unknown": 0,
+        "NotDrawn": 1
+      },
+      "native-1440p-01.png": {
+        "Empty": 8,
+        "Occupied": 1,
+        "Unknown": 0,
+        "NotDrawn": 1
+      }
+    },
+    "archive_totals": {
+      "Empty": 35,
+      "Occupied": 9,
+      "Unknown": 1,
+      "NotDrawn": 5
+    },
+    "thresholds": {
+      "SLOT_PRESENT_MEAN": 30.0,
+      "SLOT_SAT_PCT": 45.0,
+      "SLOT_SAT_LEVEL": 80,
+      "SLOT_EDGE_PCT": 14.0,
+      "SLOT_ACCEPT": 0.55,
+      "SLOT_MARGIN": 0.1
+    },
+    "steam_ap_01_empty_edge": {
+      "radiant:0": 9.9,
+      "radiant:1": 10.9,
+      "radiant:2": 10.4,
+      "radiant:3": 9.7,
+      "radiant:4": 9.6,
+      "dire:0": 10.6,
+      "dire:1": 10.6,
+      "dire:2": 10.9,
+      "dire:3": 11.1
+    },
+    "margins": {
+      "empty_max_sat_pct": 36.8,
+      "empty_max_edge_pct": 11.1,
+      "empty_min_gap_sat": 8.2,
+      "empty_min_gap_edge": 2.9,
+      "occupied_min_sat_pct": 54.7,
+      "occupied_min_edge_pct": 15.1,
+      "occupied_min_confidence": 0.5636,
+      "occupied_min_confidence_gap": 0.0136,
+      "occupied_slots": 9,
+      "occupied_distinct_heroes": 8
+    },
+    "margin_tolerance": {
+      "empty_max_sat_pct": 0.1,
+      "empty_max_edge_pct": 0.1,
+      "empty_min_gap_sat": 0.1,
+      "empty_min_gap_edge": 0.1,
+      "occupied_min_sat_pct": 0.1,
+      "occupied_min_edge_pct": 0.1,
+      "occupied_min_confidence": 0.001,
+      "occupied_min_confidence_gap": 0.002,
+      "occupied_slots": 0,
+      "occupied_distinct_heroes": 0
+    },
+    "min_margin_among_accepted": 0.1993,
+    "scenes": {
+      "steam-ap-01.jpg": "steam-ap-01",
+      "steam-ap-02.jpg": "steam-ap-02",
+      "lobby-ap-picker-01.jpg": "lobby-ap-picker-01",
+      "lobby-ap-picker-02.jpg": "lobby-ap-picker-02",
+      "native-1440p-01.png": "lobby-ap-picker-02"
+    },
+    "grid_unavailable_total": 81
+  },
+  "summary": {
+    "passed": 22,
+    "failed": 0,
+    "total": 22,
+    "by_evidence": {
+      "structural": 6,
+      "dev_regression": 13,
+      "synthetic": 3
+    }
+  },
+  "results": {
+    "T1_state_semantics": [
+      {
+        "name": "player_bar_state_vocabulary_is_closed",
+        "ok": true,
+        "evidence": "structural",
+        "observed": [
+          "Empty",
+          "NotDrawn",
+          "Occupied",
+          "Unknown"
+        ],
+        "allowed": [
+          "Empty",
+          "NotDrawn",
+          "Occupied",
+          "Unknown"
+        ],
+        "note": "all four states occur in the archive; nothing outside the set may appear"
+      },
+      {
+        "name": "player_bar_module_cannot_emit_unavailable_or_tentative",
+        "ok": true,
+        "evidence": "structural",
+        "module": "player_slots.py",
+        "offending": [],
+        "scanned_constants": 143,
+        "note": "no code path in the player-bar module can produce those labels; docstrings are excluded from the scan because prose may mention them"
+      },
+      {
+        "name": "occupied_is_an_identified_portrait_not_a_confirmed_pick",
+        "ok": true,
+        "evidence": "structural",
+        "record_keys": [
+          "candidate",
+          "confidence",
+          "h",
+          "hero_id",
+          "hero_name",
+          "index",
+          "note",
+          "present",
+          "score_margin",
+          "side",
+          "slot_edge_pct",
+          "slot_id",
+          "slot_lap",
+          "slot_mean",
+          "slot_sat_pct",
+          "slot_std",
+          "state",
+          "w",
+          "x",
+          "y"
+        ],
+        "confirmation_fields": [],
+        "occupied": 9,
+        "with_hero_id": 9,
+        "note": "Occupied only asserts presence plus an identified portrait; no record carries a confirmation flag, so downstream logic must not read it as a locked-in pick"
+      },
+      {
+        "name": "grid_unavailable_stays_in_the_grid_model",
+        "ok": true,
+        "evidence": "structural",
+        "grid": {
+          "Empty": 22,
+          "Occupied": 518,
+          "Unavailable": 81,
+          "Unknown": 39
+        },
+        "grid_files": 5,
+        "missing": [],
+        "player_bar_vocabulary": [
+          "Empty",
+          "NotDrawn",
+          "Occupied",
+          "Unknown"
+        ],
+        "note": "the grid keeps its fourth state; the player bar has no such state, and the two models are not merged"
+      },
+      {
+        "name": "thresholds_are_unchanged",
+        "ok": true,
+        "evidence": "structural",
+        "current": {
+          "SLOT_PRESENT_MEAN": 30.0,
+          "SLOT_SAT_PCT": 45.0,
+          "SLOT_SAT_LEVEL": 80,
+          "SLOT_EDGE_PCT": 14.0,
+          "SLOT_ACCEPT": 0.55,
+          "SLOT_MARGIN": 0.1
+        },
+        "frozen": {
+          "SLOT_PRESENT_MEAN": 30.0,
+          "SLOT_SAT_PCT": 45.0,
+          "SLOT_SAT_LEVEL": 80,
+          "SLOT_EDGE_PCT": 14.0,
+          "SLOT_ACCEPT": 0.55,
+          "SLOT_MARGIN": 0.1
+        },
+        "note": "a retune is a deliberate change and must show up here, not pass silently"
+      }
+    ],
+    "T2_count_freeze": [
+      {
+        "name": "state_counts_frozen::steam-ap-01.jpg",
+        "ok": true,
+        "evidence": "dev_regression",
+        "resolution": "1080p",
+        "scale": 0.9991,
+        "got": {
+          "NotDrawn": 1,
+          "Empty": 9,
+          "Occupied": 0,
+          "Unknown": 0
+        },
+        "frozen": {
+          "Empty": 9,
+          "Occupied": 0,
+          "Unknown": 0,
+          "NotDrawn": 1
+        },
+        "delta": {}
+      },
+      {
+        "name": "state_counts_frozen::steam-ap-02.jpg",
+        "ok": true,
+        "evidence": "dev_regression",
+        "resolution": "1080p",
+        "scale": 1.0,
+        "got": {
+          "NotDrawn": 1,
+          "Empty": 2,
+          "Occupied": 6,
+          "Unknown": 1
+        },
+        "frozen": {
+          "Empty": 2,
+          "Occupied": 6,
+          "Unknown": 1,
+          "NotDrawn": 1
+        },
+        "delta": {}
+      },
+      {
+        "name": "state_counts_frozen::lobby-ap-picker-01.jpg",
+        "ok": true,
+        "evidence": "dev_regression",
+        "resolution": "1080p",
+        "scale": 1.0,
+        "got": {
+          "NotDrawn": 1,
+          "Empty": 8,
+          "Occupied": 1,
+          "Unknown": 0
+        },
+        "frozen": {
+          "Empty": 8,
+          "Occupied": 1,
+          "Unknown": 0,
+          "NotDrawn": 1
+        },
+        "delta": {}
+      },
+      {
+        "name": "state_counts_frozen::lobby-ap-picker-02.jpg",
+        "ok": true,
+        "evidence": "dev_regression",
+        "resolution": "1080p",
+        "scale": 1.0,
+        "got": {
+          "NotDrawn": 1,
+          "Empty": 8,
+          "Occupied": 1,
+          "Unknown": 0
+        },
+        "frozen": {
+          "Empty": 8,
+          "Occupied": 1,
+          "Unknown": 0,
+          "NotDrawn": 1
+        },
+        "delta": {}
+      },
+      {
+        "name": "state_counts_frozen::native-1440p-01.png",
+        "ok": true,
+        "evidence": "dev_regression",
+        "resolution": "1440p",
+        "scale": 1.3333,
+        "got": {
+          "NotDrawn": 1,
+          "Empty": 8,
+          "Occupied": 1,
+          "Unknown": 0
+        },
+        "frozen": {
+          "Empty": 8,
+          "Occupied": 1,
+          "Unknown": 0,
+          "NotDrawn": 1
+        },
+        "delta": {}
+      },
+      {
+        "name": "archive_totals_frozen",
+        "ok": true,
+        "evidence": "dev_regression",
+        "got": {
+          "NotDrawn": 5,
+          "Empty": 35,
+          "Occupied": 9,
+          "Unknown": 1
+        },
+        "slots": 50,
+        "frozen": {
+          "Empty": 35,
+          "Occupied": 9,
+          "Unknown": 1,
+          "NotDrawn": 5
+        },
+        "frozen_slots": 50,
+        "sample_set": "development archive: 5 frames, spanning 3 owner-attributed scenes, all 4v5"
+      },
+      {
+        "name": "occupied_scene_attribution_matches_frozen_measurements",
+        "ok": true,
+        "evidence": "dev_regression",
+        "scenes": [
+          "lobby-ap-picker-01",
+          "lobby-ap-picker-02",
+          "steam-ap-02"
+        ],
+        "scenes_expected": [
+          "lobby-ap-picker-01",
+          "lobby-ap-picker-02",
+          "steam-ap-02"
+        ],
+        "occupied_per_scene": {
+          "lobby-ap-picker-01": 1,
+          "lobby-ap-picker-02": 2,
+          "steam-ap-02": 6
+        },
+        "scene_of_frame": {
+          "steam-ap-01.jpg": "steam-ap-01",
+          "steam-ap-02.jpg": "steam-ap-02",
+          "lobby-ap-picker-01.jpg": "lobby-ap-picker-01",
+          "lobby-ap-picker-02.jpg": "lobby-ap-picker-02",
+          "native-1440p-01.png": "lobby-ap-picker-02"
+        },
+        "re_shoot_frames": [
+          "lobby-ap-picker-02.jpg",
+          "native-1440p-01.png"
+        ],
+        "attribution": "recorded sample provenance",
+        "attribution_source": "POC-CV-004-S0 / S1 review, 2026-12-11",
+        "does_not_assert": "room identity -- the frame -> scene table is recorded provenance, and this case only shows the table and the measurements agree",
+        "note": "three frames carry occupied slots, one per scene: steam-ap-02 (6 slots), lobby-ap-picker-01 and lobby-ap-picker-02 (one each).  The 1440p frame is a re-shoot of the third, so it adds observations but no scene.  Two of the three scenes show only ONE occupied slot, which is why 9 slots do not mean 9 independent looks at a filled slot.  Which lobby each frame came from is the owner-confirmed attribution in `SCENES`, not a conclusion from the hero ids"
+      },
+      {
+        "name": "ten_slots_enumerated_in_every_frame",
+        "ok": true,
+        "evidence": "dev_regression",
+        "per_frame": {
+          "steam-ap-01.jpg": {
+            "slots": 10,
+            "radiant": 5,
+            "dire": 5
+          },
+          "steam-ap-02.jpg": {
+            "slots": 10,
+            "radiant": 5,
+            "dire": 5
+          },
+          "lobby-ap-picker-01.jpg": {
+            "slots": 10,
+            "radiant": 5,
+            "dire": 5
+          },
+          "lobby-ap-picker-02.jpg": {
+            "slots": 10,
+            "radiant": 5,
+            "dire": 5
+          },
+          "native-1440p-01.png": {
+            "slots": 10,
+            "radiant": 5,
+            "dire": 5
+          }
+        },
+        "mismatches": [],
+        "note": "ten ids exist even when a slot is not drawn -- `present`/`NotDrawn` carries the difference, the enumeration does not shrink"
+      },
+      {
+        "name": "not_drawn_is_not_folded_into_empty",
+        "ok": true,
+        "evidence": "dev_regression",
+        "not_drawn_means": [
+          20.1,
+          20.6,
+          20.8,
+          19.6,
+          19.6
+        ],
+        "present_threshold": 30.0,
+        "merged_total": 40,
+        "separate_total": 35,
+        "problems": [],
+        "note": "every frame has exactly one undrawn slot (dire:4); folding it into Empty would overstate drawn-and-empty slots by 5 of 35"
+      },
+      {
+        "name": "samples_all_come_from_the_development_archive",
+        "ok": true,
+        "evidence": "dev_regression",
+        "directories": [
+          "testdata/raw",
+          "testdata/raw-hires"
+        ],
+        "note": "no frame outside testdata/raw* is read; this is the dev set, not an independent acceptance set"
+      }
+    ],
+    "T3_margin_ledger": [
+      {
+        "name": "steam_ap_01_nine_empty_edges_frozen",
+        "ok": true,
+        "evidence": "dev_regression",
+        "got": {
+          "radiant:0": 9.9,
+          "radiant:1": 10.9,
+          "radiant:2": 10.4,
+          "radiant:3": 9.7,
+          "radiant:4": 9.6,
+          "dire:0": 10.6,
+          "dire:1": 10.6,
+          "dire:2": 10.9,
+          "dire:3": 11.1
+        },
+        "frozen": {
+          "radiant:0": 9.9,
+          "radiant:1": 10.9,
+          "radiant:2": 10.4,
+          "radiant:3": 9.7,
+          "radiant:4": 9.6,
+          "dire:0": 10.6,
+          "dire:1": 10.6,
+          "dire:2": 10.9,
+          "dire:3": 11.1
+        },
+        "diffs": {},
+        "gaps_to_threshold": {
+          "radiant:0": 4.1,
+          "radiant:1": 3.1,
+          "radiant:2": 3.6,
+          "radiant:3": 4.3,
+          "radiant:4": 4.4,
+          "dire:0": 3.4,
+          "dire:1": 3.4,
+          "dire:2": 3.1,
+          "dire:3": 2.9
+        },
+        "note": "this frame carries the thinnest margin in the archive; a per-slot lock means one slot drifting cannot hide behind an unchanged maximum"
+      },
+      {
+        "name": "margin_ledger_frozen",
+        "ok": true,
+        "evidence": "dev_regression",
+        "got": {
+          "empty_max_sat_pct": 36.8,
+          "empty_max_edge_pct": 11.1,
+          "empty_min_gap_sat": 8.2,
+          "empty_min_gap_edge": 2.9,
+          "occupied_min_sat_pct": 54.7,
+          "occupied_min_edge_pct": 15.1,
+          "occupied_min_confidence": 0.5636,
+          "occupied_min_confidence_gap": 0.0136,
+          "occupied_slots": 9,
+          "occupied_distinct_heroes": 8
+        },
+        "frozen": {
+          "empty_max_sat_pct": 36.8,
+          "empty_max_edge_pct": 11.1,
+          "empty_min_gap_sat": 8.2,
+          "empty_min_gap_edge": 2.9,
+          "occupied_min_sat_pct": 54.7,
+          "occupied_min_edge_pct": 15.1,
+          "occupied_min_confidence": 0.5636,
+          "occupied_min_confidence_gap": 0.0136,
+          "occupied_slots": 9,
+          "occupied_distinct_heroes": 8
+        },
+        "deltas": {},
+        "tolerance": {
+          "empty_max_sat_pct": 0.1,
+          "empty_max_edge_pct": 0.1,
+          "empty_min_gap_sat": 0.1,
+          "empty_min_gap_edge": 0.1,
+          "occupied_min_sat_pct": 0.1,
+          "occupied_min_edge_pct": 0.1,
+          "occupied_min_confidence": 0.001,
+          "occupied_min_confidence_gap": 0.002,
+          "occupied_slots": 0,
+          "occupied_distinct_heroes": 0
+        },
+        "thin": [
+          "empty_min_gap_edge=2.9pt",
+          "occupied_min_confidence_gap=0.0136"
+        ],
+        "note": "both ledgers are thin; the numbers are frozen so a regression shows up as a delta instead of a story.  The confidence gap is the thinnest, so its tolerance is 0.002 -- a drift of 0.003, small next to the 0.0136 safety margin but 22% of it, is a failure here"
+      },
+      {
+        "name": "margin_tolerances_scale_with_each_margin",
+        "ok": true,
+        "evidence": "structural",
+        "tolerance": {
+          "empty_max_sat_pct": 0.1,
+          "empty_max_edge_pct": 0.1,
+          "empty_min_gap_sat": 0.1,
+          "empty_min_gap_edge": 0.1,
+          "occupied_min_sat_pct": 0.1,
+          "occupied_min_edge_pct": 0.1,
+          "occupied_min_confidence": 0.001,
+          "occupied_min_confidence_gap": 0.002,
+          "occupied_slots": 0,
+          "occupied_distinct_heroes": 0
+        },
+        "fraction_of_margin": {
+          "empty_max_sat_pct": 0.003,
+          "empty_max_edge_pct": 0.009,
+          "empty_min_gap_sat": 0.012,
+          "empty_min_gap_edge": 0.034,
+          "occupied_min_sat_pct": 0.002,
+          "occupied_min_edge_pct": 0.007,
+          "occupied_min_confidence": 0.002,
+          "occupied_min_confidence_gap": 0.147
+        },
+        "max_fraction": 0.2,
+        "problems": [],
+        "note": "every tolerance must be positive for a non-zero margin and at most a fifth of it; exact counts must have exactly zero tolerance.  A shared tolerance that swallows the thinnest margin fails here"
+      },
+      {
+        "name": "margin_rule_is_not_exercised_by_the_archive",
+        "ok": true,
+        "evidence": "dev_regression",
+        "min_margin_among_accepted": 0.1993,
+        "frozen_min_margin": 0.1993,
+        "ambiguity_band": [],
+        "closest_slot": [
+          "dire:1",
+          "steam-ap-02.jpg",
+          0.2594,
+          0.0011
+        ],
+        "note": "no slot clears ACCEPT while failing SLOT_MARGIN: the only near-tie (dire:1, margin 0.0011) already fails on score. So these five frames can detect a *tightened* margin rule but cannot prove a loosened one, and the report must not claim otherwise. A frame that lands a slot in the band will fail this case on purpose."
+      }
+    ],
+    "T4_synthetic_boundary": [
+      {
+        "name": "uniform_dark_frame_is_all_not_drawn",
+        "ok": true,
+        "evidence": "synthetic",
+        "counts": {
+          "NotDrawn": 10,
+          "Empty": 0,
+          "Occupied": 0,
+          "Unknown": 0
+        },
+        "means": [
+          20.0
+        ],
+        "size": [
+          1920,
+          1080
+        ],
+        "note": "brightness 20 < 30: a frame with no slot bodies at all is NotDrawn, and the ten ids still enumerate"
+      },
+      {
+        "name": "uniform_panel_frame_is_all_empty",
+        "ok": true,
+        "evidence": "synthetic",
+        "counts": {
+          "NotDrawn": 0,
+          "Empty": 10,
+          "Occupied": 0,
+          "Unknown": 0
+        },
+        "means": [
+          55.0
+        ],
+        "note": "brightness 55 with zero saturation and zero edges is Empty, not Occupied and not NotDrawn: presence is the divider, texture is not"
+      },
+      {
+        "name": "presence_threshold_separates_the_two_at_30",
+        "ok": true,
+        "evidence": "synthetic",
+        "at_29": {
+          "NotDrawn": 10,
+          "Empty": 0,
+          "Occupied": 0,
+          "Unknown": 0
+        },
+        "at_31": {
+          "NotDrawn": 0,
+          "Empty": 10,
+          "Occupied": 0,
+          "Unknown": 0
+        },
+        "threshold": 30.0,
+        "note": "29 vs 31 straddle the frozen presence threshold; this pins the boundary to one number so a silent retune cannot pass as a refactor"
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+baseline: 22/22 pass
+
+[SLOT_PRESENT_MEAN 30 -> 15: the undrawn slot becomes drawn]
+  expected red: archive_totals_frozen, not_drawn_is_not_folded_into_empty, presence_threshold_separates_the_two_at_30, state_counts_frozen::steam-ap-01.jpg, uniform_dark_frame_is_all_not_drawn
+  actually red: archive_totals_frozen, not_drawn_is_not_folded_into_empty, player_bar_state_vocabulary_is_closed, presence_threshold_separates_the_two_at_30, state_counts_frozen::lobby-ap-picker-01.jpg, state_counts_frozen::lobby-ap-picker-02.jpg, state_counts_frozen::native-1440p-01.png, state_counts_frozen::steam-ap-01.jpg, state_counts_frozen::steam-ap-02.jpg, steam_ap_01_nine_empty_edges_frozen, thresholds_are_unchanged, uniform_dark_frame_is_all_not_drawn
+
+[SLOT_EDGE_PCT 14 -> 6: empty slots start to look filled]
+  expected red: archive_totals_frozen, margin_ledger_frozen, steam_ap_01_nine_empty_edges_frozen
+  actually red: archive_totals_frozen, margin_ledger_frozen, not_drawn_is_not_folded_into_empty, state_counts_frozen::steam-ap-01.jpg, state_counts_frozen::steam-ap-02.jpg, steam_ap_01_nine_empty_edges_frozen, thresholds_are_unchanged
+
+[SLOT_SAT_PCT 45 -> 40: no archived slot crosses it, so no state flips]
+  expected red: margin_ledger_frozen, thresholds_are_unchanged
+  actually red: margin_ledger_frozen, thresholds_are_unchanged
+
+[SLOT_ACCEPT 0.55 -> 0.25: the near-tie is still blocked by SLOT_MARGIN]
+  expected red: margin_ledger_frozen, margin_rule_is_not_exercised_by_the_archive, thresholds_are_unchanged
+  actually red: margin_ledger_frozen, margin_rule_is_not_exercised_by_the_archive, thresholds_are_unchanged
+
+[SLOT_MARGIN 0.10 -> 0.00: no slot sits in the band, so only the constant moves]
+  expected red: thresholds_are_unchanged
+  actually red: thresholds_are_unchanged
+
+[occupied_min_confidence_gap +0.003: a drift of 22% of the thinnest gap]
+  expected red: margin_ledger_frozen
+  actually red: margin_ledger_frozen
+
+[MARGIN_TOL['occupied_min_confidence_gap'] 0.002 -> 0.15: the old shared tolerance]
+  expected red: margin_tolerances_scale_with_each_margin
+  actually red: margin_tolerances_scale_with_each_margin
+
+[native-1440p-01 given its own scene: a re-shoot counted as new evidence]
+  expected red: occupied_scene_attribution_matches_frozen_measurements
+  actually red: occupied_scene_attribution_matches_frozen_measurements
+
+[player_slots.py learns to emit "Unavailable"]
+  expected: player_bar_module_cannot_emit_unavailable_or_tentative -> FAIL
+  caught by: player_bar_module_cannot_emit_unavailable_or_tentative (offending=['Unavailable'])
+
+[player_slots.py learns to emit a tentative flag]
+  expected: player_bar_module_cannot_emit_unavailable_or_tentative -> FAIL
+  caught by: player_bar_module_cannot_emit_unavailable_or_tentative (offending=['tentative-pending'])
+
+after restore: 22/22 pass
+
+verdict: every mutation was caught as declared

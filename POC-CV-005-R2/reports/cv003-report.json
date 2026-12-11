@@ -1,0 +1,349 @@
+{
+  "task": "POC-CV-003",
+  "generated_at": "2026-12-12T00:08:42",
+  "commit": "cb9ba46",
+  "commit_subject": "docs(cv005): field_set_evidence 的缺失用例也改为显式列表",
+  "worktree_dirty": false,
+  "client_available": true,
+  "index_status": "ok",
+  "index_manifest_sha256": "32d9f239fd5ad440c2f5bb94a906c71f61d0b2192727be45abeec817995e1d7f",
+  "summary": {
+    "passed": 40,
+    "failed": 0,
+    "skipped": 0,
+    "total": 40,
+    "by_evidence": {
+      "client": 3,
+      "structural": 10,
+      "fixture": 13,
+      "real_frame": 8,
+      "synthetic": 6
+    }
+  },
+  "results": {
+    "T1_index_gate": [
+      {
+        "name": "index_trusted_on_this_client",
+        "ok": true,
+        "evidence": "client",
+        "status": "ok",
+        "action": "use_index"
+      },
+      {
+        "name": "every_guard_check_passes_on_this_client",
+        "ok": true,
+        "evidence": "client",
+        "checks": 10,
+        "failed": []
+      },
+      {
+        "name": "guard_reads_the_installed_build",
+        "ok": true,
+        "evidence": "client",
+        "client_version": 7026
+      },
+      {
+        "name": "missing_index_is_reported_not_ignored",
+        "ok": true,
+        "evidence": "structural",
+        "status": "index_missing"
+      },
+      {
+        "name": "corrupt_index_is_reported",
+        "ok": true,
+        "evidence": "structural",
+        "status": "index_unreadable"
+      },
+      {
+        "name": "structurally_invalid_index_is_rejected",
+        "ok": true,
+        "evidence": "fixture",
+        "status": "index_invalid",
+        "failed": [
+          "index.structure"
+        ]
+      },
+      {
+        "name": "client_build_mismatch_blocks_the_index",
+        "ok": true,
+        "evidence": "fixture",
+        "status": "version_mismatch",
+        "check": "client.ClientVersion",
+        "expected": 7027,
+        "actual": 7026,
+        "failed": [
+          "client.ClientVersion"
+        ]
+      },
+      {
+        "name": "vpk_manifest_mismatch_blocks_the_index",
+        "ok": true,
+        "evidence": "fixture",
+        "status": "manifest_mismatch"
+      },
+      {
+        "name": "hero_card_set_mismatch_blocks_the_index",
+        "ok": true,
+        "evidence": "fixture",
+        "status": "selection_mismatch"
+      },
+      {
+        "name": "missing_template_blocks_the_index",
+        "ok": true,
+        "evidence": "fixture",
+        "status": "bank_mismatch",
+        "missing": 128
+      },
+      {
+        "name": "local_metadata_mismatch_blocks_the_index",
+        "ok": true,
+        "evidence": "fixture",
+        "status": "local_meta_mismatch",
+        "failed": [
+          "local.heroes_json"
+        ]
+      },
+      {
+        "name": "grid_and_index_provenance_must_agree",
+        "ok": true,
+        "evidence": "fixture",
+        "status": "grid_meta_mismatch"
+      },
+      {
+        "name": "missing_client_degrades_instead_of_failing",
+        "ok": true,
+        "evidence": "structural",
+        "status": "client_missing",
+        "explain": "asset index client_missing: NOT trusted -> recognition uses the local tables as "
+      }
+    ],
+    "T2_index_identity": [
+      {
+        "name": "identity_covers_every_picker_hero",
+        "ok": true,
+        "evidence": "structural",
+        "rows": 128,
+        "names": 128
+      },
+      {
+        "name": "hero_id_comes_from_the_index_row",
+        "ok": true,
+        "evidence": "structural",
+        "bad": []
+      },
+      {
+        "name": "every_index_hero_names_its_selection_art",
+        "ok": true,
+        "evidence": "structural",
+        "missing": []
+      },
+      {
+        "name": "art_only_extras_are_not_picker_heroes",
+        "ok": true,
+        "evidence": "structural",
+        "extras": 6,
+        "leaked": []
+      },
+      {
+        "name": "numeric_id_order_role_cm_are_carried",
+        "ok": true,
+        "evidence": "structural",
+        "incomplete": []
+      },
+      {
+        "name": "display_name_comes_from_the_index_hero_script",
+        "ok": true,
+        "evidence": "structural",
+        "sources": [
+          "index.guide_name"
+        ]
+      },
+      {
+        "name": "template_bank_membership_follows_the_index",
+        "ok": true,
+        "evidence": "fixture",
+        "victim": "abaddon",
+        "size": 127
+      },
+      {
+        "name": "template_bank_cache_is_keyed_by_membership",
+        "ok": true,
+        "evidence": "fixture",
+        "groups": 2,
+        "key_type": "frozenset",
+        "sizes": [
+          6,
+          6
+        ]
+      },
+      {
+        "name": "recognizer_reports_the_indexs_hero_id",
+        "ok": true,
+        "evidence": "fixture",
+        "slot": "all:4:0",
+        "before": "npc_dota_hero_wisp",
+        "after": "npc_dota_hero_cv003_probe"
+      }
+    ],
+    "T3_no_silent_stale": [
+      {
+        "name": "client_update_makes_the_index_untrusted",
+        "ok": true,
+        "evidence": "fixture",
+        "status": "version_mismatch",
+        "failed": [
+          "client.SourceRevision"
+        ]
+      },
+      {
+        "name": "untrained_run_does_not_take_identity_from_a_stale_index",
+        "ok": true,
+        "evidence": "real_frame",
+        "index": {
+          "status": "version_mismatch",
+          "action": "use_local_tables",
+          "trusted": false,
+          "heroes": 0,
+          "failed_checks": [
+            "client.SourceRevision"
+          ],
+          "index": "C:\\Users\\Mr_da\\AppData\\Local\\Temp\\cv003-idx-dcrfcslp\\index.json"
+        },
+        "bank": "name_filter"
+      },
+      {
+        "name": "stale_index_still_recognises_every_slot",
+        "ok": true,
+        "evidence": "real_frame",
+        "slots": 132,
+        "recognized": 104
+      },
+      {
+        "name": "stale_verdict_is_named_in_the_operator_message",
+        "ok": true,
+        "evidence": "fixture",
+        "explain": "asset index version_mismatch: NOT trusted -> recognition uses the local tables as before (client"
+      },
+      {
+        "name": "missing_grid_provenance_blocks_the_pairing",
+        "ok": true,
+        "evidence": "fixture",
+        "status": "grid_meta_mismatch"
+      },
+      {
+        "name": "index_edit_is_visible_as_a_drift_report",
+        "ok": true,
+        "evidence": "structural",
+        "numeric_id_changed": {
+          "npc_dota_hero_antimage": {
+            "old": 1,
+            "new": 9999
+          }
+        },
+        "metadata_fields": {
+          "npc_dota_hero_antimage": [
+            "hero_order"
+          ]
+        }
+      }
+    ],
+    "T4_archived_parity": [
+      {
+        "name": "archived_steam-ap-01.jpg_slots_identical_with_and_without_index",
+        "ok": true,
+        "evidence": "real_frame",
+        "slots": 132,
+        "diffs": [],
+        "table_state_same": true,
+        "identity_source_same": true
+      },
+      {
+        "name": "archived_steam-ap-02.jpg_slots_identical_with_and_without_index",
+        "ok": true,
+        "evidence": "real_frame",
+        "slots": 132,
+        "diffs": [],
+        "table_state_same": true,
+        "identity_source_same": true
+      },
+      {
+        "name": "archived_lobby-ap-picker-01.jpg_slots_identical_with_and_without_index",
+        "ok": true,
+        "evidence": "real_frame",
+        "slots": 132,
+        "diffs": [],
+        "table_state_same": true,
+        "identity_source_same": true
+      },
+      {
+        "name": "archived_lobby-ap-picker-02.jpg_slots_identical_with_and_without_index",
+        "ok": true,
+        "evidence": "real_frame",
+        "slots": 132,
+        "diffs": [],
+        "table_state_same": true,
+        "identity_source_same": true
+      },
+      {
+        "name": "archived_native-1440p-01.png_slots_identical_with_and_without_index",
+        "ok": true,
+        "evidence": "real_frame",
+        "slots": 132,
+        "diffs": [],
+        "table_state_same": true,
+        "identity_source_same": true
+      },
+      {
+        "name": "archived_aggregate_no_slot_field_changed",
+        "ok": true,
+        "evidence": "real_frame",
+        "frames": 5,
+        "diffs": 0
+      }
+    ],
+    "T5_synthetic_parity": [
+      {
+        "name": "synthetic_all-empty_slots_identical",
+        "ok": true,
+        "evidence": "synthetic",
+        "slots": 132,
+        "diffs": []
+      },
+      {
+        "name": "synthetic_full-ten_slots_identical",
+        "ok": true,
+        "evidence": "synthetic",
+        "slots": 132,
+        "diffs": []
+      },
+      {
+        "name": "synthetic_four-v-four_slots_identical",
+        "ok": true,
+        "evidence": "synthetic",
+        "slots": 132,
+        "diffs": []
+      },
+      {
+        "name": "synthetic_mixed-both_slots_identical",
+        "ok": true,
+        "evidence": "synthetic",
+        "slots": 132,
+        "diffs": []
+      },
+      {
+        "name": "synthetic_radiant-three_slots_identical",
+        "ok": true,
+        "evidence": "synthetic",
+        "slots": 132,
+        "diffs": []
+      },
+      {
+        "name": "synthetic_scenes_no_slot_field_changed",
+        "ok": true,
+        "evidence": "synthetic",
+        "scenes": 5,
+        "diffs": 0
+      }
+    ]
+  }
+}

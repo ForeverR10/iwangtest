@@ -1,0 +1,104 @@
+{
+  "delivery": "POC-CV-005-R2",
+  "task": "玩家栏输出契约 frame 必需字段校验补齐（R1 复审唯一阻塞项）",
+  "source_repository": {
+    "url": "ssh://git@106.54.204.9:2222/iwang/DotaBpAssistant.git",
+    "visibility": "private",
+    "branch": "task/POC-CV-005",
+    "baseline_commit": "676b7b7",
+    "head_commit": "cb9ba46",
+    "main_commit": "676b7b7",
+    "merged": false,
+    "accepted_tag": null
+  },
+  "review_package": {
+    "changes_patch": "changes.patch  (cumulative 676b7b7..cb9ba46)",
+    "changes_since_r1": "changes-since-r1.patch  (3cebf4c..cb9ba46)",
+    "changed_files_dir": "changed-files/  (full content at head_commit)",
+    "reports_dir": "reports/",
+    "evidence_dir": "evidence/"
+  },
+  "tests": {
+    "test_cv005": "28/28",
+    "test_cv004s1": "22/22",
+    "test_r2": "46/46",
+    "test_cv002": "64/64",
+    "test_cv003": "40/40",
+    "probe_s1_regressions": "exit 0",
+    "worktree_dirty": false,
+    "report_commit": "cb9ba46"
+  },
+  "files": [
+    {
+      "path": "POC-CV-005-R2/CONTRACT-SAMPLE.json",
+      "bytes": 2165,
+      "sha256": "1998983be1a65c0156f034de4169de4076af86abf5d8a424ca39a09738fc5ee6"
+    },
+    {
+      "path": "POC-CV-005-R2/REVIEW-NOTES.md",
+      "bytes": 6258,
+      "sha256": "617493fa6faf0d96703d8c6913e3cdb6323387b1916014ac7a9f3e5962fb9f52"
+    },
+    {
+      "path": "POC-CV-005-R2/changes-since-r1.patch",
+      "bytes": 12230,
+      "sha256": "99587cae3af6e9c0e64305dd85821301c6d10297b1a3a611f75b39727b4648d1"
+    },
+    {
+      "path": "POC-CV-005-R2/changes.patch",
+      "bytes": 56575,
+      "sha256": "57260735f27add1a6eb5c4e2353d8ce0d992a19df8816cc0697dad43f206214f"
+    },
+    {
+      "path": "POC-CV-005-R2/changed-files/player_contract.py",
+      "bytes": 14847,
+      "sha256": "1c49a344784289c08ae1168538e6c43138281bbc53ff502db4fa37b88189ce0b"
+    },
+    {
+      "path": "POC-CV-005-R2/changed-files/test_cv005.py",
+      "bytes": 33064,
+      "sha256": "e8eced4a0303b47b36a13268e893827dade0514793855a2139dcd57f0762555c"
+    },
+    {
+      "path": "POC-CV-005-R2/evidence/mutation-A-check-frame-reverted.txt",
+      "bytes": 2429,
+      "sha256": "372957a5c4e094e1b9a673f6e340421ae28ce23983b19baeb34b44f7d3b8c995"
+    },
+    {
+      "path": "POC-CV-005-R2/evidence/mutation-B-missing-check-disabled.txt",
+      "bytes": 2625,
+      "sha256": "51cd10710867ea592cea38e583911c8ef39d7d3c07273dc353f2906b9e4e66e1"
+    },
+    {
+      "path": "POC-CV-005-R2/evidence/s1-probe.txt",
+      "bytes": 2916,
+      "sha256": "b5b81d794cce9f990f1ec99f5e1289b0e72038d0c73caf447ce95bd5f31dda00"
+    },
+    {
+      "path": "POC-CV-005-R2/reports/cv002-report.json",
+      "bytes": 15127,
+      "sha256": "04f0a05fdb99917c7407280712873711ce4317380c5c89d4ad8f90c2a6213f12"
+    },
+    {
+      "path": "POC-CV-005-R2/reports/cv003-report.json",
+      "bytes": 9512,
+      "sha256": "de6830383df17ea1c9de74a36982f457fbce54156faa449bb0732f9fa720b7bf"
+    },
+    {
+      "path": "POC-CV-005-R2/reports/cv004s1-report.json",
+      "bytes": 20756,
+      "sha256": "d1dac402c9985e2fc5fda0314f00ffb65fff9f49f042424ffde3833ad21e69c5"
+    },
+    {
+      "path": "POC-CV-005-R2/reports/cv005-report.json",
+      "bytes": 17319,
+      "sha256": "78ad3734693cb24d3ab208a499e0b2890f07ef958cea5d344d791722fedcee75"
+    },
+    {
+      "path": "POC-CV-005-R2/reports/r2-report.json",
+      "bytes": 12731,
+      "sha256": "084f873f6cb51f95c69803232a0e1780bd8bae61b6705fc713e02bfe4c1417e5"
+    }
+  ],
+  "disclaimer": "本目录只含评审材料；产品仓库仍为私有，未在此镜像。所有文件可逐字节用 sha256 核对。"
+}

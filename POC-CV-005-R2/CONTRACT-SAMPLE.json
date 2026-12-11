@@ -1,0 +1,95 @@
+{
+  "contract_version": 1,
+  "frame": {
+    "scale": 1.0,
+    "scale_source": "height",
+    "size": [
+      1920,
+      1080
+    ],
+    "source": "steam-ap-02.jpg"
+  },
+  "kind": "player_bar_contract",
+  "slots": [
+    {
+      "hero_id": "npc_dota_hero_axe",
+      "index": 0,
+      "presence_state": "Occupied",
+      "selection_confirmation": "Unknown",
+      "side": "radiant",
+      "slot_id": "radiant:0"
+    },
+    {
+      "hero_id": "npc_dota_hero_gyrocopter",
+      "index": 1,
+      "presence_state": "Occupied",
+      "selection_confirmation": "Unknown",
+      "side": "radiant",
+      "slot_id": "radiant:1"
+    },
+    {
+      "hero_id": "",
+      "index": 2,
+      "presence_state": "Empty",
+      "selection_confirmation": "Unknown",
+      "side": "radiant",
+      "slot_id": "radiant:2"
+    },
+    {
+      "hero_id": "npc_dota_hero_shadow_shaman",
+      "index": 3,
+      "presence_state": "Occupied",
+      "selection_confirmation": "Unknown",
+      "side": "radiant",
+      "slot_id": "radiant:3"
+    },
+    {
+      "hero_id": "npc_dota_hero_life_stealer",
+      "index": 4,
+      "presence_state": "Occupied",
+      "selection_confirmation": "Unknown",
+      "side": "radiant",
+      "slot_id": "radiant:4"
+    },
+    {
+      "hero_id": "",
+      "index": 0,
+      "presence_state": "Empty",
+      "selection_confirmation": "Unknown",
+      "side": "dire",
+      "slot_id": "dire:0"
+    },
+    {
+      "hero_id": "",
+      "index": 1,
+      "presence_state": "Unknown",
+      "selection_confirmation": "Unknown",
+      "side": "dire",
+      "slot_id": "dire:1"
+    },
+    {
+      "hero_id": "npc_dota_hero_centaur",
+      "index": 2,
+      "presence_state": "Occupied",
+      "selection_confirmation": "Unknown",
+      "side": "dire",
+      "slot_id": "dire:2"
+    },
+    {
+      "hero_id": "npc_dota_hero_kez",
+      "index": 3,
+      "presence_state": "Occupied",
+      "selection_confirmation": "Unknown",
+      "side": "dire",
+      "slot_id": "dire:3"
+    },
+    {
+      "hero_id": "",
+      "index": 4,
+      "presence_state": "NotDrawn",
+      "selection_confirmation": "Unknown",
+      "side": "dire",
+      "slot_id": "dire:4"
+    }
+  ]
+}
