@@ -1,0 +1,9 @@
+ChatGPT GitHub Access Test 2026
+
+Purpose: Verify anonymous repository file access.
+Project: DotaBpAssistant review workflow.
+Test ID: CV005-GITHUB-001
+Nonce: 7f2c91a84e6b35d0
+
+Expected content:
+This file must be readable as plain text.
