@@ -1,7 +1,9 @@
 INDEX number audit.
 
-Two independent checks, because the defect this guards against was found
-twice: a value scaled by 100 in the format dict and again by the .1% spec.
+Two independent checks. The defect this guards was one duplicated scale factor
+(a value multiplied by 100 in the format dict and again by the .1% spec), but the
+first version of this guard would not have caught a cell that kept the right
+number next to a wrong one, and said nothing about numbers outside its table.
 
 A. every summary cell must equal the recomputed string exactly. The table is
    never used as its own source, so a duplicated scale factor cannot pass; and
@@ -29,10 +31,12 @@ PASS | the Laplace prior's own implied figure         | 545 weeks               
 B. every numeric token in this file, after removing what is not a quantity
    (link targets, inline code, list markers, names such as S0/R1/L1/sha256).
 
-   tokens scanned        : 62 (44 distinct)
-   produced by the report: 55 tokens, of which the table above is 14 cells
-   declared constants    : 7 tokens, listed below
-   unaccounted           : 0
+   tokens scanned            : 62 (44 distinct)
+     cell values, recomputed in A            : 32
+     row labels, fixed in the template       : 10
+     derived counts (tests, samples, probes) : 13
+     declared constants, listed below        : 7
+     unaccounted                             : 0
 
    token    why it is a constant and not a checked figure
    002      the task id DATA-002-S0-R1 in the title; an identifier, not a quantity
@@ -40,5 +44,9 @@ B. every numeric token in this file, after removing what is not a quantity
    2        the 2v2 lane shape in the findings; a shape, not a measurement
    403      the HTTP status stratz.com returned, quoted as why ToS is unobtained
    96       the ~96k rounding of the All Pick Ranked weekly volume, in prose
+
+C. both asserts below run before CHECKSUMS.sha256, MANIFEST.txt, the commit and
+   the tag. A mismatch stops the build at the assert: no checksums are written
+   for material that failed its own audit.
 
 14/14 cells exact; 62/62 numeric tokens accounted for
