@@ -1,0 +1,1278 @@
+{
+ "data": {
+  "heroStats": {
+   "laneOutcome": [
+    {
+     "heroId2": 48,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 8,
+     "winCount": 4,
+     "lossCount": 2,
+     "drawCount": 0
+    },
+    {
+     "heroId2": 16,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 1040,
+     "winCount": 533,
+     "lossCount": 114,
+     "drawCount": 185
+    },
+    {
+     "heroId2": 112,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 278,
+     "winCount": 109,
+     "lossCount": 62,
+     "drawCount": 63
+    },
+    {
+     "heroId2": 80,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 13,
+     "winCount": 2,
+     "lossCount": 3,
+     "drawCount": 5
+    },
+    {
+     "heroId2": 14,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 1561,
+     "winCount": 622,
+     "lossCount": 351,
+     "drawCount": 339
+    },
+    {
+     "heroId2": 46,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 1,
+     "winCount": 0,
+     "lossCount": 0,
+     "drawCount": 0
+    },
+    {
+     "heroId2": 129,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 827,
+     "winCount": 364,
+     "lossCount": 143,
+     "drawCount": 190
+    },
+    {
+     "heroId2": 78,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 356,
+     "winCount": 151,
+     "lossCount": 51,
+     "drawCount": 85
+    },
+    {
+     "heroId2": 110,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 232,
+     "winCount": 67,
+     "lossCount": 57,
+     "drawCount": 72
+    },
+    {
+     "heroId2": 29,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 694,
+     "winCount": 314,
+     "lossCount": 71,
+     "drawCount": 129
+    },
+    {
+     "heroId2": 61,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 55,
+     "winCount": 19,
+     "lossCount": 16,
+     "drawCount": 7
+    },
+    {
+     "heroId2": 93,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 104,
+     "winCount": 34,
+     "lossCount": 22,
+     "drawCount": 26
+    },
+    {
+     "heroId2": 35,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 159,
+     "winCount": 57,
+     "lossCount": 26,
+     "drawCount": 55
+    },
+    {
+     "heroId2": 3,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 130,
+     "winCount": 36,
+     "lossCount": 31,
+     "drawCount": 26
+    },
+    {
+     "heroId2": 99,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 307,
+     "winCount": 148,
+     "lossCount": 35,
+     "drawCount": 51
+    },
+    {
+     "heroId2": 67,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 6,
+     "winCount": 2,
+     "lossCount": 1,
+     "drawCount": 1
+    },
+    {
+     "heroId2": 59,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 69,
+     "winCount": 17,
+     "lossCount": 26,
+     "drawCount": 13
+    },
+    {
+     "heroId2": 27,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 410,
+     "winCount": 182,
+     "lossCount": 73,
+     "drawCount": 84
+    },
+    {
+     "heroId2": 123,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 517,
+     "winCount": 193,
+     "lossCount": 133,
+     "drawCount": 111
+    },
+    {
+     "heroId2": 91,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 81,
+     "winCount": 24,
+     "lossCount": 21,
+     "drawCount": 18
+    },
+    {
+     "heroId2": 5,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 325,
+     "winCount": 129,
+     "lossCount": 66,
+     "drawCount": 63
+    },
+    {
+     "heroId2": 37,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 120,
+     "winCount": 37,
+     "lossCount": 34,
+     "drawCount": 25
+    },
+    {
+     "heroId2": 69,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 510,
+     "winCount": 188,
+     "lossCount": 112,
+     "drawCount": 120
+    },
+    {
+     "heroId2": 138,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 41,
+     "winCount": 16,
+     "lossCount": 11,
+     "drawCount": 5
+    },
+    {
+     "heroId2": 101,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 939,
+     "winCount": 350,
+     "lossCount": 228,
+     "drawCount": 211
+    },
+    {
+     "heroId2": 22,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 745,
+     "winCount": 290,
+     "lossCount": 159,
+     "drawCount": 173
+    },
+    {
+     "heroId2": 54,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 15,
+     "winCount": 6,
+     "lossCount": 0,
+     "drawCount": 2
+    },
+    {
+     "heroId2": 86,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 1832,
+     "winCount": 741,
+     "lossCount": 400,
+     "drawCount": 402
+    },
+    {
+     "heroId2": 40,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 375,
+     "winCount": 123,
+     "lossCount": 114,
+     "drawCount": 91
+    },
+    {
+     "heroId2": 8,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 14,
+     "winCount": 8,
+     "lossCount": 2,
+     "drawCount": 1
+    },
+    {
+     "heroId2": 104,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 878,
+     "winCount": 315,
+     "lossCount": 182,
+     "drawCount": 213
+    },
+    {
+     "heroId2": 72,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 215,
+     "winCount": 102,
+     "lossCount": 30,
+     "drawCount": 39
+    },
+    {
+     "heroId2": 135,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 856,
+     "winCount": 387,
+     "lossCount": 136,
+     "drawCount": 188
+    },
+    {
+     "heroId2": 119,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 498,
+     "winCount": 192,
+     "lossCount": 119,
+     "drawCount": 113
+    },
+    {
+     "heroId2": 87,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 282,
+     "winCount": 111,
+     "lossCount": 58,
+     "drawCount": 67
+    },
+    {
+     "heroId2": 55,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 435,
+     "winCount": 198,
+     "lossCount": 82,
+     "drawCount": 88
+    },
+    {
+     "heroId2": 23,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 441,
+     "winCount": 168,
+     "lossCount": 118,
+     "drawCount": 92
+    },
+    {
+     "heroId2": 73,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 56,
+     "winCount": 27,
+     "lossCount": 3,
+     "drawCount": 9
+    },
+    {
+     "heroId2": 105,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 513,
+     "winCount": 185,
+     "lossCount": 114,
+     "drawCount": 132
+    },
+    {
+     "heroId2": 9,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 492,
+     "winCount": 177,
+     "lossCount": 126,
+     "drawCount": 124
+    },
+    {
+     "heroId2": 41,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 63,
+     "winCount": 29,
+     "lossCount": 9,
+     "drawCount": 9
+    },
+    {
+     "heroId2": 90,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 110,
+     "winCount": 43,
+     "lossCount": 28,
+     "drawCount": 19
+    },
+    {
+     "heroId2": 26,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 762,
+     "winCount": 292,
+     "lossCount": 143,
+     "drawCount": 159
+    },
+    {
+     "heroId2": 58,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 110,
+     "winCount": 36,
+     "lossCount": 18,
+     "drawCount": 29
+    },
+    {
+     "heroId2": 100,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 352,
+     "winCount": 145,
+     "lossCount": 69,
+     "drawCount": 86
+    },
+    {
+     "heroId2": 68,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 512,
+     "winCount": 206,
+     "lossCount": 96,
+     "drawCount": 99
+    },
+    {
+     "heroId2": 36,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 295,
+     "winCount": 110,
+     "lossCount": 76,
+     "drawCount": 62
+    },
+    {
+     "heroId2": 4,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 28,
+     "winCount": 8,
+     "lossCount": 7,
+     "drawCount": 6
+    },
+    {
+     "heroId2": 92,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 161,
+     "winCount": 74,
+     "lossCount": 32,
+     "drawCount": 35
+    },
+    {
+     "heroId2": 60,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 646,
+     "winCount": 228,
+     "lossCount": 151,
+     "drawCount": 170
+    },
+    {
+     "heroId2": 28,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 353,
+     "winCount": 150,
+     "lossCount": 55,
+     "drawCount": 79
+    },
+    {
+     "heroId2": 66,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 50,
+     "winCount": 11,
+     "lossCount": 18,
+     "drawCount": 12
+    },
+    {
+     "heroId2": 98,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 568,
+     "winCount": 267,
+     "lossCount": 55,
+     "drawCount": 105
+    },
+    {
+     "heroId2": 2,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 1018,
+     "winCount": 376,
+     "lossCount": 253,
+     "drawCount": 249
+    },
+    {
+     "heroId2": 34,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 25,
+     "winCount": 11,
+     "lossCount": 3,
+     "drawCount": 4
+    },
+    {
+     "heroId2": 81,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 149,
+     "winCount": 73,
+     "lossCount": 28,
+     "drawCount": 22
+    },
+    {
+     "heroId2": 113,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 42,
+     "winCount": 10,
+     "lossCount": 11,
+     "drawCount": 10
+    },
+    {
+     "heroId2": 17,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 11,
+     "winCount": 5,
+     "lossCount": 1,
+     "drawCount": 2
+    },
+    {
+     "heroId2": 49,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 454,
+     "winCount": 203,
+     "lossCount": 80,
+     "drawCount": 92
+    },
+    {
+     "heroId2": 111,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 124,
+     "winCount": 46,
+     "lossCount": 18,
+     "drawCount": 32
+    },
+    {
+     "heroId2": 79,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 308,
+     "winCount": 123,
+     "lossCount": 59,
+     "drawCount": 74
+    },
+    {
+     "heroId2": 128,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 358,
+     "winCount": 149,
+     "lossCount": 78,
+     "drawCount": 81
+    },
+    {
+     "heroId2": 47,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 184,
+     "winCount": 50,
+     "lossCount": 67,
+     "drawCount": 46
+    },
+    {
+     "heroId2": 15,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 298,
+     "winCount": 120,
+     "lossCount": 77,
+     "drawCount": 62
+    },
+    {
+     "heroId2": 32,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 104,
+     "winCount": 49,
+     "lossCount": 13,
+     "drawCount": 23
+    },
+    {
+     "heroId2": 96,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 233,
+     "winCount": 104,
+     "lossCount": 46,
+     "drawCount": 49
+    },
+    {
+     "heroId2": 64,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 224,
+     "winCount": 80,
+     "lossCount": 53,
+     "drawCount": 53
+    },
+    {
+     "heroId2": 30,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 446,
+     "winCount": 180,
+     "lossCount": 104,
+     "drawCount": 97
+    },
+    {
+     "heroId2": 62,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 483,
+     "winCount": 200,
+     "lossCount": 107,
+     "drawCount": 115
+    },
+    {
+     "heroId2": 145,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 15,
+     "winCount": 5,
+     "lossCount": 3,
+     "drawCount": 5
+    },
+    {
+     "heroId2": 94,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 14,
+     "winCount": 6,
+     "lossCount": 1,
+     "drawCount": 3
+    },
+    {
+     "heroId2": 126,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 171,
+     "winCount": 86,
+     "lossCount": 21,
+     "drawCount": 34
+    },
+    {
+     "heroId2": 13,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 5,
+     "winCount": 1,
+     "lossCount": 1,
+     "drawCount": 2
+    },
+    {
+     "heroId2": 45,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 322,
+     "winCount": 121,
+     "lossCount": 63,
+     "drawCount": 77
+    },
+    {
+     "heroId2": 77,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 368,
+     "winCount": 143,
+     "lossCount": 81,
+     "drawCount": 99
+    },
+    {
+     "heroId2": 109,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 11,
+     "winCount": 4,
+     "lossCount": 4,
+     "drawCount": 1
+    },
+    {
+     "heroId2": 51,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 212,
+     "winCount": 101,
+     "lossCount": 26,
+     "drawCount": 49
+    },
+    {
+     "heroId2": 19,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 213,
+     "winCount": 99,
+     "lossCount": 17,
+     "drawCount": 49
+    },
+    {
+     "heroId2": 83,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 37,
+     "winCount": 20,
+     "lossCount": 7,
+     "drawCount": 6
+    },
+    {
+     "heroId2": 43,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 279,
+     "winCount": 69,
+     "lossCount": 91,
+     "drawCount": 73
+    },
+    {
+     "heroId2": 11,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 8,
+     "winCount": 1,
+     "lossCount": 2,
+     "drawCount": 1
+    },
+    {
+     "heroId2": 107,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 196,
+     "winCount": 96,
+     "lossCount": 27,
+     "drawCount": 41
+    },
+    {
+     "heroId2": 75,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 419,
+     "winCount": 136,
+     "lossCount": 126,
+     "drawCount": 104
+    },
+    {
+     "heroId2": 21,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 1128,
+     "winCount": 384,
+     "lossCount": 315,
+     "drawCount": 286
+    },
+    {
+     "heroId2": 53,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 212,
+     "winCount": 95,
+     "lossCount": 43,
+     "drawCount": 48
+    },
+    {
+     "heroId2": 85,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 451,
+     "winCount": 148,
+     "lossCount": 120,
+     "drawCount": 125
+    },
+    {
+     "heroId2": 6,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 5,
+     "winCount": 2,
+     "lossCount": 1,
+     "drawCount": 2
+    },
+    {
+     "heroId2": 38,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 610,
+     "winCount": 185,
+     "lossCount": 196,
+     "drawCount": 140
+    },
+    {
+     "heroId2": 137,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 769,
+     "winCount": 393,
+     "lossCount": 83,
+     "drawCount": 147
+    },
+    {
+     "heroId2": 70,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 32,
+     "winCount": 16,
+     "lossCount": 6,
+     "drawCount": 6
+    },
+    {
+     "heroId2": 102,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 1693,
+     "winCount": 626,
+     "lossCount": 412,
+     "drawCount": 385
+    },
+    {
+     "heroId2": 56,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 13,
+     "winCount": 5,
+     "lossCount": 2,
+     "drawCount": 3
+    },
+    {
+     "heroId2": 120,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 158,
+     "winCount": 74,
+     "lossCount": 14,
+     "drawCount": 21
+    },
+    {
+     "heroId2": 88,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 712,
+     "winCount": 310,
+     "lossCount": 115,
+     "drawCount": 161
+    },
+    {
+     "heroId2": 103,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 106,
+     "winCount": 36,
+     "lossCount": 27,
+     "drawCount": 23
+    },
+    {
+     "heroId2": 71,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 764,
+     "winCount": 325,
+     "lossCount": 141,
+     "drawCount": 174
+    },
+    {
+     "heroId2": 136,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 145,
+     "winCount": 50,
+     "lossCount": 30,
+     "drawCount": 33
+    },
+    {
+     "heroId2": 39,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 176,
+     "winCount": 70,
+     "lossCount": 32,
+     "drawCount": 43
+    },
+    {
+     "heroId2": 7,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 878,
+     "winCount": 373,
+     "lossCount": 152,
+     "drawCount": 205
+    },
+    {
+     "heroId2": 89,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 11,
+     "winCount": 6,
+     "lossCount": 2,
+     "drawCount": 1
+    },
+    {
+     "heroId2": 150,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 16,
+     "winCount": 11,
+     "lossCount": 1,
+     "drawCount": 3
+    },
+    {
+     "heroId2": 121,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 690,
+     "winCount": 287,
+     "lossCount": 134,
+     "drawCount": 148
+    },
+    {
+     "heroId2": 25,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 104,
+     "winCount": 33,
+     "lossCount": 30,
+     "drawCount": 23
+    },
+    {
+     "heroId2": 57,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 925,
+     "winCount": 219,
+     "lossCount": 325,
+     "drawCount": 226
+    },
+    {
+     "heroId2": 74,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 460,
+     "winCount": 210,
+     "lossCount": 61,
+     "drawCount": 95
+    },
+    {
+     "heroId2": 106,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 15,
+     "winCount": 7,
+     "lossCount": 2,
+     "drawCount": 4
+    },
+    {
+     "heroId2": 10,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 14,
+     "winCount": 5,
+     "lossCount": 0,
+     "drawCount": 3
+    },
+    {
+     "heroId2": 42,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 693,
+     "winCount": 277,
+     "lossCount": 137,
+     "drawCount": 185
+    },
+    {
+     "heroId2": 84,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 659,
+     "winCount": 305,
+     "lossCount": 83,
+     "drawCount": 145
+    },
+    {
+     "heroId2": 155,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 365,
+     "winCount": 169,
+     "lossCount": 41,
+     "drawCount": 73
+    },
+    {
+     "heroId2": 52,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 61,
+     "winCount": 19,
+     "lossCount": 16,
+     "drawCount": 16
+    },
+    {
+     "heroId2": 20,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 318,
+     "winCount": 145,
+     "lossCount": 44,
+     "drawCount": 77
+    },
+    {
+     "heroId2": 108,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 277,
+     "winCount": 120,
+     "lossCount": 47,
+     "drawCount": 65
+    },
+    {
+     "heroId2": 131,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 381,
+     "winCount": 162,
+     "lossCount": 80,
+     "drawCount": 85
+    },
+    {
+     "heroId2": 76,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 35,
+     "winCount": 12,
+     "lossCount": 10,
+     "drawCount": 9
+    },
+    {
+     "heroId2": 44,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 7,
+     "winCount": 2,
+     "lossCount": 2,
+     "drawCount": 0
+    },
+    {
+     "heroId2": 12,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 7,
+     "winCount": 4,
+     "lossCount": 1,
+     "drawCount": 2
+    },
+    {
+     "heroId2": 82,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 6,
+     "winCount": 2,
+     "lossCount": 1,
+     "drawCount": 1
+    },
+    {
+     "heroId2": 114,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 136,
+     "winCount": 42,
+     "lossCount": 29,
+     "drawCount": 36
+    },
+    {
+     "heroId2": 18,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 13,
+     "winCount": 3,
+     "lossCount": 2,
+     "drawCount": 6
+    },
+    {
+     "heroId2": 50,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 264,
+     "winCount": 114,
+     "lossCount": 47,
+     "drawCount": 74
+    },
+    {
+     "heroId2": 65,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 371,
+     "winCount": 143,
+     "lossCount": 76,
+     "drawCount": 94
+    },
+    {
+     "heroId2": 97,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 1224,
+     "winCount": 516,
+     "lossCount": 244,
+     "drawCount": 318
+    },
+    {
+     "heroId2": 33,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 187,
+     "winCount": 54,
+     "lossCount": 56,
+     "drawCount": 48
+    },
+    {
+     "heroId2": 95,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 12,
+     "winCount": 3,
+     "lossCount": 6,
+     "drawCount": 1
+    },
+    {
+     "heroId2": 63,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 340,
+     "winCount": 136,
+     "lossCount": 83,
+     "drawCount": 77
+    },
+    {
+     "heroId2": 31,
+     "week": 2970,
+     "position": "POSITION_1",
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 425,
+     "winCount": 161,
+     "lossCount": 83,
+     "drawCount": 98
+    }
+   ]
+  }
+ }
+}

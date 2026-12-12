@@ -1,0 +1,97 @@
+{
+  "lane_bracket_filter": {
+    "week_ordinal": 2971,
+    "DIVINE_IMMORTAL": 8681,
+    "HERALD_GUARDIAN": 4563,
+    "NO_FILTER": 65987
+  },
+  "counter_bracket_filter": {
+    "week": "2026-12-03",
+    "DIVINE_IMMORTAL": 116390,
+    "HERALD_GUARDIAN": 68630,
+    "NO_FILTER": 923385
+  },
+  "week_encoding": {
+    "input": 1796256000,
+    "input_as_week_start": "2026-12-03",
+    "echoed_ordinal": 2970,
+    "ordinal_from_input": 2970,
+    "matches": true,
+    "ordinal_input_returns_nothing": true
+  },
+  "default_window_vs_full_week": {
+    "counter_default": 23025,
+    "counter_full_week": 116390,
+    "counter_ratio": 0.1978,
+    "synergy_default": 18476,
+    "synergy_full_week": 93108,
+    "synergy_ratio": 0.1984,
+    "lane_default": 8681,
+    "lane_full_week": 43039,
+    "lane_ratio": 0.2017
+  },
+  "counter_unit": {
+    "matchCountVs": 116390,
+    "sum_of_pairs": 116390,
+    "winweek_matches_same_week_all_positions": 35139,
+    "ratio_pairs_per_match": 3.312
+  },
+  "argument_surface": {
+    "stats": [
+      "bracketBasicIds",
+      "groupByBracket",
+      "groupByPosition",
+      "groupByTime",
+      "heroIds",
+      "maxTime",
+      "minTime",
+      "positionIds",
+      "week"
+    ],
+    "matchUp": [
+      "bracketBasicIds",
+      "heroId",
+      "heroIds",
+      "matchLimit",
+      "orderBy",
+      "skip",
+      "take",
+      "week"
+    ],
+    "laneOutcome": [
+      "bracketBasicIds",
+      "heroId",
+      "isWith",
+      "positionIds",
+      "week"
+    ],
+    "heroVsHeroMatchup": [
+      "bracketBasicIds",
+      "heroId",
+      "matchLimit",
+      "skip",
+      "take",
+      "week"
+    ],
+    "winWeek": [
+      "bracketIds",
+      "gameModeIds",
+      "groupBy",
+      "heroIds",
+      "positionIds",
+      "regionIds",
+      "skip",
+      "take"
+    ],
+    "winGameVersion": [
+      "bracketIds",
+      "gameModeIds",
+      "groupBy",
+      "heroIds",
+      "positionIds",
+      "regionIds",
+      "skip",
+      "take"
+    ]
+  }
+}

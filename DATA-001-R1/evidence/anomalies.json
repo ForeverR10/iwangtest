@@ -1,0 +1,55 @@
+[
+  {
+    "what": "unfiltered aggregate diverges from the sum over positions",
+    "bracket": "immortal",
+    "hero": 2,
+    "sum_positions": 7345,
+    "unfiltered": 23921,
+    "ratio": 3.257,
+    "unfiltered_wr": 65.913,
+    "consequence": "never use the position-less aggregate; query per position and compare the sum"
+  },
+  {
+    "what": "unfiltered aggregate diverges from the sum over positions",
+    "bracket": "divine",
+    "hero": 2,
+    "sum_positions": 28257,
+    "unfiltered": 159583,
+    "ratio": 5.648,
+    "unfiltered_wr": 64.309,
+    "consequence": "never use the position-less aggregate; query per position and compare the sum"
+  },
+  {
+    "what": "current patch has no winGameVersion rows",
+    "patch": "7.42a",
+    "consequence": "current-patch winrate must come from winWeek buckets, not from version attribution"
+  },
+  {
+    "what": "RANDOM_DRAFT empty inside the Immortal bracket",
+    "consequence": "RD cannot be crossed with rank; treat as unranked-only"
+  },
+  {
+    "what": "omitting `week` returns the current incomplete bucket, not a full week",
+    "evidence": {
+      "counter": 0.1978,
+      "synergy": 0.1984,
+      "lane": 0.2017
+    },
+    "consequence": "always pass an explicit week (unix seconds) or the sample silently shrinks to roughly a fifth of a week"
+  },
+  {
+    "what": "the bracketBasicIds field echoed in laneOutcome rows is inert",
+    "evidence": "DIVINE_IMMORTAL / HERALD_GUARDIAN / no filter all echo UNCALIBRATED, while the totals do move (8681 / 4563 / 65987)",
+    "consequence": "never read bracket scope from the response body; prove it with a control total, and always pass bracketBasicIds explicitly"
+  },
+  {
+    "what": "matchUp/synergy counts are opponent-pair instances, not matches",
+    "evidence": "matchCountVs 116390 == sum(vs[].matchCount); against 35139 winWeek matches for the same hero/week the ratio is 3.312, which is not an integer multiplier",
+    "consequence": "do not convert pair counts into match counts; keep the two units apart"
+  },
+  {
+    "what": "the `week` argument and the returned `week` field use different encodings",
+    "evidence": "input 1796256000 (unix week start) is echoed back as 2970 (ordinal = unix / 604800); passing the ordinal returns an empty list",
+    "consequence": "send unix seconds when querying, and read the ordinal only as an id"
+  }
+]
