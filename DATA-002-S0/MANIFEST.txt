@@ -74,11 +74,11 @@ entries: 119
       3922  DATA-002-S0/reports/tests-run.txt
       4034  DATA-002-S0/evidence/claims-and-limits.txt
       4124  DATA-002-S0/README.md
-      5267  DATA-002-S0/INDEX.md
       6121  DATA-002-S0/samples/schema_PlayerType.json
       6414  DATA-002-S0/samples/schema_PlayerMatchesRequestType.json
       6726  DATA-002-S0/samples-blob-shas.txt
       6805  DATA-002-S0/samples/burst_concurrent.json
+      7319  DATA-002-S0/INDEX.md
       7637  DATA-002-S0/samples/burst.json
       9060  DATA-002-S0/samples/schema_MatchPlayerType.json
       9155  DATA-002-S0/samples/catalog_heroes.json

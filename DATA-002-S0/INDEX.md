@@ -27,7 +27,26 @@ Product repo: `iwang/DotaBpAssistant`, branch `task/DATA-002-S0` = `7e36166` (ba
 | `changes-source.patch` | `c659a9b..7e36166`: tools, docs, README, gitignore (the part that needs reading) |
 | `samples-blob-shas.txt` | git blob id of each sample, so sample integrity ties to the commit without a 4.9 MB patch |
 
-All links are pinned to the tag `data-002-s0`; nothing here points at `main`.
+All paths below are absolute and pinned to the tag `data-002-s0`; nothing points at `main`.
+
+## Pinned paths
+
+- [INDEX.md](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0/DATA-002-S0/INDEX.md)
+- [browse the directory](https://github.com/ForeverR10/iwangtest/tree/data-002-s0/DATA-002-S0)
+- [REVIEW-NOTES.md](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0/DATA-002-S0/REVIEW-NOTES.md)
+- [evidence/quota.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0/DATA-002-S0/evidence/quota.txt)
+- [evidence/volume.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0/DATA-002-S0/evidence/volume.txt)
+- [evidence/harvest-yield.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0/DATA-002-S0/evidence/harvest-yield.txt)
+- [evidence/lane-semantics.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0/DATA-002-S0/evidence/lane-semantics.txt)
+- [evidence/pair-sparsity.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0/DATA-002-S0/evidence/pair-sparsity.txt)
+- [evidence/capacity.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0/DATA-002-S0/evidence/capacity.txt)
+- [evidence/denied.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0/DATA-002-S0/evidence/denied.txt)
+- [evidence/claims-and-limits.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0/DATA-002-S0/evidence/claims-and-limits.txt)
+- [reports/report.json](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0/DATA-002-S0/reports/report.json)
+- [reports/tests.json](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0/DATA-002-S0/reports/tests.json)
+- [reports/tests-run.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0/DATA-002-S0/reports/tests-run.txt)
+- [changes-source.patch](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0/DATA-002-S0/changes-source.patch)
+- [samples-blob-shas.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0/DATA-002-S0/samples-blob-shas.txt)
 
 ## Reproduce without a token
 
