@@ -1,0 +1,38 @@
+{
+ "data": {
+  "__type": {
+   "name": "MatchStatsLaneReportFactionObjectType",
+   "kind": "OBJECT",
+   "inputFields": null,
+   "fields": [
+    {
+     "name": "midLane",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "MatchStatsLaneReportFactionLaneObject",
+      "ofType": null
+     }
+    },
+    {
+     "name": "offLane",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "MatchStatsLaneReportFactionLaneObject",
+      "ofType": null
+     }
+    },
+    {
+     "name": "safeLane",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "MatchStatsLaneReportFactionLaneObject",
+      "ofType": null
+     }
+    }
+   ]
+  }
+ }
+}

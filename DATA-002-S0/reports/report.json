@@ -1,0 +1,579 @@
+{
+ "schema_version": 1,
+ "task": "DATA-002-S0",
+ "commit": "7e36166cdd89c27b8870d6bc072deddb140b4823",
+ "worktree_dirty": false,
+ "generated_at": "2026-12-12T17:24:14Z",
+ "sources": {
+  "primary": "STRATZ GraphQL (free Default Token)",
+  "auxiliary": "OpenDota (keyless), used only for field-semantics cross-checks",
+  "token_in_artifacts": false
+ },
+ "quota": {
+  "limits": {
+   "per_second": "8",
+   "per_minute": "150",
+   "per_hour": "1500",
+   "per_day": "15000",
+   "remaining_day_at_probe": "14733"
+  },
+  "observed_throttling": {
+   "sequential_14_calls": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_12_calls": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "concurrent_wall_s": 5.18,
+   "http_429_seen": false
+  },
+  "what_proves": "the free tier's advertised ceilings and the absence of a 429 in 26 calls",
+  "does_not_prove": "behaviour under sustained multi-hour load, or the daily counter's reset semantics"
+ },
+ "volume": {
+  "weeks_published": 19,
+  "settled_week": {
+   "epoch": 1795651200,
+   "week_of": "2026-11-26",
+   "matches": 98878.0,
+   "position_parse_coverage": 0.9979
+  },
+  "latest_week": {
+   "epoch": 1796256000,
+   "week_of": "2026-12-03",
+   "matches": 108860.7,
+   "position_parse_coverage": 0.6731
+  },
+  "weekly_series": [
+   {
+    "week_epoch": 1785369600,
+    "week_of": "2026-07-30",
+    "matches": 161675.0,
+    "position_parse_coverage": 0.9923
+   },
+   {
+    "week_epoch": 1785974400,
+    "week_of": "2026-08-06",
+    "matches": 171383.0,
+    "position_parse_coverage": 0.9954
+   },
+   {
+    "week_epoch": 1786579200,
+    "week_of": "2026-08-13",
+    "matches": 163225.0,
+    "position_parse_coverage": 0.9977
+   },
+   {
+    "week_epoch": 1787184000,
+    "week_of": "2026-08-20",
+    "matches": 149814.0,
+    "position_parse_coverage": 0.9989
+   },
+   {
+    "week_epoch": 1787788800,
+    "week_of": "2026-08-27",
+    "matches": 165688.0,
+    "position_parse_coverage": 0.9991
+   },
+   {
+    "week_epoch": 1788393600,
+    "week_of": "2026-09-03",
+    "matches": 129854.0,
+    "position_parse_coverage": 0.9958
+   },
+   {
+    "week_epoch": 1788998400,
+    "week_of": "2026-09-10",
+    "matches": 111073.0,
+    "position_parse_coverage": 0.9955
+   },
+   {
+    "week_epoch": 1789603200,
+    "week_of": "2026-09-17",
+    "matches": 146818.0,
+    "position_parse_coverage": 0.9953
+   },
+   {
+    "week_epoch": 1790208000,
+    "week_of": "2026-09-24",
+    "matches": 123873.0,
+    "position_parse_coverage": 0.9948
+   },
+   {
+    "week_epoch": 1790812800,
+    "week_of": "2026-10-01",
+    "matches": 130505.0,
+    "position_parse_coverage": 0.9959
+   },
+   {
+    "week_epoch": 1791417600,
+    "week_of": "2026-10-08",
+    "matches": 131390.0,
+    "position_parse_coverage": 0.9896
+   },
+   {
+    "week_epoch": 1792022400,
+    "week_of": "2026-10-15",
+    "matches": 119884.0,
+    "position_parse_coverage": 0.9892
+   },
+   {
+    "week_epoch": 1792627200,
+    "week_of": "2026-10-22",
+    "matches": 121857.0,
+    "position_parse_coverage": 0.9899
+   },
+   {
+    "week_epoch": 1793232000,
+    "week_of": "2026-10-29",
+    "matches": 105106.0,
+    "position_parse_coverage": 0.9937
+   },
+   {
+    "week_epoch": 1793836800,
+    "week_of": "2026-11-05",
+    "matches": 94415.0,
+    "position_parse_coverage": 0.9927
+   },
+   {
+    "week_epoch": 1794441600,
+    "week_of": "2026-11-12",
+    "matches": 95283.0,
+    "position_parse_coverage": 0.9968
+   },
+   {
+    "week_epoch": 1795046400,
+    "week_of": "2026-11-19",
+    "matches": 102568.0,
+    "position_parse_coverage": 0.9962
+   },
+   {
+    "week_epoch": 1795651200,
+    "week_of": "2026-11-26",
+    "matches": 98878.0,
+    "position_parse_coverage": 0.9979
+   },
+   {
+    "week_epoch": 1796256000,
+    "week_of": "2026-12-03",
+    "matches": 108860.7,
+    "position_parse_coverage": 0.6731
+   }
+  ],
+  "range": {
+   "min": 94415.0,
+   "max": 171383.0,
+   "mean": 128007.9
+  },
+  "trend": {
+   "first_week": 161675.0,
+   "settled_week": 98878.0,
+   "change": -0.3884,
+   "note": "weekly Immortal volume is not flat; pair statistics use the settled week, not the 19-week mean"
+  },
+  "method": "sum(winWeek.matchCount over all 128 heroes at bracket IMMORTAL) / 10",
+  "per_position_weekly_matches": {
+   "POSITION_1": {
+    "settled_week": 98637.0,
+    "latest_week": 73278.5
+   },
+   "POSITION_2": {
+    "settled_week": 98506.0,
+    "latest_week": 73194.5
+   },
+   "POSITION_3": {
+    "settled_week": 98623.5,
+    "latest_week": 73271.0
+   },
+   "POSITION_4": {
+    "settled_week": 99032.0,
+    "latest_week": 73497.0
+   },
+   "POSITION_5": {
+    "settled_week": 98529.0,
+    "latest_week": 73141.0
+   }
+  },
+  "position_cross_check_rel_error": {
+   "POSITION_1": 0.0024,
+   "POSITION_2": 0.0038,
+   "POSITION_3": 0.0026,
+   "POSITION_4": 0.0016,
+   "POSITION_5": 0.0035
+  },
+  "position_cross_check_max_rel_error": 0.0038,
+  "parse_lag": {
+   "settled_coverage": 0.9979,
+   "latest_coverage": 0.6731,
+   "reading": "position-filtered rows equal the unfiltered total only after parsing finishes, so positional statistics for the newest week are incomplete by construction"
+  },
+  "current_patch": {
+   "latest_version_id": 192,
+   "latest_version_name": "7.42a",
+   "winGameVersion_rows_for_latest": 0
+  },
+  "what_proves": "how many Immortal matches exist per published week, measured from aggregates rather than from the sample",
+  "does_not_prove": "that those matches can be retrieved; nor why the volume drifts week to week"
+ },
+ "seeds": {
+  "division_player_count": {
+   "AMERICAS": 16908,
+   "SE_ASIA": 10796,
+   "EUROPE": 7937,
+   "CHINA": 7741
+  },
+  "population_total": 43382,
+  "seeds_probed": 40,
+  "readable": 27,
+  "hidden_or_empty": 13,
+  "readable_share": 0.675,
+  "what_proves": "how many Immortal leaderboard players expose a match history to this token at all",
+  "does_not_prove": "the same share for the wider Immortal population: the probed seeds are the top 10 of each division, not a random draw"
+ },
+ "harvest": {
+  "harvest": {
+   "requests": 12,
+   "rows": 1071,
+   "cross_request_unique": 1069,
+   "cross_request_unique_per_row": 0.9981,
+   "median_rows_per_request": 100.0
+  },
+  "bfs": {
+   "requests": 6,
+   "rows": 375,
+   "cross_request_unique": 375,
+   "cross_request_unique_per_row": 1.0,
+   "median_rows_per_request": 69.5
+  },
+  "union": {
+   "requests": 18,
+   "unique_matches": 1442,
+   "new_from_bfs": 373
+  },
+  "mix": {
+   "lobbyType": {
+    "DIRE_TIDE": 93,
+    "PRACTICE": 451,
+    "UNRANKED": 129,
+    "RANKED": 755,
+    "BATTLE_CUP": 14
+   },
+   "gameMode": {
+    "EVENT": 93,
+    "CAPTAINS_MODE": 379,
+    "TURBO": 21,
+    "ALL_PICK_RANKED": 886,
+    "SINGLE_DRAFT": 9,
+    "RANDOM_DRAFT": 52,
+    "ALL_RANDOM": 1,
+    "ALL_PICK": 1
+   },
+   "bracket": {
+    "6": 49,
+    "8": 711,
+    "7": 615,
+    "5": 19,
+    "4": 1,
+    "None": 47
+   },
+   "isStats": {
+    "False": 391,
+    "True": 1051
+   }
+  },
+  "usable": {
+   "definition": "lobbyType==RANKED and bracket==8 (Immortal) and isStats==True",
+   "count": 365,
+   "share_of_union": 0.2531
+  },
+  "field_quality": {
+   "position_known_rate": 0.8384,
+   "lane_known_rate": 0.906,
+   "game_version_present_rate": 1.0,
+   "rank_present_rate": 1.0,
+   "matches_with_all_ten_positions": 306,
+   "matches_with_all_ten_lanes": 328,
+   "matches_with_both": 303,
+   "match_level_position_rate": 0.8384,
+   "match_level_lane_rate": 0.8986,
+   "match_level_both_rate": 0.8301,
+   "missingness_is_all_or_nothing_per_match": true
+  },
+  "player_activity_matches_per_week": {
+   "median": 12.65,
+   "min": 0.1,
+   "max": 66.91
+  },
+  "what_proves": "retrieval efficiency, dedupe loss and the field-presence rates on the retrieved set",
+  "does_not_prove": "that the retrieved set is a random sample of the Immortal population; seeds are leaderboard-ranked players"
+ },
+ "lane_semantics": {
+  "claim": "STRATZ MatchPlayerType.lane is faction-relative: SAFE_LANE means the player's own safe lane",
+  "rule": {
+   "radiant_safe_lane": "bottom",
+   "radiant_off_lane": "top",
+   "dire_safe_lane": "top",
+   "dire_off_lane": "bottom",
+   "mid": "mid",
+   "facing": "a radiant player faces the dire player whose physical lane is the same"
+  },
+  "checks": [
+   {
+    "match_id": 9134117303,
+    "stratz_lobby": "RANKED",
+    "stratz_mode": "ALL_PICK_RANKED",
+    "opendota_lobby": 7,
+    "opendota_mode": 22,
+    "radiant_safe_is_bottom": true,
+    "dire_safe_is_top": true,
+    "radiant_off_is_top": true,
+    "dire_off_is_bottom": true,
+    "mid_is_mid": true,
+    "naive_same_label_pairs_same_physical_lane": false,
+    "players_checked": 10
+   },
+   {
+    "match_id": 9136252130,
+    "stratz_lobby": "RANKED",
+    "stratz_mode": "ALL_PICK_RANKED",
+    "opendota_lobby": 7,
+    "opendota_mode": 22,
+    "radiant_safe_is_bottom": true,
+    "dire_safe_is_top": true,
+    "radiant_off_is_top": true,
+    "dire_off_is_bottom": true,
+    "mid_is_mid": true,
+    "naive_same_label_pairs_same_physical_lane": false,
+    "players_checked": 10
+   },
+   {
+    "match_id": 9136436089,
+    "stratz_lobby": "RANKED",
+    "stratz_mode": "ALL_PICK_RANKED",
+    "opendota_lobby": 7,
+    "opendota_mode": 22,
+    "radiant_safe_is_bottom": true,
+    "dire_safe_is_top": true,
+    "radiant_off_is_top": true,
+    "dire_off_is_bottom": true,
+    "mid_is_mid": true,
+    "naive_same_label_pairs_same_physical_lane": false,
+    "players_checked": 10
+   }
+  ],
+  "all_checks_hold": true,
+  "naive_same_label_join_pairs_the_wrong_heroes": true,
+  "what_proves": "on these matches, the label is relative, and the physical lane is recoverable by flipping the faction",
+  "does_not_prove": "that the mapping holds for every match type (custom lobbies, roaming/jungle assignments, unparsed rows)"
+ },
+ "statistics": {
+  "sample_matches": 303,
+  "matches_retrieved": 365,
+  "matches_excluded_for_incomplete_position_or_lane": 62,
+  "observed": {
+   "distinct_facing_pairs": 4424,
+   "observations": 5416,
+   "count_histogram_capped_at_10": {
+    "1": 3662,
+    "2": 606,
+    "3": 102,
+    "4": 36,
+    "5": 16,
+    "6": 2
+   },
+   "distinct_synergy_pairs": 9752
+  },
+  "model": {
+   "formula": "weekly_pairs(posA,heroA,posB,heroB) = M * k * P(heroA@posA) * P(heroB@posB)",
+   "M": 98878.0,
+   "k": {
+    "facing": 1.0,
+    "synergy": 2.0
+   },
+   "probability": "Laplace-smoothed empirical pick rate over the usable sample, denominator = all 128 heroes",
+   "assumptions": [
+    "hero picks are treated as independent across the two sides; real drafts are not, so counter-pairs whose heroes anti-correlate get overestimated",
+    "the usable sample is treated as representative of Immortal ranked picks; it is drawn from leaderboard seeds",
+    "M is the weekly Immortal total at full coverage; any retrieval shortfall multiplies every pair count down"
+   ]
+  },
+  "facing_pairs": [
+   {
+    "weeks": 1,
+    "reaching_30": 6848,
+    "pairs": 147456,
+    "share": 0.0464
+   },
+   {
+    "weeks": 4,
+    "reaching_30": 19464,
+    "pairs": 147456,
+    "share": 0.132
+   },
+   {
+    "weeks": 12,
+    "reaching_30": 38413,
+    "pairs": 147456,
+    "share": 0.2605
+   },
+   {
+    "weeks": 52,
+    "reaching_30": 79212,
+    "pairs": 147456,
+    "share": 0.5372
+   }
+  ],
+  "synergy_pairs": [
+   {
+    "weeks": 1,
+    "reaching_30": 26854,
+    "pairs": 327680,
+    "share": 0.082
+   },
+   {
+    "weeks": 4,
+    "reaching_30": 65430,
+    "pairs": 327680,
+    "share": 0.1997
+   },
+   {
+    "weeks": 12,
+    "reaching_30": 128938,
+    "pairs": 327680,
+    "share": 0.3935
+   },
+   {
+    "weeks": 52,
+    "reaching_30": 199534,
+    "pairs": 327680,
+    "share": 0.6089
+   }
+  ],
+  "weeks_for_a_facing_pair_to_reach_30": {
+   "median": 41.3,
+   "p25": 10.7,
+   "p75": 181.3,
+   "p90": 543.2
+  },
+  "what_proves": "how sparse position-specific hero pairs are at Immortal, given the measured weekly volume",
+  "does_not_prove": "the accuracy of the resulting rates; a pair at n=30 still carries a wide confidence interval"
+ },
+ "capacity": {
+  "quota_requests_per_day": 15000,
+  "population_matches_per_day": 14125.4,
+  "observed_matches_per_request": 100.0,
+  "retrieval_not_binding": {
+   "claim": "at 15000 requests/day the quota could carry 1500000 match rows/day, far above the 14125 Immortal matches that exist per day",
+   "but": "a match is only visible through one of its ten players, so the binding constraint is seed coverage, not request volume"
+  },
+  "coverage_model": {
+   "formula": "coverage = 1 - (1 - readable_share * polled_fraction) ** 10, polled every 2 days",
+   "readable_share": 0.675,
+   "leaderboard_population": 43382,
+   "targets": {
+    "50%": {
+     "polled_fraction_of_population": 0.0992,
+     "players_polled": 4304,
+     "requests_per_day": 2152,
+     "within_daily_quota": true
+    },
+    "90%": {
+     "polled_fraction_of_population": 0.3047,
+     "players_polled": 13218,
+     "requests_per_day": 6609,
+     "within_daily_quota": true
+    }
+   }
+  },
+  "what_proves": "an order-of-magnitude answer to 'is the free quota enough to keep the statistics fresh'",
+  "does_not_prove": "that a crawler can actually discover that many players and keep them polled"
+ },
+ "denied_batch_fetch": {
+  "endpoint": "matches(ids: [...])",
+  "http": 200,
+  "graphql_error": "User is not an admin.",
+  "usable": false,
+  "what_proves": "the free token cannot batch-fetch matches by id",
+  "does_not_prove": "that no paid tier can; this is a statement about the free tier only"
+ },
+ "verdict": {
+  "items": {
+   "sustained_immortal_matches": {
+    "verdict": "GO",
+    "evidence": "98878 Immortal matches in the settled week, from aggregates; 14125/day",
+    "scope": "population volume, not retrieval"
+   },
+   "retrieval_of_those_matches": {
+    "verdict": "PARTIAL GO",
+    "evidence": "100 matches per request with 99.8% cross-request unique yield, but only 68% of Immortal leaderboard seeds expose a history, and batch-by-id is denied",
+    "scope": "leaderboard seeds only"
+   },
+   "rank_and_mode_separation": {
+    "verdict": "GO",
+    "evidence": "lobbyType/bracket/rank agree with OpenDota's lobby_type on 3/3 cross-checked matches; the current-patch gap in winGameVersion is closed by per-match gameVersionId",
+    "scope": "verified on 3 matches; label semantics still need periodic re-checks"
+   },
+   "position": {
+    "verdict": "GO",
+    "evidence": "83.8% of usable matches carry all ten positions; the remaining 16.2% are whole-match gaps, not scattered rows",
+    "scope": "parsed Immortal ranked matches only; why the remaining 16% are unpositioned is unexplained"
+   },
+   "real_lane_pairing": {
+    "verdict": "PARTIAL GO",
+    "evidence": "89.9% of usable matches carry all ten lanes and the faction-relative rule holds on all cross-checked matches, but the physical mapping is a derived rule, not a field",
+    "scope": "needs a ground-truth regression set before an aggregator ships"
+   },
+   "position_specific_counter_at_n30": {
+    "verdict": "PARTIAL GO",
+    "evidence": "at full coverage only 26.1% of facing hero pairs reach 30 in 12 weeks (53.7% in a year); median pair needs 41 weeks",
+    "scope": "pair-level sufficiency, not pair-level accuracy"
+   },
+   "synergy_at_n30": {
+    "verdict": "PARTIAL GO",
+    "evidence": "39.4% of same-team position pairs reach 30 in 12 weeks, denser than counter but still sparse in the tail",
+    "scope": "same as counter"
+   },
+   "free_quota_for_continuous_update": {
+    "verdict": "PARTIAL GO",
+    "evidence": "quota is not the binding constraint on requests (15000/day); seed coverage and the 68% readable share are",
+    "scope": "model, not a measured crawl"
+   }
+  },
+  "overall": "PARTIAL GO",
+  "summary": "the matches and the fields are there; the sample sufficiency of position-specific pairs is not"
+ },
+ "limitations": [
+  "Seeds are the top 10 of each division's leaderboard, not a random draw: the readable share and the pick distribution are biased toward the top of the ladder.",
+  "n=3 matches for the lane cross-check; the rule is internally consistent but three matches are three matches.",
+  "The pair model treats hero picks as independent across sides. Real drafts are not independent, so anti-correlated counter pairs are overestimated.",
+  "No long-running crawl was performed: coverage numbers are a model built on measured per-request yield and measured readable share.",
+  "The weekly volume is the Immortal bracket only; what share of it is ranked All Pick rather than practice or event modes is measured on the sample, not on the population.",
+  "OpenDota was used only to check field semantics; its public stream carried no Immortal ranked matches during the probe window, so it is not a sampling source.",
+  "About one in six parsed Immortal ranked matches carries no positions at all. The probe did not establish why, and any aggregator must treat it as a documented loss, not an error rate.",
+  "Position-denominated aggregates lag the newest week: the position filter only reaches 67% coverage on the week still being parsed, so positional statistics must be read one week behind the total."
+ ]
+}

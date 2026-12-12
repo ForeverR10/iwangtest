@@ -1,15 +1,1 @@
-# 评审目录按字节原样存储，不做行尾转换；
-# 否则 CHECKSUMS.sha256 与 raw 下载内容会对不上。
-POC-CV-005-R2/** -text
-POC-DRAFT-001/** -text
-POC-DRAFT-001-R1/** -text
-POC-CV-006/** -text
-POC-CV-006-R1/** -text
-DATA-001/** -text
-DATA-001-R1/** -text
-*.zip binary
-DATA-001-R2/** -text
-DATA-001-R3/** -text
-DATA-001-R4/** -text
-DATA-001-R5/** -text
-DATA-001-R6/** -text
+DATA-002-S0/** -text

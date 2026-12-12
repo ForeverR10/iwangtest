@@ -1,0 +1,29 @@
+Sample sufficiency of position-specific pairs, at the measured weekly volume.
+
+  M = 98,878 matches/week (settled week), k = 1 facing / 2 same-team,
+  P = Laplace-smoothed pick rate per position over the 303 fully readable matches,
+  denominator = all 128 heroes (not only the heroes that happened to appear).
+
+  horizon   facing pairs >=30    synergy pairs >=30
+   1 weeks        4.64%                   8.20%
+   4 weeks       13.20%                  19.97%
+  12 weeks       26.05%                  39.35%
+  52 weeks       53.72%                  60.89%
+
+  weeks a single facing pair needs to reach n=30: median 41.3, p25 10.7, p75 181.3, p90 543.2
+
+  observed sparsity on the sample itself: 4424 distinct facing pairs from 303 matches,
+  5416 pair observations, histogram capped at 10: {"1": 3662, "2": 606, "3": 102, "4": 36, "5": 16, "6": 2}
+
+Model assumptions, as written in the report:
+  - hero picks are treated as independent across the two sides; real drafts are not, so counter-pairs whose heroes anti-correlate get overestimated
+  - the usable sample is treated as representative of Immortal ranked picks; it is drawn from leaderboard seeds
+  - M is the weekly Immortal total at full coverage; any retrieval shortfall multiplies every pair count down
+
+Direction of the bias: picks are treated as independent across sides. Real drafts
+are not, so anti-correlated counter pairs are OVERestimated. The table above is
+optimistic, not conservative.
+
+Reading: popular pairs stand up within a couple of months, the long tail never does.
+This is a sample-size limit of the (position, hero, hero, week) cell, not a defect of
+the source -- and it is a different problem from DATA-001's merged-bracket defect.

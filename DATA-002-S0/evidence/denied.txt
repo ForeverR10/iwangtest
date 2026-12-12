@@ -1,0 +1,13 @@
+Batch fetch by match id, free token:
+
+  query    : matches(ids: [...])
+  http     : 200
+  graphql  : User is not an admin.
+  usable   : False
+
+This kills the obvious architecture: collect ids from a cheap source, then expand
+them in bulk. A match can only be read through one of its ten players, 100 matches
+per request.
+
+What it does not prove: that no paid tier allows it. This is a statement about the
+free tier only.

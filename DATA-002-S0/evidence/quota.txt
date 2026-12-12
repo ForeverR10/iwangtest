@@ -1,0 +1,20 @@
+STRATZ free-tier ceilings, read from the response headers of one call
+(samples/limits_smoke.json; the counters themselves live in samples/_meta.json)
+
+  per second : 8
+  per minute : 150
+  per hour   : 1500
+  per day    : 15000
+  remaining that day at probe time: 14733
+
+Throttling was probed, not assumed:
+
+  14 sequential calls  : 200 200 200 200 200 200 200 200 200 200 200 200 200 200
+  12 concurrent calls  : 200 200 200 200 200 200 200 200 200 200 200 200 (wall 5.18s)
+
+No 429 in either. Under concurrency the server queues: individual latencies
+climbed to 5.06s while every response stayed 200.
+Consequence for a crawler: self-throttle to 8/s; do not rely on 429 as feedback.
+
+What this does not prove: behaviour under sustained multi-hour load, or the
+reset semantics of the daily counter.

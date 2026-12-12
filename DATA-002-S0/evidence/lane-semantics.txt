@@ -1,0 +1,48 @@
+The claim that matters most: MatchPlayerType.lane is faction-relative.
+Verified per player against OpenDota for the same three match ids, not assumed.
+
+STRATZ lane -> OpenDota (lane, lane_role); OD lane is the physical lane (1 bottom,
+2 mid, 3 top) and OD lane_role is that player's own role (1 safe, 2 mid, 3 off).
+
+match 9134117303  stratz lobby=RANKED mode=ALL_PICK_RANKED | opendota lobby=7 mode=22  players=10
+   radiant SAFE -> bottom : True
+   radiant OFF  -> top    : True
+   dire    SAFE -> top    : True
+   dire    OFF  -> bottom : True
+   mid is mid             : True
+   a same-label join would share a physical lane: False
+
+match 9136252130  stratz lobby=RANKED mode=ALL_PICK_RANKED | opendota lobby=7 mode=22  players=10
+   radiant SAFE -> bottom : True
+   radiant OFF  -> top    : True
+   dire    SAFE -> top    : True
+   dire    OFF  -> bottom : True
+   mid is mid             : True
+   a same-label join would share a physical lane: False
+
+match 9136436089  stratz lobby=RANKED mode=ALL_PICK_RANKED | opendota lobby=7 mode=22  players=10
+   radiant SAFE -> bottom : True
+   radiant OFF  -> top    : True
+   dire    SAFE -> top    : True
+   dire    OFF  -> bottom : True
+   mid is mid             : True
+   a same-label join would share a physical lane: False
+
+The resulting pairing rule:
+
+  bottom = radiant pos1+pos5  vs  dire pos3+pos4
+  mid    = both pos2
+  top    = radiant pos3+pos4  vs  dire pos1+pos5
+
+A same-label join pairs radiant SAFE against dire SAFE, i.e. the two players at
+opposite ends of the map. It still yields 2v2 per lane, so the mistake is invisible
+in counts and only shows up as wrong heroes. That is the failure mode this section
+exists to prevent.
+
+laneReport is NOT this data: it holds creep counts (melee/range/siege/deny).
+bottomLaneOutcome/mid/topLaneOutcome are faction-level outcomes, not per-player.
+The real pairing has to be derived from players.lane plus players.position.
+
+What this does not prove: that the rule holds for custom lobbies, roaming or jungle
+assignments, or unparsed rows. Three matches are three matches -- this is the seed
+for a regression set, not the regression set.

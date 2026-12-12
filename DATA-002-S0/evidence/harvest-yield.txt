@@ -1,0 +1,35 @@
+Retrieval yield, measured on 18 requests (12 leaderboard seeds + 6 players
+discovered inside the first wave's matches).
+
+  harvest : requests 12, rows 1071, median rows/request 100.0, cross-request unique 0.9981
+  bfs     : requests 6, rows 375, median rows/request 69.5, cross-request unique 1.0000
+  union   : 1442 unique matches from 18 requests, 373 of them new in the second wave
+
+  take ceiling is 100 per request (200 returns an explicit error) and skip pages deeper.
+  dedupe loss is near zero here -- these seeds come from four different regions.
+
+Usable subset = lobbyType==RANKED and bracket==8 and isStats:
+  365 of 1442 matches (25.3%)
+
+Lobby mix over the union (this is why lobbyType, not gameMode, is the filter):
+  RANKED         755
+  PRACTICE       451
+  UNRANKED       129
+  DIRE_TIDE       93
+  BATTLE_CUP      14
+
+451 rows are lobby PRACTICE yet carry gameMode ALL_PICK_RANKED.
+Filtering by gameMode alone would fold practice games into ranked statistics.
+
+Field presence on the usable set:
+  gameVersionId             1.0000
+  rank                      1.0000
+  all ten positions          306/365 (0.8384)
+  all ten lanes             328/365 (0.8986)
+  both                      303/365 (0.8301)
+
+Missingness is all-or-nothing per match (59 matches have zero positions, not
+scattered gaps), which is why the match-level and row-level position rates agree
+to the fourth decimal. Pair statistics use only the 303 fully readable matches.
+
+Seeds: 40 probed (27 readable, 13 hidden) over a leaderboard population of 43,382.

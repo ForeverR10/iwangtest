@@ -1,0 +1,20 @@
+Is the free quota enough to keep the statistics fresh?
+
+  quota            : 15,000 requests/day
+  matches/day      : 14,125 (settled week / 7)
+  per request      : 100.0 matches
+
+Requests are not the binding constraint: the quota could carry far more rows than
+the population contains. A match is only visible through one of its ten players, so
+seed coverage is the constraint.
+
+  coverage = 1 - (1 - 0.675 * polled_fraction) ** 10, polling every 2 days
+
+  target   polled players   requests/day   within quota
+  50%          4,304          2,152   True
+  90%         13,218          6,609   True
+
+This is a model, not a crawl. Its two inputs are measured (per-request yield,
+readable share); its assumption -- that enough players can be discovered and kept
+polled -- is not. BFS growth looked healthy (18 requests reached 6,218 distinct
+accounts), but long-run discovery efficiency was not measured.

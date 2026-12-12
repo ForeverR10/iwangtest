@@ -1,0 +1,46 @@
+{
+ "data": {
+  "__type": {
+   "name": "LobbyTypeEnum",
+   "kind": "ENUM",
+   "enumValues": [
+    {
+     "name": "UNRANKED"
+    },
+    {
+     "name": "PRACTICE"
+    },
+    {
+     "name": "TOURNAMENT"
+    },
+    {
+     "name": "TUTORIAL"
+    },
+    {
+     "name": "COOP_VS_BOTS"
+    },
+    {
+     "name": "TEAM_MATCH"
+    },
+    {
+     "name": "SOLO_QUEUE"
+    },
+    {
+     "name": "RANKED"
+    },
+    {
+     "name": "SOLO_MID"
+    },
+    {
+     "name": "BATTLE_CUP"
+    },
+    {
+     "name": "EVENT"
+    },
+    {
+     "name": "DIRE_TIDE"
+    }
+   ]
+  }
+ }
+}

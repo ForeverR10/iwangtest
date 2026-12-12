@@ -1,0 +1,604 @@
+{
+ "task": "DATA-002-S0",
+ "commit": "7e36166cdd89c27b8870d6bc072deddb140b4823",
+ "worktree_dirty": false,
+ "generated_at": "2026-12-12T17:24:15Z",
+ "report_commit": "7e36166cdd89c27b8870d6bc072deddb140b4823",
+ "summary": {
+  "passed": 61,
+  "total": 61
+ },
+ "groups": {
+  "quota": 4,
+  "volume": 7,
+  "seeds": 6,
+  "harvest": 15,
+  "lane": 6,
+  "stats": 10,
+  "claims": 13
+ },
+ "results": [
+  {
+   "name": "the_free_tier_ceilings_are_the_ones_quoted",
+   "group": "quota",
+   "ok": true,
+   "detail": {
+    "seen": {
+     "x-ratelimit-remaining-minute": "149",
+     "x-ratelimit-remaining-hour": "1416",
+     "x-ratelimit-remaining-day": "14733",
+     "ratelimit-reset": "1",
+     "x-ratelimit-limit-second": "8",
+     "x-ratelimit-limit-minute": "150",
+     "x-ratelimit-limit-hour": "1500",
+     "x-ratelimit-limit-day": "15000",
+     "ratelimit-remaining": "7",
+     "ratelimit-limit": "8",
+     "x-ratelimit-remaining-second": "7"
+    }
+   }
+  },
+  {
+   "name": "a_sequential_burst_does_not_get_throttled",
+   "group": "quota",
+   "ok": true,
+   "detail": {
+    "codes": [
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "name": "twelve_concurrent_calls_are_queued_rather_than_rejected",
+   "group": "quota",
+   "ok": true,
+   "detail": {
+    "wall_s": 5.18,
+    "codes": [
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     200
+    ]
+   }
+  },
+  {
+   "name": "the_report_does_not_claim_a_429_was_observed",
+   "group": "quota",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "nineteen_weeks_are_published",
+   "group": "volume",
+   "ok": true,
+   "detail": {
+    "weeks": 19
+   }
+  },
+  {
+   "name": "the_settled_week_is_a_plausible_immortal_volume",
+   "group": "volume",
+   "ok": true,
+   "detail": {
+    "matches": 98878.0
+   }
+  },
+  {
+   "name": "the_position_total_agrees_with_the_unfiltered_total",
+   "group": "volume",
+   "ok": true,
+   "detail": {
+    "max_rel_error": 0.0038
+   }
+  },
+  {
+   "name": "the_newest_week_is_still_being_parsed",
+   "group": "volume",
+   "ok": true,
+   "detail": {
+    "latest": 0.673120786472988,
+    "worst_settled": 0.9892028961329284
+   }
+  },
+  {
+   "name": "the_model_uses_the_settled_week_not_the_newest_one",
+   "group": "volume",
+   "ok": true,
+   "detail": {
+    "model_M": 98878.0,
+    "settled": 98878.0
+   }
+  },
+  {
+   "name": "the_current_patch_has_no_aggregate_rows_which_is_why_per_match_data_matters",
+   "group": "volume",
+   "ok": true,
+   "detail": {
+    "patch": "7.42a",
+    "patch_id": 192
+   }
+  },
+  {
+   "name": "every_published_week_carries_a_parse_coverage_figure",
+   "group": "volume",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "four_divisions_are_present",
+   "group": "seeds",
+   "ok": true,
+   "detail": {
+    "divisions": {
+     "AMERICAS": 16908,
+     "SE_ASIA": 10796,
+     "EUROPE": 7937,
+     "CHINA": 7741
+    }
+   }
+  },
+  {
+   "name": "the_population_is_the_sum_of_the_divisions",
+   "group": "seeds",
+   "ok": true,
+   "detail": {
+    "total": 43382
+   }
+  },
+  {
+   "name": "every_probed_seed_is_accounted_for",
+   "group": "seeds",
+   "ok": true,
+   "detail": {
+    "readable": 27,
+    "hidden": 13
+   }
+  },
+  {
+   "name": "the_readable_share_matches_the_counts",
+   "group": "seeds",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "history_privacy_is_real_not_an_artifact_of_take_size",
+   "group": "seeds",
+   "ok": true,
+   "detail": {
+    "readable": 27,
+    "probed": 40
+   }
+  },
+  {
+   "name": "the_report_states_that_some_seeds_hide_their_history",
+   "group": "seeds",
+   "ok": true,
+   "detail": {
+    "hidden": 13
+   }
+  },
+  {
+   "name": "a_request_returns_up_to_one_hundred_matches",
+   "group": "harvest",
+   "ok": true,
+   "detail": {
+    "median": 100.0
+   }
+  },
+  {
+   "name": "cross_request_dedupe_loses_little",
+   "group": "harvest",
+   "ok": true,
+   "detail": {
+    "ratio": 0.9981
+   }
+  },
+  {
+   "name": "the_union_is_the_two_waves_together",
+   "group": "harvest",
+   "ok": true,
+   "detail": {
+    "report": 1442,
+    "recomputed": 1442
+   }
+  },
+  {
+   "name": "the_second_wave_adds_matches_the_first_did_not_see",
+   "group": "harvest",
+   "ok": true,
+   "detail": {
+    "new": 373
+   }
+  },
+  {
+   "name": "only_a_minority_of_harvested_matches_are_usable",
+   "group": "harvest",
+   "ok": true,
+   "detail": {
+    "share": 0.2531,
+    "count": 365
+   }
+  },
+  {
+   "name": "the_usable_definition_is_applied_exactly_as_written",
+   "group": "harvest",
+   "ok": true,
+   "detail": {
+    "recomputed": 365,
+    "reported": 365
+   }
+  },
+  {
+   "name": "every_usable_match_has_ten_players",
+   "group": "harvest",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "position_is_present_on_most_player_rows",
+   "group": "harvest",
+   "ok": true,
+   "detail": {
+    "rate": 0.8384
+   }
+  },
+  {
+   "name": "lane_is_present_on_most_player_rows",
+   "group": "harvest",
+   "ok": true,
+   "detail": {
+    "rate": 0.906
+   }
+  },
+  {
+   "name": "game_version_is_present_on_every_usable_match",
+   "group": "harvest",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "rank_is_present_on_every_usable_match",
+   "group": "harvest",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "completeness_is_measured_per_match_not_per_row",
+   "group": "harvest",
+   "ok": true,
+   "detail": {
+    "all_pos": 306,
+    "both": 303,
+    "usable": 365
+   }
+  },
+  {
+   "name": "the_match_level_and_row_level_position_rates_agree_because_missingness_is_all_or_nothing",
+   "group": "harvest",
+   "ok": true,
+   "detail": {
+    "match_level": 0.8384,
+    "row_level": 0.8384
+   }
+  },
+  {
+   "name": "the_lobby_mix_sums_to_the_union",
+   "group": "harvest",
+   "ok": true,
+   "detail": {
+    "mix": {
+     "DIRE_TIDE": 93,
+     "PRACTICE": 451,
+     "UNRANKED": 129,
+     "RANKED": 755,
+     "BATTLE_CUP": 14
+    }
+   }
+  },
+  {
+   "name": "ranked_is_the_largest_lobby_but_not_the_only_one",
+   "group": "harvest",
+   "ok": true,
+   "detail": {
+    "mix": {
+     "DIRE_TIDE": 93,
+     "PRACTICE": 451,
+     "UNRANKED": 129,
+     "RANKED": 755,
+     "BATTLE_CUP": 14
+    }
+   }
+  },
+  {
+   "name": "the_faction_relative_rule_holds_on_every_cross_checked_match",
+   "group": "lane",
+   "ok": true,
+   "detail": {
+    "checks": [
+     [
+      9134117303,
+      true,
+      true
+     ],
+     [
+      9136252130,
+      true,
+      true
+     ],
+     [
+      9136436089,
+      true,
+      true
+     ]
+    ]
+   }
+  },
+  {
+   "name": "a_same_label_join_would_pair_the_wrong_heroes",
+   "group": "lane",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "each_cross_check_covers_a_full_team_pair",
+   "group": "lane",
+   "ok": true,
+   "detail": {
+    "matches": [
+     9134117303,
+     9136252130,
+     9136436089
+    ]
+   }
+  },
+  {
+   "name": "stratz_and_opendota_agree_that_these_are_ranked",
+   "group": "lane",
+   "ok": true,
+   "detail": {
+    "pairs": [
+     [
+      "RANKED",
+      7
+     ],
+     [
+      "RANKED",
+      7
+     ],
+     [
+      "RANKED",
+      7
+     ]
+    ]
+   }
+  },
+  {
+   "name": "the_rule_holds_when_recomputed_player_by_player",
+   "group": "lane",
+   "ok": true,
+   "detail": {
+    "mismatches": []
+   }
+  },
+  {
+   "name": "safe_lane_appears_on_both_sides_which_is_why_the_label_is_relative",
+   "group": "lane",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "facing_pair_coverage_rises_with_time",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "shares": {
+     "1": 0.0464,
+     "4": 0.132,
+     "12": 0.2605,
+     "52": 0.5372
+    }
+   }
+  },
+  {
+   "name": "most_position_specific_counter_pairs_do_not_reach_thirty_within_a_quarter",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "share_12w": 0.2605
+   }
+  },
+  {
+   "name": "the_median_facing_pair_needs_more_than_a_quarter_of_a_year",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "median_weeks": 41.3
+   }
+  },
+  {
+   "name": "synergy_pairs_are_denser_than_counter_pairs",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "synergy_12w": 0.3935,
+    "facing_12w": 0.2605
+   }
+  },
+  {
+   "name": "the_pair_denominator_covers_all_128_heroes_not_only_the_observed_ones",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "pairs": 147456
+   }
+  },
+  {
+   "name": "the_model_declares_its_independence_assumption",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "assumptions": [
+     "hero picks are treated as independent across the two sides; real drafts are not, so counter-pairs whose heroes anti-correlate get overestimated",
+     "the usable sample is treated as representative of Immortal ranked picks; it is drawn from leaderboard seeds",
+     "M is the weekly Immortal total at full coverage; any retrieval shortfall multiplies every pair count down"
+    ]
+   }
+  },
+  {
+   "name": "the_observed_histogram_accounts_for_every_observation",
+   "group": "stats",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "pair_counts_use_only_matches_that_are_fully_readable",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "sample": 303,
+    "fully_readable": 303
+   }
+  },
+  {
+   "name": "the_excluded_matches_are_accounted_for",
+   "group": "stats",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "sparsity_is_shown_on_the_sample_not_only_in_the_model",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "distinct": 4424,
+    "matches": 303
+   }
+  },
+  {
+   "name": "the_report_is_schema_versioned",
+   "group": "claims",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "the_verdict_is_partial_go_not_go",
+   "group": "claims",
+   "ok": true,
+   "detail": {
+    "verdict": "PARTIAL GO"
+   }
+  },
+  {
+   "name": "no_item_claims_go_on_positionspecific_pair_sufficiency",
+   "group": "claims",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "every_verdict_item_carries_evidence_and_scope",
+   "group": "claims",
+   "ok": true,
+   "detail": {
+    "items": [
+     "sustained_immortal_matches",
+     "retrieval_of_those_matches",
+     "rank_and_mode_separation",
+     "position",
+     "real_lane_pairing",
+     "position_specific_counter_at_n30",
+     "synergy_at_n30",
+     "free_quota_for_continuous_update"
+    ]
+   }
+  },
+  {
+   "name": "every_numeric_section_states_what_it_does_and_does_not_prove",
+   "group": "claims",
+   "ok": true,
+   "detail": {
+    "unlabelled": []
+   }
+  },
+  {
+   "name": "the_denied_batch_fetch_is_reported_as_denied",
+   "group": "claims",
+   "ok": true,
+   "detail": {
+    "error": "User is not an admin."
+   }
+  },
+  {
+   "name": "the_report_says_the_token_is_not_in_the_artifacts",
+   "group": "claims",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "the_limitations_list_is_not_empty",
+   "group": "claims",
+   "ok": true,
+   "detail": {
+    "count": 8
+   }
+  },
+  {
+   "name": "the_unexplained_position_gap_is_disclosed",
+   "group": "claims",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "the_newest_week_parse_lag_is_disclosed",
+   "group": "claims",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "the_api_token_appears_in_no_artifact",
+   "group": "claims",
+   "ok": true,
+   "detail": {
+    "hits": [],
+    "token_sha256_prefix": "bb9b59db5d4c"
+   }
+  },
+  {
+   "name": "the_report_is_bound_to_the_current_commit",
+   "group": "claims",
+   "ok": true,
+   "detail": {
+    "commit": "7e36166cdd89c27b8870d6bc072deddb140b4823"
+   }
+  },
+  {
+   "name": "the_worktree_was_clean_when_the_report_was_generated",
+   "group": "claims",
+   "ok": true,
+   "detail": {
+    "dirty": false
+   }
+  }
+ ]
+}

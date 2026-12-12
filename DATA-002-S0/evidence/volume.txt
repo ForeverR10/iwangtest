@@ -1,0 +1,42 @@
+Immortal weekly volume from the aggregate table, independent of any crawling.
+winWeek(heroIds: 128, bracket IMMORTAL) returns per-hero appearances; 10 per match.
+
+  weeks published : 19
+  range           : 94,415 - 171,383 matches
+  mean            : 128,008
+
+  week_of     matches   position_parse_coverage
+  2026-07-30   161,675   0.9923
+  2026-08-06   171,383   0.9954
+  2026-08-13   163,225   0.9977
+  2026-08-20   149,814   0.9989
+  2026-08-27   165,688   0.9991
+  2026-09-03   129,854   0.9958
+  2026-09-10   111,073   0.9955
+  2026-09-17   146,818   0.9953
+  2026-09-24   123,873   0.9948
+  2026-10-01   130,505   0.9959
+  2026-10-08   131,390   0.9896
+  2026-10-15   119,884   0.9892
+  2026-10-22   121,857   0.9899
+  2026-10-29   105,106   0.9937
+  2026-11-05    94,415   0.9927
+  2026-11-12    95,283   0.9968
+  2026-11-19   102,568   0.9962
+  2026-11-26    98,878   0.9979
+  2026-12-03   108,861   0.6731
+
+Two things must be read together:
+
+1. volume is falling: first week 161,675 -> settled week 98,878 (-38.8%)
+2. the newest week is still being parsed: positional coverage 0.6731 vs 0.9979 on the
+   settled week. Position-denominated statistics must therefore be read one week
+   behind the total, or they silently lose about a third.
+
+Cross-check: the five position totals agree with the unfiltered total to within
+0.38% on the settled week (a fully parsed week has 10 appearances per match either way).
+
+Current patch has no aggregate rows:
+  latest patch id 192 (7.42a) -> 0 rows in winGameVersion
+  per-match gameVersionId is present on 100% of usable matches, so the per-match
+  route covers the gap the aggregate route leaves.

@@ -1,0 +1,56 @@
+Sections that carry numbers, and the scope each one declares:
+
+[quota]
+  proves        : the free tier's advertised ceilings and the absence of a 429 in 26 calls
+  does not prove: behaviour under sustained multi-hour load, or the daily counter's reset semantics
+
+[volume]
+  proves        : how many Immortal matches exist per published week, measured from aggregates rather than from the sample
+  does not prove: that those matches can be retrieved; nor why the volume drifts week to week
+
+[seeds]
+  proves        : how many Immortal leaderboard players expose a match history to this token at all
+  does not prove: the same share for the wider Immortal population: the probed seeds are the top 10 of each division, not a random draw
+
+[harvest]
+  proves        : retrieval efficiency, dedupe loss and the field-presence rates on the retrieved set
+  does not prove: that the retrieved set is a random sample of the Immortal population; seeds are leaderboard-ranked players
+
+[lane_semantics]
+  proves        : on these matches, the label is relative, and the physical lane is recoverable by flipping the faction
+  does not prove: that the mapping holds for every match type (custom lobbies, roaming/jungle assignments, unparsed rows)
+
+[statistics]
+  proves        : how sparse position-specific hero pairs are at Immortal, given the measured weekly volume
+  does not prove: the accuracy of the resulting rates; a pair at n=30 still carries a wide confidence interval
+
+[capacity]
+  proves        : an order-of-magnitude answer to 'is the free quota enough to keep the statistics fresh'
+  does not prove: that a crawler can actually discover that many players and keep them polled
+
+[denied_batch_fetch]
+  proves        : the free token cannot batch-fetch matches by id
+  does not prove: that no paid tier can; this is a statement about the free tier only
+
+Verdict items and their scope:
+
+  sustained_immortal_matches         GO          population volume, not retrieval
+  retrieval_of_those_matches         PARTIAL GO  leaderboard seeds only
+  rank_and_mode_separation           GO          verified on 3 matches; label semantics still need periodic re-checks
+  position                           GO          parsed Immortal ranked matches only; why the remaining 16% are unpositioned is unexplained
+  real_lane_pairing                  PARTIAL GO  needs a ground-truth regression set before an aggregator ships
+  position_specific_counter_at_n30   PARTIAL GO  pair-level sufficiency, not pair-level accuracy
+  synergy_at_n30                     PARTIAL GO  same as counter
+  free_quota_for_continuous_update   PARTIAL GO  model, not a measured crawl
+
+Overall: PARTIAL GO
+
+Limitations, verbatim:
+  - Seeds are the top 10 of each division's leaderboard, not a random draw: the readable share and the pick distribution are biased toward the top of the ladder.
+  - n=3 matches for the lane cross-check; the rule is internally consistent but three matches are three matches.
+  - The pair model treats hero picks as independent across sides. Real drafts are not independent, so anti-correlated counter pairs are overestimated.
+  - No long-running crawl was performed: coverage numbers are a model built on measured per-request yield and measured readable share.
+  - The weekly volume is the Immortal bracket only; what share of it is ranked All Pick rather than practice or event modes is measured on the sample, not on the population.
+  - OpenDota was used only to check field semantics; its public stream carried no Immortal ranked matches during the probe window, so it is not a sampling source.
+  - About one in six parsed Immortal ranked matches carries no positions at all. The probe did not establish why, and any aggregator must treat it as a documented loss, not an error rate.
+  - Position-denominated aggregates lag the newest week: the position filter only reaches 67% coverage on the week still being parsed, so positional statistics must be read one week behind the total.
