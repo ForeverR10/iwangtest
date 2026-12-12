@@ -1,13 +1,17 @@
 INDEX number audit.
 
-Every value below is recomputed from reports/report.json and reports/s0-report.json,
-then searched for in the INDEX table cell. The table being checked is never used as
-its own source, so a duplicated scale factor cannot pass.
+Two independent checks, because the defect this guards against was found
+twice: a value scaled by 100 in the format dict and again by the .1% spec.
 
-     | row                                            | recomputed                               | found
+A. every summary cell must equal the recomputed string exactly. The table is
+   never used as its own source, so a duplicated scale factor cannot pass; and
+   agreement is equality rather than containment, so a cell cannot carry the
+   right number beside a wrong one.
+
+     | row                                            | recomputed from the report               | printed
 PASS | Immortal bracket, settled week                 | 98,878 matches/week                      | 98,878 matches/week
 PASS | of which gameMode All Pick Ranked              | 95,940 matches/week (97.03%)             | 95,940 matches/week (97.03%)
-PASS | of which lobbyType RANKED                      | not measurable                           | **not measurable**
+PASS | of which lobbyType RANKED                      | **not measurable**                       | **not measurable**
 PASS | sample's ranked share inside All Pick Ranked   | 85.0%, biased upward                     | 85.0%, biased upward
 PASS | current patch                                  | 192 = 7.42a                              | 192 = 7.42a
 PASS | sample matches on current patch                | 70 (1.09 obs per hero-position cell)     | 70 (1.09 obs per hero-position cell)
@@ -20,4 +24,21 @@ PASS | weeks to cover 50/80/90/95% of observations    | 1/3/6/16                
 PASS | S0's published median / p90                    | 41.3 / 543.2 weeks                       | 41.3 / 543.2 weeks
 PASS | the Laplace prior's own implied figure         | 545 weeks                                | 545 weeks
 
-14/14 rows reconcile
+14/14 cells exact
+
+B. every numeric token in this file, after removing what is not a quantity
+   (link targets, inline code, list markers, names such as S0/R1/L1/sha256).
+
+   tokens scanned        : 62 (44 distinct)
+   produced by the report: 55 tokens, of which the table above is 14 cells
+   declared constants    : 7 tokens, listed below
+   unaccounted           : 0
+
+   token    why it is a constant and not a checked figure
+   002      the task id DATA-002-S0-R1 in the title; an identifier, not a quantity
+   1.0      the s = 1.0 assumption being rejected, quoted in order to reject it
+   2        the 2v2 lane shape in the findings; a shape, not a measurement
+   403      the HTTP status stratz.com returned, quoted as why ToS is unobtained
+   96       the ~96k rounding of the All Pick Ranked weekly volume, in prose
+
+14/14 cells exact; 62/62 numeric tokens accounted for

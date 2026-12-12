@@ -40,24 +40,24 @@ questions and answers them separately:
 
 ## Pinned paths
 
-- [INDEX.md](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-001/DATA-002-S0-R1/INDEX.md)
-- [browse the directory](https://github.com/ForeverR10/iwangtest/tree/data-002-s0-r1-fix-001/DATA-002-S0-R1)
-- [REVIEW-NOTES.md](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-001/DATA-002-S0-R1/REVIEW-NOTES.md)
-- [evidence/denominator.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-001/DATA-002-S0-R1/evidence/denominator.txt)
-- [evidence/version.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-001/DATA-002-S0-R1/evidence/version.txt)
-- [evidence/lane-capability.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-001/DATA-002-S0-R1/evidence/lane-capability.txt)
-- [evidence/representativeness.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-001/DATA-002-S0-R1/evidence/representativeness.txt)
-- [evidence/pair-sufficiency.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-001/DATA-002-S0-R1/evidence/pair-sufficiency.txt)
-- [evidence/s0-correction.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-001/DATA-002-S0-R1/evidence/s0-correction.txt)
-- [evidence/questions.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-001/DATA-002-S0-R1/evidence/questions.txt)
-- [evidence/mutation-probes.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-001/DATA-002-S0-R1/evidence/mutation-probes.txt)
-- [evidence/claims-and-limits.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-001/DATA-002-S0-R1/evidence/claims-and-limits.txt)
-- [reports/report.json](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-001/DATA-002-S0-R1/reports/report.json)
-- [reports/tests.json](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-001/DATA-002-S0-R1/reports/tests.json)
-- [reports/tests-run.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-001/DATA-002-S0-R1/reports/tests-run.txt)
-- [reports/probe-matrix.json](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-001/DATA-002-S0-R1/reports/probe-matrix.json)
-- [changes-source.patch](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-001/DATA-002-S0-R1/changes-source.patch)
-- [samples-blob-shas.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-001/DATA-002-S0-R1/samples-blob-shas.txt)
+- [INDEX.md](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-002/DATA-002-S0-R1/INDEX.md)
+- [browse the directory](https://github.com/ForeverR10/iwangtest/tree/data-002-s0-r1-fix-002/DATA-002-S0-R1)
+- [REVIEW-NOTES.md](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-002/DATA-002-S0-R1/REVIEW-NOTES.md)
+- [evidence/denominator.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-002/DATA-002-S0-R1/evidence/denominator.txt)
+- [evidence/version.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-002/DATA-002-S0-R1/evidence/version.txt)
+- [evidence/lane-capability.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-002/DATA-002-S0-R1/evidence/lane-capability.txt)
+- [evidence/representativeness.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-002/DATA-002-S0-R1/evidence/representativeness.txt)
+- [evidence/pair-sufficiency.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-002/DATA-002-S0-R1/evidence/pair-sufficiency.txt)
+- [evidence/s0-correction.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-002/DATA-002-S0-R1/evidence/s0-correction.txt)
+- [evidence/questions.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-002/DATA-002-S0-R1/evidence/questions.txt)
+- [evidence/mutation-probes.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-002/DATA-002-S0-R1/evidence/mutation-probes.txt)
+- [evidence/claims-and-limits.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-002/DATA-002-S0-R1/evidence/claims-and-limits.txt)
+- [reports/report.json](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-002/DATA-002-S0-R1/reports/report.json)
+- [reports/tests.json](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-002/DATA-002-S0-R1/reports/tests.json)
+- [reports/tests-run.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-002/DATA-002-S0-R1/reports/tests-run.txt)
+- [reports/probe-matrix.json](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-002/DATA-002-S0-R1/reports/probe-matrix.json)
+- [changes-source.patch](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-002/DATA-002-S0-R1/changes-source.patch)
+- [samples-blob-shas.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-002/DATA-002-S0-R1/samples-blob-shas.txt)
 
 ## Reproduce without a token
 
@@ -97,9 +97,12 @@ and `worktree_dirty` fields, protected by `CHECKSUMS.sha256`.
 | S0's published median / p90 | 41.3 / 543.2 weeks | `evidence/s0-correction.txt` |
 | the Laplace prior's own implied figure | 545 weeks | `evidence/s0-correction.txt` |
 
-Every number above is recomputed from `reports/report.json` and searched for in this table at
-build time; the result is `evidence/index-number-audit.txt`, and the build fails if any row does
-not reconcile. No value in this table is typed by hand.
+Every value above equals, byte for byte, a string recomputed from `reports/report.json` at
+build time -- not "contains", equals -- and every numeric token anywhere in this file is
+either produced by the report or listed as a declared constant in
+`evidence/index-number-audit.txt`. The build stops before it writes `CHECKSUMS.sha256` if
+either check fails, so this bundle cannot ship a number it did not derive. No value in this
+table is typed by hand.
 
 ## The three findings that should survive this round
 

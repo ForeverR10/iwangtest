@@ -63,13 +63,13 @@ entries: 135
       1536  DATA-002-S0-R1/evidence/version.txt
       1543  DATA-002-S0-R1/evidence/lane-capability.txt
       1691  DATA-002-S0-R1/samples/schema_SteamAccountSeasonActiveLeaderboardType.json
-      2016  DATA-002-S0-R1/evidence/index-number-audit.txt
       2042  DATA-002-S0-R1/samples/schema_PlayerLeaderBoardByHeroType.json
       2158  DATA-002-S0-R1/evidence/denominator.txt
       2260  DATA-002-S0-R1/evidence/representativeness.txt
       2389  DATA-002-S0-R1/samples/schema_SteamAccountSeasonActiveLeaderboardRankType.json
       2519  DATA-002-S0-R1/evidence/s0-correction.txt
       2988  DATA-002-S0-R1/evidence/pair-sufficiency.txt
+      3068  DATA-002-S0-R1/evidence/index-number-audit.txt
       3076  DATA-002-S0-R1/evidence/questions.txt
       3401  DATA-002-S0-R1/reports/probe-matrix.json
       3430  DATA-002-S0-R1/evidence/mutation-probes.txt
@@ -87,7 +87,7 @@ entries: 135
       7637  DATA-002-S0-R1/samples/burst.json
       9060  DATA-002-S0-R1/samples/schema_MatchPlayerType.json
       9155  DATA-002-S0-R1/samples/catalog_heroes.json
-      9565  DATA-002-S0-R1/INDEX.md
+      9770  DATA-002-S0-R1/INDEX.md
      10111  DATA-002-S0-R1/samples/schema_MatchType.json
      11746  DATA-002-S0-R1/docs/DATA-002-S0-R1-boundaries.md
      16139  DATA-002-S0-R1/reports/tests.json
