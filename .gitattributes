@@ -2,3 +2,4 @@
 # 否则 CHECKSUMS.sha256 与 raw 下载内容会对不上。
 POC-CV-005-R2/** -text
 POC-DRAFT-001/** -text
+POC-DRAFT-001-R1/** -text

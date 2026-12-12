@@ -1,0 +1,85 @@
+{
+  "delivery": "POC-DRAFT-001-R1",
+  "task": "修正复审发现的两条业务约束：观察英雄不可被他槽提交；manual 只属于用户槽位",
+  "source_repository": {
+    "url": "ssh://git@106.54.204.9:2222/iwang/DotaBpAssistant.git",
+    "visibility": "private",
+    "branch": "task/POC-DRAFT-001",
+    "baseline_commit": "268009f",
+    "head_commit": "6f2a019",
+    "main_commit": "cb9ba46",
+    "merged": false,
+    "accepted_tag": null
+  },
+  "review_package": {
+    "changes_patch": "changes.patch  (268009f..6f2a019，5 files changed, 479 insertions(+), 40 deletions(-))",
+    "changes_from_baseline": "changes-from-baseline.patch  (cb9ba46..6f2a019，6 files changed, 1663 insertions(+))",
+    "changed_files_dir": "changed-files/  (head 版本完整文件)",
+    "reports_dir": "reports/",
+    "evidence_dir": "evidence/"
+  },
+  "tests": {
+    "test_draft001": "35/35（T1 6 / T2 7 / T3 16 / T4 6）",
+    "probe_draft001_mutations": "9/9 变异被指定用例捕获",
+    "worktree_dirty": false,
+    "report_commit": "6f2a019"
+  },
+  "changed_rules": [
+    "available_for()/submit() 共用 _blocked_for()；available() 由十个槽位视图求交",
+    "me=(side, slot) 声明；manual 只接受该槽位；inferred 只用于其他槽位",
+    "roster_context 增 me 与逐槽位 is_me"
+  ],
+  "not_changed": [
+    "poc/POC-CV-001～CV-005 未改（diff 为空）",
+    "2-2-1 机器、轮次配额、揭示完整性、RD 复用、ban/unavailable 输入、模式不可推断",
+    "schema_version 保持 1（契约尚未验收，无外部消费者）"
+  ],
+  "files": [
+    {
+      "path": "POC-DRAFT-001-R1/REVIEW-NOTES.md",
+      "bytes": 6960,
+      "sha256": "9259bdf7e382ab9416c7e75334c7de92d65769da7fcc035550ebb5b76ddabf40"
+    },
+    {
+      "path": "POC-DRAFT-001-R1/changes-from-baseline.patch",
+      "bytes": 85987,
+      "sha256": "e6ae7970379a08bd83b7ffb67b911733a8dc48f1966d11aa168623ab1dc1e66a"
+    },
+    {
+      "path": "POC-DRAFT-001-R1/changes.patch",
+      "bytes": 39498,
+      "sha256": "f7dcd449517656004965f7c420e0e0b0ae718af2e76b29b3db4c502f168504a1"
+    },
+    {
+      "path": "POC-DRAFT-001-R1/changed-files/README.md",
+      "bytes": 7092,
+      "sha256": "ffe781c428b088eeb81ba5cab309037ef62a9acf18e837ba820eea3373aad6db"
+    },
+    {
+      "path": "POC-DRAFT-001-R1/changed-files/draft_model.py",
+      "bytes": 27790,
+      "sha256": "e5f6e370b671601cf609008f2c1d366b9fc6c6f0dc2112efb58612b637daf60f"
+    },
+    {
+      "path": "POC-DRAFT-001-R1/changed-files/probe_draft001_mutations.py",
+      "bytes": 6829,
+      "sha256": "2d3f8fcb696207dd080d5c5984af650e0dc0ab6d8620359cc5bb958cbd2921eb"
+    },
+    {
+      "path": "POC-DRAFT-001-R1/changed-files/test_draft001.py",
+      "bytes": 36709,
+      "sha256": "28f124c9639541e20a835403f136ef0c0e46b0423f65cf498b10584e789b87b5"
+    },
+    {
+      "path": "POC-DRAFT-001-R1/evidence/mutation-results.txt",
+      "bytes": 2081,
+      "sha256": "f555934e23e8e6e158abfefaaa458293be5242ee9a3fce9b46606e4f6ff18131"
+    },
+    {
+      "path": "POC-DRAFT-001-R1/reports/draft001-report.json",
+      "bytes": 18829,
+      "sha256": "07e71101a4264e230cb213fc2dcb6dd1534b4259b7256363e20afb2ebdd5107e"
+    }
+  ],
+  "disclaimer": "本目录只含评审材料；产品仓库仍为私有，未在此镜像。所有文件可逐字节用 sha256 核对。"
+}
