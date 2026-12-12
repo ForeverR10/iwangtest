@@ -1,0 +1,14 @@
+DATA-001-R5 - how the two artifacts were regenerated (no network, no token)
+
+  cd <repo>/poc/POC-DATA-001
+  python tools/data001_report.py                 # reads samples/ only
+  python tools/test_data001.py --json testdata/data001-tests.json
+
+Both outputs are gitignored generated files, so the order is:
+  1. commit the source fix (HEAD becomes 6f507fe)
+  2. regenerate   -> the artifacts record HEAD and see a clean tree
+  3. nothing else to commit; the tree stays at zero lines
+
+Observed: report commit=6f507fe dirty=False | tests commit=6f507fe dirty=False
+Report leaf diff vs R4: 2 leaves ($.commit, $.generated_at).
+Test result: 60/60 passing, 0 failing.

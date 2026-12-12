@@ -1,0 +1,51 @@
+DATA-001-R5 - the claim ladder, and where the test evidence stood
+
+Four revisions narrowed this claim, each because the previous wording said
+more than the code did:
+  R2: "byte for byte"                      -- it never compared HTTP bytes
+  R3: "JSON content (structure and values)" -- still not type-strict
+  R4: Python object equality under ==        -- but only in the REPORT
+  R5: the TEST output says the same thing    -- this round
+
+R4 fixed comparison_method in data001-report.json and left t11_scope() still
+printing the R3 wording, so a regenerated data001-tests.json contradicted the
+report it exists to support. R5 closes that gap and pins it with an assertion.
+
+comparison_method (machine-readable, same_week_control.comparison_method):
+  what            : Python object equality after json.load() on both archived samples
+  proves          : the two parsed objects compare equal under Python's == semantics
+  does_not_prove  : strict JSON type identity: Python == treats true and 1 as equal, and 1 and 1.0 as equal, so a bool/number or int/float retype would not be caught; raw HTTP bytes are not compared either (whitespace, key order, framing)
+  why             : stratz_probe.py writes json.dumps(body, indent=1), so the archived file is a re-serialisation, not the wire bytes
+
+Per-sample result (the comparison the suite actually runs):
+  lane     True
+  counter  True
+  synergy  True
+
+The conclusion never rested on the wording: the echoed week ordinal
+(2971 == 1796860800 // 604800) is what pins the window.
+
+Guards, with measured mutation probes:
+  PASS  the_equality_claim_is_scoped_in_the_report
+    requires json.load in what, rejects json.loads, requires byte in does_not_prove
+    probe: what := "parsed JSON equality (json.loads ...)"      -> FAILS
+  PASS  the_comparison_method_names_the_python_equality_limit
+    requires Python + == in proves, and type + true + 1.0 in does_not_prove
+    probe: proves := "same document structure and same values"   -> FAILS
+  PASS  the_default_query_returns_equal_python_objects
+    the pair comparison itself (R5 rename: was ..._the_same_json_document)
+  PASS  the_test_output_and_the_report_describe_the_same_comparison
+    R5: METHOD and the report's comparison_method must make the same three claims
+    and neither side may carry structure + values / same JSON document
+    probe: METHOD := "parsed JSON equality (structure + values), not HTTP bytes"
+           -> 59/60, exactly this case red
+  PASS  no_completion_ratio_or_byte_claim_anywhere_in_the_report
+    walks the whole report object (walk_strings)
+    banned: fifth / 1/5 / 五分之一 / 逐字节 / byte for byte / byte-identical
+    probe (R3): p1[0].stratz.evidence += 约为整周的五分之一    -> FAILS
+
+Known limit: the case NAME is not guarded by any assertion (it is a literal in
+the same function, so a self-referential check would prove nothing). The name
+is reviewed by eye, not by test.
+
+Suite: 60/60, bound to 6f507fe, worktree_dirty=False

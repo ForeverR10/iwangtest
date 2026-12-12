@@ -1,0 +1,67 @@
+diff --git a/poc/POC-DATA-001/tools/test_data001.py b/poc/POC-DATA-001/tools/test_data001.py
+index 240b49c..3f0fea0 100644
+--- a/poc/POC-DATA-001/tools/test_data001.py
++++ b/poc/POC-DATA-001/tools/test_data001.py
+@@ -287,10 +287,12 @@ def t9_report():
+     # must not publish the cross-week quotient as a completion ratio anywhere.
+     swc = ((rep.get("stratz") or {}).get("scope_controls") or {}).get("same_week_control") or {}
+     same = swc.get("default_equals_explicit_current_week") or {}
++    # R5: "identical" is the same over-claim as the ones removed from t11_scope --
++    # these three booleans are Python == results, not document identity.
+     out.append(case("the_report_proves_the_default_window_by_the_week_ordinal",
+                     (swc.get("current_week") or {}).get("ordinal") == 2971
+                     and len(same) == 3 and all(same.values()), "report",
+-                    current_week=swc.get("current_week"), identical=same))
++                    current_week=swc.get("current_week"), equal_by_python_eq=same))
+     reading = (swc.get("cross_week_magnitude") or {}).get("reading") or ""
+ 
+     # R3: the equality claim is scoped. The report must say WHAT the comparison
+@@ -378,15 +380,39 @@ def t11_scope():
+     # two windows cannot measure one window's fullness, so that assertion is
+     # retired. The replacement pairs default vs explicit current week.
+     #
+-    # R3: this is parsed-JSON equality (structure + values), NOT a byte compare of
+-    # the HTTP bodies -- stratz_probe.py re-serialises with json.dumps(indent=1),
+-    # so the archived files are not wire bytes. The case is named accordingly.
+-    same_doc = {tag: load("r2_%s_default" % tag) == load("r2_%s_week_current" % tag)
+-                for tag in ("lane", "counter", "synergy")}
+-    out.append(case("the_default_query_returns_the_same_json_document",
+-                    all(same_doc.values()), "scope",
+-                    method="parsed JSON equality (structure + values), not HTTP bytes",
+-                    identical=same_doc))
++    # R5: what the comparison below actually performs is Python object equality
++    # under == semantics. That is weaker than strict JSON type identity -- Python
++    # treats True and 1 as equal, and 1 and 1.0 as equal -- and it is not a byte
++    # comparison of the HTTP bodies either, because stratz_probe.py re-serialises
++    # with json.dumps(indent=1), so the archived files are never wire bytes.
++    # The case name and the `method` field therefore say "equal Python objects",
++    # not "the same JSON document"; they also have to agree with the report's
++    # comparison_method block, which the cross-check case below enforces.
++    METHOD = ("Python object equality under == semantics; "
++              "not strict JSON type identity or HTTP byte equality")
++    equal_by_eq = {tag: load("r2_%s_default" % tag) == load("r2_%s_week_current" % tag)
++                   for tag in ("lane", "counter", "synergy")}
++    out.append(case("the_default_query_returns_equal_python_objects",
++                    all(equal_by_eq.values()), "scope",
++                    method=METHOD, equal_by_python_eq=equal_by_eq))
++
++    # R5: the test evidence and the report must describe one and the same
++    # comparison. R4 fixed comparison_method in the report but left this file
++    # still printing the R3 wording, so a regenerated data001-tests.json
++    # contradicted the report it is supposed to support.
++    cm = ((((load_report().get("stratz") or {}).get("scope_controls") or {})
++           .get("same_week_control")) or {}).get("comparison_method") or {}
++    said = " ".join(str(cm.get(k, "")) for k in ("what", "proves", "does_not_prove"))
++    stale = ("structure + values", "same JSON document", "parsed JSON equality")
++    out.append(case("the_test_output_and_the_report_describe_the_same_comparison",
++                    "Python object equality" in METHOD
++                    and "strict JSON type identity" in METHOD
++                    and "byte equality" in METHOD
++                    and "Python object equality" in str(cm.get("what", ""))
++                    and "strict JSON type identity" in said
++                    and not any(s in METHOD or s in said for s in stale),
++                    "scope", method=METHOD, report_what=cm.get("what"),
++                    stale_terms_found=[s for s in stale if s in METHOD or s in said]))
+ 
+     cur_echo = sorted({x["week"] for x in hs("r2_lane_default", "laneOutcome")})
+     out.append(case("the_current_week_is_pinned_by_its_ordinal",

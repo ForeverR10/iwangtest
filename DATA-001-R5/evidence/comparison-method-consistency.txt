@@ -1,0 +1,41 @@
+DATA-001-R5 - report field vs test output, side by side
+
+report  reports/data001-report.json
+        stratz.scope_controls.same_week_control.comparison_method
+  what           : Python object equality after json.load() on both archived samples
+  proves         : the two parsed objects compare equal under Python's == semantics
+  does_not_prove : strict JSON type identity: Python == treats true and 1 as equal, and 1 and 1.0 as equal, so a bool/number or int/float retype would not be caught; raw HTTP bytes are not compared either (whitespace, key order, framing)
+
+test    reports/data001-tests.json
+        results.scope[the_default_query_returns_equal_python_objects]
+  method         : Python object equality under == semantics; not strict JSON type identity or HTTP byte equality
+  equal_by_python_eq : {"counter": true, "lane": true, "synergy": true}
+
+The three claims both sides must make
+  1. it is Python object equality ......... report: what / test: method
+  2. not strict JSON type identity ........ report: does_not_prove / test: method
+  3. not HTTP byte equality ............... report: does_not_prove / test: method
+
+Guard  PASS  the_test_output_and_the_report_describe_the_same_comparison
+  reads the report's comparison_method and requires METHOD to carry the same
+  three claims, and forbids the R3 wording on either side.
+
+Stale wording counts over the whole data001-tests.json (case-insensitive):
+  identical              0
+  same values            0
+  same document          0
+  parsed json equality   0
+  structure + values     0
+  same_json_document     0
+
+For comparison, the same counts on the archived R4 bundle:
+  identical              2
+  same values            0
+  same document          0
+  parsed json equality   1
+  structure + values     1
+  same_json_document     1
+
+Regeneration: report and tests both bound to 6f507fe, worktree_dirty=False.
+The report differs from R4 only in $.commit and $.generated_at (2 leaves);
+P0/P1 status, scope, schema_version=2 and comparison_method are untouched.
