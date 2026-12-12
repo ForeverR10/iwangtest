@@ -1,0 +1,88 @@
+{
+ "data": {
+  "__type": {
+   "name": "GameModeEnumType",
+   "kind": "ENUM",
+   "enumValues": [
+    {
+     "name": "NONE"
+    },
+    {
+     "name": "ALL_PICK"
+    },
+    {
+     "name": "CAPTAINS_MODE"
+    },
+    {
+     "name": "RANDOM_DRAFT"
+    },
+    {
+     "name": "SINGLE_DRAFT"
+    },
+    {
+     "name": "ALL_RANDOM"
+    },
+    {
+     "name": "INTRO"
+    },
+    {
+     "name": "THE_DIRETIDE"
+    },
+    {
+     "name": "REVERSE_CAPTAINS_MODE"
+    },
+    {
+     "name": "THE_GREEVILING"
+    },
+    {
+     "name": "TUTORIAL"
+    },
+    {
+     "name": "MID_ONLY"
+    },
+    {
+     "name": "LEAST_PLAYED"
+    },
+    {
+     "name": "NEW_PLAYER_POOL"
+    },
+    {
+     "name": "COMPENDIUM_MATCHMAKING"
+    },
+    {
+     "name": "CUSTOM"
+    },
+    {
+     "name": "CAPTAINS_DRAFT"
+    },
+    {
+     "name": "BALANCED_DRAFT"
+    },
+    {
+     "name": "ABILITY_DRAFT"
+    },
+    {
+     "name": "EVENT"
+    },
+    {
+     "name": "ALL_RANDOM_DEATH_MATCH"
+    },
+    {
+     "name": "SOLO_MID"
+    },
+    {
+     "name": "ALL_PICK_RANKED"
+    },
+    {
+     "name": "TURBO"
+    },
+    {
+     "name": "MUTATION"
+    },
+    {
+     "name": "UNKNOWN"
+    }
+   ]
+  }
+ }
+}

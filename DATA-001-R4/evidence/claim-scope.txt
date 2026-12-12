@@ -1,0 +1,51 @@
+DATA-001-R4 - what the same-week comparison actually proves
+
+Three revisions narrowed this claim, each because the previous wording said
+more than the code did:
+  R2: "byte for byte"                     -- it never compared HTTP bytes
+  R3: "JSON content (structure and values)" -- still not type-strict
+  R4: Python object equality under ==
+
+The samples are archived as json.dumps(body, indent=1) by stratz_probe.py,
+i.e. a re-serialisation, so raw wire bytes are not available to compare.
+
+comparison_method (machine-readable, same_week_control.comparison_method):
+  what            : Python object equality after json.load() on both archived samples
+  proves          : the two parsed objects compare equal under Python's == semantics
+  does_not_prove  : strict JSON type identity: Python == treats true and 1 as equal, and 1 and 1.0 as equal, so a bool/number or int/float retype would not be caught; raw HTTP bytes are not compared either (whitespace, key order, framing)
+  why             : stratz_probe.py writes json.dumps(body, indent=1), so the archived file is a re-serialisation, not the wire bytes
+
+Per-sample result (the actual comparison the suite runs):
+  lane     True
+  counter  True
+  synergy  True
+
+Auxiliary type-strict check (not a substitute for the field above, and not
+claimed by the report): the same three pairs were compared as canonical
+serialisations, json.dumps(obj, sort_keys=True, separators=(',',':')), which
+is order-insensitive but type-strict -- true stays 'true', 1 stays '1', and
+1.0 stays '1.0'. All three pairs compare equal that way too. Neither sample
+of any pair contains a bool or a float leaf (leaf types are str and int), so
+the loose semantics of == cannot bite on these documents; the caveat is
+written for future samples.
+
+The conclusion never rested on the wording: the echoed week ordinal
+(2971 == 1796860800 // 604800) is what pins the window.
+
+Regression guards, and their mutation probes (measured, not asserted):
+  PASS  the_equality_claim_is_scoped_in_the_report
+    requires `json.load` in what, rejects `json.loads`, requires `byte` in
+    does_not_prove
+    probe: what := "parsed JSON equality (json.loads ...)"      -> FAILS
+    probe: does_not_prove := "whitespace is not compared"       -> FAILS
+  PASS  the_comparison_method_names_the_python_equality_limit
+    requires `Python` + `==` in proves, and `type` + `true` + `1.0` in
+    does_not_prove
+    probe: proves := "same document structure and same values"   -> FAILS
+  PASS  no_completion_ratio_or_byte_claim_anywhere_in_the_report
+    walks the whole report object (walk_strings); banned: fifth / 1/5 /
+    五分之一 / 逐字节 / byte for byte / byte-identical
+    probe (R3): p1[0].stratz.evidence += '约为整周的五分之一'    -> FAILS
+    probe (R3): p1[2].stratz.evidence += '与显式查询逐字节相同'  -> FAILS
+
+Suite: 59/59, bound to 64d997a, worktree_dirty=False

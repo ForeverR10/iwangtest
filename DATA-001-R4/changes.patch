@@ -1,0 +1,123 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index d2037f7..bf0fc07 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,24 @@
+ # CHANGELOG
+ 
++## 2026-12-13 — DATA-001-R4：比较口径与实际 Python 行为对齐
++
++R3 把"逐字节"降到了"JSON 结构相同"，但那句话仍比自己说的宽松：
++
++- **`what` 写错了函数**：R3 写 `json.loads`，实现走的是 `load()` 里的 `json.load`。现改为
++  `Python object equality after json.load()`。
++- **`proves` 说了"same values"，实际是 Python `==` 语义**：`True == 1`、`1 == 1.0` 均为真，
++  所以 `bool↔number`、`int↔float` 的改型不会被这条断言发现。现改为
++  "the two parsed objects compare equal under Python's `==` semantics"，
++  `does_not_prove` 明确列出该限制。
++- **测试**：`the_equality_claim_is_scoped_in_the_report` 改成校验 `json.load`（且不得出现
++  `json.loads`）；新增 `the_comparison_method_names_the_python_equality_limit` 钉住
++  "Python `==` / 类型身份 / `true` 与 `1.0`"这三个要点，防止后续改报告生成器时把限制丢掉。
++  58 → **59 项**。
++- **实测旁证**（写进文档 §3.4）：这三对样本的叶子类型只有 `str` 与 `int`，无 `bool`、无 `float`；
++  按类型严格的标准序列化比较，三对同样相等。故本轮结论不受宽松语义影响，
++  该限制是为将来样本写的。
++- 不重抓、不动 R2 样本、不改 `p0/p1` 的 status/scope、不改 `schema_version`。
++
+ ## 2026-12-12 — DATA-001-R3：把"测试证明了什么"写准
+ 
+ R2 的结论没错，但措辞越界一处、断言覆盖范围窄一处。
+diff --git a/poc/POC-DATA-001/docs/DATA-001-免费数据源验证.md b/poc/POC-DATA-001/docs/DATA-001-免费数据源验证.md
+index c163467..dabbbc2 100644
+--- a/poc/POC-DATA-001/docs/DATA-001-免费数据源验证.md
++++ b/poc/POC-DATA-001/docs/DATA-001-免费数据源验证.md
+@@ -158,10 +158,17 @@ Divine 159,583 场 / 64.31%（合计 28,257 场 / 47.34%，比值 5.65）。同
+ completion ratio"），并有断言 `no_completion_ratio_is_published`（扫描**整个报告对象**）防止回退。
+ 
+ **R3 校正了一处措辞越界**：R2 曾写"响应逐字节相同"。测试做的是 `json.load()` 之后的对象相等比较，
+-证明的是**结构与值相同**；而且探针保存样本时用 `json.dumps(body, indent=1)` 重新序列化，
+-存档文件本来就不是原始 HTTP 字节。因此"逐字节"既非测试所证，也非存档可比——现统一改为
+-"JSON 内容（结构与值）相同"，并在报告里新增 `comparison_method` 机器可读字段说明它证明了什么、
+-没证明什么。
++证明的是两份文档解析后**在 Python `==` 语义下相等**；而且探针保存样本时用
++`json.dumps(body, indent=1)` 重新序列化，存档文件本来就不是原始 HTTP 字节。因此"逐字节"既非
++测试所证，也非存档可比——现统一改为"JSON 内容相同"，并在报告里新增 `comparison_method`
++机器可读字段说明它证明了什么、没证明什么。
++
++**R4 把最后一处也说准了**：`==` 不等于严格 JSON 类型相等——Python 认为 `true == 1`、
++`1 == 1.0`，所以 `bool↔number`、`int↔float` 的改型不会被这条断言发现。报告的
++`comparison_method.proves` 现写"在 Python `==` 语义下相等"，`does_not_prove` 明确列出这一限制。
++补一个已实测的旁证：这三对样本的叶子类型只有 `str` 与 `int`（无 `bool`、无 `float`），
++且按**类型严格**的标准序列化（`sort_keys=True, separators=(',',':')`）比较，三对同样相等——
++所以本轮的结论不受宽松语义影响，限制只是为将来样本写的。
+ 第 8 条说明"非位置专属"不是本轮没查，而是 schema 不给。
+ 第 3 条是本轮自己发现并写进文档的错误：原报告把请求文本里的
+ `bracketBasicIds:[DIVINE_IMMORTAL]` 当成了段位归属的证据，实际上该字段的回显恒为
+diff --git a/poc/POC-DATA-001/tools/data001_report.py b/poc/POC-DATA-001/tools/data001_report.py
+index 2f32caf..92d1030 100644
+--- a/poc/POC-DATA-001/tools/data001_report.py
++++ b/poc/POC-DATA-001/tools/data001_report.py
+@@ -250,17 +250,24 @@ def stratz_metrics():
+         # that figure is retired as a completion ratio. What R2 proves instead:
+         # omitting `week` returns the explicit CURRENT week.
+         #
+-        # R3 (scope of the claim): the equality below is parsed-JSON equality --
+-        # same structure, same values. The probe re-serialises every response
+-        # (`json.dumps(body, indent=1)`), so the archived files are NOT raw HTTP
+-        # bytes and equal files do not imply byte-identical responses. Say
+-        # "JSON content identical", never "byte for byte".
++        # R3 (scope of the claim): the equality below is parsed-object equality,
++        # not a byte comparison -- the probe re-serialises every response
++        # (`json.dumps(body, indent=1)`), so the archived files are not raw HTTP
++        # bytes. R4 (precision): it is also NOT strict JSON type identity --
++        # Python's == says True == 1 and 1 == 1.0, so a bool/number or int/float
++        # retype would slip through. Say what the code does, not what "same
++        # values" would suggest.
+         "same_week_control": {
+             "comparison_method": {
+-                "what": "parsed JSON equality (json.loads on both archived samples)",
+-                "proves": "same document structure and same values",
+-                "does_not_prove": "byte-level equality of the raw HTTP responses; "
+-                                  "whitespace, key order and framing are not compared",
++                "what": "Python object equality after json.load() on both "
++                        "archived samples",
++                "proves": "the two parsed objects compare equal under Python's == "
++                          "semantics",
++                "does_not_prove": "strict JSON type identity: Python == treats true "
++                                  "and 1 as equal, and 1 and 1.0 as equal, so a "
++                                  "bool/number or int/float retype would not be "
++                                  "caught; raw HTTP bytes are not compared either "
++                                  "(whitespace, key order, framing)",
+                 "why": "stratz_probe.py writes json.dumps(body, indent=1), so the "
+                        "archived file is a re-serialisation, not the wire bytes",
+             },
+diff --git a/poc/POC-DATA-001/tools/test_data001.py b/poc/POC-DATA-001/tools/test_data001.py
+index f1aa20b..240b49c 100644
+--- a/poc/POC-DATA-001/tools/test_data001.py
++++ b/poc/POC-DATA-001/tools/test_data001.py
+@@ -297,12 +297,23 @@ def t9_report():
+     # proves and what it does not, because the samples are re-serialised JSON and
+     # the check is parsed-object equality -- not a byte comparison of HTTP bodies.
+     cm = swc.get("comparison_method") or {}
++    what = str(cm.get("what", ""))
+     out.append(case("the_equality_claim_is_scoped_in_the_report",
+-                    "parsed json" in str(cm.get("what", "")).lower()
+-                    and "structure" in str(cm.get("proves", "")).lower()
++                    "json.load" in what and "json.loads" not in what
+                     and "byte" in str(cm.get("does_not_prove", "")).lower(),
+                     "report", comparison_method=cm))
+ 
++    # R4: and it must not imply strict JSON type identity, because it is Python
++    # == under the hood (True == 1, 1 == 1.0). Guards the wording against a later
++    # edit of the report generator flattening it back into "same values".
++    proves = str(cm.get("proves", ""))
++    dnp = str(cm.get("does_not_prove", ""))
++    out.append(case("the_comparison_method_names_the_python_equality_limit",
++                    "python" in proves.lower() and "==" in proves
++                    and "type" in dnp.lower() and "true" in dnp.lower()
++                    and "1.0" in dnp,
++                    "report", proves=proves, does_not_prove=dnp))
++
+     # R3: scan the ENTIRE report object, not a hand-picked subset -- an old
+     # completion ratio must not survive in p1, anomalies, or any other field.
+     banned = ("fifth", "1/5", "五分之一", "逐字节", "byte for byte", "byte-identical")
