@@ -1,0 +1,8 @@
+DATA-001-R3 review bundle - entry name map
+
+One path was renamed so the bundle stays usable on shells that do not
+decode UTF-8 entry names. File bytes are unchanged.
+
+inside bundle                                  original repo path
+---------------------------------------------  ----------------------------------------------
+changed-files/DATA-001-free-data-source-validation.md  changed-files/DATA-001-免费数据源验证.md

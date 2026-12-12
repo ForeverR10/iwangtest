@@ -1,0 +1,33 @@
+DATA-001-R3 - what the same-week comparison actually proves
+
+R2 said the paired responses were "byte for byte" identical. They are not
+compared that way, and they could not be: the probe archives
+json.dumps(body, indent=1), i.e. a re-serialisation, not the wire bytes.
+
+comparison_method (machine-readable, same_week_control.comparison_method):
+  what            : parsed JSON equality (json.loads on both archived samples)
+  proves          : same document structure and same values
+  does_not_prove  : byte-level equality of the raw HTTP responses; whitespace, key order and framing are not compared
+  why             : stratz_probe.py writes json.dumps(body, indent=1), so the archived file is a re-serialisation, not the wire bytes
+
+Per-sample result (parsed-JSON equality, three fields):
+  lane     True
+  counter  True
+  synergy  True
+
+The conclusion is unchanged and does not rest on the wording: the echoed
+week ordinal (2971 == 1796860800 // 604800) is what pins the window.
+
+Regression guards, and their mutation probes (evidence, not claims):
+  PASS
+    scans the whole report object via walk_strings(); banned tokens:
+    fifth / 1/5 / 五分之一 / 逐字节 / byte for byte / byte-identical
+    probe: p1[0].stratz.evidence += '约为整周的五分之一'  -> FAILS
+    probe: p1[2].stratz.evidence += '与显式查询逐字节相同' -> FAILS
+    (the previous, narrower assertion passed both)
+  PASS
+    requires comparison_method.what='parsed json...', proves contains
+    'structure', does_not_prove contains 'byte'
+    probe: does_not_prove := 'nothing' -> FAILS
+
+Suite: 58/58, bound to e35705a, worktree_dirty=False

@@ -1,0 +1,134 @@
+{
+  "lane_bracket_filter": {
+    "week_ordinal": 2971,
+    "DIVINE_IMMORTAL": 8681,
+    "HERALD_GUARDIAN": 4563,
+    "NO_FILTER": 65987
+  },
+  "counter_bracket_filter": {
+    "week": "2026-12-03",
+    "DIVINE_IMMORTAL": 116390,
+    "HERALD_GUARDIAN": 68630,
+    "NO_FILTER": 923385
+  },
+  "week_encoding": {
+    "input": 1796256000,
+    "input_as_week_start": "2026-12-03",
+    "echoed_ordinal": 2970,
+    "ordinal_from_input": 2970,
+    "matches": true,
+    "ordinal_input_returns_nothing": true
+  },
+  "same_week_control": {
+    "comparison_method": {
+      "what": "parsed JSON equality (json.loads on both archived samples)",
+      "proves": "same document structure and same values",
+      "does_not_prove": "byte-level equality of the raw HTTP responses; whitespace, key order and framing are not compared",
+      "why": "stratz_probe.py writes json.dumps(body, indent=1), so the archived file is a re-serialisation, not the wire bytes"
+    },
+    "current_week": {
+      "ordinal": 2971,
+      "unix": 1796860800,
+      "start_utc": "2026-12-10",
+      "lane_week_echo": 2971,
+      "start_is_unix_div_604800": true
+    },
+    "default_equals_explicit_current_week": {
+      "lane": true,
+      "counter": true,
+      "synergy": true
+    },
+    "default_row_counts": {
+      "lane": 124,
+      "counter_opponents": 127,
+      "synergy_allies": 127
+    },
+    "cross_week_magnitude": {
+      "counter": {
+        "current": 23270,
+        "previous_full_week": 116390
+      },
+      "synergy": {
+        "current": 18476,
+        "previous_full_week": 93108
+      },
+      "lane": {
+        "current": 8681,
+        "previous_full_week": 43039
+      },
+      "reading": "different week windows; describes week-to-week volume only and must never be reported as a completion ratio"
+    },
+    "repeat_sample": {
+      "first_utc": "2026-12-12T13:22Z",
+      "second_utc": "2026-12-12T14:56Z",
+      "lane_delta": 0,
+      "counter_delta": 245,
+      "synergy_delta": 0,
+      "reading": "lane and synergy did not move in ~9.5h while counter did; the refresh cadence is unknown, so elapsed time does not imply a completeness fraction"
+    }
+  },
+  "counter_unit": {
+    "matchCountVs": 116390,
+    "sum_of_pairs": 116390,
+    "winweek_matches_same_week_all_positions": 35139,
+    "ratio_pairs_per_match": 3.312
+  },
+  "argument_surface": {
+    "stats": [
+      "bracketBasicIds",
+      "groupByBracket",
+      "groupByPosition",
+      "groupByTime",
+      "heroIds",
+      "maxTime",
+      "minTime",
+      "positionIds",
+      "week"
+    ],
+    "matchUp": [
+      "bracketBasicIds",
+      "heroId",
+      "heroIds",
+      "matchLimit",
+      "orderBy",
+      "skip",
+      "take",
+      "week"
+    ],
+    "laneOutcome": [
+      "bracketBasicIds",
+      "heroId",
+      "isWith",
+      "positionIds",
+      "week"
+    ],
+    "heroVsHeroMatchup": [
+      "bracketBasicIds",
+      "heroId",
+      "matchLimit",
+      "skip",
+      "take",
+      "week"
+    ],
+    "winWeek": [
+      "bracketIds",
+      "gameModeIds",
+      "groupBy",
+      "heroIds",
+      "positionIds",
+      "regionIds",
+      "skip",
+      "take"
+    ],
+    "winGameVersion": [
+      "bracketIds",
+      "gameModeIds",
+      "groupBy",
+      "heroIds",
+      "positionIds",
+      "regionIds",
+      "skip",
+      "take"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "heroStats": {
+    "x-rate-limit-remaining-minute": "59",
+    "x-rate-limit-remaining-day": "2741",
+    "x-ip-address": "103.151.172.89",
+    "cf-cache-status": "DYNAMIC"
+  },
+  "matchups_1": {
+    "x-rate-limit-remaining-minute": "58",
+    "x-rate-limit-remaining-day": "2740",
+    "x-ip-address": "103.151.172.89",
+    "cf-cache-status": "DYNAMIC"
+  },
+  "match_9137539677": {
+    "x-rate-limit-remaining-minute": "57",
+    "x-rate-limit-remaining-day": "2739",
+    "x-ip-address": "103.151.172.89",
+    "cf-cache-status": "DYNAMIC"
+  }
+}
+
+429 measured: {"error":"minute rate limit exceeded"} (after consecutive Explorer queries)
+STRATZ 403 measured: {"message":"A bearer token is required for a request."}

@@ -1,0 +1,770 @@
+{
+ "data": {
+  "heroStats": {
+   "laneOutcome": [
+    {
+     "heroId2": 91,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 118
+    },
+    {
+     "heroId2": 123,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 617
+    },
+    {
+     "heroId2": 27,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 721
+    },
+    {
+     "heroId2": 59,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 171
+    },
+    {
+     "heroId2": 101,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 1148
+    },
+    {
+     "heroId2": 138,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 45
+    },
+    {
+     "heroId2": 69,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 653
+    },
+    {
+     "heroId2": 37,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 340
+    },
+    {
+     "heroId2": 5,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 623
+    },
+    {
+     "heroId2": 86,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 1768
+    },
+    {
+     "heroId2": 54,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 167
+    },
+    {
+     "heroId2": 22,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 847
+    },
+    {
+     "heroId2": 72,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 239
+    },
+    {
+     "heroId2": 135,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 947
+    },
+    {
+     "heroId2": 104,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 1921
+    },
+    {
+     "heroId2": 8,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 71
+    },
+    {
+     "heroId2": 40,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 644
+    },
+    {
+     "heroId2": 80,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 28
+    },
+    {
+     "heroId2": 112,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 300
+    },
+    {
+     "heroId2": 16,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 1137
+    },
+    {
+     "heroId2": 48,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 46
+    },
+    {
+     "heroId2": 110,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 259
+    },
+    {
+     "heroId2": 129,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 825
+    },
+    {
+     "heroId2": 78,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 321
+    },
+    {
+     "heroId2": 46,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 9
+    },
+    {
+     "heroId2": 14,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 2570
+    },
+    {
+     "heroId2": 93,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 156
+    },
+    {
+     "heroId2": 61,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 74
+    },
+    {
+     "heroId2": 29,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 1217
+    },
+    {
+     "heroId2": 67,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 58
+    },
+    {
+     "heroId2": 99,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 965
+    },
+    {
+     "heroId2": 3,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 148
+    },
+    {
+     "heroId2": 35,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 456
+    },
+    {
+     "heroId2": 28,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 754
+    },
+    {
+     "heroId2": 60,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 888
+    },
+    {
+     "heroId2": 92,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 140
+    },
+    {
+     "heroId2": 34,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 36
+    },
+    {
+     "heroId2": 2,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 1817
+    },
+    {
+     "heroId2": 98,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 574
+    },
+    {
+     "heroId2": 66,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 68
+    },
+    {
+     "heroId2": 49,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 761
+    },
+    {
+     "heroId2": 17,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 18
+    },
+    {
+     "heroId2": 113,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 22
+    },
+    {
+     "heroId2": 81,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 379
+    },
+    {
+     "heroId2": 15,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 474
+    },
+    {
+     "heroId2": 47,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 436
+    },
+    {
+     "heroId2": 79,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 303
+    },
+    {
+     "heroId2": 128,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 391
+    },
+    {
+     "heroId2": 111,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 157
+    },
+    {
+     "heroId2": 23,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 561
+    },
+    {
+     "heroId2": 55,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 400
+    },
+    {
+     "heroId2": 87,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 369
+    },
+    {
+     "heroId2": 119,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 482
+    },
+    {
+     "heroId2": 41,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 75
+    },
+    {
+     "heroId2": 9,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 699
+    },
+    {
+     "heroId2": 105,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 698
+    },
+    {
+     "heroId2": 73,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 160
+    },
+    {
+     "heroId2": 58,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 178
+    },
+    {
+     "heroId2": 26,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 1336
+    },
+    {
+     "heroId2": 90,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 140
+    },
+    {
+     "heroId2": 4,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 133
+    },
+    {
+     "heroId2": 36,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 679
+    },
+    {
+     "heroId2": 68,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 757
+    },
+    {
+     "heroId2": 100,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 378
+    },
+    {
+     "heroId2": 75,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 940
+    },
+    {
+     "heroId2": 107,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 165
+    },
+    {
+     "heroId2": 11,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 39
+    },
+    {
+     "heroId2": 43,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 315
+    },
+    {
+     "heroId2": 85,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 901
+    },
+    {
+     "heroId2": 53,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 360
+    },
+    {
+     "heroId2": 21,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 1279
+    },
+    {
+     "heroId2": 102,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 1641
+    },
+    {
+     "heroId2": 70,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 100
+    },
+    {
+     "heroId2": 137,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 733
+    },
+    {
+     "heroId2": 38,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 551
+    },
+    {
+     "heroId2": 6,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 46
+    },
+    {
+     "heroId2": 88,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 682
+    },
+    {
+     "heroId2": 120,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 144
+    },
+    {
+     "heroId2": 56,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 84
+    },
+    {
+     "heroId2": 64,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 430
+    },
+    {
+     "heroId2": 96,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 444
+    },
+    {
+     "heroId2": 32,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 201
+    },
+    {
+     "heroId2": 126,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 148
+    },
+    {
+     "heroId2": 94,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 53
+    },
+    {
+     "heroId2": 145,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 22
+    },
+    {
+     "heroId2": 62,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 446
+    },
+    {
+     "heroId2": 30,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 869
+    },
+    {
+     "heroId2": 109,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 35
+    },
+    {
+     "heroId2": 77,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 416
+    },
+    {
+     "heroId2": 45,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 358
+    },
+    {
+     "heroId2": 13,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 12
+    },
+    {
+     "heroId2": 83,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 102
+    },
+    {
+     "heroId2": 19,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 373
+    },
+    {
+     "heroId2": 51,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 246
+    },
+    {
+     "heroId2": 12,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 28
+    },
+    {
+     "heroId2": 44,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 51
+    },
+    {
+     "heroId2": 131,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 528
+    },
+    {
+     "heroId2": 76,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 47
+    },
+    {
+     "heroId2": 108,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 565
+    },
+    {
+     "heroId2": 50,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 366
+    },
+    {
+     "heroId2": 18,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 140
+    },
+    {
+     "heroId2": 114,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 274
+    },
+    {
+     "heroId2": 82,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 13
+    },
+    {
+     "heroId2": 33,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 315
+    },
+    {
+     "heroId2": 97,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 1446
+    },
+    {
+     "heroId2": 65,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 275
+    },
+    {
+     "heroId2": 31,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 538
+    },
+    {
+     "heroId2": 63,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 400
+    },
+    {
+     "heroId2": 95,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 59
+    },
+    {
+     "heroId2": 7,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 1442
+    },
+    {
+     "heroId2": 39,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 247
+    },
+    {
+     "heroId2": 136,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 203
+    },
+    {
+     "heroId2": 71,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 1262
+    },
+    {
+     "heroId2": 103,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 172
+    },
+    {
+     "heroId2": 57,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 937
+    },
+    {
+     "heroId2": 25,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 238
+    },
+    {
+     "heroId2": 121,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 552
+    },
+    {
+     "heroId2": 89,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 19
+    },
+    {
+     "heroId2": 150,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 5085
+    },
+    {
+     "heroId2": 42,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 1720
+    },
+    {
+     "heroId2": 10,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 23
+    },
+    {
+     "heroId2": 106,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 26
+    },
+    {
+     "heroId2": 74,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 607
+    },
+    {
+     "heroId2": 20,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 494
+    },
+    {
+     "heroId2": 52,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 74
+    },
+    {
+     "heroId2": 84,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 1525
+    },
+    {
+     "heroId2": 155,
+     "week": 2971,
+     "bracketBasicIds": "UNCALIBRATED",
+     "matchCount": 309
+    }
+   ]
+  }
+ }
+}

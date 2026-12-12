@@ -1,0 +1,210 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 9f1aaf5..d2037f7 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,20 @@
+ # CHANGELOG
+ 
++## 2026-12-12 — DATA-001-R3：把"测试证明了什么"写准
++
++R2 的结论没错，但措辞越界一处、断言覆盖范围窄一处。
++
++- **措辞**：R2 说三组响应"逐字节相同"。测试实际做的是 `json.load()` 之后的
++  **对象相等比较**，证明的是 JSON 结构与值相同；且 `stratz_probe.py` 保存样本时用
++  `json.dumps(body, indent=1)` 重新序列化，存档文件本来就不是原始 HTTP 字节。
++  统一改为"JSON 内容（结构与值）相同"，文档 §1 边界 4 / §3.4 表第 6 行 / README 边界 4 同步。
++- **机器可读**：`same_week_control.comparison_method` 新增四个键——`what` / `proves` /
++  `does_not_prove` / `why`，把"证明了什么、没证明什么、为什么"写进报告对象，
++  下游不必读散文猜口径。
++- **断言扩到整个报告**：`no_completion_ratio_is_published` 原先只看 `reading`、对应 anomaly
++  与 `p0`，覆盖范围窄于注释声称。现改为递归遍历**整个报告对象**，命中时回报具体字段路径，
++  防止旧完成度表述从 `p1` 或别的字段回流。57 → **58 项**。
++
+ ## 2026-12-12 — DATA-001-R2：残周证据换成同周对照
+ 
+ R1 说"省略 `week` 拿到的是整周的约 1/5"，依据是 0.198–0.202 三个比值。问题在于
+@@ -7,7 +22,8 @@ R1 说"省略 `week` 拿到的是整周的约 1/5"，依据是 0.198–0.202 三
+ 某一周的完成度**。这个数字看起来漂亮，但经不起复核，R2 把它撤掉。
+ 
+ - **新增 6 条成对查询**（不换英雄、不加周）：同一次运行内先发默认查询，再发
+-  `week:1796860800`（当前周 2971），三组响应**逐字节相同**。于是"默认 = 当前周桶"
++  `week:1796860800`（当前周 2971），三组响应 **JSON 内容（结构与值）相同**
++  （解析后比较，非 HTTP 字节比对——R3 修正了此处的"逐字节"说法）。于是"默认 = 当前周桶"
+   由回显周序号直接证明，不再借别的周的数字。
+ - **比值降级为跨周量级**：`scope_controls.same_week_control.cross_week_magnitude`
+   保留当前周 vs 上一完整周的体量（0.202 / 0.200 / 0.198），字段 `reading` 明确写
+diff --git a/poc/POC-DATA-001/README.md b/poc/POC-DATA-001/README.md
+index 1f83e2a..8f02a71 100644
+--- a/poc/POC-DATA-001/README.md
++++ b/poc/POC-DATA-001/README.md
+@@ -41,5 +41,5 @@ docs/                      结论与证据说明
+ 3. 当前补丁（7.42a）在 `winGameVersion` 尚无行；"当前版本"只能用 `winWeek` 周桶，
+    且本次只抽样 5/128 个英雄。
+ 4. 任何统计都要带最小样本门槛，并且**显式传 `week` 与 `bracketBasicIds`**：
+-   不传 `week` 拿到的是当前周桶（与显式传该周逐字节相同，覆盖率未知；其相对上一周的
+-   体量比只是跨周量级，不可当完成度）。
++   不传 `week` 拿到的是当前周桶（与显式传该周的响应 JSON 内容相同——结构与值，非字节比对；
++   覆盖率未知；其相对上一周的体量比只是跨周量级，不可当完成度）。
+diff --git a/poc/POC-DATA-001/docs/DATA-001-免费数据源验证.md b/poc/POC-DATA-001/docs/DATA-001-免费数据源验证.md
+index 805d4f3..c163467 100644
+--- a/poc/POC-DATA-001/docs/DATA-001-免费数据源验证.md
++++ b/poc/POC-DATA-001/docs/DATA-001-免费数据源验证.md
+@@ -33,7 +33,8 @@
+    全英雄覆盖率、缺失率、低样本分布**未验证**。
+ 4. **样本很薄且默认窗口是"当前周桶"。** Immortal×位置×英雄的最薄格仅 37 场；Counter 单对位最少 4 场；
+    更关键的是**省略 `week` 时返回的不是某个完整周，而是当前周桶**——本轮用同一次运行内的成对查询证明：
+-   不传 `week` 与显式传当前周（2971，`1796860800`）返回**逐字节相同**的响应（见 §3.4）。
++   不传 `week` 与显式传当前周（2971，`1796860800`）返回**内容相同**的响应：JSON 结构与值一致
++   （解析后比较；**不是**原始 HTTP 字节比对，见 §3.4 的 `comparison_method`）。
+    它的量级约为上一完整周（2970）的 0.2 倍，但**这是跨周对照，不是完成度**：
+    两个窗口不同，且本轮 9.5 小时内 `lane`/`synergy` 零增长，说明刷新节奏未知，
+    不能用"过了几天"去推算"填了几分"。任何下游使用都必须显式传 `week` 并设 `min_sample`。
+@@ -143,7 +144,7 @@ Divine 159,583 场 / 64.31%（合计 28,257 场 / 47.34%，比值 5.65）。同
+ | 3 | 回显字段 | 读三次响应里的 `bracketBasicIds` | 三次都是 `UNCALIBRATED` | **回显无用**，段位归属只能用总量对照证明 |
+ | 4 | `week` 编码 | 传 `1796256000` | 回显 `week: 2970` = `1796256000 / 604800` | 输入是 Unix 周起始秒，回显是周序号 |
+ | 5 | 传周序号 | `week: 2970` / `2971` | 两次都返回 `[]` | 只接受 Unix 秒，不接周序号 |
+-| 6 | 省略 `week`（R2 成对对照） | 默认查询 vs 显式 `week:1796860800`（当前周 2971） | 三条查询 `lane`/`counter`/`synergy` 响应**逐字节相同** | **默认窗口 = 当前周桶**，由回显周序号直接证明，不依赖任何比值 |
++| 6 | 省略 `week`（R2 成对对照） | 默认查询 vs 显式 `week:1796860800`（当前周 2971） | 三条查询 `lane`/`counter`/`synergy` 响应 **JSON 内容（结构与值）相同**；解析后比较，非 HTTP 字节比对 | **默认窗口 = 当前周桶**，由回显周序号直接证明，不依赖任何比值 |
+ | 6b | 该周与上一完整周的体量 | 当前周 8,681 / 23,270 / 18,476 vs 上一周 43,039 / 116,390 / 93,108 | 比值 0.202 / 0.200 / 0.198 | **跨周量级，不是完成度**：窗口不同，不可读成"填了 1/5"；9.5h 内 lane/synergy 零增长，刷新节奏未知 |
+ | 7 | 计数单位 | `matchCountVs` vs `winWeek` 同周场次 | 116,390 vs 35,139（3.31） | 对位次数 ≠ 场次，不可换算 |
+ | 8 | 参数面（introspection） | `HeroStatsQuery` 各字段的 args | `matchUp`/`heroVsHeroMatchup` 无 `positionIds`、无 `bracketIds`；`laneOutcome`/`winWeek` 有 | Counter/Synergy **结构上不可能是分位置统计** |
+@@ -151,9 +152,16 @@ Divine 159,583 场 / 64.31%（合计 28,257 场 / 47.34%，比值 5.65）。同
+ 第 6 条最容易让下游出错：不传 `week` 拿到的是当前周桶，接口不告警、字段也不标"这是未完成周"。
+ **R2 修正了一处口径**：R1 曾把"默认查询（周 2971）÷ 显式 2970"得到的 0.198–0.202 说成
+ "只有整周的五分之一"，这是拿两个不同周窗口相除，不能证明某一周的完成度。R2 改用同一次运行内的
+-成对查询（默认 vs 显式当前周），得到逐字节相同的响应，于是"默认 = 当前周桶"由周序号本身支撑；
++成对查询（默认 vs 显式当前周），两份响应解析后的 **JSON 结构与值相同**，于是"默认 = 当前周桶"
++由周序号本身支撑；
+ 比值保留，但只标为跨周量级（`cross_week_magnitude.reading` 明确写了 "must never be reported as a
+-completion ratio"），并有断言 `no_completion_ratio_is_published` 防止回退。
++completion ratio"），并有断言 `no_completion_ratio_is_published`（扫描**整个报告对象**）防止回退。
++
++**R3 校正了一处措辞越界**：R2 曾写"响应逐字节相同"。测试做的是 `json.load()` 之后的对象相等比较，
++证明的是**结构与值相同**；而且探针保存样本时用 `json.dumps(body, indent=1)` 重新序列化，
++存档文件本来就不是原始 HTTP 字节。因此"逐字节"既非测试所证，也非存档可比——现统一改为
++"JSON 内容（结构与值）相同"，并在报告里新增 `comparison_method` 机器可读字段说明它证明了什么、
++没证明什么。
+ 第 8 条说明"非位置专属"不是本轮没查，而是 schema 不给。
+ 第 3 条是本轮自己发现并写进文档的错误：原报告把请求文本里的
+ `bracketBasicIds:[DIVINE_IMMORTAL]` 当成了段位归属的证据，实际上该字段的回显恒为
+diff --git a/poc/POC-DATA-001/tools/data001_report.py b/poc/POC-DATA-001/tools/data001_report.py
+index 217ce0f..2f32caf 100644
+--- a/poc/POC-DATA-001/tools/data001_report.py
++++ b/poc/POC-DATA-001/tools/data001_report.py
+@@ -248,8 +248,22 @@ def stratz_metrics():
+         # published the ratio as "the current week is only ~1/5 full". Two
+         # different week windows cannot measure one window's completeness, so
+         # that figure is retired as a completion ratio. What R2 proves instead:
+-        # omitting `week` returns the explicit CURRENT week, byte for byte.
++        # omitting `week` returns the explicit CURRENT week.
++        #
++        # R3 (scope of the claim): the equality below is parsed-JSON equality --
++        # same structure, same values. The probe re-serialises every response
++        # (`json.dumps(body, indent=1)`), so the archived files are NOT raw HTTP
++        # bytes and equal files do not imply byte-identical responses. Say
++        # "JSON content identical", never "byte for byte".
+         "same_week_control": {
++            "comparison_method": {
++                "what": "parsed JSON equality (json.loads on both archived samples)",
++                "proves": "same document structure and same values",
++                "does_not_prove": "byte-level equality of the raw HTTP responses; "
++                                  "whitespace, key order and framing are not compared",
++                "why": "stratz_probe.py writes json.dumps(body, indent=1), so the "
++                       "archived file is a re-serialisation, not the wire bytes",
++            },
+             "current_week": {
+                 "ordinal": WEEK_CURRENT // WEEK_SECONDS,
+                 "unix": WEEK_CURRENT,
+@@ -410,7 +424,8 @@ def table(sm, om):
+           "127 个对手全覆盖、单对位中位 %d；但段位最高只到 DIVINE_IMMORTAL 合并档，"
+           "接口无 positionIds（非位置专属）；matchCountVs 是 Σ 对位次数（= Σvs.matchCount），"
+           "不是比赛场次（与 winWeek 同周场次比值 %.2f，非整数，两接口口径不能互换）；"
+-          "不传 week 返回的是当前周桶（%d），与显式传该周逐字节相同，但覆盖率未知" %
++          "不传 week 返回的是当前周桶（%d），与显式传该周的响应 JSON 内容（结构与值）相同"
++          "（非 HTTP 字节比对），但覆盖率未知" %
+           (c.get(1, {}).get("pair_median", 0), unit.get("ratio_pairs_per_match") or 0,
+            swc["current_week"]["ordinal"])),
+          (PARTIAL, od_none, "matchups 合计 %d 场、单对位最少 %d 场；口径为全场对阵" %
+diff --git a/poc/POC-DATA-001/tools/test_data001.py b/poc/POC-DATA-001/tools/test_data001.py
+index f4f777c..f1aa20b 100644
+--- a/poc/POC-DATA-001/tools/test_data001.py
++++ b/poc/POC-DATA-001/tools/test_data001.py
+@@ -38,6 +38,22 @@ def case(name, ok, group, **detail):
+     return {"name": name, "ok": bool(ok), "group": group, **detail}
+ 
+ 
++def walk_strings(node, path="$"):
++    """Yield (json-path, string) for every string inside a parsed document.
++
++    Used to scan the WHOLE report for wording, instead of the hand-picked subset
++    that an earlier revision of `no_completion_ratio_is_published` looked at.
++    """
++    if isinstance(node, str):
++        yield path, node
++    elif isinstance(node, dict):
++        for k, v in node.items():
++            yield from walk_strings(v, "%s.%s" % (path, k))
++    elif isinstance(node, list):
++        for i, v in enumerate(node):
++            yield from walk_strings(v, "%s[%d]" % (path, i))
++
++
+ # ---------------------------------------------------------------------------
+ def t1_weekly():
+     out = []
+@@ -276,14 +292,26 @@ def t9_report():
+                     and len(same) == 3 and all(same.values()), "report",
+                     current_week=swc.get("current_week"), identical=same))
+     reading = (swc.get("cross_week_magnitude") or {}).get("reading") or ""
+-    week_anom = next((a for a in rep["anomalies"]
+-                      if "CURRENT week bucket" in a.get("what", "")), {})
+-    flat = json.dumps({"reading": reading, "anomaly": week_anom,
+-                       "p0": rep["p0"]}, ensure_ascii=False)
+-    out.append(case("no_completion_ratio_is_published",
+-                    "never" in reading and "completion ratio" in reading
+-                    and "fifth" not in flat.lower() and "1/5" not in flat
+-                    and "五分之一" not in flat, "report", reading=reading))
++
++    # R3: the equality claim is scoped. The report must say WHAT the comparison
++    # proves and what it does not, because the samples are re-serialised JSON and
++    # the check is parsed-object equality -- not a byte comparison of HTTP bodies.
++    cm = swc.get("comparison_method") or {}
++    out.append(case("the_equality_claim_is_scoped_in_the_report",
++                    "parsed json" in str(cm.get("what", "")).lower()
++                    and "structure" in str(cm.get("proves", "")).lower()
++                    and "byte" in str(cm.get("does_not_prove", "")).lower(),
++                    "report", comparison_method=cm))
++
++    # R3: scan the ENTIRE report object, not a hand-picked subset -- an old
++    # completion ratio must not survive in p1, anomalies, or any other field.
++    banned = ("fifth", "1/5", "五分之一", "逐字节", "byte for byte", "byte-identical")
++    hits = [(path, s[:80]) for path, s in walk_strings(rep)
++            if any(b in s.lower() for b in banned)]
++    out.append(case("no_completion_ratio_or_byte_claim_anywhere_in_the_report",
++                    "never" in reading and "completion ratio" in reading and not hits,
++                    "report", reading=reading, hits=hits))
++
+     out.append(case("the_report_is_bound_to_a_commit", bool(rep.get("commit")), "report",
+                     commit=rep.get("commit"), dirty=rep.get("worktree_dirty")))
+     return out
+@@ -338,10 +366,16 @@ def t11_scope():
+     # divided week 2971 by week 2970 and called the quotient a completion ratio;
+     # two windows cannot measure one window's fullness, so that assertion is
+     # retired. The replacement pairs default vs explicit current week.
+-    identical = {tag: load("r2_%s_default" % tag) == load("r2_%s_week_current" % tag)
+-                 for tag in ("lane", "counter", "synergy")}
+-    out.append(case("the_default_query_equals_the_explicit_current_week",
+-                    all(identical.values()), "scope", identical=identical))
++    #
++    # R3: this is parsed-JSON equality (structure + values), NOT a byte compare of
++    # the HTTP bodies -- stratz_probe.py re-serialises with json.dumps(indent=1),
++    # so the archived files are not wire bytes. The case is named accordingly.
++    same_doc = {tag: load("r2_%s_default" % tag) == load("r2_%s_week_current" % tag)
++                for tag in ("lane", "counter", "synergy")}
++    out.append(case("the_default_query_returns_the_same_json_document",
++                    all(same_doc.values()), "scope",
++                    method="parsed JSON equality (structure + values), not HTTP bytes",
++                    identical=same_doc))
+ 
+     cur_echo = sorted({x["week"] for x in hs("r2_lane_default", "laneOutcome")})
+     out.append(case("the_current_week_is_pinned_by_its_ordinal",

@@ -1,0 +1,42 @@
+{
+ "data": {
+  "__type": {
+   "name": "MatchStatsPickBanType",
+   "fields": [
+    {
+     "name": "isPick"
+    },
+    {
+     "name": "heroId"
+    },
+    {
+     "name": "order"
+    },
+    {
+     "name": "bannedHeroId"
+    },
+    {
+     "name": "isRadiant"
+    },
+    {
+     "name": "playerIndex"
+    },
+    {
+     "name": "wasBannedSuccessfully"
+    },
+    {
+     "name": "isCaptain"
+    },
+    {
+     "name": "baseWinRate"
+    },
+    {
+     "name": "adjustedWinRate"
+    },
+    {
+     "name": "letter"
+    }
+   ]
+  }
+ }
+}

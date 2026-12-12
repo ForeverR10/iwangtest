@@ -1,0 +1,649 @@
+{
+ "data": {
+  "heroStats": {
+   "matchUp": [
+    {
+     "heroId": 1,
+     "matchCountVs": 116390,
+     "vs": [
+      {
+       "heroId2": 155,
+       "matchCount": 481,
+       "winCount": 271
+      },
+      {
+       "heroId2": 94,
+       "matchCount": 256,
+       "winCount": 141
+      },
+      {
+       "heroId2": 34,
+       "matchCount": 514,
+       "winCount": 278
+      },
+      {
+       "heroId2": 81,
+       "matchCount": 341,
+       "winCount": 179
+      },
+      {
+       "heroId2": 10,
+       "matchCount": 768,
+       "winCount": 406
+      },
+      {
+       "heroId2": 51,
+       "matchCount": 390,
+       "winCount": 202
+      },
+      {
+       "heroId2": 99,
+       "matchCount": 369,
+       "winCount": 206
+      },
+      {
+       "heroId2": 12,
+       "matchCount": 944,
+       "winCount": 474
+      },
+      {
+       "heroId2": 102,
+       "matchCount": 2276,
+       "winCount": 1047
+      },
+      {
+       "heroId2": 89,
+       "matchCount": 120,
+       "winCount": 60
+      },
+      {
+       "heroId2": 45,
+       "matchCount": 695,
+       "winCount": 348
+      },
+      {
+       "heroId2": 17,
+       "matchCount": 1010,
+       "winCount": 508
+      },
+      {
+       "heroId2": 79,
+       "matchCount": 729,
+       "winCount": 363
+      },
+      {
+       "heroId2": 76,
+       "matchCount": 692,
+       "winCount": 354
+      },
+      {
+       "heroId2": 42,
+       "matchCount": 1227,
+       "winCount": 568
+      },
+      {
+       "heroId2": 66,
+       "matchCount": 293,
+       "winCount": 131
+      },
+      {
+       "heroId2": 15,
+       "matchCount": 503,
+       "winCount": 253
+      },
+      {
+       "heroId2": 68,
+       "matchCount": 1785,
+       "winCount": 852
+      },
+      {
+       "heroId2": 41,
+       "matchCount": 1329,
+       "winCount": 625
+      },
+      {
+       "heroId2": 36,
+       "matchCount": 825,
+       "winCount": 434
+      },
+      {
+       "heroId2": 29,
+       "matchCount": 762,
+       "winCount": 379
+      },
+      {
+       "heroId2": 54,
+       "matchCount": 1120,
+       "winCount": 538
+      },
+      {
+       "heroId2": 11,
+       "matchCount": 801,
+       "winCount": 418
+      },
+      {
+       "heroId2": 3,
+       "matchCount": 357,
+       "winCount": 168
+      },
+      {
+       "heroId2": 47,
+       "matchCount": 456,
+       "winCount": 223
+      },
+      {
+       "heroId2": 112,
+       "matchCount": 941,
+       "winCount": 440
+      },
+      {
+       "heroId2": 113,
+       "matchCount": 539,
+       "winCount": 241
+      },
+      {
+       "heroId2": 23,
+       "matchCount": 799,
+       "winCount": 371
+      },
+      {
+       "heroId2": 39,
+       "matchCount": 1327,
+       "winCount": 654
+      },
+      {
+       "heroId2": 14,
+       "matchCount": 2851,
+       "winCount": 1440
+      },
+      {
+       "heroId2": 69,
+       "matchCount": 600,
+       "winCount": 303
+      },
+      {
+       "heroId2": 126,
+       "matchCount": 1322,
+       "winCount": 634
+      },
+      {
+       "heroId2": 108,
+       "matchCount": 310,
+       "winCount": 156
+      },
+      {
+       "heroId2": 86,
+       "matchCount": 3133,
+       "winCount": 1499
+      },
+      {
+       "heroId2": 109,
+       "matchCount": 377,
+       "winCount": 186
+      },
+      {
+       "heroId2": 20,
+       "matchCount": 809,
+       "winCount": 363
+      },
+      {
+       "heroId2": 101,
+       "matchCount": 1717,
+       "winCount": 826
+      },
+      {
+       "heroId2": 22,
+       "matchCount": 1499,
+       "winCount": 732
+      },
+      {
+       "heroId2": 58,
+       "matchCount": 234,
+       "winCount": 112
+      },
+      {
+       "heroId2": 21,
+       "matchCount": 2196,
+       "winCount": 1012
+      },
+      {
+       "heroId2": 43,
+       "matchCount": 585,
+       "winCount": 302
+      },
+      {
+       "heroId2": 53,
+       "matchCount": 577,
+       "winCount": 309
+      },
+      {
+       "heroId2": 111,
+       "matchCount": 739,
+       "winCount": 327
+      },
+      {
+       "heroId2": 119,
+       "matchCount": 902,
+       "winCount": 425
+      },
+      {
+       "heroId2": 90,
+       "matchCount": 349,
+       "winCount": 166
+      },
+      {
+       "heroId2": 5,
+       "matchCount": 1453,
+       "winCount": 679
+      },
+      {
+       "heroId2": 121,
+       "matchCount": 1533,
+       "winCount": 683
+      },
+      {
+       "heroId2": 31,
+       "matchCount": 1692,
+       "winCount": 764
+      },
+      {
+       "heroId2": 78,
+       "matchCount": 400,
+       "winCount": 174
+      },
+      {
+       "heroId2": 74,
+       "matchCount": 2778,
+       "winCount": 1292
+      },
+      {
+       "heroId2": 73,
+       "matchCount": 327,
+       "winCount": 162
+      },
+      {
+       "heroId2": 64,
+       "matchCount": 712,
+       "winCount": 355
+      },
+      {
+       "heroId2": 72,
+       "matchCount": 535,
+       "winCount": 279
+      },
+      {
+       "heroId2": 50,
+       "matchCount": 1471,
+       "winCount": 630
+      },
+      {
+       "heroId2": 62,
+       "matchCount": 655,
+       "winCount": 292
+      },
+      {
+       "heroId2": 49,
+       "matchCount": 925,
+       "winCount": 444
+      },
+      {
+       "heroId2": 35,
+       "matchCount": 1207,
+       "winCount": 581
+      },
+      {
+       "heroId2": 13,
+       "matchCount": 603,
+       "winCount": 275
+      },
+      {
+       "heroId2": 85,
+       "matchCount": 843,
+       "winCount": 391
+      },
+      {
+       "heroId2": 98,
+       "matchCount": 673,
+       "winCount": 345
+      },
+      {
+       "heroId2": 135,
+       "matchCount": 1001,
+       "winCount": 455
+      },
+      {
+       "heroId2": 8,
+       "matchCount": 1066,
+       "winCount": 513
+      },
+      {
+       "heroId2": 131,
+       "matchCount": 974,
+       "winCount": 453
+      },
+      {
+       "heroId2": 37,
+       "matchCount": 708,
+       "winCount": 335
+      },
+      {
+       "heroId2": 61,
+       "matchCount": 328,
+       "winCount": 140
+      },
+      {
+       "heroId2": 75,
+       "matchCount": 1207,
+       "winCount": 537
+      },
+      {
+       "heroId2": 48,
+       "matchCount": 1410,
+       "winCount": 651
+      },
+      {
+       "heroId2": 40,
+       "matchCount": 775,
+       "winCount": 370
+      },
+      {
+       "heroId2": 6,
+       "matchCount": 763,
+       "winCount": 373
+      },
+      {
+       "heroId2": 65,
+       "matchCount": 887,
+       "winCount": 432
+      },
+      {
+       "heroId2": 114,
+       "matchCount": 2748,
+       "winCount": 1161
+      },
+      {
+       "heroId2": 84,
+       "matchCount": 1464,
+       "winCount": 682
+      },
+      {
+       "heroId2": 46,
+       "matchCount": 436,
+       "winCount": 213
+      },
+      {
+       "heroId2": 92,
+       "matchCount": 280,
+       "winCount": 108
+      },
+      {
+       "heroId2": 55,
+       "matchCount": 495,
+       "winCount": 218
+      },
+      {
+       "heroId2": 67,
+       "matchCount": 708,
+       "winCount": 295
+      },
+      {
+       "heroId2": 56,
+       "matchCount": 579,
+       "winCount": 244
+      },
+      {
+       "heroId2": 44,
+       "matchCount": 1717,
+       "winCount": 786
+      },
+      {
+       "heroId2": 38,
+       "matchCount": 776,
+       "winCount": 314
+      },
+      {
+       "heroId2": 138,
+       "matchCount": 363,
+       "winCount": 163
+      },
+      {
+       "heroId2": 27,
+       "matchCount": 1387,
+       "winCount": 594
+      },
+      {
+       "heroId2": 71,
+       "matchCount": 1058,
+       "winCount": 504
+      },
+      {
+       "heroId2": 123,
+       "matchCount": 903,
+       "winCount": 434
+      },
+      {
+       "heroId2": 120,
+       "matchCount": 484,
+       "winCount": 237
+      },
+      {
+       "heroId2": 100,
+       "matchCount": 736,
+       "winCount": 329
+      },
+      {
+       "heroId2": 16,
+       "matchCount": 2286,
+       "winCount": 1003
+      },
+      {
+       "heroId2": 105,
+       "matchCount": 968,
+       "winCount": 421
+      },
+      {
+       "heroId2": 110,
+       "matchCount": 411,
+       "winCount": 182
+      },
+      {
+       "heroId2": 107,
+       "matchCount": 381,
+       "winCount": 178
+      },
+      {
+       "heroId2": 129,
+       "matchCount": 950,
+       "winCount": 436
+      },
+      {
+       "heroId2": 145,
+       "matchCount": 906,
+       "winCount": 452
+      },
+      {
+       "heroId2": 30,
+       "matchCount": 1755,
+       "winCount": 767
+      },
+      {
+       "heroId2": 106,
+       "matchCount": 565,
+       "winCount": 253
+      },
+      {
+       "heroId2": 93,
+       "matchCount": 1773,
+       "winCount": 810
+      },
+      {
+       "heroId2": 77,
+       "matchCount": 552,
+       "winCount": 221
+      },
+      {
+       "heroId2": 63,
+       "matchCount": 816,
+       "winCount": 353
+      },
+      {
+       "heroId2": 52,
+       "matchCount": 277,
+       "winCount": 121
+      },
+      {
+       "heroId2": 60,
+       "matchCount": 752,
+       "winCount": 312
+      },
+      {
+       "heroId2": 19,
+       "matchCount": 747,
+       "winCount": 345
+      },
+      {
+       "heroId2": 82,
+       "matchCount": 311,
+       "winCount": 111
+      },
+      {
+       "heroId2": 70,
+       "matchCount": 728,
+       "winCount": 318
+      },
+      {
+       "heroId2": 91,
+       "matchCount": 390,
+       "winCount": 172
+      },
+      {
+       "heroId2": 9,
+       "matchCount": 871,
+       "winCount": 378
+      },
+      {
+       "heroId2": 137,
+       "matchCount": 1275,
+       "winCount": 551
+      },
+      {
+       "heroId2": 104,
+       "matchCount": 1133,
+       "winCount": 495
+      },
+      {
+       "heroId2": 97,
+       "matchCount": 2006,
+       "winCount": 848
+      },
+      {
+       "heroId2": 88,
+       "matchCount": 1072,
+       "winCount": 420
+      },
+      {
+       "heroId2": 18,
+       "matchCount": 1692,
+       "winCount": 680
+      },
+      {
+       "heroId2": 28,
+       "matchCount": 491,
+       "winCount": 215
+      },
+      {
+       "heroId2": 7,
+       "matchCount": 2359,
+       "winCount": 972
+      },
+      {
+       "heroId2": 25,
+       "matchCount": 526,
+       "winCount": 253
+      },
+      {
+       "heroId2": 4,
+       "matchCount": 271,
+       "winCount": 109
+      },
+      {
+       "heroId2": 57,
+       "matchCount": 1267,
+       "winCount": 475
+      },
+      {
+       "heroId2": 128,
+       "matchCount": 694,
+       "winCount": 342
+      },
+      {
+       "heroId2": 32,
+       "matchCount": 1286,
+       "winCount": 521
+      },
+      {
+       "heroId2": 26,
+       "matchCount": 2275,
+       "winCount": 990
+      },
+      {
+       "heroId2": 136,
+       "matchCount": 468,
+       "winCount": 180
+      },
+      {
+       "heroId2": 87,
+       "matchCount": 1119,
+       "winCount": 438
+      },
+      {
+       "heroId2": 96,
+       "matchCount": 274,
+       "winCount": 127
+      },
+      {
+       "heroId2": 59,
+       "matchCount": 491,
+       "winCount": 218
+      },
+      {
+       "heroId2": 95,
+       "matchCount": 467,
+       "winCount": 179
+      },
+      {
+       "heroId2": 2,
+       "matchCount": 1173,
+       "winCount": 507
+      },
+      {
+       "heroId2": 150,
+       "matchCount": 40,
+       "winCount": 22
+      },
+      {
+       "heroId2": 80,
+       "matchCount": 135,
+       "winCount": 50
+      },
+      {
+       "heroId2": 33,
+       "matchCount": 239,
+       "winCount": 86
+      },
+      {
+       "heroId2": 83,
+       "matchCount": 109,
+       "winCount": 45
+      },
+      {
+       "heroId2": 103,
+       "matchCount": 180,
+       "winCount": 58
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

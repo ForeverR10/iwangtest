@@ -1,0 +1,37 @@
+[
+  {
+    "hero": 1,
+    "stratz_divine_pos1_latest_week": 46.729,
+    "stratz_n": 23848,
+    "opendota_7_pick": 33325,
+    "opendota_7_wr": 46.93
+  },
+  {
+    "hero": 2,
+    "stratz_divine_pos1_latest_week": 38.971,
+    "stratz_n": 272,
+    "opendota_7_pick": 33663,
+    "opendota_7_wr": 46.63
+  },
+  {
+    "hero": 8,
+    "stratz_divine_pos1_latest_week": 49.057,
+    "stratz_n": 23018,
+    "opendota_7_pick": 24576,
+    "opendota_7_wr": 48.81
+  },
+  {
+    "hero": 14,
+    "stratz_divine_pos1_latest_week": 45.683,
+    "stratz_n": 1633,
+    "opendota_7_pick": 82946,
+    "opendota_7_wr": 48.14
+  },
+  {
+    "hero": 44,
+    "stratz_divine_pos1_latest_week": 50.1,
+    "stratz_n": 27591,
+    "opendota_7_pick": 34472,
+    "opendota_7_wr": 49.23
+  }
+]

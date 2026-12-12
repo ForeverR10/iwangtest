@@ -1,0 +1,1129 @@
+{
+  "task": "DATA-001",
+  "schema_version": 2,
+  "generated_at": "2026-12-12T15:56:49Z",
+  "commit": "e35705a85c5fd61a49beef596c7136ea6b1699be",
+  "worktree_dirty": false,
+  "probe_scope": {
+    "heroes": [
+      1,
+      2,
+      8,
+      14,
+      44
+    ],
+    "hero_count": 5,
+    "hero_universe": 128,
+    "weeks": 19,
+    "note": "field availability proven on a 5-hero sample; full-universe coverage, missingness and low-sample distribution are NOT verified by this task"
+  },
+  "stratz": {
+    "weeks_covered": 19,
+    "earliest_week": "2026-07-30",
+    "immortal_by_position": {
+      "1": {
+        "week": 1796256000,
+        "week_start": "2026-12-03",
+        "heroes": {
+          "1": {
+            "n": 7507,
+            "win": 3555,
+            "wr": 47.356
+          },
+          "2": {
+            "n": 126,
+            "win": 53,
+            "wr": 42.063
+          },
+          "8": {
+            "n": 4781,
+            "win": 2224,
+            "wr": 46.517
+          },
+          "14": {
+            "n": 433,
+            "win": 210,
+            "wr": 48.499
+          },
+          "44": {
+            "n": 7887,
+            "win": 3834,
+            "wr": 48.612
+          }
+        }
+      },
+      "2": {
+        "week": 1796256000,
+        "week_start": "2026-12-03",
+        "heroes": {
+          "1": {
+            "n": 253,
+            "win": 122,
+            "wr": 48.221
+          },
+          "2": {
+            "n": 207,
+            "win": 78,
+            "wr": 37.681
+          },
+          "8": {
+            "n": 161,
+            "win": 71,
+            "wr": 44.099
+          },
+          "14": {
+            "n": 2006,
+            "win": 987,
+            "wr": 49.202
+          },
+          "44": {
+            "n": 113,
+            "win": 52,
+            "wr": 46.018
+          }
+        }
+      },
+      "3": {
+        "week": 1796256000,
+        "week_start": "2026-12-03",
+        "heroes": {
+          "1": {
+            "n": 129,
+            "win": 57,
+            "wr": 44.186
+          },
+          "2": {
+            "n": 6602,
+            "win": 3104,
+            "wr": 47.016
+          },
+          "8": {
+            "n": 105,
+            "win": 44,
+            "wr": 41.905
+          },
+          "14": {
+            "n": 3814,
+            "win": 1953,
+            "wr": 51.206
+          },
+          "44": {
+            "n": 51,
+            "win": 18,
+            "wr": 35.294
+          }
+        }
+      },
+      "4": {
+        "week": 1796256000,
+        "week_start": "2026-12-03",
+        "heroes": {
+          "1": {
+            "n": 37,
+            "win": 15,
+            "wr": 40.541
+          },
+          "2": {
+            "n": 262,
+            "win": 114,
+            "wr": 43.511
+          },
+          "8": {
+            "n": 48,
+            "win": 20,
+            "wr": 41.667
+          },
+          "14": {
+            "n": 8053,
+            "win": 3774,
+            "wr": 46.865
+          },
+          "44": {
+            "n": 55,
+            "win": 24,
+            "wr": 43.636
+          }
+        }
+      },
+      "5": {
+        "week": 1796256000,
+        "week_start": "2026-12-03",
+        "heroes": {
+          "1": {
+            "n": 56,
+            "win": 33,
+            "wr": 58.929
+          },
+          "2": {
+            "n": 148,
+            "win": 56,
+            "wr": 37.838
+          },
+          "8": {
+            "n": 72,
+            "win": 34,
+            "wr": 47.222
+          },
+          "14": {
+            "n": 5476,
+            "win": 2570,
+            "wr": 46.932
+          },
+          "44": {
+            "n": 88,
+            "win": 37,
+            "wr": 42.045
+          }
+        }
+      }
+    },
+    "latest_week": "2026-12-03",
+    "divine_by_position": {
+      "1": {
+        "week": 1796256000,
+        "week_start": "2026-12-03",
+        "heroes": {
+          "1": {
+            "n": 23848,
+            "win": 11144,
+            "wr": 46.729
+          },
+          "2": {
+            "n": 272,
+            "win": 106,
+            "wr": 38.971
+          },
+          "8": {
+            "n": 23018,
+            "win": 11292,
+            "wr": 49.057
+          },
+          "14": {
+            "n": 1633,
+            "win": 746,
+            "wr": 45.683
+          },
+          "44": {
+            "n": 27591,
+            "win": 13823,
+            "wr": 50.1
+          }
+        }
+      },
+      "2": {
+        "week": 1796256000,
+        "week_start": "2026-12-03",
+        "heroes": {
+          "1": {
+            "n": 1299,
+            "win": 634,
+            "wr": 48.807
+          },
+          "2": {
+            "n": 1021,
+            "win": 436,
+            "wr": 42.703
+          },
+          "8": {
+            "n": 586,
+            "win": 273,
+            "wr": 46.587
+          },
+          "14": {
+            "n": 7981,
+            "win": 3856,
+            "wr": 48.315
+          },
+          "44": {
+            "n": 714,
+            "win": 334,
+            "wr": 46.779
+          }
+        }
+      },
+      "3": {
+        "week": 1796256000,
+        "week_start": "2026-12-03",
+        "heroes": {
+          "1": {
+            "n": 644,
+            "win": 308,
+            "wr": 47.826
+          },
+          "2": {
+            "n": 25171,
+            "win": 12072,
+            "wr": 47.96
+          },
+          "8": {
+            "n": 488,
+            "win": 231,
+            "wr": 47.336
+          },
+          "14": {
+            "n": 13545,
+            "win": 6718,
+            "wr": 49.598
+          },
+          "44": {
+            "n": 345,
+            "win": 159,
+            "wr": 46.087
+          }
+        }
+      },
+      "4": {
+        "week": 1796256000,
+        "week_start": "2026-12-03",
+        "heroes": {
+          "1": {
+            "n": 245,
+            "win": 117,
+            "wr": 47.755
+          },
+          "2": {
+            "n": 1160,
+            "win": 506,
+            "wr": 43.621
+          },
+          "8": {
+            "n": 195,
+            "win": 74,
+            "wr": 37.949
+          },
+          "14": {
+            "n": 25069,
+            "win": 11979,
+            "wr": 47.784
+          },
+          "44": {
+            "n": 239,
+            "win": 90,
+            "wr": 37.657
+          }
+        }
+      },
+      "5": {
+        "week": 1796256000,
+        "week_start": "2026-12-03",
+        "heroes": {
+          "1": {
+            "n": 264,
+            "win": 92,
+            "wr": 34.848
+          },
+          "2": {
+            "n": 633,
+            "win": 256,
+            "wr": 40.442
+          },
+          "8": {
+            "n": 197,
+            "win": 80,
+            "wr": 40.609
+          },
+          "14": {
+            "n": 18899,
+            "win": 8804,
+            "wr": 46.584
+          },
+          "44": {
+            "n": 310,
+            "win": 126,
+            "wr": 40.645
+          }
+        }
+      }
+    },
+    "smallest_cell": {
+      "n": 37,
+      "hero": 1,
+      "position": 4
+    },
+    "counter": {
+      "1": {
+        "total_vs": 23025,
+        "opponents": 127,
+        "pair_median": 141,
+        "pair_max": 1583,
+        "pairs_lt_30": 4,
+        "own_winrate": 47.253
+      },
+      "2": {
+        "total_vs": 20765,
+        "opponents": 127,
+        "pair_median": 128,
+        "pair_max": 1261,
+        "pairs_lt_30": 4,
+        "own_winrate": 45.895
+      },
+      "8": {
+        "total_vs": 16870,
+        "opponents": 127,
+        "pair_median": 107,
+        "pair_max": 1397,
+        "pairs_lt_30": 9,
+        "own_winrate": 51.304
+      },
+      "14": {
+        "total_vs": 55180,
+        "opponents": 127,
+        "pair_median": 364,
+        "pair_max": 4682,
+        "pairs_lt_30": 0,
+        "own_winrate": 47.39
+      },
+      "44": {
+        "total_vs": 22095,
+        "opponents": 127,
+        "pair_median": 140,
+        "pair_max": 1552,
+        "pairs_lt_30": 4,
+        "own_winrate": 50.079
+      }
+    },
+    "synergy": {
+      "total_with": 18476,
+      "allies": 127,
+      "pair_median": 111,
+      "pairs_ge_30": 106,
+      "top_with_min30": [
+        {
+          "hero": 108,
+          "n": 70,
+          "synergy": 13.233
+        },
+        {
+          "hero": 56,
+          "n": 37,
+          "synergy": 12.621
+        },
+        {
+          "hero": 45,
+          "n": 77,
+          "synergy": 11.523
+        }
+      ],
+      "extreme_unfiltered": {
+        "hero": 89,
+        "n": 1,
+        "synergy": 56.395
+      }
+    },
+    "lane": {
+      "safelane_pairs": 124,
+      "safelane_matches": 8681,
+      "pair_median": 43,
+      "draw_share": 23.56,
+      "opponent_positions": {
+        "POSITION_1": 124
+      },
+      "stomp_field_present": true,
+      "with_pairs": 96,
+      "with_matches": 4378
+    },
+    "versions": {
+      "count": 191,
+      "latest_id": 192,
+      "latest_name": "7.42a",
+      "latest_as_of": "2026-11-24",
+      "newest_id_with_rows": 191,
+      "latest_patch_has_rows": false
+    },
+    "modes": {
+      "all_pick_ranked": 7403,
+      "random_draft": 0,
+      "captains_mode": 15
+    },
+    "allpos_consistency": [
+      {
+        "bracket": "immortal",
+        "hero": 1,
+        "sum_positions": 7982,
+        "unfiltered": 8025,
+        "ratio": 1.005,
+        "unfiltered_wr": 47.452,
+        "sum_positions_wr": 47.382
+      },
+      {
+        "bracket": "immortal",
+        "hero": 2,
+        "sum_positions": 7345,
+        "unfiltered": 23921,
+        "ratio": 3.257,
+        "unfiltered_wr": 65.913,
+        "sum_positions_wr": 46.358
+      },
+      {
+        "bracket": "immortal",
+        "hero": 8,
+        "sum_positions": 5167,
+        "unfiltered": 5267,
+        "ratio": 1.019,
+        "unfiltered_wr": 46.326,
+        "sum_positions_wr": 46.313
+      },
+      {
+        "bracket": "immortal",
+        "hero": 14,
+        "sum_positions": 19782,
+        "unfiltered": 19873,
+        "ratio": 1.005,
+        "unfiltered_wr": 48.005,
+        "sum_positions_wr": 47.993
+      },
+      {
+        "bracket": "immortal",
+        "hero": 44,
+        "sum_positions": 8194,
+        "unfiltered": 8291,
+        "ratio": 1.012,
+        "unfiltered_wr": 48.317,
+        "sum_positions_wr": 48.389
+      },
+      {
+        "bracket": "divine",
+        "hero": 1,
+        "sum_positions": 26300,
+        "unfiltered": 27114,
+        "ratio": 1.031,
+        "unfiltered_wr": 46.699,
+        "sum_positions_wr": 46.749
+      },
+      {
+        "bracket": "divine",
+        "hero": 2,
+        "sum_positions": 28257,
+        "unfiltered": 159583,
+        "ratio": 5.648,
+        "unfiltered_wr": 64.309,
+        "sum_positions_wr": 47.337
+      },
+      {
+        "bracket": "divine",
+        "hero": 8,
+        "sum_positions": 24484,
+        "unfiltered": 25746,
+        "ratio": 1.052,
+        "unfiltered_wr": 48.815,
+        "sum_positions_wr": 48.807
+      },
+      {
+        "bracket": "divine",
+        "hero": 14,
+        "sum_positions": 67127,
+        "unfiltered": 69650,
+        "ratio": 1.038,
+        "unfiltered_wr": 47.833,
+        "sum_positions_wr": 47.824
+      },
+      {
+        "bracket": "divine",
+        "hero": 44,
+        "sum_positions": 29199,
+        "unfiltered": 30337,
+        "ratio": 1.039,
+        "unfiltered_wr": 49.787,
+        "sum_positions_wr": 49.769
+      }
+    ],
+    "scope_controls": {
+      "lane_bracket_filter": {
+        "week_ordinal": 2971,
+        "DIVINE_IMMORTAL": 8681,
+        "HERALD_GUARDIAN": 4563,
+        "NO_FILTER": 65987
+      },
+      "counter_bracket_filter": {
+        "week": "2026-12-03",
+        "DIVINE_IMMORTAL": 116390,
+        "HERALD_GUARDIAN": 68630,
+        "NO_FILTER": 923385
+      },
+      "week_encoding": {
+        "input": 1796256000,
+        "input_as_week_start": "2026-12-03",
+        "echoed_ordinal": 2970,
+        "ordinal_from_input": 2970,
+        "matches": true,
+        "ordinal_input_returns_nothing": true
+      },
+      "same_week_control": {
+        "comparison_method": {
+          "what": "parsed JSON equality (json.loads on both archived samples)",
+          "proves": "same document structure and same values",
+          "does_not_prove": "byte-level equality of the raw HTTP responses; whitespace, key order and framing are not compared",
+          "why": "stratz_probe.py writes json.dumps(body, indent=1), so the archived file is a re-serialisation, not the wire bytes"
+        },
+        "current_week": {
+          "ordinal": 2971,
+          "unix": 1796860800,
+          "start_utc": "2026-12-10",
+          "lane_week_echo": 2971,
+          "start_is_unix_div_604800": true
+        },
+        "default_equals_explicit_current_week": {
+          "lane": true,
+          "counter": true,
+          "synergy": true
+        },
+        "default_row_counts": {
+          "lane": 124,
+          "counter_opponents": 127,
+          "synergy_allies": 127
+        },
+        "cross_week_magnitude": {
+          "counter": {
+            "current": 23270,
+            "previous_full_week": 116390
+          },
+          "synergy": {
+            "current": 18476,
+            "previous_full_week": 93108
+          },
+          "lane": {
+            "current": 8681,
+            "previous_full_week": 43039
+          },
+          "reading": "different week windows; describes week-to-week volume only and must never be reported as a completion ratio"
+        },
+        "repeat_sample": {
+          "first_utc": "2026-12-12T13:22Z",
+          "second_utc": "2026-12-12T14:56Z",
+          "lane_delta": 0,
+          "counter_delta": 245,
+          "synergy_delta": 0,
+          "reading": "lane and synergy did not move in ~9.5h while counter did; the refresh cadence is unknown, so elapsed time does not imply a completeness fraction"
+        }
+      },
+      "counter_unit": {
+        "matchCountVs": 116390,
+        "sum_of_pairs": 116390,
+        "winweek_matches_same_week_all_positions": 35139,
+        "ratio_pairs_per_match": 3.312
+      },
+      "argument_surface": {
+        "stats": [
+          "bracketBasicIds",
+          "groupByBracket",
+          "groupByPosition",
+          "groupByTime",
+          "heroIds",
+          "maxTime",
+          "minTime",
+          "positionIds",
+          "week"
+        ],
+        "matchUp": [
+          "bracketBasicIds",
+          "heroId",
+          "heroIds",
+          "matchLimit",
+          "orderBy",
+          "skip",
+          "take",
+          "week"
+        ],
+        "laneOutcome": [
+          "bracketBasicIds",
+          "heroId",
+          "isWith",
+          "positionIds",
+          "week"
+        ],
+        "heroVsHeroMatchup": [
+          "bracketBasicIds",
+          "heroId",
+          "matchLimit",
+          "skip",
+          "take",
+          "week"
+        ],
+        "winWeek": [
+          "bracketIds",
+          "gameModeIds",
+          "groupBy",
+          "heroIds",
+          "positionIds",
+          "regionIds",
+          "skip",
+          "take"
+        ],
+        "winGameVersion": [
+          "bracketIds",
+          "gameModeIds",
+          "groupBy",
+          "heroIds",
+          "positionIds",
+          "regionIds",
+          "skip",
+          "take"
+        ]
+      }
+    }
+  },
+  "opendota": {
+    "hero_count": 128,
+    "bracket_pick_totals": {
+      "1": 515520,
+      "2": 1782430,
+      "3": 3834740,
+      "4": 6704317,
+      "5": 7025360,
+      "6": 4134132,
+      "7": 2963960,
+      "8": 0
+    },
+    "b8_empty": true,
+    "highest_non_empty_bracket": 7,
+    "matchups": {
+      "opponents": 126,
+      "games_total": 3035,
+      "games_min": 2,
+      "games_max": 71
+    },
+    "parsed_match": {
+      "match_id": 9137539677,
+      "has_parsed": true,
+      "players": 10,
+      "picks_bans": 16,
+      "lane_fields_present": true,
+      "rank_tier_present": true,
+      "lane_pos_present": true
+    },
+    "limits": {
+      "heroStats": {
+        "x-rate-limit-remaining-minute": "59",
+        "x-rate-limit-remaining-day": "2741",
+        "x-ip-address": "103.151.172.89",
+        "cf-cache-status": "DYNAMIC"
+      },
+      "matchups_1": {
+        "x-rate-limit-remaining-minute": "58",
+        "x-rate-limit-remaining-day": "2740",
+        "x-ip-address": "103.151.172.89",
+        "cf-cache-status": "DYNAMIC"
+      },
+      "match_9137539677": {
+        "x-rate-limit-remaining-minute": "57",
+        "x-rate-limit-remaining-day": "2739",
+        "x-ip-address": "103.151.172.89",
+        "cf-cache-status": "DYNAMIC"
+      }
+    },
+    "http": {
+      "heroStats": 200,
+      "matchups_1": 200,
+      "match_9137539677": 200
+    }
+  },
+  "cross_check": [
+    {
+      "hero": 1,
+      "stratz_divine_pos1_latest_week": 46.729,
+      "stratz_n": 23848,
+      "opendota_7_pick": 33325,
+      "opendota_7_wr": 46.93
+    },
+    {
+      "hero": 2,
+      "stratz_divine_pos1_latest_week": 38.971,
+      "stratz_n": 272,
+      "opendota_7_pick": 33663,
+      "opendota_7_wr": 46.63
+    },
+    {
+      "hero": 8,
+      "stratz_divine_pos1_latest_week": 49.057,
+      "stratz_n": 23018,
+      "opendota_7_pick": 24576,
+      "opendota_7_wr": 48.81
+    },
+    {
+      "hero": 14,
+      "stratz_divine_pos1_latest_week": 45.683,
+      "stratz_n": 1633,
+      "opendota_7_pick": 82946,
+      "opendota_7_wr": 48.14
+    },
+    {
+      "hero": 44,
+      "stratz_divine_pos1_latest_week": 50.1,
+      "stratz_n": 27591,
+      "opendota_7_pick": 34472,
+      "opendota_7_wr": 49.23
+    }
+  ],
+  "p0": [
+    {
+      "item": "当前版本英雄胜率/出场率/样本量",
+      "stratz": {
+        "status": "partial",
+        "scope": {
+          "brackets": [
+            "IMMORTAL",
+            "DIVINE"
+          ],
+          "position_specific": true,
+          "window": "WEEK_BUCKET"
+        },
+        "evidence": "winWeek 可按 5 位置取周胜率/出场/样本；但对齐的是周窗口（19 个周桶，2026-07-30..2026-12-03），**不是按 7.42a 补丁过滤**——最新补丁在 winGameVersion 中无行；本次只抽样 5/128 个英雄，未验证全英雄覆盖率、缺失率与低样本分布"
+      },
+      "opendota": {
+        "status": "partial",
+        "scope": {
+          "brackets": [
+            "BUCKET_1_8"
+          ],
+          "position_specific": false,
+          "window": "NONE"
+        },
+        "evidence": "heroStats 有 pub_* 与分段位字段，但无版本、无窗口、无更新时间"
+      }
+    },
+    {
+      "item": "Divine / Immortal 段位筛选",
+      "stratz": {
+        "status": "available",
+        "scope": {
+          "brackets": [
+            "IMMORTAL",
+            "DIVINE"
+          ],
+          "position_specific": true,
+          "window": "WEEK_BUCKET"
+        },
+        "evidence": "只有 winWeek/winGameVersion/stats 接受 RankBracket 九档，可单取 IMMORTAL 或 DIVINE；matchUp/heroVsHeroMatchup/laneOutcome 只接受 RankBracketBasicEnum，最高档是 DIVINE_IMMORTAL 合并档"
+      },
+      "opendota": {
+        "status": "unavailable",
+        "scope": {
+          "brackets": [
+            "BUCKET_1_8"
+          ],
+          "position_specific": false,
+          "window": "NONE"
+        },
+        "evidence": "8_pick/8_win 在 128/128 英雄上全为 0；explorer 无段位列"
+      }
+    },
+    {
+      "item": "五个位置的区分",
+      "stratz": {
+        "status": "available",
+        "scope": {
+          "brackets": [
+            "IMMORTAL",
+            "DIVINE"
+          ],
+          "position_specific": true,
+          "window": "WEEK_BUCKET"
+        },
+        "evidence": "positionIds 只存在于 winWeek/winGameVersion/stats/laneOutcome；matchUp 与 heroVsHeroMatchup 的参数表里根本没有 positionIds，这两个接口取不到任何位置维度"
+      },
+      "opendota": {
+        "status": "partial",
+        "scope": {
+          "brackets": [
+            "BUCKET_1_8"
+          ],
+          "position_specific": false,
+          "window": "NONE"
+        },
+        "evidence": "只有 lane_role(1..4) 与 is_roaming；单场可取，聚合样本极小"
+      }
+    },
+    {
+      "item": "Counter / Matchup",
+      "stratz": {
+        "status": "partial",
+        "scope": {
+          "brackets": [
+            "DIVINE_IMMORTAL"
+          ],
+          "position_specific": false,
+          "window": "WEEK_BUCKET"
+        },
+        "evidence": "127 个对手全覆盖、单对位中位 141；但段位最高只到 DIVINE_IMMORTAL 合并档，接口无 positionIds（非位置专属）；matchCountVs 是 Σ 对位次数（= Σvs.matchCount），不是比赛场次（与 winWeek 同周场次比值 3.31，非整数，两接口口径不能互换）；不传 week 返回的是当前周桶（2971），与显式传该周的响应 JSON 内容（结构与值）相同（非 HTTP 字节比对），但覆盖率未知"
+      },
+      "opendota": {
+        "status": "partial",
+        "scope": {
+          "brackets": [],
+          "position_specific": false,
+          "window": "NONE"
+        },
+        "evidence": "matchups 合计 3035 场、单对位最少 2 场；口径为全场对阵"
+      }
+    },
+    {
+      "item": "Synergy / 阵容组合",
+      "stratz": {
+        "status": "partial",
+        "scope": {
+          "brackets": [
+            "DIVINE_IMMORTAL"
+          ],
+          "position_specific": false,
+          "window": "WEEK_BUCKET"
+        },
+        "evidence": "127 个队友全覆盖、单组合中位 111、n>=30 有 106 条；同样是 DIVINE_IMMORTAL 合并档、无位置维度；必须设 min_sample，否则第一名是 1 场 56.395 分的噪声；不传 week 同样是当前周桶（2971），覆盖率未知"
+      },
+      "opendota": {
+        "status": "unavailable",
+        "scope": {
+          "brackets": [],
+          "position_specific": false,
+          "window": "NONE"
+        },
+        "evidence": "无组合接口，只能靠逐场 picks_bans 自建"
+      }
+    },
+    {
+      "item": "数据更新时间 / 版本归属 / 时间窗口",
+      "stratz": {
+        "status": "partial",
+        "scope": {
+          "brackets": [
+            "IMMORTAL",
+            "DIVINE"
+          ],
+          "position_specific": true,
+          "window": "WEEK_BUCKET"
+        },
+        "evidence": "周桶 19 个（2026-07-30..2026-12-03）；补丁号来自 gameVersions；无显式 lastUpdated；输入 week 是 Unix 周起始秒，返回的 week 字段却是周序号（1796256000→2970）；省略 week 返回当前周桶（2971），与该周显式查询一致，覆盖率未知"
+      },
+      "opendota": {
+        "status": "unavailable",
+        "scope": {
+          "brackets": [],
+          "position_specific": false,
+          "window": "NONE"
+        },
+        "evidence": "聚合接口不返回版本/窗口/更新时间"
+      }
+    },
+    {
+      "item": "真实对线结果 vs 全场对阵",
+      "stratz": {
+        "status": "partial",
+        "scope": {
+          "brackets": [
+            "DIVINE_IMMORTAL"
+          ],
+          "position_specific": true,
+          "window": "WEEK_BUCKET"
+        },
+        "evidence": "laneOutcome 有 win/loss/draw/stomp 五分类且互斥穷尽（平局占 23.6%）、带对手 position；但段位只有 DIVINE_IMMORTAL 合并档；响应里的 bracketBasicIds 回显恒为 UNCALIBRATED，与请求无关，过滤是否生效只能用总量对照证明（8681 / 4563 / 65987）"
+      },
+      "opendota": {
+        "status": "partial",
+        "scope": {
+          "brackets": [],
+          "position_specific": false,
+          "window": "NONE"
+        },
+        "evidence": "只有单场 lane/lane_pos，无对线聚合"
+      }
+    }
+  ],
+  "p1": [
+    {
+      "item": "对线阶段独立统计及位置归属",
+      "stratz": {
+        "status": "partial",
+        "scope": {
+          "brackets": [
+            "DIVINE_IMMORTAL"
+          ],
+          "position_specific": true,
+          "window": "WEEK_BUCKET"
+        },
+        "evidence": "可按周、按对手 position 独立取（isWith=false/true）；但段位仍是 DIVINE_IMMORTAL 合并档，取不到 Immortal 单档"
+      },
+      "opendota": {
+        "status": "partial",
+        "scope": {
+          "brackets": [],
+          "position_specific": false,
+          "window": "NONE"
+        },
+        "evidence": "match 单场 lane_role 可推，但样本不可聚合"
+      }
+    },
+    {
+      "item": "更细段位区间",
+      "stratz": {
+        "status": "available",
+        "scope": {
+          "brackets": [
+            "IMMORTAL",
+            "DIVINE"
+          ],
+          "position_specific": true,
+          "window": "WEEK_BUCKET"
+        },
+        "evidence": "RankBracket 九档（HERALD..IMMORTAL）只作用于 winWeek/winGameVersion/stats；Counter/Synergy/对线不受益"
+      },
+      "opendota": {
+        "status": "partial",
+        "scope": {
+          "brackets": [
+            "BUCKET_1_8"
+          ],
+          "position_specific": false,
+          "window": "NONE"
+        },
+        "evidence": "B1..B7 有数据，B8 恒空"
+      }
+    },
+    {
+      "item": "Ranked AP / 普通 AP / RD 区分",
+      "stratz": {
+        "status": "available",
+        "scope": {
+          "brackets": [
+            "IMMORTAL"
+          ],
+          "position_specific": true,
+          "window": "WEEK_BUCKET"
+        },
+        "evidence": "GameModeEnumType 含 ALL_PICK_RANKED/RANDOM_DRAFT；gameModeIds 也只在 winWeek/winGameVersion 上可用；RD 在 Immortal 档为空"
+      },
+      "opendota": {
+        "status": "partial",
+        "scope": {
+          "brackets": [],
+          "position_specific": false,
+          "window": "NONE"
+        },
+        "evidence": "game_mode + lobby_type 可筛，但无段位交叉"
+      }
+    },
+    {
+      "item": "历史版本与版本切换",
+      "stratz": {
+        "status": "partial",
+        "scope": {
+          "brackets": [
+            "IMMORTAL"
+          ],
+          "position_specific": true,
+          "window": "PATCH"
+        },
+        "evidence": "191 个补丁常量、逐补丁计数 367 行；最新补丁(7.42a)无行"
+      },
+      "opendota": {
+        "status": "unavailable",
+        "scope": {
+          "brackets": [],
+          "position_specific": false,
+          "window": "NONE"
+        },
+        "evidence": "无版本维度"
+      }
+    },
+    {
+      "item": "Immortal Draft 可识别性",
+      "stratz": {
+        "status": "unavailable",
+        "scope": {
+          "brackets": [],
+          "position_specific": false,
+          "window": "NONE"
+        },
+        "evidence": "无模式枚举、无标志位；仅 pickBans(order/isCaptain) 顺序，不能据此判定"
+      },
+      "opendota": {
+        "status": "unavailable",
+        "scope": {
+          "brackets": [],
+          "position_specific": false,
+          "window": "NONE"
+        },
+        "evidence": "同样无标志位"
+      }
+    }
+  ],
+  "anomalies": [
+    {
+      "what": "unfiltered aggregate diverges from the sum over positions",
+      "bracket": "immortal",
+      "hero": 2,
+      "sum_positions": 7345,
+      "unfiltered": 23921,
+      "ratio": 3.257,
+      "unfiltered_wr": 65.913,
+      "consequence": "never use the position-less aggregate; query per position and compare the sum"
+    },
+    {
+      "what": "unfiltered aggregate diverges from the sum over positions",
+      "bracket": "divine",
+      "hero": 2,
+      "sum_positions": 28257,
+      "unfiltered": 159583,
+      "ratio": 5.648,
+      "unfiltered_wr": 64.309,
+      "consequence": "never use the position-less aggregate; query per position and compare the sum"
+    },
+    {
+      "what": "current patch has no winGameVersion rows",
+      "patch": "7.42a",
+      "consequence": "current-patch winrate must come from winWeek buckets, not from version attribution"
+    },
+    {
+      "what": "RANDOM_DRAFT empty inside the Immortal bracket",
+      "consequence": "RD cannot be crossed with rank; treat as unranked-only"
+    },
+    {
+      "what": "omitting `week` returns the CURRENT week bucket",
+      "evidence": {
+        "default_equals_explicit_current_week": {
+          "lane": true,
+          "counter": true,
+          "synergy": true
+        },
+        "current_week_ordinal": 2971,
+        "current_week_start_utc": "2026-12-10",
+        "cross_week_magnitude": {
+          "counter": {
+            "current": 23270,
+            "previous_full_week": 116390
+          },
+          "synergy": {
+            "current": 18476,
+            "previous_full_week": 93108
+          },
+          "lane": {
+            "current": 8681,
+            "previous_full_week": 43039
+          }
+        },
+        "repeat_sample": {
+          "first_utc": "2026-12-12T13:22Z",
+          "second_utc": "2026-12-12T14:56Z",
+          "lane_delta": 0,
+          "counter_delta": 245,
+          "synergy_delta": 0,
+          "reading": "lane and synergy did not move in ~9.5h while counter did; the refresh cadence is unknown, so elapsed time does not imply a completeness fraction"
+        }
+      },
+      "consequence": "always pass an explicit week (unix seconds); the default is the current bucket, whose coverage is unknown. Its size relative to the previous week is a cross-week magnitude, NOT a completion ratio -- do not report it as one"
+    },
+    {
+      "what": "the bracketBasicIds field echoed in laneOutcome rows is inert",
+      "evidence": "DIVINE_IMMORTAL / HERALD_GUARDIAN / no filter all echo UNCALIBRATED, while the totals do move (8681 / 4563 / 65987)",
+      "consequence": "never read bracket scope from the response body; prove it with a control total, and always pass bracketBasicIds explicitly"
+    },
+    {
+      "what": "matchUp/synergy counts are opponent-pair instances, not matches",
+      "evidence": "matchCountVs 116390 == sum(vs[].matchCount); against 35139 winWeek matches for the same hero/week the ratio is 3.312, which is not an integer multiplier",
+      "consequence": "do not convert pair counts into match counts; keep the two units apart"
+    },
+    {
+      "what": "the `week` argument and the returned `week` field use different encodings",
+      "evidence": "input 1796256000 (unix week start) is echoed back as 2970 (ordinal = unix / 604800); passing the ordinal returns an empty list",
+      "consequence": "send unix seconds when querying, and read the ordinal only as an id"
+    }
+  ]
+}

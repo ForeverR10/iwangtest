@@ -1,0 +1,26 @@
+{
+ "data": {
+  "heroStats": {
+   "winWeek": [
+    {
+     "heroId": 1,
+     "week": 1796256000,
+     "winCount": 5,
+     "matchCount": 15
+    },
+    {
+     "heroId": 1,
+     "week": 1795651200,
+     "winCount": 17,
+     "matchCount": 34
+    },
+    {
+     "heroId": 1,
+     "week": 1795046400,
+     "winCount": 20,
+     "matchCount": 36
+    }
+   ]
+  }
+ }
+}
