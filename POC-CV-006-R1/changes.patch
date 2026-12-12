@@ -1,0 +1,214 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 52f3d3f..224334a 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -27,10 +27,15 @@
+   17/25（2 skip）；**旧代码 + 新数据** 46/46、64/64、40/40；新数据 + 新代码同样全绿。
+   旧数据的 11/1/8 个失败逐条都是版本失配的后果（表不可信→`table_decided==0`、版本检查先于卡片
+   检查而返回另一 status），没有一条是逻辑错误。新增代码的保证由 `probe_cv006_mutations.py`
+-  9 项变异证明，每项声明必须变红的用例集，多红少红都算失败；探针第一版两项"未捕获"暴露的是
++  10 项变异证明，每项声明必须变红的用例集，多红少红都算失败；探针第一版两项"未捕获"暴露的是
+   探针自身写错（D 漏打 `elif` 分支、E 把证据用例当守卫用例），已按事实更正。
+-- 测试 `test_cv006` **35 项**（provenance 8 / negative 10 / integrity 9 / order 5 / runtime 3）。
+-  全套 235 项：46 + 64 + 40 + 22 + 28 + 35，两个探针 exit 0。
++- **复审修正：零票表项不再跳过。** 顺序层的共识检查原先对空投票表项 `continue`，一个没有任何
++  场景观测支持的表项因此可能整体放行——把"证据缺失"当成"无人反对"。现改为列入独立的
++  `order.evidence_present` 并判定失败；结构层看不见这类表项（名字在名册、有拾取美术、格位合法、
++  字段合理），只有证据层能拒。真实表 107 项全部至少有 1 票（`support` 1–4），结论不变；对应
++  负向用例 `a_slot_no_scene_observed_is_refused` 与变异 J。
++- 测试 `test_cv006` **36 项**（provenance 8 / negative 10 / integrity 9 / order 6 / runtime 3）。
++  全套 236 项：46 + 64 + 40 + 22 + 28 + 36，两个探针 exit 0。
+ 
+ 未修改 CV-001~CV-005 的历史基线与报告（`testdata/diag-out` 重跑后已还原）；未改识别阈值、
+ 状态语义、5v5/tentative 语义；A2 / B1 未纳入。真实游戏准确率仍未验收：归档五帧都是既有开发集，
+diff --git a/poc/POC-CV-001/docs/17-POC-CV-006-客户端7029重建.md b/poc/POC-CV-001/docs/17-POC-CV-006-客户端7029重建.md
+index c68443d..92e3dcb 100644
+--- a/poc/POC-CV-001/docs/17-POC-CV-006-客户端7029重建.md
++++ b/poc/POC-CV-001/docs/17-POC-CV-006-客户端7029重建.md
+@@ -85,12 +85,20 @@ python tools/client_assets.py              # 从当前客户端重导资源索
+ `GridTable` 直接把 `action` 降为 `fallback_scan`，`status` 为
+ `table_integrity_failed`，不降级为警告。
+ 
+-顺序层两项，都对着帧实测而非断言：
++顺序层三项，都对着帧实测而非断言：
+ 
++- **有证据**：每个表项至少被一个场景观测到；零投票的槽位判定为失败，不跳过；
+ - **共识**：每个槽位存的是各场景高置信识别的严格多数票；
+ - **不错位**：每个场景与表在共同槽位上的直接一致率 ≥ 95%，且在 ±1 格位移下
+   的匹配率 < 10%。
+ 
++第三条是复审时补上的边界：原实现里 `if not tally: continue` 会让一个没有任何场景
++观测支持的表项跳过共识检查，等于把"证据缺失"当成"无人反对"。真实表的 107 个表项
++全部至少有 1 票（`support` 1–4），所以这条规则对当前数据不改变结论，但它封住了
++"手工加一格"的路径。结构层看不见这种表项：名字在名册、有拾取美术、格位合法、
++字段合理，结构层四项全过，只有证据层能拒——这一点由专门用例
++`a_slot_no_scene_observed_is_refused` 断言，且只断言 `order.evidence_present` 一条。
++
+ 阈值来自测量，不是为了让跑通过：归档上直接一致率是 98.67%–100%，位移匹配是
+ 0/94、0/90、0/75、0/86；把整组右移一格做对照，直接一致率掉到 0.81–0.85、
+ 位移匹配升到 8–11/79–85。两个区间的间隔很宽，切线落在中间。
+@@ -115,7 +123,7 @@ python tools/client_assets.py              # 从当前客户端重导资源索
+ | `test_cv003` | 17/25（2 skip） | **40/40** | 40/40 |
+ | `test_cv004s1` | 22/22（不受影响） | — | 22/22 |
+ | `test_cv005` | 28/28（不受影响） | — | 28/28 |
+-| `test_cv006` | —（本任务新增） | — | 35/35 |
++| `test_cv006` | —（本任务新增） | — | 36/36 |
+ 
+ 旧数据的 11 / 1 / 8 个失败，逐条看都是版本或清单失配的后果，不是逻辑错误：
+ `normal_table_ok` 因为表被判 `version_mismatch`；`card_fingerprint_rejected`
+@@ -123,7 +131,7 @@ python tools/client_assets.py              # 从当前客户端重导资源索
+ 因为表不可信、`table_decided == 0`。
+ 
+ **中间列是关键**：把新数据丢给旧代码，三套就全绿。也就是说这三套的转绿来自
+-**数据重建**，与本次新增的代码无关；新增代码提供的是新的拒绝保证，靠 9 项变异
++**数据重建**，与本次新增的代码无关；新增代码提供的是新的拒绝保证，靠 10 项变异
+ 证明（每项声明"必须变红的用例集"，多红少红都算失败）：
+ 
+ | 变异 | 必须变红的用例 |
+@@ -137,6 +145,7 @@ python tools/client_assets.py              # 从当前客户端重导资源索
+ | G 去掉 build 版本相等（网格门） | 三条旧表拒绝用例 |
+ | H 去掉 build 版本相等（索引门） | `the_7026_index_is_refused_...` |
+ | I 访问器忽略结构判定 | accessor 与识别两处降级 |
++| J 空投票表项退回静默跳过 | `a_slot_no_scene_observed_is_refused` |
+ 
+ 探针第一版有两项"未被捕获"，暴露的都是**探针自己写错**而非代码缺陷：D 只打掉了
+ `if` 分支，`elif` 仍在拦；E 把"实测量为 0"的证据用例算作阈值用例，而调高阈值
+diff --git a/poc/POC-CV-001/tools/grid_integrity.py b/poc/POC-CV-001/tools/grid_integrity.py
+index bb7b0c5..259d3f4 100644
+--- a/poc/POC-CV-001/tools/grid_integrity.py
++++ b/poc/POC-CV-001/tools/grid_integrity.py
+@@ -282,8 +282,10 @@ def order_consistency(path=GRID, scenes_dir=DIAG_OUT, min_conf=None):
+ 
+     Two claims, both measured against the frames rather than asserted:
+ 
+-    *evidence* every table entry is the strict plurality of the scenes that saw
+-    that slot -- so the stored hero is a vote, not an edit;
++    *evidence* every table entry was observed by at least one scene, and the
++    stored hero is the strict plurality of the scenes that saw that slot -- so
++    the stored hero is a vote, not an edit, and a slot nobody ever saw cannot
++    pass for a consensus (an absence of evidence is not evidence);
+ 
+     *alignment* each scene agrees with the table on >= MIN_SCENE_AGREEMENT of the
+     slots they share, and matches it under a +/-1 cell shift on < MAX_SHIFT_MATCH
+@@ -310,10 +312,15 @@ def order_consistency(path=GRID, scenes_dir=DIAG_OUT, min_conf=None):
+             if sid in seen:
+                 tally[seen[sid]] = tally.get(seen[sid], 0) + 1
+         votes[sid] = tally
+-    edited = []
++    unvoted, edited = [], []
+     for sid, hero in table.items():
+         tally = votes.get(sid) or {}
+         if not tally:
++            # No scene ever saw this slot.  There is no plurality to be had, so
++            # the entry cannot be "the consensus" in any sense -- it is an
++            # assertion the evidence never made.  Skipping it here would let a
++            # hand-added slot ride through on the other 106 votes.
++            unvoted.append(f"{sid}: table={short(hero)} observed by 0 scene(s)")
+             continue
+         best = max(tally.values())
+         winners = [h for h, n in tally.items() if n == best]
+@@ -321,6 +328,11 @@ def order_consistency(path=GRID, scenes_dir=DIAG_OUT, min_conf=None):
+             edited.append(f"{sid}: table={short(hero)} votes={{{', '.join(f'{short(h)}:{n}' for h, n in tally.items())}}}")
+         elif len(winners) > 1:
+             edited.append(f"{sid}: tie among " + ", ".join(short(h) for h in winners))
++    checks.append(_check(
++        "order.evidence_present", not unvoted,
++        "every table entry was observed by at least one scene",
++        f"{len(unvoted)} entr(ies) with no vote",
++        "e.g. " + "; ".join(unvoted[:3])))
+     checks.append(_check(
+         "order.table_is_the_consensus", not edited,
+         "every stored hero is the strict plurality of the scenes",
+diff --git a/poc/POC-CV-001/tools/probe_cv006_mutations.py b/poc/POC-CV-001/tools/probe_cv006_mutations.py
+index a682584..b920476 100644
+--- a/poc/POC-CV-001/tools/probe_cv006_mutations.py
++++ b/poc/POC-CV-001/tools/probe_cv006_mutations.py
+@@ -22,6 +22,7 @@ Mutations (each names the case(s) it must redden):
+     G  asset_check:    build-version equality removed
+     H  asset_index:    build-version equality removed
+     I  grid_table:     integrity verdict ignored by the accessor
++    J  grid_integrity: an unvoted table entry is skipped again instead of refused
+ 
+ Run from poc/POC-CV-001:  python tools/probe_cv006_mutations.py
+ Exit status: 0 = every mutation caught exactly as declared; 1 = see the report.
+@@ -104,6 +105,13 @@ MUTATIONS = [
+      "            if False:",
+      {"an_incoherent_table_is_refused_at_the_accessor",
+       "an_incoherent_table_is_not_used_by_recognition"}),
++
++    ("J unvoted-entry rule reverted to a silent skip",
++     "grid_integrity.py",
++     "            unvoted.append(f\"{sid}: table={short(hero)} observed by 0 scene(s)\")\n"
++     "            continue",
++     "            continue",
++     {"a_slot_no_scene_observed_is_refused"}),
+ ]
+ 
+ 
+diff --git a/poc/POC-CV-001/tools/test_cv006.py b/poc/POC-CV-001/tools/test_cv006.py
+index 186061c..443b459 100644
+--- a/poc/POC-CV-001/tools/test_cv006.py
++++ b/poc/POC-CV-001/tools/test_cv006.py
+@@ -13,8 +13,9 @@ shown instead is:
+ 4. a table that is stamped correctly but internally incoherent is refused too --
+    duplicate hero, wrong attribute group, a cell the lattice does not draw, a
+    hero the client does not ship with picker art (`integrity`);
+-5. the table is the consensus of its scenes and is not shifted relative to them,
+-   and a shifted table would be caught (`order`);
++5. the table is the consensus of its scenes and is not shifted relative to them;
++   an entry no scene ever observed is refused rather than skipped, and a shifted
++   table would be caught (`order`);
+ 6. the recogniser obeys the verdicts rather than just the validators
+    (`runtime`).
+ 
+@@ -442,12 +443,14 @@ def t3_integrity(vpk):
+ def t4_order():
+     out = []
+     real = gi.order_consistency(GRID)
++    names = {c["name"] for c in real["checks"]}
+     out.append(case(
+         "the_table_is_the_strict_plurality_of_its_scenes",
+-        real["ok"] or all(c["ok"] for c in real["checks"]
+-                          if c["name"] == "order.table_is_the_consensus"),
++        real["ok"] and "order.evidence_present" in names,
+         "order", status=real["status"], scenes=real["scenes"],
+-        per_scene=real["per_scene"]))
++        per_scene=real["per_scene"],
++        note="all four order checks pass on the rebuilt 107-slot table, including "
++             "the evidence rule: every entry has at least one vote"))
+     ratios = [s["ratio"] for s in real["per_scene"]]
+     out.append(case(
+         "every_scene_agrees_with_the_table_on_the_slots_they_share",
+@@ -481,6 +484,32 @@ def t4_order():
+     finally:
+         shutil.rmtree(tmp, ignore_errors=True)
+ 
++    # A table entry no scene ever observed.  Placed at a free `all` cell with a
++    # hero the table does not otherwise use, so the only thing wrong with it is
++    # that the evidence never mentions it.  This is the boundary the consensus
++    # check used to skip: zero votes is not "unopposed", it is no assertion at
++    # all, and it must be refused rather than waved through.
++    unseen = copy.deepcopy(grid)
++    roster = load(HEROES)["heroes"]
++    in_table = {e["hero_id"] for e in unseen["slots"].values()}
++    spare_all = next(h for h in roster
++                     if h["primary_attr"] == "all" and h["hero_id"] not in in_table)
++    unseen["slots"]["all:5:3"] = {"hero_id": spare_all["hero_id"],
++                                  "primary_attr": "all",
++                                  "support": 1, "best_conf": 0.9, "mean_conf": 0.9}
++    tmp, path = dump(unseen, "unseen")
++    try:
++        res = gi.order_consistency(path)
++        out.append(case(
++            "a_slot_no_scene_observed_is_refused",
++            res["problems"] == ["order.evidence_present"], "order",
++            problems=res["problems"], slot="all:5:3",
++            hero=gi.short(spare_all["hero_id"]),
++            note="the entry has no vote at all; the consensus check has nothing to "
++                 "compare against, so the separate evidence rule is what must fire"))
++    finally:
++        shutil.rmtree(tmp, ignore_errors=True)
++
+     shifted = copy.deepcopy(grid)
+     moved = {}
+     for sid, e in shifted["slots"].items():

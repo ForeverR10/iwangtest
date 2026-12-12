@@ -1,0 +1,671 @@
+{
+  "task": "POC-CV-006",
+  "generated_at": "2026-12-12T20:45:49",
+  "commit": "00c95fc",
+  "commit_subject": "POC-CV-006-R1: 空投票表项判为证据失败，不再静默跳过",
+  "worktree_dirty": false,
+  "dirty_paths": [],
+  "baseline": "accepted-poc-draft-001 / 6f2a019",
+  "target_client": {
+    "ClientVersion": 7029,
+    "SourceRevision": 11336523
+  },
+  "previous_stamp": {
+    "ClientVersion": 7026,
+    "SourceRevision": 11333096
+  },
+  "rebuild": {
+    "generator": {
+      "grid_order": "tools/build_grid_table.py --write",
+      "provenance_stamp": "tools/asset_check.py --stamp",
+      "asset_index": "tools/client_assets.py"
+    },
+    "grid": {
+      "client": {
+        "ClientVersion": 7029,
+        "SourceRevision": 11336523
+      },
+      "selection_cards": {
+        "count": 128,
+        "sha256": "7b76e559d8130c07b9b7833e6e5d8f1bd160b1bb898ac8d22035300f6dc89161"
+      },
+      "templates": {
+        "count": 143,
+        "sha256": "546637b028adc577b0be9b01e9e9c52a3ba442cd94526012a7489295cc18071c"
+      },
+      "entries": 107,
+      "scenes": [
+        "hires-native-1440p-01.png",
+        "lobby-ap-picker-01.jpg",
+        "steam-ap-01.jpg",
+        "steam-ap-02.jpg"
+      ],
+      "excluded_frames": [
+        "lobby-ap-picker-02.jpg"
+      ],
+      "conflicts": [
+        {
+          "a": "npc_dota_hero_chen",
+          "b": "npc_dota_hero_dark_willow",
+          "slot_id": "int:5:0"
+        },
+        {
+          "a": "npc_dota_hero_enchantress",
+          "b": "npc_dota_hero_storm_spirit",
+          "slot_id": "int:5:2"
+        }
+      ]
+    },
+    "index": {
+      "client": {
+        "ClientVersion": 7029,
+        "SourceRevision": 11336523
+      },
+      "manifest_sha256": "150d2c7d28586fb23adf06029d233ce1632f1388aaf11987a49d8794939e9438",
+      "heroes": 128,
+      "art_only_extras": 6
+    },
+    "what_changed_in_the_client": {
+      "build": {
+        "ClientVersion": "7026 -> 7029",
+        "SourceRevision": "11333096 -> 11336523",
+        "manifest_sha256": "32d9f239fd5ad440 -> 150d2c7d28586fb2"
+      },
+      "hero_set": "unchanged (128)",
+      "hero_order_role_cm_enabled": "unchanged for all 128 heroes",
+      "art_crcs": "unchanged in all three families",
+      "panorama_layout_and_state_css": "unchanged",
+      "measured_by": "tools/client_assets.py --diff on the previous index",
+      "conclusion": "the patch did not touch any file that decides grid identity; the version bump was the only blocking difference, which is why the frozen table still describes this client's grid"
+    },
+    "structure": {
+      "status": "ok",
+      "checks": [
+        {
+          "name": "integrity.slot_ids",
+          "ok": true,
+          "actual": "0 malformed"
+        },
+        {
+          "name": "integrity.slot_lattice",
+          "ok": true,
+          "actual": "0 outside"
+        },
+        {
+          "name": "integrity.cells_unique",
+          "ok": true,
+          "actual": "0 pair(s)"
+        },
+        {
+          "name": "integrity.heroes_unique",
+          "ok": true,
+          "actual": "0 hero(es) repeated"
+        },
+        {
+          "name": "integrity.entry_fields",
+          "ok": true,
+          "actual": "0 malformed"
+        },
+        {
+          "name": "integrity.roster",
+          "ok": true,
+          "actual": "0 unknown"
+        },
+        {
+          "name": "integrity.attr_consistency",
+          "ok": true,
+          "actual": "0 mismatch(es)"
+        },
+        {
+          "name": "integrity.client_art",
+          "ok": true,
+          "actual": "0 without art"
+        }
+      ]
+    },
+    "order": {
+      "status": "ok",
+      "per_scene": [
+        {
+          "scene": "hires-native-1440p-01.png",
+          "shared": 95,
+          "agree": 94,
+          "ratio": 0.9895,
+          "shift": {
+            "-1": "0/94",
+            "+1": "0/94"
+          }
+        },
+        {
+          "scene": "lobby-ap-picker-01.jpg",
+          "shared": 91,
+          "agree": 91,
+          "ratio": 1.0,
+          "shift": {
+            "-1": "0/90",
+            "+1": "0/90"
+          }
+        },
+        {
+          "scene": "steam-ap-01.jpg",
+          "shared": 75,
+          "agree": 74,
+          "ratio": 0.9867,
+          "shift": {
+            "-1": "0/75",
+            "+1": "0/75"
+          }
+        },
+        {
+          "scene": "steam-ap-02.jpg",
+          "shared": 87,
+          "agree": 87,
+          "ratio": 1.0,
+          "shift": {
+            "-1": "0/86",
+            "+1": "0/86"
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "order.scenes_readable",
+          "ok": true
+        },
+        {
+          "name": "order.evidence_present",
+          "ok": true
+        },
+        {
+          "name": "order.table_is_the_consensus",
+          "ok": true
+        },
+        {
+          "name": "order.scene_agreement",
+          "ok": true
+        },
+        {
+          "name": "order.no_shift_signature",
+          "ok": true
+        }
+      ]
+    }
+  },
+  "evidence_policy": {
+    "provenance": "a fact read off the installed client or the archived frames, comparable only on this machine",
+    "integrity": "refusal rules exercised on hand-mutated tables; proves the guard fires, not that recognition is accurate",
+    "order": "consensus and alignment measured against the archived frames",
+    "negative": "a stale, unversioned or mismatched table is refused",
+    "runtime": "the recognition entry point acts on the verdict",
+    "real_game_accuracy": "NOT in scope and NOT established: no frame was captured on a 7029 client, and the five archived captures are the same development set that was already accepted",
+    "what_a_pass_means": "the 7029 data is coherent, re-derivable, and the guards refuse stale or incoherent tables",
+    "what_a_pass_does_not_mean": "that recognition is accurate on 7029 frames, or that the roster/grid cannot change again next patch"
+  },
+  "summary": {
+    "passed": 36,
+    "failed": 0,
+    "total": 36,
+    "by_evidence": {
+      "provenance": 8,
+      "negative": 10,
+      "integrity": 9,
+      "order": 6,
+      "runtime": 3
+    }
+  },
+  "results": {
+    "T1_provenance": [
+      {
+        "name": "grid_is_stamped_from_the_installed_client",
+        "ok": true,
+        "evidence": "provenance",
+        "stamp": {
+          "ClientVersion": 7029,
+          "SourceRevision": 11336523
+        },
+        "live": {
+          "ClientVersion": 7029,
+          "SourceRevision": 11336523
+        },
+        "note": "the stamp is the live client's, and it is the build this task targets"
+      },
+      {
+        "name": "asset_index_is_stamped_from_the_installed_client",
+        "ok": true,
+        "evidence": "provenance",
+        "stamp": {
+          "ClientVersion": 7029,
+          "ServerVersion": 7029,
+          "SourceRevision": 11336523
+        },
+        "manifest": "150d2c7d28586fb2"
+      },
+      {
+        "name": "grid_and_index_describe_the_same_build",
+        "ok": true,
+        "evidence": "provenance",
+        "note": "two provenance sources; the index gate also enforces this, here it is asserted directly"
+      },
+      {
+        "name": "hero_card_fingerprint_matches_the_installed_client",
+        "ok": true,
+        "evidence": "provenance",
+        "live": "7b76e559d8130c07b9b7833e6e5d8f1bd160b1bb898ac8d22035300f6dc89161",
+        "stamped": "7b76e559d8130c07b9b7833e6e5d8f1bd160b1bb898ac8d22035300f6dc89161",
+        "count": 128
+      },
+      {
+        "name": "template_bank_matches_the_one_the_table_was_voted_with",
+        "ok": true,
+        "evidence": "provenance",
+        "live": "546637b028adc577b0be9b01e9e9c52a3ba442cd94526012a7489295cc18071c",
+        "stamped": "546637b028adc577b0be9b01e9e9c52a3ba442cd94526012a7489295cc18071c",
+        "count": 143
+      },
+      {
+        "name": "every_indexed_hero_still_has_a_card_in_the_client",
+        "ok": true,
+        "evidence": "provenance",
+        "indexed": 128,
+        "cards": 128,
+        "missing": []
+      },
+      {
+        "name": "the_stored_table_is_what_the_votes_produce_today",
+        "ok": true,
+        "evidence": "provenance",
+        "entries": 107,
+        "differing": 0,
+        "example": [],
+        "note": "build_grid_table.main() is re-run into a scratch root; this is re-derivation, not a re-stamp.  It reproduces because the template bank and the archived frames are unchanged, both asserted above"
+      },
+      {
+        "name": "rebuild_keeps_the_same_scenes_and_exclusions",
+        "ok": true,
+        "evidence": "provenance",
+        "scenes": [
+          "hires-native-1440p-01.png",
+          "lobby-ap-picker-01.jpg",
+          "steam-ap-01.jpg",
+          "steam-ap-02.jpg"
+        ],
+        "conflicts": 2,
+        "excluded": 1
+      }
+    ],
+    "T2_stale_is_refused": [
+      {
+        "name": "the_7026_stamped_table_is_refused_on_the_7029_client",
+        "ok": true,
+        "evidence": "negative",
+        "status": "version_mismatch",
+        "action": "fallback_scan",
+        "version_check": [
+          {
+            "name": "steam_inf.ClientVersion",
+            "ok": false,
+            "expected": 7026,
+            "actual": 7029,
+            "note": "client build differs from the build the table was derived from"
+          }
+        ],
+        "note": "exactly the state the repository shipped in before this task"
+      },
+      {
+        "name": "the_7026_table_cannot_be_rescued_by_policy",
+        "ok": true,
+        "evidence": "negative",
+        "status": "version_mismatch",
+        "policy_effective": "strict"
+      },
+      {
+        "name": "a_stale_table_never_reaches_the_accessor",
+        "ok": true,
+        "evidence": "negative",
+        "status": "version_mismatch",
+        "entries": 0
+      },
+      {
+        "name": "an_unversioned_table_is_refused",
+        "ok": true,
+        "evidence": "negative",
+        "status": "mapping_unversioned"
+      },
+      {
+        "name": "a_changed_card_fingerprint_blocks_the_table",
+        "ok": true,
+        "evidence": "negative",
+        "status": "fingerprint_mismatch"
+      },
+      {
+        "name": "a_missing_template_bank_blocks_the_table",
+        "ok": true,
+        "evidence": "negative",
+        "status": "templates_mismatch",
+        "note": "the table's identities were corroborated with this bank; without it the process cannot reproduce the evidence"
+      },
+      {
+        "name": "no_installed_client_blocks_the_table",
+        "ok": true,
+        "evidence": "negative",
+        "status": "client_missing"
+      },
+      {
+        "name": "the_7026_index_is_refused_and_recognition_uses_the_local_tables",
+        "ok": true,
+        "evidence": "negative",
+        "status": "version_mismatch",
+        "action": "use_local_tables"
+      },
+      {
+        "name": "the_index_refuses_a_grid_table_from_another_build",
+        "ok": true,
+        "evidence": "negative",
+        "status": "grid_meta_mismatch"
+      },
+      {
+        "name": "the_rebuilt_pair_passes_both_gates",
+        "ok": true,
+        "evidence": "negative",
+        "index_status": "ok",
+        "failed": null
+      }
+    ],
+    "T3_integrity": [
+      {
+        "name": "the_rebuilt_table_passes_every_integrity_check",
+        "ok": true,
+        "evidence": "integrity",
+        "status": "ok",
+        "checks": [
+          "integrity.slot_ids",
+          "integrity.slot_lattice",
+          "integrity.cells_unique",
+          "integrity.heroes_unique",
+          "integrity.entry_fields",
+          "integrity.roster",
+          "integrity.attr_consistency",
+          "integrity.client_art"
+        ],
+        "slots": 107,
+        "heroes": 107
+      },
+      {
+        "name": "duplicate_hero_is_refused",
+        "ok": true,
+        "evidence": "integrity",
+        "problems": [
+          "integrity.heroes_unique"
+        ],
+        "status": "table_integrity_failed"
+      },
+      {
+        "name": "hero_outside_the_roster_is_refused",
+        "ok": true,
+        "evidence": "integrity",
+        "problems": [
+          "integrity.roster",
+          "integrity.client_art"
+        ],
+        "status": "table_integrity_failed"
+      },
+      {
+        "name": "hero_in_the_wrong_attribute_group_is_refused",
+        "ok": true,
+        "evidence": "integrity",
+        "problems": [
+          "integrity.attr_consistency"
+        ],
+        "status": "table_integrity_failed"
+      },
+      {
+        "name": "a_cell_the_lattice_does_not_draw_is_refused",
+        "ok": true,
+        "evidence": "integrity",
+        "problems": [
+          "integrity.slot_lattice"
+        ],
+        "status": "table_integrity_failed"
+      },
+      {
+        "name": "a_malformed_slot_id_is_refused",
+        "ok": true,
+        "evidence": "integrity",
+        "problems": [
+          "integrity.slot_ids"
+        ],
+        "status": "table_integrity_failed"
+      },
+      {
+        "name": "an_impossible_confidence_is_refused",
+        "ok": true,
+        "evidence": "integrity",
+        "problems": [
+          "integrity.entry_fields"
+        ],
+        "status": "table_integrity_failed"
+      },
+      {
+        "name": "a_hero_with_no_picker_art_is_refused",
+        "ok": true,
+        "evidence": "integrity",
+        "problems": [
+          "integrity.client_art"
+        ],
+        "note": "removed selection art for antimage"
+      },
+      {
+        "name": "an_incoherent_table_is_refused_at_the_accessor",
+        "ok": true,
+        "evidence": "integrity",
+        "status": "table_integrity_failed",
+        "failed": [
+          "integrity.heroes_unique"
+        ]
+      }
+    ],
+    "T4_order": [
+      {
+        "name": "the_table_is_the_strict_plurality_of_its_scenes",
+        "ok": true,
+        "evidence": "order",
+        "status": "ok",
+        "scenes": [
+          "hires-native-1440p-01.png",
+          "lobby-ap-picker-01.jpg",
+          "steam-ap-01.jpg",
+          "steam-ap-02.jpg"
+        ],
+        "per_scene": [
+          {
+            "scene": "hires-native-1440p-01.png",
+            "shared": 95,
+            "agree": 94,
+            "ratio": 0.9895,
+            "shift": {
+              "-1": "0/94",
+              "+1": "0/94"
+            }
+          },
+          {
+            "scene": "lobby-ap-picker-01.jpg",
+            "shared": 91,
+            "agree": 91,
+            "ratio": 1.0,
+            "shift": {
+              "-1": "0/90",
+              "+1": "0/90"
+            }
+          },
+          {
+            "scene": "steam-ap-01.jpg",
+            "shared": 75,
+            "agree": 74,
+            "ratio": 0.9867,
+            "shift": {
+              "-1": "0/75",
+              "+1": "0/75"
+            }
+          },
+          {
+            "scene": "steam-ap-02.jpg",
+            "shared": 87,
+            "agree": 87,
+            "ratio": 1.0,
+            "shift": {
+              "-1": "0/86",
+              "+1": "0/86"
+            }
+          }
+        ],
+        "note": "all four order checks pass on the rebuilt 107-slot table, including the evidence rule: every entry has at least one vote"
+      },
+      {
+        "name": "every_scene_agrees_with_the_table_on_the_slots_they_share",
+        "ok": true,
+        "evidence": "order",
+        "min_ratio": 0.9867,
+        "threshold": 0.95
+      },
+      {
+        "name": "no_scene_is_shifted_by_one_cell_relative_to_the_table",
+        "ok": true,
+        "evidence": "order",
+        "shift_matches": {
+          "hires-native-1440p-01.png": 0,
+          "lobby-ap-picker-01.jpg": 0,
+          "steam-ap-01.jpg": 0,
+          "steam-ap-02.jpg": 0
+        },
+        "note": "a table shifted by one cell scores high on adjacency and low on direct agreement; measured 0 on every scene here"
+      },
+      {
+        "name": "an_entry_that_no_scene_votes_for_is_caught",
+        "ok": true,
+        "evidence": "order",
+        "problems": [
+          "order.table_is_the_consensus"
+        ]
+      },
+      {
+        "name": "a_slot_no_scene_observed_is_refused",
+        "ok": true,
+        "evidence": "order",
+        "problems": [
+          "order.evidence_present"
+        ],
+        "slot": "all:5:3",
+        "hero": "batrider",
+        "note": "the entry has no vote at all; the consensus check has nothing to compare against, so the separate evidence rule is what must fire"
+      },
+      {
+        "name": "a_grid_shifted_by_one_cell_is_caught",
+        "ok": true,
+        "evidence": "order",
+        "problems": [
+          "order.evidence_present",
+          "order.table_is_the_consensus",
+          "order.scene_agreement",
+          "order.no_shift_signature"
+        ],
+        "per_scene": [
+          {
+            "scene": "hires-native-1440p-01.png",
+            "shared": 86,
+            "agree": 71,
+            "ratio": 0.8256,
+            "shift": {
+              "-1": "0/85",
+              "+1": "11/85"
+            }
+          },
+          {
+            "scene": "lobby-ap-picker-01.jpg",
+            "shared": 82,
+            "agree": 70,
+            "ratio": 0.8537,
+            "shift": {
+              "-1": "0/81",
+              "+1": "8/81"
+            }
+          },
+          {
+            "scene": "steam-ap-01.jpg",
+            "shared": 68,
+            "agree": 55,
+            "ratio": 0.8088,
+            "shift": {
+              "-1": "0/68",
+              "+1": "8/68"
+            }
+          },
+          {
+            "scene": "steam-ap-02.jpg",
+            "shared": 80,
+            "agree": 65,
+            "ratio": 0.8125,
+            "shift": {
+              "-1": "0/79",
+              "+1": "11/79"
+            }
+          }
+        ],
+        "note": "this is the failure docs/07 recorded when `bex` landed: every later int slot moved one cell and the old table answered confidently wrong"
+      }
+    ],
+    "T5_runtime": [
+      {
+        "name": "the_rebuilt_table_is_actually_used_by_recognition",
+        "ok": true,
+        "evidence": "runtime",
+        "guard": {
+          "status": "ok",
+          "action": "use_table",
+          "trusted": true,
+          "policy": "strict",
+          "policy_effective": "strict",
+          "entries": 107,
+          "failed_checks": [],
+          "integrity": "ok",
+          "mapping": "data\\grid_order.json"
+        },
+        "identity": {
+          "table": 94,
+          "scan": 33,
+          "": 5
+        }
+      },
+      {
+        "name": "an_incoherent_table_is_not_used_by_recognition",
+        "ok": true,
+        "evidence": "runtime",
+        "guard": {
+          "status": "table_integrity_failed",
+          "action": "fallback_scan",
+          "trusted": false,
+          "policy": "strict",
+          "policy_effective": "strict",
+          "entries": 0,
+          "failed_checks": [
+            "integrity.heroes_unique"
+          ],
+          "integrity": "table_integrity_failed",
+          "mapping": "..\\..\\..\\..\\..\\..\\AppData\\Local\\Temp\\cv006-runtime-io81cye2\\runtime.json"
+        },
+        "identity": {
+          "scan": 127,
+          "": 5
+        }
+      },
+      {
+        "name": "dropping_the_table_changes_no_identity_on_this_frame",
+        "ok": true,
+        "evidence": "runtime",
+        "frame": "steam-ap-01.jpg",
+        "compared": 132,
+        "mismatches": [],
+        "note": "the scan path must reproduce the table path on a frame the table itself was voted from"
+      }
+    ]
+  }
+}

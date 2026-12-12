@@ -1,0 +1,141 @@
+{
+  "delivery": "POC-CV-006-R1",
+  "task": "修正 order_consistency 中零票表项被静默跳过的问题；证明该规则失效时对应用例会红",
+  "source_repository": {
+    "url": "ssh://git@106.54.204.9:2222/iwang/DotaBpAssistant.git",
+    "visibility": "private",
+    "branch": "task/POC-CV-006",
+    "baseline_commit": "6f2a019",
+    "previous_delivery_commit": "ef58327",
+    "head_commit": "00c95fc",
+    "main_commit": "6f2a019",
+    "main_untouched": true,
+    "merged": false,
+    "accepted_tag": null
+  },
+  "review_package": {
+    "changes_patch": "changes.patch  (ef58327..00c95fc, 5 files changed, 77 insertions(+), 14 deletions(-))",
+    "cumulative_patch": "changes-from-baseline.patch  (6f2a019..00c95fc, 9 files changed, 1617 insertions(+), 10 deletions(-))",
+    "changed_files_dir": "changed-files/  (本轮 5 个改动文件的 head 完整版)",
+    "reports_dir": "reports/  (六套报告, 均 commit=00c95fc, dirty=false)",
+    "evidence_dir": "evidence/  (零票表项证据 / 10 项变异输出)",
+    "previous_package": "POC-CV-006/  (上一轮材料, 原样保留未覆盖)"
+  },
+  "defect_fixed": {
+    "where": "tools/grid_integrity.py :: order_consistency()",
+    "before": "tally 为空时 continue，表项跳过共识检查",
+    "after": "空 tally 收录进 unvoted，由独立检查 order.evidence_present 判失败",
+    "why_not_only_consensus": "有没有证据 与 证据是否支持该英雄 是两条规则；合并会让诊断含糊，也掩盖了这是证据缺失而非票数分歧",
+    "real_table_impact": "无：107 个表项零票者 0，票数分布 {1:4,2:10,3:48,4:45}"
+  },
+  "tests": {
+    "test_cv006": "36/36 (provenance 8 / negative 10 / integrity 9 / order 6 / runtime 3)",
+    "test_r2": "46/46",
+    "test_cv002": "64/64",
+    "test_cv003": "40/40",
+    "test_cv004s1": "22/22 (unaffected)",
+    "test_cv005": "28/28 (unaffected)",
+    "total": 236,
+    "probe_cv006_mutations": "10/10 caught exactly as declared (J added)",
+    "probe_s1_regressions": "exit 0",
+    "worktree_dirty": false,
+    "report_commit": "00c95fc",
+    "new_case": "a_slot_no_scene_observed_is_refused",
+    "new_mutation": "J unvoted-entry rule reverted to a silent skip"
+  },
+  "not_changed": [
+    "data/grid_order.json 与 data/client_assets_index.json 一字未动",
+    "poc/POC-CV-002..CV-005 代码与任何历史报告未改",
+    "识别阈值、状态语义、tentative/Disconnected、5v5 未改",
+    "严格版本策略未降级，未加绕行开关，未改任何预期结果",
+    "A2 / B1 未纳入"
+  ],
+  "not_established": [
+    "真实游戏准确率：归档五帧都是既有开发集，无 7029 客户端截图",
+    "表仍为 107/132 格（2 冲突 / 4 单帧），为既有边界",
+    "本修正封的是构建期证据门，不进运行时（运行时无 testdata）"
+  ],
+  "files": [
+    {
+      "path": "POC-CV-006-R1/REVIEW-NOTES.md",
+      "bytes": 4709,
+      "sha256": "b9793cd73abb101a363c2a1ac4f81cc085da961bdc26af31bfa7b915922d4a77"
+    },
+    {
+      "path": "POC-CV-006-R1/changes-from-baseline.patch",
+      "bytes": 83194,
+      "sha256": "69610db8b0b4ec2e8fdc1b226566432275801585ca2efdd334e1a67cbc0cd9b8"
+    },
+    {
+      "path": "POC-CV-006-R1/changes.patch",
+      "bytes": 12936,
+      "sha256": "e75135eb9e8b6acfad1d9d2f8d8141cb6047bb4b4e335cb9c100cf92a2f17be8"
+    },
+    {
+      "path": "POC-CV-006-R1/changed-files/CHANGELOG.md",
+      "bytes": 22798,
+      "sha256": "27b3d48b00ec128828e29d71db1cb499c44510c03aa838693c38660a8c4b140b"
+    },
+    {
+      "path": "POC-CV-006-R1/changed-files/grid_integrity.py",
+      "bytes": 19153,
+      "sha256": "f3144e83976743ee24dc04a1da6b8679c24538cba721f2ed9b71b918e8cce3cd"
+    },
+    {
+      "path": "POC-CV-006-R1/changed-files/probe_cv006_mutations.py",
+      "bytes": 9392,
+      "sha256": "56bc76093205ab9c228119f51a2ff60b2d1434cd771737aaa9fec511dee73a1a"
+    },
+    {
+      "path": "POC-CV-006-R1/changed-files/test_cv006.py",
+      "bytes": 32113,
+      "sha256": "6c7968d41227a993d655cf359f6eee59e36fe88e5a02516bad6dc4492028f9ea"
+    },
+    {
+      "path": "POC-CV-006-R1/changed-files/docs/17-POC-CV-006.md",
+      "bytes": 9886,
+      "sha256": "e0bca26807387f508e3cdbdc947d61e3a3c6d551ed4c76fbbe73dad7e480ef6a"
+    },
+    {
+      "path": "POC-CV-006-R1/evidence/mutation-results.txt",
+      "bytes": 2189,
+      "sha256": "0753417341cd3d1bb718d09542c645b79f4a64590afab069194a7758468492da"
+    },
+    {
+      "path": "POC-CV-006-R1/evidence/unvoted-entry.txt",
+      "bytes": 1750,
+      "sha256": "ff97ddb58bbd2ff7dbf82feb28fdb88822d33315285c0de80a4507757e0f811b"
+    },
+    {
+      "path": "POC-CV-006-R1/reports/cv002-report.json",
+      "bytes": 15128,
+      "sha256": "ef6e2a557819ba6512c7601aaf3f9771e5e60201f8ad01a5fcb67f03f11179a6"
+    },
+    {
+      "path": "POC-CV-006-R1/reports/cv003-report.json",
+      "bytes": 9513,
+      "sha256": "d970530e6af32eee6917bec4ddc7a123d5ff63fd8dbcf69424ad3fc1c3a4e9c1"
+    },
+    {
+      "path": "POC-CV-006-R1/reports/cv004s1-report.json",
+      "bytes": 20757,
+      "sha256": "079541b607696f150c753264bff6d666365c98311131b93442556b730ba39c11"
+    },
+    {
+      "path": "POC-CV-006-R1/reports/cv005-report.json",
+      "bytes": 17320,
+      "sha256": "c7d7efe16177267baf2602995277727074d217745278635a79beb4319dc37dc6"
+    },
+    {
+      "path": "POC-CV-006-R1/reports/cv006-report.json",
+      "bytes": 20075,
+      "sha256": "a5130ee49e0dde4c3c47eedb92540d7f2a933c19dda27499982849dabe531ce4"
+    },
+    {
+      "path": "POC-CV-006-R1/reports/r2-report.json",
+      "bytes": 12797,
+      "sha256": "76fd53586462480b4d7e65453d8bf6757a3de723304de3eb2f77c38ac5836436"
+    }
+  ],
+  "disclaimer": "本目录只含评审材料；产品仓库仍为私有，未在此镜像。所有文件可逐字节用 sha256 核对。"
+}

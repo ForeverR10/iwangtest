@@ -1,0 +1,31 @@
+POC-CV-006-R1 证据：零票表项必须被拒
+生成方式: python - <<'PY' 于 poc/POC-CV-001，读取真实 data/ 与 testdata/diag-out
+
+[1] 真实表统计
+    场景文件: ['hires-native-1440p-01.png', 'lobby-ap-picker-01.jpg', 'steam-ap-01.jpg', 'steam-ap-02.jpg'] 缺失: []
+    表项: 107  零票表项: 0 []
+    票数分布: {1: 4, 2: 10, 3: 48, 4: 45}
+    说明: 107 项全部至少 1 票，support 1-4，因此本规则不改变当前结论
+
+[2] 夹具: 在 all:5:3 放入 batrider（表中未用、无人观测）
+    结构层 problems: [] （结构层完全放行）
+       PASS integrity.slot_ids | 0 malformed
+       PASS integrity.slot_lattice | 0 outside
+       PASS integrity.cells_unique | 0 pair(s)
+       PASS integrity.heroes_unique | 0 hero(es) repeated
+       PASS integrity.entry_fields | 0 malformed
+       PASS integrity.roster | 0 unknown
+       PASS integrity.attr_consistency | 0 mismatch(es)
+       PASS integrity.client_art | 0 without art
+    顺序层 problems: ['order.evidence_present']
+       PASS order.scenes_readable | 4 read
+       FAIL order.evidence_present | 1 entr(ies) with no vote
+       PASS order.table_is_the_consensus | 0 entr(ies) not backed
+       PASS order.scene_agreement | 0 scene(s) below
+       PASS order.no_shift_signature | 0 scene(s) shifted
+
+[3] 真实表顺序层: ok []
+    checks: [('order.scenes_readable', True), ('order.evidence_present', True), ('order.table_is_the_consensus', True), ('order.scene_agreement', True), ('order.no_shift_signature', True)]
+
+结论: 只有 order.evidence_present 拦住该表项；结构层四项（名册/美术/格位/字段）全过，
+      这正是复审指出的盲区——它只能在证据层被拒。
