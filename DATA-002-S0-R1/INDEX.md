@@ -72,11 +72,11 @@ python tools/test_s0.py               # S0's 61 must still pass
 
 If this bundle is all you have, the same commands work from `DATA-002-S0-R1/` once you have run
 `tools/s0_report.py` first -- but read the last section of `README.md` before you do. Two
-assertions read git state and **cannot** pass outside the product repo, so the bundle gives
-78 and 59/61 rather than 81 and 61/61. That is a path artefact, not a regression,
-and no assertion was relaxed to make the bundle look green. The evidence that the authoring
-checkout was clean is the shipped `reports/report.json`: its `commit` and `worktree_dirty` fields,
-protected by `CHECKSUMS.sha256`.
+assertions read git state and cannot pass outside the product repo, and a third inherits S0's
+two, so the bundle yields 78/81 and 59/61 rather than 81/81 and 61/61. That is a
+path artefact, not a regression, and no assertion was relaxed to make the bundle look green. The
+evidence that the authoring checkout was clean is the shipped `reports/report.json`: its `commit`
+and `worktree_dirty` fields, protected by `CHECKSUMS.sha256`.
 
 ## Numbers a reader should be able to quote back
 
