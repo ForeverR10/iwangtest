@@ -1,0 +1,5426 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index f45e993..9f1aaf5 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,26 @@
+ # CHANGELOG
+ 
++## 2026-12-12 — DATA-001-R2：残周证据换成同周对照
++
++R1 说"省略 `week` 拿到的是整周的约 1/5"，依据是 0.198–0.202 三个比值。问题在于
++分子是周 **2971** 的默认查询，分母是周 **2970** 的显式查询——**两个窗口相除，不能证明
++某一周的完成度**。这个数字看起来漂亮，但经不起复核，R2 把它撤掉。
++
++- **新增 6 条成对查询**（不换英雄、不加周）：同一次运行内先发默认查询，再发
++  `week:1796860800`（当前周 2971），三组响应**逐字节相同**。于是"默认 = 当前周桶"
++  由回显周序号直接证明，不再借别的周的数字。
++- **比值降级为跨周量级**：`scope_controls.same_week_control.cross_week_magnitude`
++  保留当前周 vs 上一完整周的体量（0.202 / 0.200 / 0.198），字段 `reading` 明确写
++  "describes week-to-week volume only and must never be reported as a completion ratio"。
++- **补一条反证**：同周两次采样（相隔约 9.5 小时），`lane` 与 `synergy` 零增长、
++  `counter` +245，说明刷新节奏未知，"过了几天"推不出"填了几分"。
++- **测试替换而非新增**：删掉用跨周比值做证明的断言，改为
++  `the_default_query_equals_the_explicit_current_week`、`the_current_week_is_pinned_by_its_ordinal`、
++  `the_cross_week_ratio_is_labelled_as_cross_week`，报告侧加
++  `no_completion_ratio_is_published` 防回退。53 → **57 项**。
++- 文档 §1 边界 4、§3.4 表（第 6 行拆成 6/6b）、README 边界 4 同步改写；
++  不再出现"约为整周 1/5"的确定性表述。
++
+ ## 2026-12-12 — DATA-001-R1：把可用性表的口径改准
+ 
+ 首轮把 Counter / Synergy 标成 `available`，但产品要的是 Immortal 单档；交付指南里写的是
+diff --git a/poc/POC-DATA-001/README.md b/poc/POC-DATA-001/README.md
+index e6a2bdf..1f83e2a 100644
+--- a/poc/POC-DATA-001/README.md
++++ b/poc/POC-DATA-001/README.md
+@@ -13,10 +13,10 @@
+ ```bat
+ :: 1) 令牌放仓库外（Steam 登录 https://stratz.com/api 取 Default Token，免费）
+ ::    C:\Users\<you>\.workbuddy\secrets\stratz_token.txt
+-python tools\stratz_probe.py                    :: 43 个查询，落 samples/
++python tools\stratz_probe.py                    :: 49 个查询，落 samples/
+ python tools\opendota_probe.py --proxy http://127.0.0.1:7890
+ python tools\data001_report.py                  :: 生成可用性表，写 testdata/
+-python tools\test_data001.py                    :: 53 项离线断言，不需要网络
++python tools\test_data001.py                    :: 57 项离线断言，不需要网络
+ ```
+ 
+ `test_data001.py` 与 `data001_report.py` **不访问网络**，只读 `samples/`，
+@@ -28,7 +28,7 @@ python tools\test_data001.py                    :: 53 项离线断言，不需
+ tools/stratz_probe.py      STRATZ GraphQL 探针（令牌只从环境/仓库外文件读，不打印）
+ tools/opendota_probe.py    OpenDota 探针（匿名，记录限流响应头）
+ tools/data001_report.py    样本 -> 可用性表/指标/anomalies（表项带 scope）
+-tools/test_data001.py      离线断言（53 项，含 8 项 R1 口径对照）
++tools/test_data001.py      离线断言（57 项，含口径对照与 R2 同周对照）
+ samples/                   原始响应 + _meta.json（HTTP 状态、字节数、查询文本）
+ docs/                      结论与证据说明
+ ```
+@@ -41,4 +41,5 @@ docs/                      结论与证据说明
+ 3. 当前补丁（7.42a）在 `winGameVersion` 尚无行；"当前版本"只能用 `winWeek` 周桶，
+    且本次只抽样 5/128 个英雄。
+ 4. 任何统计都要带最小样本门槛，并且**显式传 `week` 与 `bracketBasicIds`**：
+-   不传 `week` 拿到的是当前未跑满的周桶（约为整周的 1/5）。
++   不传 `week` 拿到的是当前周桶（与显式传该周逐字节相同，覆盖率未知；其相对上一周的
++   体量比只是跨周量级，不可当完成度）。
+diff --git a/poc/POC-DATA-001/docs/DATA-001-免费数据源验证.md b/poc/POC-DATA-001/docs/DATA-001-免费数据源验证.md
+index 6627bda..805d4f3 100644
+--- a/poc/POC-DATA-001/docs/DATA-001-免费数据源验证.md
++++ b/poc/POC-DATA-001/docs/DATA-001-免费数据源验证.md
+@@ -31,22 +31,25 @@
+    7.42a（id 192，2026-11-24 起）尚无任何行；"当前版本胜率"只能用 `winWeek` 周桶，
+    而周桶是时间窗口，不能冒充补丁级统计。本次抽样只有 5 个英雄（1/2/8/14/44，共 128 个），
+    全英雄覆盖率、缺失率、低样本分布**未验证**。
+-4. **样本很薄且默认窗口会缩水。** Immortal×位置×英雄的最薄格仅 37 场；Counter 单对位最少 4 场；
+-   更关键的是**省略 `week` 时返回的是当前未跑满的周桶，只有整周的约 1/5**（三字段实测
+-   0.198 / 0.198 / 0.202，见 §3.4）。任何下游使用都必须显式传 `week` 并设 `min_sample`。
++4. **样本很薄且默认窗口是"当前周桶"。** Immortal×位置×英雄的最薄格仅 37 场；Counter 单对位最少 4 场；
++   更关键的是**省略 `week` 时返回的不是某个完整周，而是当前周桶**——本轮用同一次运行内的成对查询证明：
++   不传 `week` 与显式传当前周（2971，`1796860800`）返回**逐字节相同**的响应（见 §3.4）。
++   它的量级约为上一完整周（2970）的 0.2 倍，但**这是跨周对照，不是完成度**：
++   两个窗口不同，且本轮 9.5 小时内 `lane`/`synergy` 零增长，说明刷新节奏未知，
++   不能用"过了几天"去推算"填了几分"。任何下游使用都必须显式传 `week` 并设 `min_sample`。
+ 
+ 
+ ## 2. 取证方式（可复跑）
+ 
+ | 脚本 | 作用 | 是否有网络 |
+ |---|---|---|
+-| `tools/stratz_probe.py` | 43 个 STRATZ 查询（33 条原探针 + 10 条 R1 口径对照），原样落 `samples/*.json`，查询文本记入 `_meta.json` | 需要（令牌） |
++| `tools/stratz_probe.py` | 49 个 STRATZ 查询（33 条原探针 + 10 条 R1 口径对照 + 6 条 R2 同周对照），原样落 `samples/*.json`，查询文本记入 `_meta.json` | 需要（令牌） |
+ | `tools/opendota_probe.py` | OpenDota 三个端点，落精简样本与限流响应头 | 需要（免密钥） |
+ | `tools/data001_report.py` | 由样本算可用性表与指标（每格带 `scope`），写 `testdata/data001-report.json` | 否 |
+-| `tools/test_data001.py` | 53 项离线断言，逐条复核报告里的每个结论 | 否 |
++| `tools/test_data001.py` | 57 项离线断言，逐条复核报告里的每个结论 | 否 |
+ 
+-R1 新增的 10 条对照查询**没有扩大样本**：不换英雄（仍是 1/2/8/14/44）、不加周（仍用
+-2026-12-03 与当前周）、不批量。它们只做一件事——把"合并档 / 非位置 / 周窗口 / 残周默认"
++R1 新增的 10 条、R2 新增的 6 条对照查询**都没有扩大样本**：不换英雄（仍是 1/2/8/14/44）、
++不加周（仍用 2026-12-03 与当前周）、不批量。它们只做一件事——把"合并档 / 非位置 / 周窗口 / 默认即当前周桶"
+ 这几个口径从"我在摘要里这么写"变成"响应总量这么变"。逐条见 §3.4。
+ 
+ 令牌只从 `STRATZ_API_KEY` 或 `~/.workbuddy/secrets/stratz_token.txt`（仓库外）读取，
+@@ -91,7 +94,7 @@ R1 新增的 10 条对照查询**没有扩大样本**：不换英雄（仍是 1/
+ （AM 47.25% vs 接口给的 47.25%），说明字段自洽。
+ 
+ ⚠ 表里的"总对局"是**对位累计次数**（`matchCountVs` 恒等于 `Σ vs[].matchCount`），不是比赛场次。
+-与 `winWeek` 同周场次相比为 3.31 倍且非整数，两套单位**不可换算**。下表为不传 `week` 的默认（残周）快照：
++与 `winWeek` 同周场次相比为 3.31 倍且非整数，两套单位**不可换算**。下表为不传 `week` 的默认快照（R2 已证明它等于当前周桶 2971）：
+ 
+ | 英雄 | 总对局 | 对手数 | 单对位中位 | 最大 | <30 场的对位 |
+ |---|---|---|---|---|---|
+@@ -103,11 +106,11 @@ R1 新增的 10 条对照查询**没有扩大样本**：不换英雄（仍是 1/
+ 
+ **Synergy（`DIVINE_IMMORTAL` 合并档 · 非位置专属）**：
+ `heroVsHeroMatchup(heroId, bracketBasicIds:[DIVINE_IMMORTAL], take:200)` 的 `advantage[].with`
+-给出全部 127 个队友组合，合计 18,476 场（同样是残周默认值；显式指定整周为 93,108），
++给出全部 127 个队友组合，合计 18,476 场（当前周桶默认值；显式指定上一完整周为 93,108），
+ 单组合中位 111 场，n≥30 的 106 条。
+ 
+ **真实对线（`DIVINE_IMMORTAL` 合并档 · 可按位置）**：`laneOutcome(heroId, isWith:false, bracketBasicIds:[DIVINE_IMMORTAL], positionIds:[POSITION_1])`
+-给出 124 个对线对手、8,681 场对线（透传当前残周；显式整周为 43,039），单对位中位 43 场，
++给出 124 个对线对手、8,681 场对线（默认即当前周桶；显式上一完整周为 43,039），单对位中位 43 场，
+ 并区分 `winCount/lossCount/drawCount/stompWinCount/stompLossCount`。
+ 加和恒等式在 124+123 行上全部成立：`win+loss+draw+stompWin+stompLoss == matchCount`——**stomp 是独立分类，不是 win/loss 的子集**。
+ 注意响应里的 `bracketBasicIds` 字段**恒为 `UNCALIBRATED`**，与请求无关，不能用来判断段位归属（见 §3.4）。
+@@ -130,7 +133,7 @@ Divine 159,583 场 / 64.31%（合计 28,257 场 / 47.34%，比值 5.65）。同
+ 
+ ### 3.4 R1 对照实验：把口径从"我这么写"变成"响应这么变"
+ 
+-10 条对照查询的文本在 `samples/_meta.json`，机器可读结果在 `testdata/data001-report.json`
++16 条对照查询的文本在 `samples/_meta.json`，机器可读结果在 `testdata/data001-report.json`
+ 的 `stratz.scope_controls`，对应断言在 `test_data001.py` 的 `scope` 组（8 项）。
+ 
+ | # | 对照 | 只改了什么 | 结果 | 结论 |
+@@ -140,11 +143,17 @@ Divine 159,583 场 / 64.31%（合计 28,257 场 / 47.34%，比值 5.65）。同
+ | 3 | 回显字段 | 读三次响应里的 `bracketBasicIds` | 三次都是 `UNCALIBRATED` | **回显无用**，段位归属只能用总量对照证明 |
+ | 4 | `week` 编码 | 传 `1796256000` | 回显 `week: 2970` = `1796256000 / 604800` | 输入是 Unix 周起始秒，回显是周序号 |
+ | 5 | 传周序号 | `week: 2970` / `2971` | 两次都返回 `[]` | 只接受 Unix 秒，不接周序号 |
+-| 6 | 省略 `week` | counter 23,025 vs 116,390；synergy 18,476 vs 93,108；lane 8,681 vs 43,039 | 比值 0.198 / 0.198 / 0.202 | **默认窗口是当前未跑满的周桶**，约为整周的 1/5 |
++| 6 | 省略 `week`（R2 成对对照） | 默认查询 vs 显式 `week:1796860800`（当前周 2971） | 三条查询 `lane`/`counter`/`synergy` 响应**逐字节相同** | **默认窗口 = 当前周桶**，由回显周序号直接证明，不依赖任何比值 |
++| 6b | 该周与上一完整周的体量 | 当前周 8,681 / 23,270 / 18,476 vs 上一周 43,039 / 116,390 / 93,108 | 比值 0.202 / 0.200 / 0.198 | **跨周量级，不是完成度**：窗口不同，不可读成"填了 1/5"；9.5h 内 lane/synergy 零增长，刷新节奏未知 |
+ | 7 | 计数单位 | `matchCountVs` vs `winWeek` 同周场次 | 116,390 vs 35,139（3.31） | 对位次数 ≠ 场次，不可换算 |
+ | 8 | 参数面（introspection） | `HeroStatsQuery` 各字段的 args | `matchUp`/`heroVsHeroMatchup` 无 `positionIds`、无 `bracketIds`；`laneOutcome`/`winWeek` 有 | Counter/Synergy **结构上不可能是分位置统计** |
+ 
+-第 6 条最容易让下游出错：不传 `week` 时样本悄悄缩到 1/5，接口不告警、字段也不标"残周"。
++第 6 条最容易让下游出错：不传 `week` 拿到的是当前周桶，接口不告警、字段也不标"这是未完成周"。
++**R2 修正了一处口径**：R1 曾把"默认查询（周 2971）÷ 显式 2970"得到的 0.198–0.202 说成
++"只有整周的五分之一"，这是拿两个不同周窗口相除，不能证明某一周的完成度。R2 改用同一次运行内的
++成对查询（默认 vs 显式当前周），得到逐字节相同的响应，于是"默认 = 当前周桶"由周序号本身支撑；
++比值保留，但只标为跨周量级（`cross_week_magnitude.reading` 明确写了 "must never be reported as a
++completion ratio"），并有断言 `no_completion_ratio_is_published` 防止回退。
+ 第 8 条说明"非位置专属"不是本轮没查，而是 schema 不给。
+ 第 3 条是本轮自己发现并写进文档的错误：原报告把请求文本里的
+ `bracketBasicIds:[DIVINE_IMMORTAL]` 当成了段位归属的证据，实际上该字段的回显恒为
+@@ -222,7 +231,8 @@ Axe 主要在位置 3（位置 1 只有 272 场）、Pudge 位置 1 只是 1,633
+ ## 8. 给下一步的建议
+ 
+ 1. **数据模型按"周桶 + 位置 + 段位"三元组设计**，把 `min_sample` 作为一等参数（建议 Counter ≥30、Synergy ≥30、胜率 ≥200）。
+-2. **`week` 与 `bracketBasicIds` 必须显式传且落库**：不传 `week` 会拿到约 1/5 的残周；不传段位拿到的是全池。
++2. **`week` 与 `bracketBasicIds` 必须显式传且落库**：不传 `week` 会拿到当前周桶（覆盖率未知，
++   且其相对上一周的体量只是跨周量级）；不传段位拿到的是全池。
+    同时把请求参数原样存进记录，因为响应里没有任何字段能反推它们。
+ 3. Counter/Synergy 存储时**显式记录 `bracket=DIVINE_IMMORTAL`、`position_specific=false`**，
+    不要在下游伪装成 Immortal，更不要和 `winWeek` 的分位置胜率混在一张表里比较。
+diff --git a/poc/POC-DATA-001/samples/_meta.json b/poc/POC-DATA-001/samples/_meta.json
+index 3b82366..ef1a816 100644
+--- a/poc/POC-DATA-001/samples/_meta.json
++++ b/poc/POC-DATA-001/samples/_meta.json
+@@ -302,6 +302,48 @@
+    "bytes": 4322,
+    "query": "{ heroStats { matchUp(heroId:1, week:1796256000, take:200) { heroId matchCountVs vs { heroId2 matchCount } } } }",
+    "fetched_at": "2026-12-12T14:32:06Z"
++  },
++  "r2_lane_default": {
++   "http": 200,
++   "ok": true,
++   "bytes": 13666,
++   "query": "{ heroStats { laneOutcome(heroId:1, isWith:false, bracketBasicIds:[DIVINE_IMMORTAL], positionIds:[POSITION_1]) { heroId2 week position matchCount winCount lossCount drawCount } } }",
++   "fetched_at": "2026-12-12T14:57:32Z"
++  },
++  "r2_lane_week_current": {
++   "http": 200,
++   "ok": true,
++   "bytes": 13666,
++   "query": "{ heroStats { laneOutcome(heroId:1, isWith:false, bracketBasicIds:[DIVINE_IMMORTAL], positionIds:[POSITION_1], week:1796860800) { heroId2 week position matchCount winCount lossCount drawCount } } }",
++   "fetched_at": "2026-12-12T14:57:34Z"
++  },
++  "r2_counter_default": {
++   "http": 200,
++   "ok": true,
++   "bytes": 5934,
++   "query": "{ heroStats { matchUp(heroId:1, bracketBasicIds:[DIVINE_IMMORTAL], take:200) { heroId matchCountVs vs { heroId2 matchCount winCount } } } }",
++   "fetched_at": "2026-12-12T14:57:35Z"
++  },
++  "r2_counter_week_current": {
++   "http": 200,
++   "ok": true,
++   "bytes": 5934,
++   "query": "{ heroStats { matchUp(heroId:1, bracketBasicIds:[DIVINE_IMMORTAL], take:200, week:1796860800) { heroId matchCountVs vs { heroId2 matchCount winCount } } } }",
++   "fetched_at": "2026-12-12T14:57:37Z"
++  },
++  "r2_synergy_default": {
++   "http": 200,
++   "ok": true,
++   "bytes": 5918,
++   "query": "{ heroStats { heroVsHeroMatchup(heroId:1, bracketBasicIds:[DIVINE_IMMORTAL], take:200) { advantage { heroId matchCountWith with { heroId2 matchCount winCount } } } } }",
++   "fetched_at": "2026-12-12T14:57:39Z"
++  },
++  "r2_synergy_week_current": {
++   "http": 200,
++   "ok": true,
++   "bytes": 5918,
++   "query": "{ heroStats { heroVsHeroMatchup(heroId:1, bracketBasicIds:[DIVINE_IMMORTAL], take:200, week:1796860800) { advantage { heroId matchCountWith with { heroId2 matchCount winCount } } } } }",
++   "fetched_at": "2026-12-12T14:57:40Z"
+   }
+  }
+ }
+\ No newline at end of file
+diff --git a/poc/POC-DATA-001/samples/r2_counter_default.json b/poc/POC-DATA-001/samples/r2_counter_default.json
+new file mode 100644
+index 0000000..8b9d074
+--- /dev/null
++++ b/poc/POC-DATA-001/samples/r2_counter_default.json
+@@ -0,0 +1,649 @@
++{
++ "data": {
++  "heroStats": {
++   "matchUp": [
++    {
++     "heroId": 1,
++     "matchCountVs": 23270,
++     "vs": [
++      {
++       "heroId2": 58,
++       "matchCount": 38,
++       "winCount": 25
++      },
++      {
++       "heroId2": 94,
++       "matchCount": 52,
++       "winCount": 33
++      },
++      {
++       "heroId2": 80,
++       "matchCount": 19,
++       "winCount": 12
++      },
++      {
++       "heroId2": 34,
++       "matchCount": 94,
++       "winCount": 54
++      },
++      {
++       "heroId2": 98,
++       "matchCount": 113,
++       "winCount": 74
++      },
++      {
++       "heroId2": 103,
++       "matchCount": 24,
++       "winCount": 14
++      },
++      {
++       "heroId2": 81,
++       "matchCount": 65,
++       "winCount": 37
++      },
++      {
++       "heroId2": 10,
++       "matchCount": 181,
++       "winCount": 102
++      },
++      {
++       "heroId2": 84,
++       "matchCount": 219,
++       "winCount": 124
++      },
++      {
++       "heroId2": 131,
++       "matchCount": 286,
++       "winCount": 160
++      },
++      {
++       "heroId2": 126,
++       "matchCount": 300,
++       "winCount": 166
++      },
++      {
++       "heroId2": 12,
++       "matchCount": 174,
++       "winCount": 97
++      },
++      {
++       "heroId2": 33,
++       "matchCount": 45,
++       "winCount": 25
++      },
++      {
++       "heroId2": 30,
++       "matchCount": 299,
++       "winCount": 160
++      },
++      {
++       "heroId2": 108,
++       "matchCount": 54,
++       "winCount": 32
++      },
++      {
++       "heroId2": 69,
++       "matchCount": 144,
++       "winCount": 80
++      },
++      {
++       "heroId2": 41,
++       "matchCount": 232,
++       "winCount": 122
++      },
++      {
++       "heroId2": 3,
++       "matchCount": 52,
++       "winCount": 26
++      },
++      {
++       "heroId2": 119,
++       "matchCount": 152,
++       "winCount": 80
++      },
++      {
++       "heroId2": 101,
++       "matchCount": 299,
++       "winCount": 157
++      },
++      {
++       "heroId2": 28,
++       "matchCount": 90,
++       "winCount": 48
++      },
++      {
++       "heroId2": 62,
++       "matchCount": 98,
++       "winCount": 48
++      },
++      {
++       "heroId2": 5,
++       "matchCount": 240,
++       "winCount": 126
++      },
++      {
++       "heroId2": 29,
++       "matchCount": 142,
++       "winCount": 74
++      },
++      {
++       "heroId2": 67,
++       "matchCount": 138,
++       "winCount": 69
++      },
++      {
++       "heroId2": 49,
++       "matchCount": 162,
++       "winCount": 87
++      },
++      {
++       "heroId2": 136,
++       "matchCount": 83,
++       "winCount": 41
++      },
++      {
++       "heroId2": 20,
++       "matchCount": 125,
++       "winCount": 61
++      },
++      {
++       "heroId2": 79,
++       "matchCount": 150,
++       "winCount": 78
++      },
++      {
++       "heroId2": 11,
++       "matchCount": 122,
++       "winCount": 64
++      },
++      {
++       "heroId2": 16,
++       "matchCount": 399,
++       "winCount": 194
++      },
++      {
++       "heroId2": 95,
++       "matchCount": 106,
++       "winCount": 51
++      },
++      {
++       "heroId2": 111,
++       "matchCount": 158,
++       "winCount": 70
++      },
++      {
++       "heroId2": 120,
++       "matchCount": 89,
++       "winCount": 48
++      },
++      {
++       "heroId2": 68,
++       "matchCount": 320,
++       "winCount": 164
++      },
++      {
++       "heroId2": 73,
++       "matchCount": 57,
++       "winCount": 30
++      },
++      {
++       "heroId2": 102,
++       "matchCount": 430,
++       "winCount": 194
++      },
++      {
++       "heroId2": 4,
++       "matchCount": 53,
++       "winCount": 25
++      },
++      {
++       "heroId2": 59,
++       "matchCount": 91,
++       "winCount": 48
++      },
++      {
++       "heroId2": 137,
++       "matchCount": 225,
++       "winCount": 110
++      },
++      {
++       "heroId2": 25,
++       "matchCount": 115,
++       "winCount": 64
++      },
++      {
++       "heroId2": 43,
++       "matchCount": 95,
++       "winCount": 49
++      },
++      {
++       "heroId2": 8,
++       "matchCount": 214,
++       "winCount": 102
++      },
++      {
++       "heroId2": 36,
++       "matchCount": 144,
++       "winCount": 76
++      },
++      {
++       "heroId2": 37,
++       "matchCount": 106,
++       "winCount": 52
++      },
++      {
++       "heroId2": 39,
++       "matchCount": 257,
++       "winCount": 125
++      },
++      {
++       "heroId2": 76,
++       "matchCount": 109,
++       "winCount": 56
++      },
++      {
++       "heroId2": 45,
++       "matchCount": 102,
++       "winCount": 50
++      },
++      {
++       "heroId2": 91,
++       "matchCount": 68,
++       "winCount": 32
++      },
++      {
++       "heroId2": 99,
++       "matchCount": 77,
++       "winCount": 41
++      },
++      {
++       "heroId2": 54,
++       "matchCount": 239,
++       "winCount": 110
++      },
++      {
++       "heroId2": 85,
++       "matchCount": 166,
++       "winCount": 77
++      },
++      {
++       "heroId2": 14,
++       "matchCount": 624,
++       "winCount": 317
++      },
++      {
++       "heroId2": 65,
++       "matchCount": 151,
++       "winCount": 75
++      },
++      {
++       "heroId2": 78,
++       "matchCount": 94,
++       "winCount": 41
++      },
++      {
++       "heroId2": 155,
++       "matchCount": 88,
++       "winCount": 45
++      },
++      {
++       "heroId2": 74,
++       "matchCount": 485,
++       "winCount": 222
++      },
++      {
++       "heroId2": 150,
++       "matchCount": 1601,
++       "winCount": 876
++      },
++      {
++       "heroId2": 88,
++       "matchCount": 217,
++       "winCount": 95
++      },
++      {
++       "heroId2": 35,
++       "matchCount": 232,
++       "winCount": 114
++      },
++      {
++       "heroId2": 123,
++       "matchCount": 139,
++       "winCount": 70
++      },
++      {
++       "heroId2": 128,
++       "matchCount": 108,
++       "winCount": 58
++      },
++      {
++       "heroId2": 96,
++       "matchCount": 44,
++       "winCount": 22
++      },
++      {
++       "heroId2": 129,
++       "matchCount": 208,
++       "winCount": 103
++      },
++      {
++       "heroId2": 21,
++       "matchCount": 449,
++       "winCount": 202
++      },
++      {
++       "heroId2": 114,
++       "matchCount": 523,
++       "winCount": 237
++      },
++      {
++       "heroId2": 17,
++       "matchCount": 225,
++       "winCount": 103
++      },
++      {
++       "heroId2": 109,
++       "matchCount": 80,
++       "winCount": 38
++      },
++      {
++       "heroId2": 44,
++       "matchCount": 326,
++       "winCount": 151
++      },
++      {
++       "heroId2": 50,
++       "matchCount": 243,
++       "winCount": 103
++      },
++      {
++       "heroId2": 42,
++       "matchCount": 232,
++       "winCount": 101
++      },
++      {
++       "heroId2": 105,
++       "matchCount": 158,
++       "winCount": 70
++      },
++      {
++       "heroId2": 75,
++       "matchCount": 245,
++       "winCount": 104
++      },
++      {
++       "heroId2": 60,
++       "matchCount": 141,
++       "winCount": 62
++      },
++      {
++       "heroId2": 18,
++       "matchCount": 341,
++       "winCount": 147
++      },
++      {
++       "heroId2": 86,
++       "matchCount": 603,
++       "winCount": 276
++      },
++      {
++       "heroId2": 97,
++       "matchCount": 383,
++       "winCount": 175
++      },
++      {
++       "heroId2": 46,
++       "matchCount": 88,
++       "winCount": 44
++      },
++      {
++       "heroId2": 72,
++       "matchCount": 68,
++       "winCount": 35
++      },
++      {
++       "heroId2": 15,
++       "matchCount": 65,
++       "winCount": 30
++      },
++      {
++       "heroId2": 9,
++       "matchCount": 170,
++       "winCount": 77
++      },
++      {
++       "heroId2": 48,
++       "matchCount": 292,
++       "winCount": 129
++      },
++      {
++       "heroId2": 22,
++       "matchCount": 246,
++       "winCount": 116
++      },
++      {
++       "heroId2": 31,
++       "matchCount": 293,
++       "winCount": 125
++      },
++      {
++       "heroId2": 51,
++       "matchCount": 71,
++       "winCount": 31
++      },
++      {
++       "heroId2": 93,
++       "matchCount": 352,
++       "winCount": 163
++      },
++      {
++       "heroId2": 100,
++       "matchCount": 124,
++       "winCount": 53
++      },
++      {
++       "heroId2": 63,
++       "matchCount": 171,
++       "winCount": 72
++      },
++      {
++       "heroId2": 92,
++       "matchCount": 63,
++       "winCount": 23
++      },
++      {
++       "heroId2": 19,
++       "matchCount": 191,
++       "winCount": 89
++      },
++      {
++       "heroId2": 40,
++       "matchCount": 126,
++       "winCount": 60
++      },
++      {
++       "heroId2": 113,
++       "matchCount": 98,
++       "winCount": 40
++      },
++      {
++       "heroId2": 26,
++       "matchCount": 414,
++       "winCount": 179
++      },
++      {
++       "heroId2": 47,
++       "matchCount": 81,
++       "winCount": 36
++      },
++      {
++       "heroId2": 121,
++       "matchCount": 263,
++       "winCount": 106
++      },
++      {
++       "heroId2": 55,
++       "matchCount": 89,
++       "winCount": 37
++      },
++      {
++       "heroId2": 23,
++       "matchCount": 162,
++       "winCount": 66
++      },
++      {
++       "heroId2": 32,
++       "matchCount": 207,
++       "winCount": 83
++      },
++      {
++       "heroId2": 56,
++       "matchCount": 123,
++       "winCount": 47
++      },
++      {
++       "heroId2": 6,
++       "matchCount": 138,
++       "winCount": 63
++      },
++      {
++       "heroId2": 27,
++       "matchCount": 249,
++       "winCount": 94
++      },
++      {
++       "heroId2": 112,
++       "matchCount": 175,
++       "winCount": 71
++      },
++      {
++       "heroId2": 66,
++       "matchCount": 37,
++       "winCount": 14
++      },
++      {
++       "heroId2": 57,
++       "matchCount": 253,
++       "winCount": 92
++      },
++      {
++       "heroId2": 87,
++       "matchCount": 231,
++       "winCount": 93
++      },
++      {
++       "heroId2": 38,
++       "matchCount": 150,
++       "winCount": 54
++      },
++      {
++       "heroId2": 53,
++       "matchCount": 97,
++       "winCount": 46
++      },
++      {
++       "heroId2": 7,
++       "matchCount": 455,
++       "winCount": 179
++      },
++      {
++       "heroId2": 90,
++       "matchCount": 58,
++       "winCount": 25
++      },
++      {
++       "heroId2": 52,
++       "matchCount": 54,
++       "winCount": 24
++      },
++      {
++       "heroId2": 13,
++       "matchCount": 116,
++       "winCount": 43
++      },
++      {
++       "heroId2": 110,
++       "matchCount": 68,
++       "winCount": 27
++      },
++      {
++       "heroId2": 107,
++       "matchCount": 71,
++       "winCount": 28
++      },
++      {
++       "heroId2": 71,
++       "matchCount": 178,
++       "winCount": 78
++      },
++      {
++       "heroId2": 145,
++       "matchCount": 181,
++       "winCount": 82
++      },
++      {
++       "heroId2": 138,
++       "matchCount": 61,
++       "winCount": 24
++      },
++      {
++       "heroId2": 2,
++       "matchCount": 202,
++       "winCount": 87
++      },
++      {
++       "heroId2": 77,
++       "matchCount": 100,
++       "winCount": 35
++      },
++      {
++       "heroId2": 70,
++       "matchCount": 162,
++       "winCount": 63
++      },
++      {
++       "heroId2": 135,
++       "matchCount": 173,
++       "winCount": 63
++      },
++      {
++       "heroId2": 104,
++       "matchCount": 209,
++       "winCount": 75
++      },
++      {
++       "heroId2": 106,
++       "matchCount": 80,
++       "winCount": 32
++      },
++      {
++       "heroId2": 61,
++       "matchCount": 57,
++       "winCount": 21
++      },
++      {
++       "heroId2": 64,
++       "matchCount": 112,
++       "winCount": 44
++      },
++      {
++       "heroId2": 83,
++       "matchCount": 20,
++       "winCount": 8
++      },
++      {
++       "heroId2": 89,
++       "matchCount": 20,
++       "winCount": 6
++      },
++      {
++       "heroId2": 82,
++       "matchCount": 54,
++       "winCount": 12
++      }
++     ]
++    }
++   ]
++  }
++ }
++}
+\ No newline at end of file
+diff --git a/poc/POC-DATA-001/samples/r2_counter_week_current.json b/poc/POC-DATA-001/samples/r2_counter_week_current.json
+new file mode 100644
+index 0000000..8b9d074
+--- /dev/null
++++ b/poc/POC-DATA-001/samples/r2_counter_week_current.json
+@@ -0,0 +1,649 @@
++{
++ "data": {
++  "heroStats": {
++   "matchUp": [
++    {
++     "heroId": 1,
++     "matchCountVs": 23270,
++     "vs": [
++      {
++       "heroId2": 58,
++       "matchCount": 38,
++       "winCount": 25
++      },
++      {
++       "heroId2": 94,
++       "matchCount": 52,
++       "winCount": 33
++      },
++      {
++       "heroId2": 80,
++       "matchCount": 19,
++       "winCount": 12
++      },
++      {
++       "heroId2": 34,
++       "matchCount": 94,
++       "winCount": 54
++      },
++      {
++       "heroId2": 98,
++       "matchCount": 113,
++       "winCount": 74
++      },
++      {
++       "heroId2": 103,
++       "matchCount": 24,
++       "winCount": 14
++      },
++      {
++       "heroId2": 81,
++       "matchCount": 65,
++       "winCount": 37
++      },
++      {
++       "heroId2": 10,
++       "matchCount": 181,
++       "winCount": 102
++      },
++      {
++       "heroId2": 84,
++       "matchCount": 219,
++       "winCount": 124
++      },
++      {
++       "heroId2": 131,
++       "matchCount": 286,
++       "winCount": 160
++      },
++      {
++       "heroId2": 126,
++       "matchCount": 300,
++       "winCount": 166
++      },
++      {
++       "heroId2": 12,
++       "matchCount": 174,
++       "winCount": 97
++      },
++      {
++       "heroId2": 33,
++       "matchCount": 45,
++       "winCount": 25
++      },
++      {
++       "heroId2": 30,
++       "matchCount": 299,
++       "winCount": 160
++      },
++      {
++       "heroId2": 108,
++       "matchCount": 54,
++       "winCount": 32
++      },
++      {
++       "heroId2": 69,
++       "matchCount": 144,
++       "winCount": 80
++      },
++      {
++       "heroId2": 41,
++       "matchCount": 232,
++       "winCount": 122
++      },
++      {
++       "heroId2": 3,
++       "matchCount": 52,
++       "winCount": 26
++      },
++      {
++       "heroId2": 119,
++       "matchCount": 152,
++       "winCount": 80
++      },
++      {
++       "heroId2": 101,
++       "matchCount": 299,
++       "winCount": 157
++      },
++      {
++       "heroId2": 28,
++       "matchCount": 90,
++       "winCount": 48
++      },
++      {
++       "heroId2": 62,
++       "matchCount": 98,
++       "winCount": 48
++      },
++      {
++       "heroId2": 5,
++       "matchCount": 240,
++       "winCount": 126
++      },
++      {
++       "heroId2": 29,
++       "matchCount": 142,
++       "winCount": 74
++      },
++      {
++       "heroId2": 67,
++       "matchCount": 138,
++       "winCount": 69
++      },
++      {
++       "heroId2": 49,
++       "matchCount": 162,
++       "winCount": 87
++      },
++      {
++       "heroId2": 136,
++       "matchCount": 83,
++       "winCount": 41
++      },
++      {
++       "heroId2": 20,
++       "matchCount": 125,
++       "winCount": 61
++      },
++      {
++       "heroId2": 79,
++       "matchCount": 150,
++       "winCount": 78
++      },
++      {
++       "heroId2": 11,
++       "matchCount": 122,
++       "winCount": 64
++      },
++      {
++       "heroId2": 16,
++       "matchCount": 399,
++       "winCount": 194
++      },
++      {
++       "heroId2": 95,
++       "matchCount": 106,
++       "winCount": 51
++      },
++      {
++       "heroId2": 111,
++       "matchCount": 158,
++       "winCount": 70
++      },
++      {
++       "heroId2": 120,
++       "matchCount": 89,
++       "winCount": 48
++      },
++      {
++       "heroId2": 68,
++       "matchCount": 320,
++       "winCount": 164
++      },
++      {
++       "heroId2": 73,
++       "matchCount": 57,
++       "winCount": 30
++      },
++      {
++       "heroId2": 102,
++       "matchCount": 430,
++       "winCount": 194
++      },
++      {
++       "heroId2": 4,
++       "matchCount": 53,
++       "winCount": 25
++      },
++      {
++       "heroId2": 59,
++       "matchCount": 91,
++       "winCount": 48
++      },
++      {
++       "heroId2": 137,
++       "matchCount": 225,
++       "winCount": 110
++      },
++      {
++       "heroId2": 25,
++       "matchCount": 115,
++       "winCount": 64
++      },
++      {
++       "heroId2": 43,
++       "matchCount": 95,
++       "winCount": 49
++      },
++      {
++       "heroId2": 8,
++       "matchCount": 214,
++       "winCount": 102
++      },
++      {
++       "heroId2": 36,
++       "matchCount": 144,
++       "winCount": 76
++      },
++      {
++       "heroId2": 37,
++       "matchCount": 106,
++       "winCount": 52
++      },
++      {
++       "heroId2": 39,
++       "matchCount": 257,
++       "winCount": 125
++      },
++      {
++       "heroId2": 76,
++       "matchCount": 109,
++       "winCount": 56
++      },
++      {
++       "heroId2": 45,
++       "matchCount": 102,
++       "winCount": 50
++      },
++      {
++       "heroId2": 91,
++       "matchCount": 68,
++       "winCount": 32
++      },
++      {
++       "heroId2": 99,
++       "matchCount": 77,
++       "winCount": 41
++      },
++      {
++       "heroId2": 54,
++       "matchCount": 239,
++       "winCount": 110
++      },
++      {
++       "heroId2": 85,
++       "matchCount": 166,
++       "winCount": 77
++      },
++      {
++       "heroId2": 14,
++       "matchCount": 624,
++       "winCount": 317
++      },
++      {
++       "heroId2": 65,
++       "matchCount": 151,
++       "winCount": 75
++      },
++      {
++       "heroId2": 78,
++       "matchCount": 94,
++       "winCount": 41
++      },
++      {
++       "heroId2": 155,
++       "matchCount": 88,
++       "winCount": 45
++      },
++      {
++       "heroId2": 74,
++       "matchCount": 485,
++       "winCount": 222
++      },
++      {
++       "heroId2": 150,
++       "matchCount": 1601,
++       "winCount": 876
++      },
++      {
++       "heroId2": 88,
++       "matchCount": 217,
++       "winCount": 95
++      },
++      {
++       "heroId2": 35,
++       "matchCount": 232,
++       "winCount": 114
++      },
++      {
++       "heroId2": 123,
++       "matchCount": 139,
++       "winCount": 70
++      },
++      {
++       "heroId2": 128,
++       "matchCount": 108,
++       "winCount": 58
++      },
++      {
++       "heroId2": 96,
++       "matchCount": 44,
++       "winCount": 22
++      },
++      {
++       "heroId2": 129,
++       "matchCount": 208,
++       "winCount": 103
++      },
++      {
++       "heroId2": 21,
++       "matchCount": 449,
++       "winCount": 202
++      },
++      {
++       "heroId2": 114,
++       "matchCount": 523,
++       "winCount": 237
++      },
++      {
++       "heroId2": 17,
++       "matchCount": 225,
++       "winCount": 103
++      },
++      {
++       "heroId2": 109,
++       "matchCount": 80,
++       "winCount": 38
++      },
++      {
++       "heroId2": 44,
++       "matchCount": 326,
++       "winCount": 151
++      },
++      {
++       "heroId2": 50,
++       "matchCount": 243,
++       "winCount": 103
++      },
++      {
++       "heroId2": 42,
++       "matchCount": 232,
++       "winCount": 101
++      },
++      {
++       "heroId2": 105,
++       "matchCount": 158,
++       "winCount": 70
++      },
++      {
++       "heroId2": 75,
++       "matchCount": 245,
++       "winCount": 104
++      },
++      {
++       "heroId2": 60,
++       "matchCount": 141,
++       "winCount": 62
++      },
++      {
++       "heroId2": 18,
++       "matchCount": 341,
++       "winCount": 147
++      },
++      {
++       "heroId2": 86,
++       "matchCount": 603,
++       "winCount": 276
++      },
++      {
++       "heroId2": 97,
++       "matchCount": 383,
++       "winCount": 175
++      },
++      {
++       "heroId2": 46,
++       "matchCount": 88,
++       "winCount": 44
++      },
++      {
++       "heroId2": 72,
++       "matchCount": 68,
++       "winCount": 35
++      },
++      {
++       "heroId2": 15,
++       "matchCount": 65,
++       "winCount": 30
++      },
++      {
++       "heroId2": 9,
++       "matchCount": 170,
++       "winCount": 77
++      },
++      {
++       "heroId2": 48,
++       "matchCount": 292,
++       "winCount": 129
++      },
++      {
++       "heroId2": 22,
++       "matchCount": 246,
++       "winCount": 116
++      },
++      {
++       "heroId2": 31,
++       "matchCount": 293,
++       "winCount": 125
++      },
++      {
++       "heroId2": 51,
++       "matchCount": 71,
++       "winCount": 31
++      },
++      {
++       "heroId2": 93,
++       "matchCount": 352,
++       "winCount": 163
++      },
++      {
++       "heroId2": 100,
++       "matchCount": 124,
++       "winCount": 53
++      },
++      {
++       "heroId2": 63,
++       "matchCount": 171,
++       "winCount": 72
++      },
++      {
++       "heroId2": 92,
++       "matchCount": 63,
++       "winCount": 23
++      },
++      {
++       "heroId2": 19,
++       "matchCount": 191,
++       "winCount": 89
++      },
++      {
++       "heroId2": 40,
++       "matchCount": 126,
++       "winCount": 60
++      },
++      {
++       "heroId2": 113,
++       "matchCount": 98,
++       "winCount": 40
++      },
++      {
++       "heroId2": 26,
++       "matchCount": 414,
++       "winCount": 179
++      },
++      {
++       "heroId2": 47,
++       "matchCount": 81,
++       "winCount": 36
++      },
++      {
++       "heroId2": 121,
++       "matchCount": 263,
++       "winCount": 106
++      },
++      {
++       "heroId2": 55,
++       "matchCount": 89,
++       "winCount": 37
++      },
++      {
++       "heroId2": 23,
++       "matchCount": 162,
++       "winCount": 66
++      },
++      {
++       "heroId2": 32,
++       "matchCount": 207,
++       "winCount": 83
++      },
++      {
++       "heroId2": 56,
++       "matchCount": 123,
++       "winCount": 47
++      },
++      {
++       "heroId2": 6,
++       "matchCount": 138,
++       "winCount": 63
++      },
++      {
++       "heroId2": 27,
++       "matchCount": 249,
++       "winCount": 94
++      },
++      {
++       "heroId2": 112,
++       "matchCount": 175,
++       "winCount": 71
++      },
++      {
++       "heroId2": 66,
++       "matchCount": 37,
++       "winCount": 14
++      },
++      {
++       "heroId2": 57,
++       "matchCount": 253,
++       "winCount": 92
++      },
++      {
++       "heroId2": 87,
++       "matchCount": 231,
++       "winCount": 93
++      },
++      {
++       "heroId2": 38,
++       "matchCount": 150,
++       "winCount": 54
++      },
++      {
++       "heroId2": 53,
++       "matchCount": 97,
++       "winCount": 46
++      },
++      {
++       "heroId2": 7,
++       "matchCount": 455,
++       "winCount": 179
++      },
++      {
++       "heroId2": 90,
++       "matchCount": 58,
++       "winCount": 25
++      },
++      {
++       "heroId2": 52,
++       "matchCount": 54,
++       "winCount": 24
++      },
++      {
++       "heroId2": 13,
++       "matchCount": 116,
++       "winCount": 43
++      },
++      {
++       "heroId2": 110,
++       "matchCount": 68,
++       "winCount": 27
++      },
++      {
++       "heroId2": 107,
++       "matchCount": 71,
++       "winCount": 28
++      },
++      {
++       "heroId2": 71,
++       "matchCount": 178,
++       "winCount": 78
++      },
++      {
++       "heroId2": 145,
++       "matchCount": 181,
++       "winCount": 82
++      },
++      {
++       "heroId2": 138,
++       "matchCount": 61,
++       "winCount": 24
++      },
++      {
++       "heroId2": 2,
++       "matchCount": 202,
++       "winCount": 87
++      },
++      {
++       "heroId2": 77,
++       "matchCount": 100,
++       "winCount": 35
++      },
++      {
++       "heroId2": 70,
++       "matchCount": 162,
++       "winCount": 63
++      },
++      {
++       "heroId2": 135,
++       "matchCount": 173,
++       "winCount": 63
++      },
++      {
++       "heroId2": 104,
++       "matchCount": 209,
++       "winCount": 75
++      },
++      {
++       "heroId2": 106,
++       "matchCount": 80,
++       "winCount": 32
++      },
++      {
++       "heroId2": 61,
++       "matchCount": 57,
++       "winCount": 21
++      },
++      {
++       "heroId2": 64,
++       "matchCount": 112,
++       "winCount": 44
++      },
++      {
++       "heroId2": 83,
++       "matchCount": 20,
++       "winCount": 8
++      },
++      {
++       "heroId2": 89,
++       "matchCount": 20,
++       "winCount": 6
++      },
++      {
++       "heroId2": 82,
++       "matchCount": 54,
++       "winCount": 12
++      }
++     ]
++    }
++   ]
++  }
++ }
++}
+\ No newline at end of file
+diff --git a/poc/POC-DATA-001/samples/r2_lane_default.json b/poc/POC-DATA-001/samples/r2_lane_default.json
+new file mode 100644
+index 0000000..f3f3c57
+--- /dev/null
++++ b/poc/POC-DATA-001/samples/r2_lane_default.json
+@@ -0,0 +1,1124 @@
++{
++ "data": {
++  "heroStats": {
++   "laneOutcome": [
++    {
++     "heroId2": 91,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 11,
++     "winCount": 2,
++     "lossCount": 5,
++     "drawCount": 1
++    },
++    {
++     "heroId2": 123,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 86,
++     "winCount": 30,
++     "lossCount": 19,
++     "drawCount": 26
++    },
++    {
++     "heroId2": 27,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 66,
++     "winCount": 26,
++     "lossCount": 18,
++     "drawCount": 12
++    },
++    {
++     "heroId2": 59,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 16,
++     "winCount": 5,
++     "lossCount": 7,
++     "drawCount": 2
++    },
++    {
++     "heroId2": 101,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 156,
++     "winCount": 50,
++     "lossCount": 48,
++     "drawCount": 41
++    },
++    {
++     "heroId2": 69,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 119,
++     "winCount": 57,
++     "lossCount": 22,
++     "drawCount": 24
++    },
++    {
++     "heroId2": 138,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 11,
++     "winCount": 4,
++     "lossCount": 4,
++     "drawCount": 1
++    },
++    {
++     "heroId2": 37,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 19,
++     "winCount": 4,
++     "lossCount": 7,
++     "drawCount": 4
++    },
++    {
++     "heroId2": 5,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 53,
++     "winCount": 23,
++     "lossCount": 8,
++     "drawCount": 11
++    },
++    {
++     "heroId2": 86,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 335,
++     "winCount": 137,
++     "lossCount": 54,
++     "drawCount": 86
++    },
++    {
++     "heroId2": 54,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 1,
++     "winCount": 1,
++     "lossCount": 0,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 22,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 125,
++     "winCount": 49,
++     "lossCount": 33,
++     "drawCount": 26
++    },
++    {
++     "heroId2": 135,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 148,
++     "winCount": 46,
++     "lossCount": 37,
++     "drawCount": 42
++    },
++    {
++     "heroId2": 72,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 30,
++     "winCount": 13,
++     "lossCount": 5,
++     "drawCount": 7
++    },
++    {
++     "heroId2": 104,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 164,
++     "winCount": 60,
++     "lossCount": 42,
++     "drawCount": 41
++    },
++    {
++     "heroId2": 8,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 3,
++     "winCount": 0,
++     "lossCount": 2,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 40,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 64,
++     "winCount": 16,
++     "lossCount": 20,
++     "drawCount": 20
++    },
++    {
++     "heroId2": 80,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 2,
++     "winCount": 0,
++     "lossCount": 0,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 112,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 54,
++     "winCount": 27,
++     "lossCount": 8,
++     "drawCount": 15
++    },
++    {
++     "heroId2": 16,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 170,
++     "winCount": 97,
++     "lossCount": 13,
++     "drawCount": 31
++    },
++    {
++     "heroId2": 48,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 3,
++     "winCount": 1,
++     "lossCount": 1,
++     "drawCount": 1
++    },
++    {
++     "heroId2": 110,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 40,
++     "winCount": 7,
++     "lossCount": 12,
++     "drawCount": 13
++    },
++    {
++     "heroId2": 129,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 183,
++     "winCount": 78,
++     "lossCount": 36,
++     "drawCount": 37
++    },
++    {
++     "heroId2": 78,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 82,
++     "winCount": 32,
++     "lossCount": 18,
++     "drawCount": 22
++    },
++    {
++     "heroId2": 46,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 1,
++     "winCount": 1,
++     "lossCount": 0,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 14,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 346,
++     "winCount": 132,
++     "lossCount": 72,
++     "drawCount": 84
++    },
++    {
++     "heroId2": 93,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 19,
++     "winCount": 6,
++     "lossCount": 6,
++     "drawCount": 3
++    },
++    {
++     "heroId2": 61,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 11,
++     "winCount": 2,
++     "lossCount": 3,
++     "drawCount": 3
++    },
++    {
++     "heroId2": 29,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 136,
++     "winCount": 73,
++     "lossCount": 13,
++     "drawCount": 16
++    },
++    {
++     "heroId2": 67,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 3,
++     "winCount": 1,
++     "lossCount": 0,
++     "drawCount": 1
++    },
++    {
++     "heroId2": 99,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 66,
++     "winCount": 28,
++     "lossCount": 10,
++     "drawCount": 9
++    },
++    {
++     "heroId2": 3,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 21,
++     "winCount": 8,
++     "lossCount": 6,
++     "drawCount": 3
++    },
++    {
++     "heroId2": 35,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 19,
++     "winCount": 11,
++     "lossCount": 2,
++     "drawCount": 4
++    },
++    {
++     "heroId2": 28,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 57,
++     "winCount": 31,
++     "lossCount": 7,
++     "drawCount": 10
++    },
++    {
++     "heroId2": 60,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 123,
++     "winCount": 34,
++     "lossCount": 32,
++     "drawCount": 38
++    },
++    {
++     "heroId2": 92,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 38,
++     "winCount": 18,
++     "lossCount": 6,
++     "drawCount": 7
++    },
++    {
++     "heroId2": 2,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 180,
++     "winCount": 78,
++     "lossCount": 38,
++     "drawCount": 46
++    },
++    {
++     "heroId2": 98,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 95,
++     "winCount": 36,
++     "lossCount": 9,
++     "drawCount": 17
++    },
++    {
++     "heroId2": 66,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 6,
++     "winCount": 1,
++     "lossCount": 3,
++     "drawCount": 1
++    },
++    {
++     "heroId2": 49,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 84,
++     "winCount": 34,
++     "lossCount": 14,
++     "drawCount": 19
++    },
++    {
++     "heroId2": 17,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 2,
++     "winCount": 0,
++     "lossCount": 0,
++     "drawCount": 1
++    },
++    {
++     "heroId2": 113,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 5,
++     "winCount": 3,
++     "lossCount": 2,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 81,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 29,
++     "winCount": 12,
++     "lossCount": 7,
++     "drawCount": 5
++    },
++    {
++     "heroId2": 15,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 37,
++     "winCount": 14,
++     "lossCount": 13,
++     "drawCount": 6
++    },
++    {
++     "heroId2": 47,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 33,
++     "winCount": 9,
++     "lossCount": 13,
++     "drawCount": 6
++    },
++    {
++     "heroId2": 79,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 71,
++     "winCount": 29,
++     "lossCount": 14,
++     "drawCount": 16
++    },
++    {
++     "heroId2": 128,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 45,
++     "winCount": 19,
++     "lossCount": 14,
++     "drawCount": 6
++    },
++    {
++     "heroId2": 111,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 23,
++     "winCount": 11,
++     "lossCount": 5,
++     "drawCount": 6
++    },
++    {
++     "heroId2": 23,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 91,
++     "winCount": 32,
++     "lossCount": 29,
++     "drawCount": 18
++    },
++    {
++     "heroId2": 55,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 82,
++     "winCount": 45,
++     "lossCount": 13,
++     "drawCount": 15
++    },
++    {
++     "heroId2": 87,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 44,
++     "winCount": 12,
++     "lossCount": 13,
++     "drawCount": 11
++    },
++    {
++     "heroId2": 119,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 83,
++     "winCount": 28,
++     "lossCount": 21,
++     "drawCount": 22
++    },
++    {
++     "heroId2": 41,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 8,
++     "winCount": 5,
++     "lossCount": 0,
++     "drawCount": 2
++    },
++    {
++     "heroId2": 9,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 99,
++     "winCount": 39,
++     "lossCount": 22,
++     "drawCount": 19
++    },
++    {
++     "heroId2": 105,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 86,
++     "winCount": 37,
++     "lossCount": 19,
++     "drawCount": 20
++    },
++    {
++     "heroId2": 73,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 9,
++     "winCount": 4,
++     "lossCount": 1,
++     "drawCount": 2
++    },
++    {
++     "heroId2": 58,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 19,
++     "winCount": 7,
++     "lossCount": 2,
++     "drawCount": 6
++    },
++    {
++     "heroId2": 26,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 145,
++     "winCount": 56,
++     "lossCount": 33,
++     "drawCount": 35
++    },
++    {
++     "heroId2": 90,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 16,
++     "winCount": 8,
++     "lossCount": 3,
++     "drawCount": 2
++    },
++    {
++     "heroId2": 4,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 10,
++     "winCount": 6,
++     "lossCount": 1,
++     "drawCount": 2
++    },
++    {
++     "heroId2": 36,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 59,
++     "winCount": 22,
++     "lossCount": 7,
++     "drawCount": 20
++    },
++    {
++     "heroId2": 68,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 79,
++     "winCount": 32,
++     "lossCount": 18,
++     "drawCount": 19
++    },
++    {
++     "heroId2": 100,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 61,
++     "winCount": 19,
++     "lossCount": 17,
++     "drawCount": 15
++    },
++    {
++     "heroId2": 75,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 83,
++     "winCount": 29,
++     "lossCount": 30,
++     "drawCount": 15
++    },
++    {
++     "heroId2": 107,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 37,
++     "winCount": 10,
++     "lossCount": 4,
++     "drawCount": 11
++    },
++    {
++     "heroId2": 11,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 3,
++     "winCount": 3,
++     "lossCount": 0,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 43,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 41,
++     "winCount": 11,
++     "lossCount": 12,
++     "drawCount": 13
++    },
++    {
++     "heroId2": 85,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 90,
++     "winCount": 35,
++     "lossCount": 16,
++     "drawCount": 26
++    },
++    {
++     "heroId2": 53,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 27,
++     "winCount": 15,
++     "lossCount": 4,
++     "drawCount": 4
++    },
++    {
++     "heroId2": 21,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 227,
++     "winCount": 72,
++     "lossCount": 72,
++     "drawCount": 60
++    },
++    {
++     "heroId2": 102,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 314,
++     "winCount": 110,
++     "lossCount": 81,
++     "drawCount": 89
++    },
++    {
++     "heroId2": 70,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 4,
++     "winCount": 1,
++     "lossCount": 1,
++     "drawCount": 2
++    },
++    {
++     "heroId2": 137,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 136,
++     "winCount": 60,
++     "lossCount": 14,
++     "drawCount": 30
++    },
++    {
++     "heroId2": 38,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 116,
++     "winCount": 28,
++     "lossCount": 45,
++     "drawCount": 28
++    },
++    {
++     "heroId2": 88,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 144,
++     "winCount": 57,
++     "lossCount": 25,
++     "drawCount": 34
++    },
++    {
++     "heroId2": 120,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 38,
++     "winCount": 21,
++     "lossCount": 2,
++     "drawCount": 7
++    },
++    {
++     "heroId2": 56,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 4,
++     "winCount": 1,
++     "lossCount": 1,
++     "drawCount": 2
++    },
++    {
++     "heroId2": 64,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 34,
++     "winCount": 15,
++     "lossCount": 9,
++     "drawCount": 6
++    },
++    {
++     "heroId2": 96,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 42,
++     "winCount": 18,
++     "lossCount": 14,
++     "drawCount": 8
++    },
++    {
++     "heroId2": 32,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 13,
++     "winCount": 7,
++     "lossCount": 2,
++     "drawCount": 1
++    },
++    {
++     "heroId2": 126,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 35,
++     "winCount": 13,
++     "lossCount": 5,
++     "drawCount": 9
++    },
++    {
++     "heroId2": 94,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 5,
++     "winCount": 2,
++     "lossCount": 2,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 145,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 4,
++     "winCount": 2,
++     "lossCount": 0,
++     "drawCount": 1
++    },
++    {
++     "heroId2": 62,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 79,
++     "winCount": 34,
++     "lossCount": 16,
++     "drawCount": 19
++    },
++    {
++     "heroId2": 30,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 67,
++     "winCount": 25,
++     "lossCount": 18,
++     "drawCount": 14
++    },
++    {
++     "heroId2": 109,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 9,
++     "winCount": 2,
++     "lossCount": 3,
++     "drawCount": 3
++    },
++    {
++     "heroId2": 77,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 61,
++     "winCount": 25,
++     "lossCount": 16,
++     "drawCount": 13
++    },
++    {
++     "heroId2": 45,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 42,
++     "winCount": 11,
++     "lossCount": 8,
++     "drawCount": 16
++    },
++    {
++     "heroId2": 13,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 1,
++     "winCount": 0,
++     "lossCount": 0,
++     "drawCount": 1
++    },
++    {
++     "heroId2": 83,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 6,
++     "winCount": 1,
++     "lossCount": 4,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 19,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 43,
++     "winCount": 24,
++     "lossCount": 6,
++     "drawCount": 6
++    },
++    {
++     "heroId2": 51,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 40,
++     "winCount": 21,
++     "lossCount": 8,
++     "drawCount": 8
++    },
++    {
++     "heroId2": 12,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 2,
++     "winCount": 1,
++     "lossCount": 1,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 44,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 3,
++     "winCount": 2,
++     "lossCount": 0,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 131,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 134,
++     "winCount": 59,
++     "lossCount": 23,
++     "drawCount": 32
++    },
++    {
++     "heroId2": 76,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 3,
++     "winCount": 3,
++     "lossCount": 0,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 108,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 49,
++     "winCount": 19,
++     "lossCount": 8,
++     "drawCount": 16
++    },
++    {
++     "heroId2": 50,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 44,
++     "winCount": 18,
++     "lossCount": 7,
++     "drawCount": 13
++    },
++    {
++     "heroId2": 18,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 5,
++     "winCount": 3,
++     "lossCount": 0,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 114,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 37,
++     "winCount": 12,
++     "lossCount": 11,
++     "drawCount": 12
++    },
++    {
++     "heroId2": 82,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 3,
++     "winCount": 0,
++     "lossCount": 1,
++     "drawCount": 1
++    },
++    {
++     "heroId2": 33,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 43,
++     "winCount": 19,
++     "lossCount": 10,
++     "drawCount": 10
++    },
++    {
++     "heroId2": 97,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 253,
++     "winCount": 105,
++     "lossCount": 54,
++     "drawCount": 58
++    },
++    {
++     "heroId2": 65,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 48,
++     "winCount": 18,
++     "lossCount": 8,
++     "drawCount": 16
++    },
++    {
++     "heroId2": 31,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 71,
++     "winCount": 24,
++     "lossCount": 17,
++     "drawCount": 15
++    },
++    {
++     "heroId2": 63,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 64,
++     "winCount": 22,
++     "lossCount": 20,
++     "drawCount": 16
++    },
++    {
++     "heroId2": 95,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 3,
++     "winCount": 3,
++     "lossCount": 0,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 7,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 185,
++     "winCount": 87,
++     "lossCount": 37,
++     "drawCount": 42
++    },
++    {
++     "heroId2": 39,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 25,
++     "winCount": 11,
++     "lossCount": 5,
++     "drawCount": 8
++    },
++    {
++     "heroId2": 136,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 37,
++     "winCount": 11,
++     "lossCount": 8,
++     "drawCount": 10
++    },
++    {
++     "heroId2": 71,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 140,
++     "winCount": 61,
++     "lossCount": 22,
++     "drawCount": 34
++    },
++    {
++     "heroId2": 103,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 16,
++     "winCount": 6,
++     "lossCount": 3,
++     "drawCount": 5
++    },
++    {
++     "heroId2": 57,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 184,
++     "winCount": 41,
++     "lossCount": 76,
++     "drawCount": 35
++    },
++    {
++     "heroId2": 25,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 20,
++     "winCount": 7,
++     "lossCount": 5,
++     "drawCount": 8
++    },
++    {
++     "heroId2": 121,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 107,
++     "winCount": 43,
++     "lossCount": 22,
++     "drawCount": 23
++    },
++    {
++     "heroId2": 150,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 730,
++     "winCount": 281,
++     "lossCount": 174,
++     "drawCount": 183
++    },
++    {
++     "heroId2": 89,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 2,
++     "winCount": 1,
++     "lossCount": 1,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 42,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 120,
++     "winCount": 53,
++     "lossCount": 25,
++     "drawCount": 34
++    },
++    {
++     "heroId2": 106,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 3,
++     "winCount": 1,
++     "lossCount": 1,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 74,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 90,
++     "winCount": 42,
++     "lossCount": 17,
++     "drawCount": 20
++    },
++    {
++     "heroId2": 20,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 50,
++     "winCount": 23,
++     "lossCount": 7,
++     "drawCount": 13
++    },
++    {
++     "heroId2": 52,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 9,
++     "winCount": 1,
++     "lossCount": 3,
++     "drawCount": 4
++    },
++    {
++     "heroId2": 84,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 98,
++     "winCount": 50,
++     "lossCount": 12,
++     "drawCount": 18
++    },
++    {
++     "heroId2": 155,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 76,
++     "winCount": 36,
++     "lossCount": 13,
++     "drawCount": 15
++    }
++   ]
++  }
++ }
++}
+\ No newline at end of file
+diff --git a/poc/POC-DATA-001/samples/r2_lane_week_current.json b/poc/POC-DATA-001/samples/r2_lane_week_current.json
+new file mode 100644
+index 0000000..f3f3c57
+--- /dev/null
++++ b/poc/POC-DATA-001/samples/r2_lane_week_current.json
+@@ -0,0 +1,1124 @@
++{
++ "data": {
++  "heroStats": {
++   "laneOutcome": [
++    {
++     "heroId2": 91,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 11,
++     "winCount": 2,
++     "lossCount": 5,
++     "drawCount": 1
++    },
++    {
++     "heroId2": 123,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 86,
++     "winCount": 30,
++     "lossCount": 19,
++     "drawCount": 26
++    },
++    {
++     "heroId2": 27,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 66,
++     "winCount": 26,
++     "lossCount": 18,
++     "drawCount": 12
++    },
++    {
++     "heroId2": 59,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 16,
++     "winCount": 5,
++     "lossCount": 7,
++     "drawCount": 2
++    },
++    {
++     "heroId2": 101,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 156,
++     "winCount": 50,
++     "lossCount": 48,
++     "drawCount": 41
++    },
++    {
++     "heroId2": 69,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 119,
++     "winCount": 57,
++     "lossCount": 22,
++     "drawCount": 24
++    },
++    {
++     "heroId2": 138,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 11,
++     "winCount": 4,
++     "lossCount": 4,
++     "drawCount": 1
++    },
++    {
++     "heroId2": 37,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 19,
++     "winCount": 4,
++     "lossCount": 7,
++     "drawCount": 4
++    },
++    {
++     "heroId2": 5,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 53,
++     "winCount": 23,
++     "lossCount": 8,
++     "drawCount": 11
++    },
++    {
++     "heroId2": 86,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 335,
++     "winCount": 137,
++     "lossCount": 54,
++     "drawCount": 86
++    },
++    {
++     "heroId2": 54,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 1,
++     "winCount": 1,
++     "lossCount": 0,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 22,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 125,
++     "winCount": 49,
++     "lossCount": 33,
++     "drawCount": 26
++    },
++    {
++     "heroId2": 135,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 148,
++     "winCount": 46,
++     "lossCount": 37,
++     "drawCount": 42
++    },
++    {
++     "heroId2": 72,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 30,
++     "winCount": 13,
++     "lossCount": 5,
++     "drawCount": 7
++    },
++    {
++     "heroId2": 104,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 164,
++     "winCount": 60,
++     "lossCount": 42,
++     "drawCount": 41
++    },
++    {
++     "heroId2": 8,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 3,
++     "winCount": 0,
++     "lossCount": 2,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 40,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 64,
++     "winCount": 16,
++     "lossCount": 20,
++     "drawCount": 20
++    },
++    {
++     "heroId2": 80,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 2,
++     "winCount": 0,
++     "lossCount": 0,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 112,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 54,
++     "winCount": 27,
++     "lossCount": 8,
++     "drawCount": 15
++    },
++    {
++     "heroId2": 16,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 170,
++     "winCount": 97,
++     "lossCount": 13,
++     "drawCount": 31
++    },
++    {
++     "heroId2": 48,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 3,
++     "winCount": 1,
++     "lossCount": 1,
++     "drawCount": 1
++    },
++    {
++     "heroId2": 110,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 40,
++     "winCount": 7,
++     "lossCount": 12,
++     "drawCount": 13
++    },
++    {
++     "heroId2": 129,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 183,
++     "winCount": 78,
++     "lossCount": 36,
++     "drawCount": 37
++    },
++    {
++     "heroId2": 78,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 82,
++     "winCount": 32,
++     "lossCount": 18,
++     "drawCount": 22
++    },
++    {
++     "heroId2": 46,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 1,
++     "winCount": 1,
++     "lossCount": 0,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 14,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 346,
++     "winCount": 132,
++     "lossCount": 72,
++     "drawCount": 84
++    },
++    {
++     "heroId2": 93,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 19,
++     "winCount": 6,
++     "lossCount": 6,
++     "drawCount": 3
++    },
++    {
++     "heroId2": 61,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 11,
++     "winCount": 2,
++     "lossCount": 3,
++     "drawCount": 3
++    },
++    {
++     "heroId2": 29,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 136,
++     "winCount": 73,
++     "lossCount": 13,
++     "drawCount": 16
++    },
++    {
++     "heroId2": 67,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 3,
++     "winCount": 1,
++     "lossCount": 0,
++     "drawCount": 1
++    },
++    {
++     "heroId2": 99,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 66,
++     "winCount": 28,
++     "lossCount": 10,
++     "drawCount": 9
++    },
++    {
++     "heroId2": 3,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 21,
++     "winCount": 8,
++     "lossCount": 6,
++     "drawCount": 3
++    },
++    {
++     "heroId2": 35,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 19,
++     "winCount": 11,
++     "lossCount": 2,
++     "drawCount": 4
++    },
++    {
++     "heroId2": 28,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 57,
++     "winCount": 31,
++     "lossCount": 7,
++     "drawCount": 10
++    },
++    {
++     "heroId2": 60,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 123,
++     "winCount": 34,
++     "lossCount": 32,
++     "drawCount": 38
++    },
++    {
++     "heroId2": 92,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 38,
++     "winCount": 18,
++     "lossCount": 6,
++     "drawCount": 7
++    },
++    {
++     "heroId2": 2,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 180,
++     "winCount": 78,
++     "lossCount": 38,
++     "drawCount": 46
++    },
++    {
++     "heroId2": 98,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 95,
++     "winCount": 36,
++     "lossCount": 9,
++     "drawCount": 17
++    },
++    {
++     "heroId2": 66,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 6,
++     "winCount": 1,
++     "lossCount": 3,
++     "drawCount": 1
++    },
++    {
++     "heroId2": 49,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 84,
++     "winCount": 34,
++     "lossCount": 14,
++     "drawCount": 19
++    },
++    {
++     "heroId2": 17,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 2,
++     "winCount": 0,
++     "lossCount": 0,
++     "drawCount": 1
++    },
++    {
++     "heroId2": 113,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 5,
++     "winCount": 3,
++     "lossCount": 2,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 81,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 29,
++     "winCount": 12,
++     "lossCount": 7,
++     "drawCount": 5
++    },
++    {
++     "heroId2": 15,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 37,
++     "winCount": 14,
++     "lossCount": 13,
++     "drawCount": 6
++    },
++    {
++     "heroId2": 47,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 33,
++     "winCount": 9,
++     "lossCount": 13,
++     "drawCount": 6
++    },
++    {
++     "heroId2": 79,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 71,
++     "winCount": 29,
++     "lossCount": 14,
++     "drawCount": 16
++    },
++    {
++     "heroId2": 128,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 45,
++     "winCount": 19,
++     "lossCount": 14,
++     "drawCount": 6
++    },
++    {
++     "heroId2": 111,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 23,
++     "winCount": 11,
++     "lossCount": 5,
++     "drawCount": 6
++    },
++    {
++     "heroId2": 23,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 91,
++     "winCount": 32,
++     "lossCount": 29,
++     "drawCount": 18
++    },
++    {
++     "heroId2": 55,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 82,
++     "winCount": 45,
++     "lossCount": 13,
++     "drawCount": 15
++    },
++    {
++     "heroId2": 87,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 44,
++     "winCount": 12,
++     "lossCount": 13,
++     "drawCount": 11
++    },
++    {
++     "heroId2": 119,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 83,
++     "winCount": 28,
++     "lossCount": 21,
++     "drawCount": 22
++    },
++    {
++     "heroId2": 41,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 8,
++     "winCount": 5,
++     "lossCount": 0,
++     "drawCount": 2
++    },
++    {
++     "heroId2": 9,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 99,
++     "winCount": 39,
++     "lossCount": 22,
++     "drawCount": 19
++    },
++    {
++     "heroId2": 105,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 86,
++     "winCount": 37,
++     "lossCount": 19,
++     "drawCount": 20
++    },
++    {
++     "heroId2": 73,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 9,
++     "winCount": 4,
++     "lossCount": 1,
++     "drawCount": 2
++    },
++    {
++     "heroId2": 58,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 19,
++     "winCount": 7,
++     "lossCount": 2,
++     "drawCount": 6
++    },
++    {
++     "heroId2": 26,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 145,
++     "winCount": 56,
++     "lossCount": 33,
++     "drawCount": 35
++    },
++    {
++     "heroId2": 90,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 16,
++     "winCount": 8,
++     "lossCount": 3,
++     "drawCount": 2
++    },
++    {
++     "heroId2": 4,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 10,
++     "winCount": 6,
++     "lossCount": 1,
++     "drawCount": 2
++    },
++    {
++     "heroId2": 36,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 59,
++     "winCount": 22,
++     "lossCount": 7,
++     "drawCount": 20
++    },
++    {
++     "heroId2": 68,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 79,
++     "winCount": 32,
++     "lossCount": 18,
++     "drawCount": 19
++    },
++    {
++     "heroId2": 100,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 61,
++     "winCount": 19,
++     "lossCount": 17,
++     "drawCount": 15
++    },
++    {
++     "heroId2": 75,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 83,
++     "winCount": 29,
++     "lossCount": 30,
++     "drawCount": 15
++    },
++    {
++     "heroId2": 107,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 37,
++     "winCount": 10,
++     "lossCount": 4,
++     "drawCount": 11
++    },
++    {
++     "heroId2": 11,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 3,
++     "winCount": 3,
++     "lossCount": 0,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 43,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 41,
++     "winCount": 11,
++     "lossCount": 12,
++     "drawCount": 13
++    },
++    {
++     "heroId2": 85,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 90,
++     "winCount": 35,
++     "lossCount": 16,
++     "drawCount": 26
++    },
++    {
++     "heroId2": 53,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 27,
++     "winCount": 15,
++     "lossCount": 4,
++     "drawCount": 4
++    },
++    {
++     "heroId2": 21,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 227,
++     "winCount": 72,
++     "lossCount": 72,
++     "drawCount": 60
++    },
++    {
++     "heroId2": 102,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 314,
++     "winCount": 110,
++     "lossCount": 81,
++     "drawCount": 89
++    },
++    {
++     "heroId2": 70,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 4,
++     "winCount": 1,
++     "lossCount": 1,
++     "drawCount": 2
++    },
++    {
++     "heroId2": 137,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 136,
++     "winCount": 60,
++     "lossCount": 14,
++     "drawCount": 30
++    },
++    {
++     "heroId2": 38,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 116,
++     "winCount": 28,
++     "lossCount": 45,
++     "drawCount": 28
++    },
++    {
++     "heroId2": 88,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 144,
++     "winCount": 57,
++     "lossCount": 25,
++     "drawCount": 34
++    },
++    {
++     "heroId2": 120,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 38,
++     "winCount": 21,
++     "lossCount": 2,
++     "drawCount": 7
++    },
++    {
++     "heroId2": 56,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 4,
++     "winCount": 1,
++     "lossCount": 1,
++     "drawCount": 2
++    },
++    {
++     "heroId2": 64,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 34,
++     "winCount": 15,
++     "lossCount": 9,
++     "drawCount": 6
++    },
++    {
++     "heroId2": 96,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 42,
++     "winCount": 18,
++     "lossCount": 14,
++     "drawCount": 8
++    },
++    {
++     "heroId2": 32,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 13,
++     "winCount": 7,
++     "lossCount": 2,
++     "drawCount": 1
++    },
++    {
++     "heroId2": 126,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 35,
++     "winCount": 13,
++     "lossCount": 5,
++     "drawCount": 9
++    },
++    {
++     "heroId2": 94,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 5,
++     "winCount": 2,
++     "lossCount": 2,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 145,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 4,
++     "winCount": 2,
++     "lossCount": 0,
++     "drawCount": 1
++    },
++    {
++     "heroId2": 62,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 79,
++     "winCount": 34,
++     "lossCount": 16,
++     "drawCount": 19
++    },
++    {
++     "heroId2": 30,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 67,
++     "winCount": 25,
++     "lossCount": 18,
++     "drawCount": 14
++    },
++    {
++     "heroId2": 109,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 9,
++     "winCount": 2,
++     "lossCount": 3,
++     "drawCount": 3
++    },
++    {
++     "heroId2": 77,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 61,
++     "winCount": 25,
++     "lossCount": 16,
++     "drawCount": 13
++    },
++    {
++     "heroId2": 45,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 42,
++     "winCount": 11,
++     "lossCount": 8,
++     "drawCount": 16
++    },
++    {
++     "heroId2": 13,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 1,
++     "winCount": 0,
++     "lossCount": 0,
++     "drawCount": 1
++    },
++    {
++     "heroId2": 83,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 6,
++     "winCount": 1,
++     "lossCount": 4,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 19,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 43,
++     "winCount": 24,
++     "lossCount": 6,
++     "drawCount": 6
++    },
++    {
++     "heroId2": 51,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 40,
++     "winCount": 21,
++     "lossCount": 8,
++     "drawCount": 8
++    },
++    {
++     "heroId2": 12,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 2,
++     "winCount": 1,
++     "lossCount": 1,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 44,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 3,
++     "winCount": 2,
++     "lossCount": 0,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 131,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 134,
++     "winCount": 59,
++     "lossCount": 23,
++     "drawCount": 32
++    },
++    {
++     "heroId2": 76,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 3,
++     "winCount": 3,
++     "lossCount": 0,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 108,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 49,
++     "winCount": 19,
++     "lossCount": 8,
++     "drawCount": 16
++    },
++    {
++     "heroId2": 50,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 44,
++     "winCount": 18,
++     "lossCount": 7,
++     "drawCount": 13
++    },
++    {
++     "heroId2": 18,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 5,
++     "winCount": 3,
++     "lossCount": 0,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 114,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 37,
++     "winCount": 12,
++     "lossCount": 11,
++     "drawCount": 12
++    },
++    {
++     "heroId2": 82,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 3,
++     "winCount": 0,
++     "lossCount": 1,
++     "drawCount": 1
++    },
++    {
++     "heroId2": 33,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 43,
++     "winCount": 19,
++     "lossCount": 10,
++     "drawCount": 10
++    },
++    {
++     "heroId2": 97,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 253,
++     "winCount": 105,
++     "lossCount": 54,
++     "drawCount": 58
++    },
++    {
++     "heroId2": 65,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 48,
++     "winCount": 18,
++     "lossCount": 8,
++     "drawCount": 16
++    },
++    {
++     "heroId2": 31,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 71,
++     "winCount": 24,
++     "lossCount": 17,
++     "drawCount": 15
++    },
++    {
++     "heroId2": 63,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 64,
++     "winCount": 22,
++     "lossCount": 20,
++     "drawCount": 16
++    },
++    {
++     "heroId2": 95,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 3,
++     "winCount": 3,
++     "lossCount": 0,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 7,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 185,
++     "winCount": 87,
++     "lossCount": 37,
++     "drawCount": 42
++    },
++    {
++     "heroId2": 39,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 25,
++     "winCount": 11,
++     "lossCount": 5,
++     "drawCount": 8
++    },
++    {
++     "heroId2": 136,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 37,
++     "winCount": 11,
++     "lossCount": 8,
++     "drawCount": 10
++    },
++    {
++     "heroId2": 71,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 140,
++     "winCount": 61,
++     "lossCount": 22,
++     "drawCount": 34
++    },
++    {
++     "heroId2": 103,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 16,
++     "winCount": 6,
++     "lossCount": 3,
++     "drawCount": 5
++    },
++    {
++     "heroId2": 57,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 184,
++     "winCount": 41,
++     "lossCount": 76,
++     "drawCount": 35
++    },
++    {
++     "heroId2": 25,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 20,
++     "winCount": 7,
++     "lossCount": 5,
++     "drawCount": 8
++    },
++    {
++     "heroId2": 121,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 107,
++     "winCount": 43,
++     "lossCount": 22,
++     "drawCount": 23
++    },
++    {
++     "heroId2": 150,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 730,
++     "winCount": 281,
++     "lossCount": 174,
++     "drawCount": 183
++    },
++    {
++     "heroId2": 89,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 2,
++     "winCount": 1,
++     "lossCount": 1,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 42,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 120,
++     "winCount": 53,
++     "lossCount": 25,
++     "drawCount": 34
++    },
++    {
++     "heroId2": 106,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 3,
++     "winCount": 1,
++     "lossCount": 1,
++     "drawCount": 0
++    },
++    {
++     "heroId2": 74,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 90,
++     "winCount": 42,
++     "lossCount": 17,
++     "drawCount": 20
++    },
++    {
++     "heroId2": 20,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 50,
++     "winCount": 23,
++     "lossCount": 7,
++     "drawCount": 13
++    },
++    {
++     "heroId2": 52,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 9,
++     "winCount": 1,
++     "lossCount": 3,
++     "drawCount": 4
++    },
++    {
++     "heroId2": 84,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 98,
++     "winCount": 50,
++     "lossCount": 12,
++     "drawCount": 18
++    },
++    {
++     "heroId2": 155,
++     "week": 2971,
++     "position": "POSITION_1",
++     "matchCount": 76,
++     "winCount": 36,
++     "lossCount": 13,
++     "drawCount": 15
++    }
++   ]
++  }
++ }
++}
+\ No newline at end of file
+diff --git a/poc/POC-DATA-001/samples/r2_synergy_default.json b/poc/POC-DATA-001/samples/r2_synergy_default.json
+new file mode 100644
+index 0000000..db3fb59
+--- /dev/null
++++ b/poc/POC-DATA-001/samples/r2_synergy_default.json
+@@ -0,0 +1,651 @@
++{
++ "data": {
++  "heroStats": {
++   "heroVsHeroMatchup": {
++    "advantage": [
++     {
++      "heroId": 1,
++      "matchCountWith": 18476,
++      "with": [
++       {
++        "heroId2": 89,
++        "matchCount": 1,
++        "winCount": 1
++       },
++       {
++        "heroId2": 4,
++        "matchCount": 20,
++        "winCount": 14
++       },
++       {
++        "heroId2": 46,
++        "matchCount": 14,
++        "winCount": 8
++       },
++       {
++        "heroId2": 108,
++        "matchCount": 70,
++        "winCount": 39
++       },
++       {
++        "heroId2": 56,
++        "matchCount": 37,
++        "winCount": 24
++       },
++       {
++        "heroId2": 45,
++        "matchCount": 77,
++        "winCount": 45
++       },
++       {
++        "heroId2": 25,
++        "matchCount": 96,
++        "winCount": 50
++       },
++       {
++        "heroId2": 81,
++        "matchCount": 44,
++        "winCount": 26
++       },
++       {
++        "heroId2": 145,
++        "matchCount": 40,
++        "winCount": 21
++       },
++       {
++        "heroId2": 62,
++        "matchCount": 116,
++        "winCount": 70
++       },
++       {
++        "heroId2": 44,
++        "matchCount": 14,
++        "winCount": 8
++       },
++       {
++        "heroId2": 105,
++        "matchCount": 182,
++        "winCount": 106
++       },
++       {
++        "heroId2": 41,
++        "matchCount": 21,
++        "winCount": 12
++       },
++       {
++        "heroId2": 66,
++        "matchCount": 59,
++        "winCount": 36
++       },
++       {
++        "heroId2": 9,
++        "matchCount": 149,
++        "winCount": 83
++       },
++       {
++        "heroId2": 83,
++        "matchCount": 25,
++        "winCount": 12
++       },
++       {
++        "heroId2": 74,
++        "matchCount": 443,
++        "winCount": 252
++       },
++       {
++        "heroId2": 43,
++        "matchCount": 80,
++        "winCount": 41
++       },
++       {
++        "heroId2": 131,
++        "matchCount": 249,
++        "winCount": 134
++       },
++       {
++        "heroId2": 128,
++        "matchCount": 116,
++        "winCount": 54
++       },
++       {
++        "heroId2": 18,
++        "matchCount": 18,
++        "winCount": 10
++       },
++       {
++        "heroId2": 3,
++        "matchCount": 50,
++        "winCount": 28
++       },
++       {
++        "heroId2": 70,
++        "matchCount": 23,
++        "winCount": 12
++       },
++       {
++        "heroId2": 48,
++        "matchCount": 17,
++        "winCount": 9
++       },
++       {
++        "heroId2": 93,
++        "matchCount": 80,
++        "winCount": 40
++       },
++       {
++        "heroId2": 65,
++        "matchCount": 156,
++        "winCount": 78
++       },
++       {
++        "heroId2": 54,
++        "matchCount": 13,
++        "winCount": 7
++       },
++       {
++        "heroId2": 71,
++        "matchCount": 225,
++        "winCount": 108
++       },
++       {
++        "heroId2": 27,
++        "matchCount": 246,
++        "winCount": 139
++       },
++       {
++        "heroId2": 23,
++        "matchCount": 148,
++        "winCount": 80
++       },
++       {
++        "heroId2": 111,
++        "matchCount": 128,
++        "winCount": 73
++       },
++       {
++        "heroId2": 50,
++        "matchCount": 249,
++        "winCount": 136
++       },
++       {
++        "heroId2": 72,
++        "matchCount": 63,
++        "winCount": 28
++       },
++       {
++        "heroId2": 10,
++        "matchCount": 16,
++        "winCount": 8
++       },
++       {
++        "heroId2": 14,
++        "matchCount": 683,
++        "winCount": 326
++       },
++       {
++        "heroId2": 97,
++        "matchCount": 392,
++        "winCount": 196
++       },
++       {
++        "heroId2": 68,
++        "matchCount": 222,
++        "winCount": 110
++       },
++       {
++        "heroId2": 75,
++        "matchCount": 213,
++        "winCount": 114
++       },
++       {
++        "heroId2": 121,
++        "matchCount": 279,
++        "winCount": 149
++       },
++       {
++        "heroId2": 110,
++        "matchCount": 74,
++        "winCount": 38
++       },
++       {
++        "heroId2": 99,
++        "matchCount": 73,
++        "winCount": 33
++       },
++       {
++        "heroId2": 60,
++        "matchCount": 181,
++        "winCount": 94
++       },
++       {
++        "heroId2": 5,
++        "matchCount": 201,
++        "winCount": 99
++       },
++       {
++        "heroId2": 19,
++        "matchCount": 146,
++        "winCount": 69
++       },
++       {
++        "heroId2": 138,
++        "matchCount": 22,
++        "winCount": 11
++       },
++       {
++        "heroId2": 42,
++        "matchCount": 124,
++        "winCount": 65
++       },
++       {
++        "heroId2": 119,
++        "matchCount": 181,
++        "winCount": 90
++       },
++       {
++        "heroId2": 114,
++        "matchCount": 118,
++        "winCount": 60
++       },
++       {
++        "heroId2": 53,
++        "matchCount": 68,
++        "winCount": 30
++       },
++       {
++        "heroId2": 26,
++        "matchCount": 395,
++        "winCount": 197
++       },
++       {
++        "heroId2": 29,
++        "matchCount": 140,
++        "winCount": 68
++       },
++       {
++        "heroId2": 7,
++        "matchCount": 460,
++        "winCount": 237
++       },
++       {
++        "heroId2": 76,
++        "matchCount": 111,
++        "winCount": 51
++       },
++       {
++        "heroId2": 103,
++        "matchCount": 35,
++        "winCount": 17
++       },
++       {
++        "heroId2": 57,
++        "matchCount": 232,
++        "winCount": 126
++       },
++       {
++        "heroId2": 55,
++        "matchCount": 93,
++        "winCount": 47
++       },
++       {
++        "heroId2": 94,
++        "matchCount": 13,
++        "winCount": 6
++       },
++       {
++        "heroId2": 38,
++        "matchCount": 178,
++        "winCount": 96
++       },
++       {
++        "heroId2": 11,
++        "matchCount": 168,
++        "winCount": 78
++       },
++       {
++        "heroId2": 32,
++        "matchCount": 124,
++        "winCount": 63
++       },
++       {
++        "heroId2": 112,
++        "matchCount": 137,
++        "winCount": 68
++       },
++       {
++        "heroId2": 95,
++        "matchCount": 4,
++        "winCount": 2
++       },
++       {
++        "heroId2": 35,
++        "matchCount": 199,
++        "winCount": 91
++       },
++       {
++        "heroId2": 47,
++        "matchCount": 86,
++        "winCount": 40
++       },
++       {
++        "heroId2": 90,
++        "matchCount": 48,
++        "winCount": 22
++       },
++       {
++        "heroId2": 34,
++        "matchCount": 76,
++        "winCount": 37
++       },
++       {
++        "heroId2": 120,
++        "matchCount": 85,
++        "winCount": 37
++       },
++       {
++        "heroId2": 2,
++        "matchCount": 279,
++        "winCount": 119
++       },
++       {
++        "heroId2": 30,
++        "matchCount": 291,
++        "winCount": 139
++       },
++       {
++        "heroId2": 150,
++        "matchCount": 1593,
++        "winCount": 629
++       },
++       {
++        "heroId2": 79,
++        "matchCount": 145,
++        "winCount": 66
++       },
++       {
++        "heroId2": 37,
++        "matchCount": 147,
++        "winCount": 68
++       },
++       {
++        "heroId2": 129,
++        "matchCount": 146,
++        "winCount": 64
++       },
++       {
++        "heroId2": 155,
++        "matchCount": 70,
++        "winCount": 30
++       },
++       {
++        "heroId2": 88,
++        "matchCount": 214,
++        "winCount": 106
++       },
++       {
++        "heroId2": 87,
++        "matchCount": 254,
++        "winCount": 121
++       },
++       {
++        "heroId2": 40,
++        "matchCount": 139,
++        "winCount": 59
++       },
++       {
++        "heroId2": 107,
++        "matchCount": 69,
++        "winCount": 32
++       },
++       {
++        "heroId2": 137,
++        "matchCount": 249,
++        "winCount": 114
++       },
++       {
++        "heroId2": 49,
++        "matchCount": 156,
++        "winCount": 67
++       },
++       {
++        "heroId2": 64,
++        "matchCount": 123,
++        "winCount": 51
++       },
++       {
++        "heroId2": 98,
++        "matchCount": 104,
++        "winCount": 40
++       },
++       {
++        "heroId2": 15,
++        "matchCount": 66,
++        "winCount": 29
++       },
++       {
++        "heroId2": 31,
++        "matchCount": 246,
++        "winCount": 114
++       },
++       {
++        "heroId2": 21,
++        "matchCount": 390,
++        "winCount": 180
++       },
++       {
++        "heroId2": 113,
++        "matchCount": 84,
++        "winCount": 40
++       },
++       {
++        "heroId2": 135,
++        "matchCount": 165,
++        "winCount": 75
++       },
++       {
++        "heroId2": 58,
++        "matchCount": 62,
++        "winCount": 29
++       },
++       {
++        "heroId2": 84,
++        "matchCount": 169,
++        "winCount": 74
++       },
++       {
++        "heroId2": 136,
++        "matchCount": 100,
++        "winCount": 46
++       },
++       {
++        "heroId2": 17,
++        "matchCount": 216,
++        "winCount": 97
++       },
++       {
++        "heroId2": 36,
++        "matchCount": 121,
++        "winCount": 49
++       },
++       {
++        "heroId2": 22,
++        "matchCount": 166,
++        "winCount": 69
++       },
++       {
++        "heroId2": 85,
++        "matchCount": 157,
++        "winCount": 72
++       },
++       {
++        "heroId2": 126,
++        "matchCount": 226,
++        "winCount": 101
++       },
++       {
++        "heroId2": 77,
++        "matchCount": 116,
++        "winCount": 56
++       },
++       {
++        "heroId2": 101,
++        "matchCount": 160,
++        "winCount": 71
++       },
++       {
++        "heroId2": 100,
++        "matchCount": 136,
++        "winCount": 62
++       },
++       {
++        "heroId2": 39,
++        "matchCount": 225,
++        "winCount": 99
++       },
++       {
++        "heroId2": 106,
++        "matchCount": 97,
++        "winCount": 40
++       },
++       {
++        "heroId2": 69,
++        "matchCount": 115,
++        "winCount": 48
++       },
++       {
++        "heroId2": 104,
++        "matchCount": 215,
++        "winCount": 97
++       },
++       {
++        "heroId2": 20,
++        "matchCount": 94,
++        "winCount": 43
++       },
++       {
++        "heroId2": 52,
++        "matchCount": 45,
++        "winCount": 18
++       },
++       {
++        "heroId2": 91,
++        "matchCount": 57,
++        "winCount": 25
++       },
++       {
++        "heroId2": 6,
++        "matchCount": 10,
++        "winCount": 4
++       },
++       {
++        "heroId2": 16,
++        "matchCount": 354,
++        "winCount": 157
++       },
++       {
++        "heroId2": 86,
++        "matchCount": 509,
++        "winCount": 215
++       },
++       {
++        "heroId2": 96,
++        "matchCount": 51,
++        "winCount": 20
++       },
++       {
++        "heroId2": 102,
++        "matchCount": 321,
++        "winCount": 151
++       },
++       {
++        "heroId2": 92,
++        "matchCount": 55,
++        "winCount": 27
++       },
++       {
++        "heroId2": 51,
++        "matchCount": 72,
++        "winCount": 30
++       },
++       {
++        "heroId2": 61,
++        "matchCount": 64,
++        "winCount": 26
++       },
++       {
++        "heroId2": 82,
++        "matchCount": 32,
++        "winCount": 14
++       },
++       {
++        "heroId2": 63,
++        "matchCount": 108,
++        "winCount": 45
++       },
++       {
++        "heroId2": 78,
++        "matchCount": 83,
++        "winCount": 36
++       },
++       {
++        "heroId2": 33,
++        "matchCount": 60,
++        "winCount": 23
++       },
++       {
++        "heroId2": 13,
++        "matchCount": 91,
++        "winCount": 39
++       },
++       {
++        "heroId2": 123,
++        "matchCount": 162,
++        "winCount": 57
++       },
++       {
++        "heroId2": 28,
++        "matchCount": 98,
++        "winCount": 36
++       },
++       {
++        "heroId2": 73,
++        "matchCount": 20,
++        "winCount": 7
++       },
++       {
++        "heroId2": 80,
++        "matchCount": 18,
++        "winCount": 6
++       },
++       {
++        "heroId2": 59,
++        "matchCount": 77,
++        "winCount": 25
++       },
++       {
++        "heroId2": 67,
++        "matchCount": 3,
++        "winCount": 1
++       },
++       {
++        "heroId2": 12,
++        "matchCount": 10,
++        "winCount": 3
++       },
++       {
++        "heroId2": 109,
++        "matchCount": 12,
++        "winCount": 2
++       },
++       {
++        "heroId2": 8,
++        "matchCount": 13,
++        "winCount": 2
++       }
++      ]
++     }
++    ]
++   }
++  }
++ }
++}
+\ No newline at end of file
+diff --git a/poc/POC-DATA-001/samples/r2_synergy_week_current.json b/poc/POC-DATA-001/samples/r2_synergy_week_current.json
+new file mode 100644
+index 0000000..db3fb59
+--- /dev/null
++++ b/poc/POC-DATA-001/samples/r2_synergy_week_current.json
+@@ -0,0 +1,651 @@
++{
++ "data": {
++  "heroStats": {
++   "heroVsHeroMatchup": {
++    "advantage": [
++     {
++      "heroId": 1,
++      "matchCountWith": 18476,
++      "with": [
++       {
++        "heroId2": 89,
++        "matchCount": 1,
++        "winCount": 1
++       },
++       {
++        "heroId2": 4,
++        "matchCount": 20,
++        "winCount": 14
++       },
++       {
++        "heroId2": 46,
++        "matchCount": 14,
++        "winCount": 8
++       },
++       {
++        "heroId2": 108,
++        "matchCount": 70,
++        "winCount": 39
++       },
++       {
++        "heroId2": 56,
++        "matchCount": 37,
++        "winCount": 24
++       },
++       {
++        "heroId2": 45,
++        "matchCount": 77,
++        "winCount": 45
++       },
++       {
++        "heroId2": 25,
++        "matchCount": 96,
++        "winCount": 50
++       },
++       {
++        "heroId2": 81,
++        "matchCount": 44,
++        "winCount": 26
++       },
++       {
++        "heroId2": 145,
++        "matchCount": 40,
++        "winCount": 21
++       },
++       {
++        "heroId2": 62,
++        "matchCount": 116,
++        "winCount": 70
++       },
++       {
++        "heroId2": 44,
++        "matchCount": 14,
++        "winCount": 8
++       },
++       {
++        "heroId2": 105,
++        "matchCount": 182,
++        "winCount": 106
++       },
++       {
++        "heroId2": 41,
++        "matchCount": 21,
++        "winCount": 12
++       },
++       {
++        "heroId2": 66,
++        "matchCount": 59,
++        "winCount": 36
++       },
++       {
++        "heroId2": 9,
++        "matchCount": 149,
++        "winCount": 83
++       },
++       {
++        "heroId2": 83,
++        "matchCount": 25,
++        "winCount": 12
++       },
++       {
++        "heroId2": 74,
++        "matchCount": 443,
++        "winCount": 252
++       },
++       {
++        "heroId2": 43,
++        "matchCount": 80,
++        "winCount": 41
++       },
++       {
++        "heroId2": 131,
++        "matchCount": 249,
++        "winCount": 134
++       },
++       {
++        "heroId2": 128,
++        "matchCount": 116,
++        "winCount": 54
++       },
++       {
++        "heroId2": 18,
++        "matchCount": 18,
++        "winCount": 10
++       },
++       {
++        "heroId2": 3,
++        "matchCount": 50,
++        "winCount": 28
++       },
++       {
++        "heroId2": 70,
++        "matchCount": 23,
++        "winCount": 12
++       },
++       {
++        "heroId2": 48,
++        "matchCount": 17,
++        "winCount": 9
++       },
++       {
++        "heroId2": 93,
++        "matchCount": 80,
++        "winCount": 40
++       },
++       {
++        "heroId2": 65,
++        "matchCount": 156,
++        "winCount": 78
++       },
++       {
++        "heroId2": 54,
++        "matchCount": 13,
++        "winCount": 7
++       },
++       {
++        "heroId2": 71,
++        "matchCount": 225,
++        "winCount": 108
++       },
++       {
++        "heroId2": 27,
++        "matchCount": 246,
++        "winCount": 139
++       },
++       {
++        "heroId2": 23,
++        "matchCount": 148,
++        "winCount": 80
++       },
++       {
++        "heroId2": 111,
++        "matchCount": 128,
++        "winCount": 73
++       },
++       {
++        "heroId2": 50,
++        "matchCount": 249,
++        "winCount": 136
++       },
++       {
++        "heroId2": 72,
++        "matchCount": 63,
++        "winCount": 28
++       },
++       {
++        "heroId2": 10,
++        "matchCount": 16,
++        "winCount": 8
++       },
++       {
++        "heroId2": 14,
++        "matchCount": 683,
++        "winCount": 326
++       },
++       {
++        "heroId2": 97,
++        "matchCount": 392,
++        "winCount": 196
++       },
++       {
++        "heroId2": 68,
++        "matchCount": 222,
++        "winCount": 110
++       },
++       {
++        "heroId2": 75,
++        "matchCount": 213,
++        "winCount": 114
++       },
++       {
++        "heroId2": 121,
++        "matchCount": 279,
++        "winCount": 149
++       },
++       {
++        "heroId2": 110,
++        "matchCount": 74,
++        "winCount": 38
++       },
++       {
++        "heroId2": 99,
++        "matchCount": 73,
++        "winCount": 33
++       },
++       {
++        "heroId2": 60,
++        "matchCount": 181,
++        "winCount": 94
++       },
++       {
++        "heroId2": 5,
++        "matchCount": 201,
++        "winCount": 99
++       },
++       {
++        "heroId2": 19,
++        "matchCount": 146,
++        "winCount": 69
++       },
++       {
++        "heroId2": 138,
++        "matchCount": 22,
++        "winCount": 11
++       },
++       {
++        "heroId2": 42,
++        "matchCount": 124,
++        "winCount": 65
++       },
++       {
++        "heroId2": 119,
++        "matchCount": 181,
++        "winCount": 90
++       },
++       {
++        "heroId2": 114,
++        "matchCount": 118,
++        "winCount": 60
++       },
++       {
++        "heroId2": 53,
++        "matchCount": 68,
++        "winCount": 30
++       },
++       {
++        "heroId2": 26,
++        "matchCount": 395,
++        "winCount": 197
++       },
++       {
++        "heroId2": 29,
++        "matchCount": 140,
++        "winCount": 68
++       },
++       {
++        "heroId2": 7,
++        "matchCount": 460,
++        "winCount": 237
++       },
++       {
++        "heroId2": 76,
++        "matchCount": 111,
++        "winCount": 51
++       },
++       {
++        "heroId2": 103,
++        "matchCount": 35,
++        "winCount": 17
++       },
++       {
++        "heroId2": 57,
++        "matchCount": 232,
++        "winCount": 126
++       },
++       {
++        "heroId2": 55,
++        "matchCount": 93,
++        "winCount": 47
++       },
++       {
++        "heroId2": 94,
++        "matchCount": 13,
++        "winCount": 6
++       },
++       {
++        "heroId2": 38,
++        "matchCount": 178,
++        "winCount": 96
++       },
++       {
++        "heroId2": 11,
++        "matchCount": 168,
++        "winCount": 78
++       },
++       {
++        "heroId2": 32,
++        "matchCount": 124,
++        "winCount": 63
++       },
++       {
++        "heroId2": 112,
++        "matchCount": 137,
++        "winCount": 68
++       },
++       {
++        "heroId2": 95,
++        "matchCount": 4,
++        "winCount": 2
++       },
++       {
++        "heroId2": 35,
++        "matchCount": 199,
++        "winCount": 91
++       },
++       {
++        "heroId2": 47,
++        "matchCount": 86,
++        "winCount": 40
++       },
++       {
++        "heroId2": 90,
++        "matchCount": 48,
++        "winCount": 22
++       },
++       {
++        "heroId2": 34,
++        "matchCount": 76,
++        "winCount": 37
++       },
++       {
++        "heroId2": 120,
++        "matchCount": 85,
++        "winCount": 37
++       },
++       {
++        "heroId2": 2,
++        "matchCount": 279,
++        "winCount": 119
++       },
++       {
++        "heroId2": 30,
++        "matchCount": 291,
++        "winCount": 139
++       },
++       {
++        "heroId2": 150,
++        "matchCount": 1593,
++        "winCount": 629
++       },
++       {
++        "heroId2": 79,
++        "matchCount": 145,
++        "winCount": 66
++       },
++       {
++        "heroId2": 37,
++        "matchCount": 147,
++        "winCount": 68
++       },
++       {
++        "heroId2": 129,
++        "matchCount": 146,
++        "winCount": 64
++       },
++       {
++        "heroId2": 155,
++        "matchCount": 70,
++        "winCount": 30
++       },
++       {
++        "heroId2": 88,
++        "matchCount": 214,
++        "winCount": 106
++       },
++       {
++        "heroId2": 87,
++        "matchCount": 254,
++        "winCount": 121
++       },
++       {
++        "heroId2": 40,
++        "matchCount": 139,
++        "winCount": 59
++       },
++       {
++        "heroId2": 107,
++        "matchCount": 69,
++        "winCount": 32
++       },
++       {
++        "heroId2": 137,
++        "matchCount": 249,
++        "winCount": 114
++       },
++       {
++        "heroId2": 49,
++        "matchCount": 156,
++        "winCount": 67
++       },
++       {
++        "heroId2": 64,
++        "matchCount": 123,
++        "winCount": 51
++       },
++       {
++        "heroId2": 98,
++        "matchCount": 104,
++        "winCount": 40
++       },
++       {
++        "heroId2": 15,
++        "matchCount": 66,
++        "winCount": 29
++       },
++       {
++        "heroId2": 31,
++        "matchCount": 246,
++        "winCount": 114
++       },
++       {
++        "heroId2": 21,
++        "matchCount": 390,
++        "winCount": 180
++       },
++       {
++        "heroId2": 113,
++        "matchCount": 84,
++        "winCount": 40
++       },
++       {
++        "heroId2": 135,
++        "matchCount": 165,
++        "winCount": 75
++       },
++       {
++        "heroId2": 58,
++        "matchCount": 62,
++        "winCount": 29
++       },
++       {
++        "heroId2": 84,
++        "matchCount": 169,
++        "winCount": 74
++       },
++       {
++        "heroId2": 136,
++        "matchCount": 100,
++        "winCount": 46
++       },
++       {
++        "heroId2": 17,
++        "matchCount": 216,
++        "winCount": 97
++       },
++       {
++        "heroId2": 36,
++        "matchCount": 121,
++        "winCount": 49
++       },
++       {
++        "heroId2": 22,
++        "matchCount": 166,
++        "winCount": 69
++       },
++       {
++        "heroId2": 85,
++        "matchCount": 157,
++        "winCount": 72
++       },
++       {
++        "heroId2": 126,
++        "matchCount": 226,
++        "winCount": 101
++       },
++       {
++        "heroId2": 77,
++        "matchCount": 116,
++        "winCount": 56
++       },
++       {
++        "heroId2": 101,
++        "matchCount": 160,
++        "winCount": 71
++       },
++       {
++        "heroId2": 100,
++        "matchCount": 136,
++        "winCount": 62
++       },
++       {
++        "heroId2": 39,
++        "matchCount": 225,
++        "winCount": 99
++       },
++       {
++        "heroId2": 106,
++        "matchCount": 97,
++        "winCount": 40
++       },
++       {
++        "heroId2": 69,
++        "matchCount": 115,
++        "winCount": 48
++       },
++       {
++        "heroId2": 104,
++        "matchCount": 215,
++        "winCount": 97
++       },
++       {
++        "heroId2": 20,
++        "matchCount": 94,
++        "winCount": 43
++       },
++       {
++        "heroId2": 52,
++        "matchCount": 45,
++        "winCount": 18
++       },
++       {
++        "heroId2": 91,
++        "matchCount": 57,
++        "winCount": 25
++       },
++       {
++        "heroId2": 6,
++        "matchCount": 10,
++        "winCount": 4
++       },
++       {
++        "heroId2": 16,
++        "matchCount": 354,
++        "winCount": 157
++       },
++       {
++        "heroId2": 86,
++        "matchCount": 509,
++        "winCount": 215
++       },
++       {
++        "heroId2": 96,
++        "matchCount": 51,
++        "winCount": 20
++       },
++       {
++        "heroId2": 102,
++        "matchCount": 321,
++        "winCount": 151
++       },
++       {
++        "heroId2": 92,
++        "matchCount": 55,
++        "winCount": 27
++       },
++       {
++        "heroId2": 51,
++        "matchCount": 72,
++        "winCount": 30
++       },
++       {
++        "heroId2": 61,
++        "matchCount": 64,
++        "winCount": 26
++       },
++       {
++        "heroId2": 82,
++        "matchCount": 32,
++        "winCount": 14
++       },
++       {
++        "heroId2": 63,
++        "matchCount": 108,
++        "winCount": 45
++       },
++       {
++        "heroId2": 78,
++        "matchCount": 83,
++        "winCount": 36
++       },
++       {
++        "heroId2": 33,
++        "matchCount": 60,
++        "winCount": 23
++       },
++       {
++        "heroId2": 13,
++        "matchCount": 91,
++        "winCount": 39
++       },
++       {
++        "heroId2": 123,
++        "matchCount": 162,
++        "winCount": 57
++       },
++       {
++        "heroId2": 28,
++        "matchCount": 98,
++        "winCount": 36
++       },
++       {
++        "heroId2": 73,
++        "matchCount": 20,
++        "winCount": 7
++       },
++       {
++        "heroId2": 80,
++        "matchCount": 18,
++        "winCount": 6
++       },
++       {
++        "heroId2": 59,
++        "matchCount": 77,
++        "winCount": 25
++       },
++       {
++        "heroId2": 67,
++        "matchCount": 3,
++        "winCount": 1
++       },
++       {
++        "heroId2": 12,
++        "matchCount": 10,
++        "winCount": 3
++       },
++       {
++        "heroId2": 109,
++        "matchCount": 12,
++        "winCount": 2
++       },
++       {
++        "heroId2": 8,
++        "matchCount": 13,
++        "winCount": 2
++       }
++      ]
++     }
++    ]
++   }
++  }
++ }
++}
+\ No newline at end of file
+diff --git a/poc/POC-DATA-001/tools/data001_report.py b/poc/POC-DATA-001/tools/data001_report.py
+index 4e9432a..217ce0f 100644
+--- a/poc/POC-DATA-001/tools/data001_report.py
++++ b/poc/POC-DATA-001/tools/data001_report.py
+@@ -21,6 +21,9 @@ AVAILABLE, PARTIAL, UNAVAILABLE = "available", "partial", "unavailable"
+ 
+ # The complete week bucket used by the R1 control queries (2026-12-03, Thursday).
+ WEEK_INPUT = 1796256000
++# The week that was current when R2 ran (2026-12-10, Thursday). Same encoding
++# as WEEK_INPUT: unix seconds of the week start, NOT the echoed ordinal 2971.
++WEEK_CURRENT = 2971 * 604800
+ WEEK_SECONDS = 604800
+ 
+ 
+@@ -208,6 +211,16 @@ def stratz_metrics():
+     syn_full = _advantage("synergy_week_explicit")
+     week_echo = sorted({x["week"] for x in lane_full})[0]
+ 
++    # --- R2: same-week control (default vs explicit CURRENT week, one run) -----
++    lane_cur = _rows("r2_lane_default", "laneOutcome")
++    c_cur = _matchups("r2_counter_default")
++    syn_cur = _advantage("r2_synergy_default")
++    default_equals_current = {
++        "lane": load("r2_lane_default") == load("r2_lane_week_current"),
++        "counter": load("r2_counter_default") == load("r2_counter_week_current"),
++        "synergy": load("r2_synergy_default") == load("r2_synergy_week_current"),
++    }
++
+     m["scope_controls"] = {
+         # Three bracket arguments on an identical query: the totals must differ,
+         # otherwise the argument is inert and the "merged bracket" label is a lie.
+@@ -230,20 +243,50 @@ def stratz_metrics():
+             "matches": week_echo == WEEK_INPUT // WEEK_SECONDS,
+             "ordinal_input_returns_nothing": not _rows("counter_week_ordinal_2970", "matchUp"),
+         },
+-        # Omitting `week` yields the current, not-yet-complete bucket -- not a
+-        # full week and not the whole history. Three fields agree on ~0.20.
+-        "default_window_vs_full_week": {
+-            "counter_default": c_default["matchCountVs"] if c_default else None,
+-            "counter_full_week": c_full["matchCountVs"] if c_full else None,
+-            "counter_ratio": round(c_default["matchCountVs"] / c_full["matchCountVs"], 4)
+-                             if c_default and c_full else None,
+-            "synergy_default": syn_default.get("matchCountWith"),
+-            "synergy_full_week": syn_full.get("matchCountWith"),
+-            "synergy_ratio": round(syn_default["matchCountWith"] / syn_full["matchCountWith"], 4)
+-                             if syn_full.get("matchCountWith") else None,
+-            "lane_default": _sum(lane_now),
+-            "lane_full_week": _sum(lane_full),
+-            "lane_ratio": round(_sum(lane_now) / _sum(lane_full), 4) if _sum(lane_full) else None,
++        # --- R2: same-week control -------------------------------------
++        # R1 divided the default query (week 2971) by an explicit 2970 query and
++        # published the ratio as "the current week is only ~1/5 full". Two
++        # different week windows cannot measure one window's completeness, so
++        # that figure is retired as a completion ratio. What R2 proves instead:
++        # omitting `week` returns the explicit CURRENT week, byte for byte.
++        "same_week_control": {
++            "current_week": {
++                "ordinal": WEEK_CURRENT // WEEK_SECONDS,
++                "unix": WEEK_CURRENT,
++                "start_utc": fmt_week(WEEK_CURRENT),
++                "lane_week_echo": sorted({x["week"] for x in lane_cur})[0],
++                "start_is_unix_div_604800": WEEK_CURRENT // WEEK_SECONDS
++                                           == sorted({x["week"] for x in lane_cur})[0],
++            },
++            "default_equals_explicit_current_week": default_equals_current,
++            "default_row_counts": {
++                "lane": len(lane_cur),
++                "counter_opponents": len((c_cur or {}).get("vs") or []),
++                "synergy_allies": len(syn_cur.get("with") or []),
++            },
++            # Kept for scale only, and named as what it is.
++            "cross_week_magnitude": {
++                "counter": {"current": (c_cur or {}).get("matchCountVs"),
++                            "previous_full_week": c_full["matchCountVs"] if c_full else None},
++                "synergy": {"current": syn_cur.get("matchCountWith"),
++                            "previous_full_week": syn_full.get("matchCountWith")},
++                "lane": {"current": _sum(lane_cur), "previous_full_week": _sum(lane_full)},
++                "reading": "different week windows; describes week-to-week volume only "
++                           "and must never be reported as a completion ratio",
++            },
++            # Second sample ~9.5h after the first: what actually moved.
++            "repeat_sample": {
++                "first_utc": "2026-12-12T13:22Z",
++                "second_utc": "2026-12-12T14:56Z",
++                "lane_delta": _sum(lane_cur) - _sum(lane_now),
++                "counter_delta": ((c_cur or {}).get("matchCountVs") or 0)
++                                 - ((c_default or {}).get("matchCountVs") or 0),
++                "synergy_delta": (syn_cur.get("matchCountWith") or 0)
++                                 - (syn_default.get("matchCountWith") or 0),
++                "reading": "lane and synergy did not move in ~9.5h while counter did; "
++                           "the refresh cadence is unknown, so elapsed time does not "
++                           "imply a completeness fraction",
++            },
+         },
+         # matchCountVs equals sum(vs[].matchCount), so it counts opponent-pair
+         # instances; it is not a match count and cannot be converted into one.
+@@ -333,7 +376,7 @@ def table(sm, om):
+     ctl = sm["scope_controls"]
+     lane_ctl = ctl["lane_bracket_filter"]
+     cnt_ctl = ctl["counter_bracket_filter"]
+-    dw = ctl["default_window_vs_full_week"]
++    swc = ctl["same_week_control"]
+     unit = ctl["counter_unit"]
+     imm_pos = sc(["IMMORTAL", "DIVINE"], True, "WEEK_BUCKET")
+     merged = sc(["DIVINE_IMMORTAL"], False, "WEEK_BUCKET")
+@@ -367,25 +410,27 @@ def table(sm, om):
+           "127 个对手全覆盖、单对位中位 %d；但段位最高只到 DIVINE_IMMORTAL 合并档，"
+           "接口无 positionIds（非位置专属）；matchCountVs 是 Σ 对位次数（= Σvs.matchCount），"
+           "不是比赛场次（与 winWeek 同周场次比值 %.2f，非整数，两接口口径不能互换）；"
+-          "不传 week 拿到的是残周（为整周的 %.3f）" %
++          "不传 week 返回的是当前周桶（%d），与显式传该周逐字节相同，但覆盖率未知" %
+           (c.get(1, {}).get("pair_median", 0), unit.get("ratio_pairs_per_match") or 0,
+-           dw["counter_ratio"] or 0)),
++           swc["current_week"]["ordinal"])),
+          (PARTIAL, od_none, "matchups 合计 %d 场、单对位最少 %d 场；口径为全场对阵" %
+                             (om["matchups"]["games_total"], om["matchups"]["games_min"]))),
+         ("Synergy / 阵容组合",
+          (PARTIAL, merged,
+           "127 个队友全覆盖、单组合中位 %d、n>=30 有 %d 条；同样是 DIVINE_IMMORTAL 合并档、"
+           "无位置维度；必须设 min_sample，否则第一名是 1 场 56.395 分的噪声；"
+-          "不传 week 同样是残周（%.3f）" %
+-          (syn.get("pair_median", 0), syn.get("pairs_ge_30", 0), dw["synergy_ratio"] or 0)),
++          "不传 week 同样是当前周桶（%d），覆盖率未知" %
++          (syn.get("pair_median", 0), syn.get("pairs_ge_30", 0),
++           swc["current_week"]["ordinal"])),
+          (UNAVAILABLE, od_none, "无组合接口，只能靠逐场 picks_bans 自建")),
+         ("数据更新时间 / 版本归属 / 时间窗口",
+          (PARTIAL, imm_pos,
+           "周桶 %d 个（%s..%s）；补丁号来自 gameVersions；无显式 lastUpdated；"
+           "输入 week 是 Unix 周起始秒，返回的 week 字段却是周序号（%d→%d）；"
+-          "省略 week 默认返回当前未跑满的周桶，不能当整周用" %
++          "省略 week 返回当前周桶（%d），与该周显式查询一致，覆盖率未知" %
+           (sm["weeks_covered"], sm["earliest_week"], sm["latest_week"],
+-           WEEK_INPUT, ctl["week_encoding"]["echoed_ordinal"])),
++           WEEK_INPUT, ctl["week_encoding"]["echoed_ordinal"],
++           swc["current_week"]["ordinal"])),
+          (UNAVAILABLE, od_none, "聚合接口不返回版本/窗口/更新时间")),
+         ("真实对线结果 vs 全场对阵",
+          (PARTIAL, merged_pos,
+@@ -462,14 +507,23 @@ def main():
+         anomalies.append({"what": "RANDOM_DRAFT empty inside the Immortal bracket",
+                           "consequence": "RD cannot be crossed with rank; treat as unranked-only"})
+     ctl = sm["scope_controls"]
+-    dw = ctl["default_window_vs_full_week"]
+-    if dw["counter_ratio"] and dw["counter_ratio"] < 0.5:
++    swc = ctl["same_week_control"]
++    if all(swc["default_equals_explicit_current_week"].values()):
+         anomalies.append({
+-            "what": "omitting `week` returns the current incomplete bucket, not a full week",
+-            "evidence": {"counter": dw["counter_ratio"], "synergy": dw["synergy_ratio"],
+-                         "lane": dw["lane_ratio"]},
+-            "consequence": "always pass an explicit week (unix seconds) or the sample silently "
+-                           "shrinks to roughly a fifth of a week"})
++            "what": "omitting `week` returns the CURRENT week bucket",
++            "evidence": {
++                "default_equals_explicit_current_week":
++                    swc["default_equals_explicit_current_week"],
++                "current_week_ordinal": swc["current_week"]["ordinal"],
++                "current_week_start_utc": swc["current_week"]["start_utc"],
++                "cross_week_magnitude": {
++                    k: swc["cross_week_magnitude"][k] for k in ("counter", "synergy", "lane")},
++                "repeat_sample": swc["repeat_sample"],
++            },
++            "consequence": "always pass an explicit week (unix seconds); the default is the "
++                           "current bucket, whose coverage is unknown. Its size relative to "
++                           "the previous week is a cross-week magnitude, NOT a completion "
++                           "ratio -- do not report it as one"})
+     anomalies.append({
+         "what": "the bracketBasicIds field echoed in laneOutcome rows is inert",
+         "evidence": "DIVINE_IMMORTAL / HERALD_GUARDIAN / no filter all echo UNCALIBRATED, "
+diff --git a/poc/POC-DATA-001/tools/stratz_probe.py b/poc/POC-DATA-001/tools/stratz_probe.py
+index 25f8f93..6aa3a1c 100644
+--- a/poc/POC-DATA-001/tools/stratz_probe.py
++++ b/poc/POC-DATA-001/tools/stratz_probe.py
+@@ -31,6 +31,13 @@ UA = "STRATZ_API"                            # required by https://stratz.com/ap
+ HEROES = [1, 2, 8, 14, 44]                    # AM, Axe, Juggernaut, Pudge, Phantom Assassin
+ POSITIONS = ["POSITION_%d" % i for i in range(1, 6)]
+ 
++# The `week` argument is the Unix second of a Thursday 00:00 UTC boundary, and
++# the response echoes the same value divided by 604800 (a week ordinal).
++#   2970 -> 1796256000 -> 2026-12-03
++#   2971 -> 1796860800 -> 2026-12-10   (current week at the time of R2)
++WEEK_2026_12_03 = 2970 * 604800
++WEEK_2026_12_10 = 2971 * 604800
++
+ # ---------------------------------------------------------------------------
+ # probe definitions: name -> GraphQL text
+ # ---------------------------------------------------------------------------
+@@ -137,9 +144,6 @@ def _():
+         ' type { kind name ofType { kind name } } } } } }')
+ 
+ 
+-WEEK_2026_12_03 = 1796256000          # the newest complete week bucket in winWeek
+-
+-
+ @probe("r1ctl")
+ def _():
+     """R1 controls: four low-frequency queries that decide the scope questions
+@@ -208,6 +212,43 @@ def _():
+         ' { heroId matchCountVs vs { heroId2 matchCount } } } }' % WEEK_2026_12_03)
+ 
+ 
++@probe("r2")
++def _():
++    """R2: paired same-week control for the residual-week claim.
++
++    R1 compared a default query (which echoed week 2971) against an explicit
++    `week:1796256000` query (week 2970) and published 0.198 as a "completion
++    ratio". Those are two different week windows, so the ratio can only describe
++    week-to-week volume, never how full the current bucket is.
++
++    The honest test is paired inside one run: default vs explicit current week.
++    If both echo 2971 and carry the same rows, then "the default is the current,
++    still-filling bucket" is proven by the week ordinal itself -- no borrowed
++    number from another week required.
++    """
++    yield "r2_lane_default", (
++        '{ heroStats { laneOutcome(heroId:1, isWith:false, bracketBasicIds:[DIVINE_IMMORTAL],'
++        ' positionIds:[POSITION_1]) { heroId2 week position matchCount winCount lossCount'
++        ' drawCount } } }')
++    yield "r2_lane_week_current", (
++        '{ heroStats { laneOutcome(heroId:1, isWith:false, bracketBasicIds:[DIVINE_IMMORTAL],'
++        ' positionIds:[POSITION_1], week:%d) { heroId2 week position matchCount winCount'
++        ' lossCount drawCount } } }' % WEEK_2026_12_10)
++    yield "r2_counter_default", (
++        '{ heroStats { matchUp(heroId:1, bracketBasicIds:[DIVINE_IMMORTAL], take:200)'
++        ' { heroId matchCountVs vs { heroId2 matchCount winCount } } } }')
++    yield "r2_counter_week_current", (
++        '{ heroStats { matchUp(heroId:1, bracketBasicIds:[DIVINE_IMMORTAL], take:200, week:%d)'
++        ' { heroId matchCountVs vs { heroId2 matchCount winCount } } } }' % WEEK_2026_12_10)
++    yield "r2_synergy_default", (
++        '{ heroStats { heroVsHeroMatchup(heroId:1, bracketBasicIds:[DIVINE_IMMORTAL], take:200)'
++        ' { advantage { heroId matchCountWith with { heroId2 matchCount winCount } } } } }')
++    yield "r2_synergy_week_current", (
++        '{ heroStats { heroVsHeroMatchup(heroId:1, bracketBasicIds:[DIVINE_IMMORTAL], take:200,'
++        ' week:%d) { advantage { heroId matchCountWith with { heroId2 matchCount winCount } } }'
++        ' } }' % WEEK_2026_12_10)
++
++
+ @probe("schema")
+ def _():
+     """Enumerations and the draft/pickban types: what the API can express."""
+diff --git a/poc/POC-DATA-001/tools/test_data001.py b/poc/POC-DATA-001/tools/test_data001.py
+index bd2d5f6..f4f777c 100644
+--- a/poc/POC-DATA-001/tools/test_data001.py
++++ b/poc/POC-DATA-001/tools/test_data001.py
+@@ -21,6 +21,8 @@ REPORT = os.path.join(ROOT, "testdata", "data001-report.json")
+ 
+ HEROES = [1, 2, 8, 14, 44]
+ WEEK = 604800
++# Week 2971 started 2026-12-10; it was the current bucket when R2 ran.
++WEEK_CURRENT = 2971 * WEEK
+ 
+ 
+ def load(name):
+@@ -265,6 +267,23 @@ def t9_report():
+                     any(a["what"].startswith("unfiltered aggregate") for a in rep["anomalies"])
+                     and any(a["what"].startswith("current patch") for a in rep["anomalies"]),
+                     "report", anomalies=[a["what"] for a in rep["anomalies"]]))
++    # R2: the report must prove "default == current week" via the ordinal, and
++    # must not publish the cross-week quotient as a completion ratio anywhere.
++    swc = ((rep.get("stratz") or {}).get("scope_controls") or {}).get("same_week_control") or {}
++    same = swc.get("default_equals_explicit_current_week") or {}
++    out.append(case("the_report_proves_the_default_window_by_the_week_ordinal",
++                    (swc.get("current_week") or {}).get("ordinal") == 2971
++                    and len(same) == 3 and all(same.values()), "report",
++                    current_week=swc.get("current_week"), identical=same))
++    reading = (swc.get("cross_week_magnitude") or {}).get("reading") or ""
++    week_anom = next((a for a in rep["anomalies"]
++                      if "CURRENT week bucket" in a.get("what", "")), {})
++    flat = json.dumps({"reading": reading, "anomaly": week_anom,
++                       "p0": rep["p0"]}, ensure_ascii=False)
++    out.append(case("no_completion_ratio_is_published",
++                    "never" in reading and "completion ratio" in reading
++                    and "fifth" not in flat.lower() and "1/5" not in flat
++                    and "五分之一" not in flat, "report", reading=reading))
+     out.append(case("the_report_is_bound_to_a_commit", bool(rep.get("commit")), "report",
+                     commit=rep.get("commit"), dirty=rep.get("worktree_dirty")))
+     return out
+@@ -315,15 +334,30 @@ def t11_scope():
+             v = v.get("advantage") or []
+         return v[0] if v else {}
+ 
+-    adv = adv_of("synergy_week_explicit")
+-    ratios = {"counter": (mu("counter_1") or {}).get("matchCountVs", 0)
+-                        / max(1, (mu("counter_week_explicit") or {}).get("matchCountVs", 1)),
+-              "synergy": adv_of("synergy_1").get("matchCountWith", 0)
+-                        / max(1, adv.get("matchCountWith", 1)),
+-              "lane": total("lane_safelane") / max(1, total("lane_week_explicit"))}
+-    out.append(case("omitting_the_week_argument_yields_a_partial_bucket",
+-                    all(0.1 < v < 0.4 for v in ratios.values()) and len(ratios) == 3,
+-                    "scope", ratios={k: round(v, 4) for k, v in ratios.items()}))
++    # R2: the residual-week claim must rest on a SAME-window comparison. R1
++    # divided week 2971 by week 2970 and called the quotient a completion ratio;
++    # two windows cannot measure one window's fullness, so that assertion is
++    # retired. The replacement pairs default vs explicit current week.
++    identical = {tag: load("r2_%s_default" % tag) == load("r2_%s_week_current" % tag)
++                 for tag in ("lane", "counter", "synergy")}
++    out.append(case("the_default_query_equals_the_explicit_current_week",
++                    all(identical.values()), "scope", identical=identical))
++
++    cur_echo = sorted({x["week"] for x in hs("r2_lane_default", "laneOutcome")})
++    out.append(case("the_current_week_is_pinned_by_its_ordinal",
++                    cur_echo == [WEEK_CURRENT // WEEK]
++                    and WEEK_CURRENT % WEEK == 0, "scope",
++                    echoed=cur_echo, unix=WEEK_CURRENT,
++                    expected_ordinal=WEEK_CURRENT // WEEK))
++
++    # The ratio is still recorded, but only as a cross-week magnitude.
++    prev_full = total("lane_week_explicit")
++    cur_total = total("r2_lane_default")
++    out.append(case("the_cross_week_ratio_is_labelled_as_cross_week",
++                    0.1 < cur_total / prev_full < 0.4, "scope",
++                    current=cur_total, previous_full_week=prev_full,
++                    ratio=round(cur_total / prev_full, 4),
++                    note="recorded for scale only; asserts the windows DIFFER"))
+ 
+     echoed = sorted({x["week"] for x in hs("lane_week_explicit", "laneOutcome")})
+     out.append(case("the_week_argument_is_unix_seconds_while_the_echo_is_an_ordinal",

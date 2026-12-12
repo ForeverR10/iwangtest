@@ -1,0 +1,68 @@
+DATA-001-R2 P0/P1 可用性表（由 data001-report.json 渲染）
+每格格式：[status] brackets / position_specific / window
+
+== P0 ==
+  当前版本英雄胜率/出场率/样本量               partial     IMMORTAL,DIVINE / pos=True / WEEK_BUCKET
+      stratz: winWeek 可按 5 位置取周胜率/出场/样本；但对齐的是周窗口（19 个周桶，2026-07-30..2026-12-03），**不是按 7.42a 补丁过滤**——最新补丁在 winGameVersion 中无行；本次只抽样 5/128 个英雄，未验证全英雄覆盖率、缺失率与低样本分布
+                                 partial     BUCKET_1_8 / pos=False / NONE
+      opendota: heroStats 有 pub_* 与分段位字段，但无版本、无窗口、无更新时间
+
+  Divine / Immortal 段位筛选         available   IMMORTAL,DIVINE / pos=True / WEEK_BUCKET
+      stratz: 只有 winWeek/winGameVersion/stats 接受 RankBracket 九档，可单取 IMMORTAL 或 DIVINE；matchUp/heroVsHeroMatchup/laneOutcome 只接受 RankBracketBasicEnum，最高档是 DIVINE_IMMORTAL 合并档
+                                 unavailable BUCKET_1_8 / pos=False / NONE
+      opendota: 8_pick/8_win 在 128/128 英雄上全为 0；explorer 无段位列
+
+  五个位置的区分                        available   IMMORTAL,DIVINE / pos=True / WEEK_BUCKET
+      stratz: positionIds 只存在于 winWeek/winGameVersion/stats/laneOutcome；matchUp 与 heroVsHeroMatchup 的参数表里根本没有 positionIds，这两个接口取不到任何位置维度
+                                 partial     BUCKET_1_8 / pos=False / NONE
+      opendota: 只有 lane_role(1..4) 与 is_roaming；单场可取，聚合样本极小
+
+  Counter / Matchup              partial     DIVINE_IMMORTAL / pos=False / WEEK_BUCKET
+      stratz: 127 个对手全覆盖、单对位中位 141；但段位最高只到 DIVINE_IMMORTAL 合并档，接口无 positionIds（非位置专属）；matchCountVs 是 Σ 对位次数（= Σvs.matchCount），不是比赛场次（与 winWeek 同周场次比值 3.31，非整数，两接口口径不能互换）；不传 week 返回的是当前周桶（2971），与显式传该周逐字节相同，但覆盖率未知
+                                 partial     - / pos=False / NONE
+      opendota: matchups 合计 3035 场、单对位最少 2 场；口径为全场对阵
+
+  Synergy / 阵容组合                 partial     DIVINE_IMMORTAL / pos=False / WEEK_BUCKET
+      stratz: 127 个队友全覆盖、单组合中位 111、n>=30 有 106 条；同样是 DIVINE_IMMORTAL 合并档、无位置维度；必须设 min_sample，否则第一名是 1 场 56.395 分的噪声；不传 week 同样是当前周桶（2971），覆盖率未知
+                                 unavailable - / pos=False / NONE
+      opendota: 无组合接口，只能靠逐场 picks_bans 自建
+
+  数据更新时间 / 版本归属 / 时间窗口           partial     IMMORTAL,DIVINE / pos=True / WEEK_BUCKET
+      stratz: 周桶 19 个（2026-07-30..2026-12-03）；补丁号来自 gameVersions；无显式 lastUpdated；输入 week 是 Unix 周起始秒，返回的 week 字段却是周序号（1796256000→2970）；省略 week 返回当前周桶（2971），与该周显式查询一致，覆盖率未知
+                                 unavailable - / pos=False / NONE
+      opendota: 聚合接口不返回版本/窗口/更新时间
+
+  真实对线结果 vs 全场对阵                 partial     DIVINE_IMMORTAL / pos=True / WEEK_BUCKET
+      stratz: laneOutcome 有 win/loss/draw/stomp 五分类且互斥穷尽（平局占 23.6%）、带对手 position；但段位只有 DIVINE_IMMORTAL 合并档；响应里的 bracketBasicIds 回显恒为 UNCALIBRATED，与请求无关，过滤是否生效只能用总量对照证明（8681 / 4563 / 65987）
+                                 partial     - / pos=False / NONE
+      opendota: 只有单场 lane/lane_pos，无对线聚合
+
+
+== P1 ==
+  对线阶段独立统计及位置归属                  partial     DIVINE_IMMORTAL / pos=True / WEEK_BUCKET
+      stratz: 可按周、按对手 position 独立取（isWith=false/true）；但段位仍是 DIVINE_IMMORTAL 合并档，取不到 Immortal 单档
+                                 partial     - / pos=False / NONE
+      opendota: match 单场 lane_role 可推，但样本不可聚合
+
+  更细段位区间                         available   IMMORTAL,DIVINE / pos=True / WEEK_BUCKET
+      stratz: RankBracket 九档（HERALD..IMMORTAL）只作用于 winWeek/winGameVersion/stats；Counter/Synergy/对线不受益
+                                 partial     BUCKET_1_8 / pos=False / NONE
+      opendota: B1..B7 有数据，B8 恒空
+
+  Ranked AP / 普通 AP / RD 区分      available   IMMORTAL / pos=True / WEEK_BUCKET
+      stratz: GameModeEnumType 含 ALL_PICK_RANKED/RANDOM_DRAFT；gameModeIds 也只在 winWeek/winGameVersion 上可用；RD 在 Immortal 档为空
+                                 partial     - / pos=False / NONE
+      opendota: game_mode + lobby_type 可筛，但无段位交叉
+
+  历史版本与版本切换                      partial     IMMORTAL / pos=True / PATCH
+      stratz: 191 个补丁常量、逐补丁计数 367 行；最新补丁(7.42a)无行
+                                 unavailable - / pos=False / NONE
+      opendota: 无版本维度
+
+  Immortal Draft 可识别性            unavailable - / pos=False / NONE
+      stratz: 无模式枚举、无标志位；仅 pickBans(order/isCaptain) 顺序，不能据此判定
+                                 unavailable - / pos=False / NONE
+      opendota: 同样无标志位
+
+
+probe_scope: {"heroes": [1, 2, 8, 14, 44], "hero_count": 5, "hero_universe": 128, "weeks": 19, "note": "field availability proven on a 5-hero sample; full-universe coverage, missingness and low-sample distribution are NOT verified by this task"}

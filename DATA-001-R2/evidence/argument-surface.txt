@@ -1,0 +1,12 @@
+HeroStatsQuery 各字段的参数表（introspection，samples/type_herostatsquery.json）
+
+heroVsHeroMatchup  bracketBasicIds, heroId, matchLimit, skip, take, week
+laneOutcome        bracketBasicIds, heroId, isWith, positionIds, week
+matchUp            bracketBasicIds, heroId, heroIds, matchLimit, orderBy, skip, take, week
+stats              bracketBasicIds, groupByBracket, groupByPosition, groupByTime, heroIds, maxTime, minTime, positionIds, week
+winGameVersion     bracketIds, gameModeIds, groupBy, heroIds, positionIds, regionIds, skip, take
+winWeek            bracketIds, gameModeIds, groupBy, heroIds, positionIds, regionIds, skip, take
+
+结论：只有 winWeek/winGameVersion/stats 同时具备 bracketIds(九档) + positionIds；
+matchUp/heroVsHeroMatchup 有 week 与 bracketBasicIds，但没有任何 positionIds，
+因此 Counter/Synergy 不可能是分位置统计，段位最高只到 DIVINE_IMMORTAL 合并档。

@@ -1,0 +1,177 @@
+{
+ "data": {
+  "__type": {
+   "name": "MatchType",
+   "fields": [
+    {
+     "name": "id"
+    },
+    {
+     "name": "didRadiantWin"
+    },
+    {
+     "name": "durationSeconds"
+    },
+    {
+     "name": "startDateTime"
+    },
+    {
+     "name": "endDateTime"
+    },
+    {
+     "name": "towerStatusRadiant"
+    },
+    {
+     "name": "towerStatusDire"
+    },
+    {
+     "name": "barracksStatusRadiant"
+    },
+    {
+     "name": "barracksStatusDire"
+    },
+    {
+     "name": "clusterId"
+    },
+    {
+     "name": "firstBloodTime"
+    },
+    {
+     "name": "lobbyType"
+    },
+    {
+     "name": "numHumanPlayers"
+    },
+    {
+     "name": "gameMode"
+    },
+    {
+     "name": "replaySalt"
+    },
+    {
+     "name": "isStats"
+    },
+    {
+     "name": "tournamentId"
+    },
+    {
+     "name": "tournamentRound"
+    },
+    {
+     "name": "actualRank"
+    },
+    {
+     "name": "averageRank"
+    },
+    {
+     "name": "averageImp"
+    },
+    {
+     "name": "parsedDateTime"
+    },
+    {
+     "name": "statsDateTime"
+    },
+    {
+     "name": "leagueId"
+    },
+    {
+     "name": "league"
+    },
+    {
+     "name": "radiantTeamId"
+    },
+    {
+     "name": "radiantTeam"
+    },
+    {
+     "name": "direTeamId"
+    },
+    {
+     "name": "direTeam"
+    },
+    {
+     "name": "seriesId"
+    },
+    {
+     "name": "series"
+    },
+    {
+     "name": "gameVersionId"
+    },
+    {
+     "name": "regionId"
+    },
+    {
+     "name": "sequenceNum"
+    },
+    {
+     "name": "rank"
+    },
+    {
+     "name": "bracket"
+    },
+    {
+     "name": "analysisOutcome"
+    },
+    {
+     "name": "predictedOutcomeWeight"
+    },
+    {
+     "name": "players"
+    },
+    {
+     "name": "radiantNetworthLeads"
+    },
+    {
+     "name": "radiantExperienceLeads"
+    },
+    {
+     "name": "radiantKills"
+    },
+    {
+     "name": "direKills"
+    },
+    {
+     "name": "pickBans"
+    },
+    {
+     "name": "towerStatus"
+    },
+    {
+     "name": "laneReport"
+    },
+    {
+     "name": "winRates"
+    },
+    {
+     "name": "predictedWinRates"
+    },
+    {
+     "name": "chatEvents"
+    },
+    {
+     "name": "towerDeaths"
+    },
+    {
+     "name": "playbackData"
+    },
+    {
+     "name": "spectators"
+    },
+    {
+     "name": "bottomLaneOutcome"
+    },
+    {
+     "name": "midLaneOutcome"
+    },
+    {
+     "name": "topLaneOutcome"
+    },
+    {
+     "name": "didRequestDownload"
+    }
+   ]
+  }
+ }
+}

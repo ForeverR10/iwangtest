@@ -1,0 +1,165 @@
+{
+ "note": "excerpt of /api/heroStats; every bracket field kept verbatim",
+ "heroes": [
+  {
+   "id": 1,
+   "name": "npc_dota_hero_antimage",
+   "localized_name": "Anti-Mage",
+   "pub_pick": 397847,
+   "pub_win": 191325,
+   "pro_pick": 9,
+   "pro_win": 5,
+   "1_pick": 6859,
+   "1_win": 3426,
+   "2_pick": 24748,
+   "2_win": 12132,
+   "3_pick": 54971,
+   "3_win": 26773,
+   "4_pick": 95104,
+   "4_win": 45839,
+   "5_pick": 93539,
+   "5_win": 44537,
+   "6_pick": 50453,
+   "6_win": 23859,
+   "7_pick": 33325,
+   "7_win": 15641,
+   "8_pick": 0,
+   "8_win": 0
+  },
+  {
+   "id": 2,
+   "name": "npc_dota_hero_axe",
+   "localized_name": "Axe",
+   "pub_pick": 479761,
+   "pub_win": 238426,
+   "pro_pick": 8,
+   "pro_win": 1,
+   "1_pick": 7189,
+   "1_win": 3688,
+   "2_pick": 26446,
+   "2_win": 13435,
+   "3_pick": 59143,
+   "3_win": 30249,
+   "4_pick": 104125,
+   "4_win": 52060,
+   "5_pick": 104561,
+   "5_win": 51467,
+   "6_pick": 56225,
+   "6_win": 26996,
+   "7_pick": 33663,
+   "7_win": 15697,
+   "8_pick": 0,
+   "8_win": 0
+  },
+  {
+   "id": 8,
+   "name": "npc_dota_hero_juggernaut",
+   "localized_name": "Juggernaut",
+   "pub_pick": 437465,
+   "pub_win": 220088,
+   "pro_pick": 1,
+   "pro_win": 1,
+   "1_pick": 7879,
+   "1_win": 3923,
+   "2_pick": 25633,
+   "2_win": 12767,
+   "3_pick": 53287,
+   "3_win": 26795,
+   "4_pick": 88701,
+   "4_win": 45030,
+   "5_pick": 86992,
+   "5_win": 43737,
+   "6_pick": 45917,
+   "6_win": 23061,
+   "7_pick": 24576,
+   "7_win": 11996,
+   "8_pick": 0,
+   "8_win": 0
+  },
+  {
+   "id": 14,
+   "name": "npc_dota_hero_pudge",
+   "localized_name": "Pudge",
+   "pub_pick": 809623,
+   "pub_win": 400182,
+   "pro_pick": 4,
+   "pro_win": 3,
+   "1_pick": 11382,
+   "1_win": 5848,
+   "2_pick": 43425,
+   "2_win": 22051,
+   "3_pick": 103198,
+   "3_win": 52115,
+   "4_pick": 193372,
+   "4_win": 96011,
+   "5_pick": 200815,
+   "5_win": 98341,
+   "6_pick": 115410,
+   "6_win": 55895,
+   "7_pick": 82946,
+   "7_win": 39929,
+   "8_pick": 0,
+   "8_win": 0
+  },
+  {
+   "id": 44,
+   "name": "npc_dota_hero_phantom_assassin",
+   "localized_name": "Phantom Assassin",
+   "pub_pick": 504507,
+   "pub_win": 254667,
+   "pro_pick": 3,
+   "pro_win": 1,
+   "1_pick": 10642,
+   "1_win": 5273,
+   "2_pick": 35412,
+   "2_win": 17992,
+   "3_pick": 70023,
+   "3_win": 35655,
+   "4_pick": 109440,
+   "4_win": 55642,
+   "5_pick": 102340,
+   "5_win": 51588,
+   "6_pick": 54603,
+   "6_win": 27353,
+   "7_pick": 34472,
+   "7_win": 16972,
+   "8_pick": 0,
+   "8_win": 0
+  }
+ ],
+ "bracket_totals": {
+  "1": {
+   "pick": 515520,
+   "win": 257760
+  },
+  "2": {
+   "pick": 1782430,
+   "win": 891215
+  },
+  "3": {
+   "pick": 3834740,
+   "win": 1917370
+  },
+  "4": {
+   "pick": 6704317,
+   "win": 3352159
+  },
+  "5": {
+   "pick": 7025360,
+   "win": 3512690
+  },
+  "6": {
+   "pick": 4134132,
+   "win": 2067066
+  },
+  "7": {
+   "pick": 2963960,
+   "win": 1481981
+  },
+  "8": {
+   "pick": 0,
+   "win": 0
+  }
+ },
+ "hero_count": 128
+}

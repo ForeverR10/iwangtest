@@ -1,0 +1,539 @@
+{
+  "task": "DATA-001",
+  "commit": "dcc1bcba0fa924fd292f126df3f63f747834702e",
+  "worktree_dirty": false,
+  "summary": {
+    "passed": 57,
+    "total": 57
+  },
+  "results": {
+    "weekly": [
+      {
+        "name": "the_immortal_series_is_weekly_and_multi_week",
+        "ok": true,
+        "group": "weekly",
+        "weeks": 19
+      },
+      {
+        "name": "all_five_positions_return_rows_for_immortal",
+        "ok": true,
+        "group": "weekly"
+      },
+      {
+        "name": "all_five_positions_return_rows_for_divine",
+        "ok": true,
+        "group": "weekly"
+      },
+      {
+        "name": "every_position_has_a_positive_sample_in_the_latest_week",
+        "ok": true,
+        "group": "weekly",
+        "totals": {
+          "1": 20734,
+          "2": 2740,
+          "3": 10701,
+          "4": 8455,
+          "5": 5840
+        }
+      }
+    ],
+    "allpos": [
+      {
+        "name": "the_position_less_aggregate_matches_the_sum_for_most_heroes",
+        "ok": true,
+        "group": "allpos",
+        "consistent": [
+          1,
+          8,
+          14,
+          44
+        ],
+        "ratios": {
+          "1": 1.005,
+          "2": 3.257,
+          "8": 1.019,
+          "14": 1.005,
+          "44": 1.012
+        }
+      },
+      {
+        "name": "one_hero_shows_the_known_aggregate_anomaly",
+        "ok": true,
+        "group": "allpos",
+        "anomalous": [
+          2
+        ],
+        "ratio": 3.257
+      }
+    ],
+    "counter": [
+      {
+        "name": "counter_rows_account_for_every_opponent",
+        "ok": true,
+        "group": "counter",
+        "opponents": 127,
+        "total": 23025
+      },
+      {
+        "name": "per_pair_wins_reproduce_the_heroes_own_winrate",
+        "ok": true,
+        "group": "counter",
+        "derived": 0.4725
+      },
+      {
+        "name": "most_pairs_have_a_usable_sample",
+        "ok": true,
+        "group": "counter",
+        "pairs_ge_30": 123,
+        "median": 141
+      }
+    ],
+    "synergy": [
+      {
+        "name": "synergy_rows_account_for_every_ally",
+        "ok": true,
+        "group": "synergy",
+        "allies": 127,
+        "total": 18476
+      },
+      {
+        "name": "the_unfiltered_top_synergy_pair_is_a_single_game",
+        "ok": true,
+        "group": "synergy",
+        "hero": 89,
+        "n": 1,
+        "synergy": 56.395
+      },
+      {
+        "name": "a_min_sample_filter_changes_the_ranking",
+        "ok": true,
+        "group": "synergy",
+        "hero": 108,
+        "n": 70,
+        "synergy": 13.233
+      },
+      {
+        "name": "enough_ally_pairs_survive_a_30_game_floor",
+        "ok": true,
+        "group": "synergy",
+        "pairs_ge_30": 106
+      }
+    ],
+    "lane": [
+      {
+        "name": "lane_categories_are_disjoint_and_exhaustive_lane_safelane",
+        "ok": true,
+        "group": "lane",
+        "rows": 124
+      },
+      {
+        "name": "lane_rows_name_the_opponents_position_lane_safelane",
+        "ok": true,
+        "group": "lane",
+        "positions": [
+          "POSITION_1"
+        ]
+      },
+      {
+        "name": "lane_categories_are_disjoint_and_exhaustive_lane_offlane",
+        "ok": true,
+        "group": "lane",
+        "rows": 123
+      },
+      {
+        "name": "lane_rows_name_the_opponents_position_lane_offlane",
+        "ok": true,
+        "group": "lane",
+        "positions": [
+          "POSITION_1"
+        ]
+      },
+      {
+        "name": "lane_has_a_meaningful_draw_bucket",
+        "ok": true,
+        "group": "lane",
+        "draw_share": 0.236
+      },
+      {
+        "name": "the_same_endpoint_covers_ally_pairs",
+        "ok": true,
+        "group": "lane",
+        "ally_pairs": 96,
+        "median": 15
+      }
+    ],
+    "version": [
+      {
+        "name": "the_patch_catalogue_is_present",
+        "ok": true,
+        "group": "version",
+        "count": 191,
+        "latest": "7.42a"
+      },
+      {
+        "name": "per_patch_counts_exist_for_older_patches",
+        "ok": true,
+        "group": "version",
+        "ids": 124
+      },
+      {
+        "name": "the_latest_patch_has_no_rows_yet",
+        "ok": true,
+        "group": "version",
+        "latest_id": 192,
+        "newest_with_rows": 191
+      }
+    ],
+    "modes": [
+      {
+        "name": "ranked_all_pick_is_separable_in_the_immortal_bracket",
+        "ok": true,
+        "group": "modes",
+        "ranked_ap": 7403
+      },
+      {
+        "name": "random_draft_is_empty_inside_a_ranked_bracket",
+        "ok": true,
+        "group": "modes"
+      },
+      {
+        "name": "captains_mode_rows_are_small_but_present",
+        "ok": true,
+        "group": "modes",
+        "cm": 15
+      },
+      {
+        "name": "the_mode_catalogue_names_ranked_all_pick",
+        "ok": true,
+        "group": "modes",
+        "modes": 25
+      }
+    ],
+    "opendota": [
+      {
+        "name": "opendota_immortal_bucket_is_present_but_empty",
+        "ok": true,
+        "group": "opendota",
+        "heroes": 5
+      },
+      {
+        "name": "the_bracket_below_it_is_large",
+        "ok": true,
+        "group": "opendota",
+        "b7": 2963960
+      },
+      {
+        "name": "opendota_counter_samples_are_thin",
+        "ok": true,
+        "group": "opendota",
+        "opponents": 126,
+        "total": 3035,
+        "min": 2
+      },
+      {
+        "name": "a_parsed_match_carries_lane_and_rank_fields",
+        "ok": true,
+        "group": "opendota",
+        "players": 10,
+        "picks_bans": 16
+      }
+    ],
+    "report": [
+      {
+        "name": "the_report_has_both_priority_tables",
+        "ok": true,
+        "group": "report",
+        "p0": 7,
+        "p1": 5
+      },
+      {
+        "name": "every_cell_uses_the_three_level_vocabulary",
+        "ok": true,
+        "group": "report"
+      },
+      {
+        "name": "every_cell_declares_a_machine_readable_scope",
+        "ok": true,
+        "group": "report",
+        "missing": []
+      },
+      {
+        "name": "no_merged_bracket_cell_is_ever_available",
+        "ok": true,
+        "group": "report",
+        "offenders": []
+      },
+      {
+        "name": "the_p0_verdicts_match_the_evidence",
+        "ok": true,
+        "group": "report",
+        "verdicts": {
+          "当前版本英雄胜率/出场率/样本量": [
+            "partial",
+            "partial"
+          ],
+          "Divine / Immortal 段位筛选": [
+            "available",
+            "unavailable"
+          ],
+          "五个位置的区分": [
+            "available",
+            "partial"
+          ],
+          "Counter / Matchup": [
+            "partial",
+            "partial"
+          ],
+          "Synergy / 阵容组合": [
+            "partial",
+            "unavailable"
+          ],
+          "数据更新时间 / 版本归属 / 时间窗口": [
+            "partial",
+            "unavailable"
+          ],
+          "真实对线结果 vs 全场对阵": [
+            "partial",
+            "partial"
+          ]
+        }
+      },
+      {
+        "name": "the_p1_lane_and_draft_verdicts_hold",
+        "ok": true,
+        "group": "report",
+        "verdicts": {
+          "对线阶段独立统计及位置归属": "partial",
+          "更细段位区间": "available",
+          "Ranked AP / 普通 AP / RD 区分": "available",
+          "历史版本与版本切换": "partial",
+          "Immortal Draft 可识别性": "unavailable"
+        }
+      },
+      {
+        "name": "the_current_version_cell_admits_it_is_a_week_window",
+        "ok": true,
+        "group": "report",
+        "window": "WEEK_BUCKET"
+      },
+      {
+        "name": "the_counter_and_synergy_cells_are_not_position_specific",
+        "ok": true,
+        "group": "report",
+        "counter": {
+          "brackets": [
+            "DIVINE_IMMORTAL"
+          ],
+          "position_specific": false,
+          "window": "WEEK_BUCKET"
+        },
+        "synergy": {
+          "brackets": [
+            "DIVINE_IMMORTAL"
+          ],
+          "position_specific": false,
+          "window": "WEEK_BUCKET"
+        }
+      },
+      {
+        "name": "the_lane_cell_names_the_merged_bracket",
+        "ok": true,
+        "group": "report",
+        "scope": {
+          "brackets": [
+            "DIVINE_IMMORTAL"
+          ],
+          "position_specific": true,
+          "window": "WEEK_BUCKET"
+        }
+      },
+      {
+        "name": "the_probe_scope_is_five_heroes_of_128",
+        "ok": true,
+        "group": "report",
+        "probe_scope": {
+          "heroes": [
+            1,
+            2,
+            8,
+            14,
+            44
+          ],
+          "hero_count": 5,
+          "hero_universe": 128,
+          "weeks": 19,
+          "note": "field availability proven on a 5-hero sample; full-universe coverage, missingness and low-sample distribution are NOT verified by this task"
+        }
+      },
+      {
+        "name": "the_anomalies_are_recorded_not_hidden",
+        "ok": true,
+        "group": "report",
+        "anomalies": [
+          "unfiltered aggregate diverges from the sum over positions",
+          "unfiltered aggregate diverges from the sum over positions",
+          "current patch has no winGameVersion rows",
+          "RANDOM_DRAFT empty inside the Immortal bracket",
+          "omitting `week` returns the CURRENT week bucket",
+          "the bracketBasicIds field echoed in laneOutcome rows is inert",
+          "matchUp/synergy counts are opponent-pair instances, not matches",
+          "the `week` argument and the returned `week` field use different encodings"
+        ]
+      },
+      {
+        "name": "the_report_proves_the_default_window_by_the_week_ordinal",
+        "ok": true,
+        "group": "report",
+        "current_week": {
+          "ordinal": 2971,
+          "unix": 1796860800,
+          "start_utc": "2026-12-10",
+          "lane_week_echo": 2971,
+          "start_is_unix_div_604800": true
+        },
+        "identical": {
+          "lane": true,
+          "counter": true,
+          "synergy": true
+        }
+      },
+      {
+        "name": "no_completion_ratio_is_published",
+        "ok": true,
+        "group": "report",
+        "reading": "different week windows; describes week-to-week volume only and must never be reported as a completion ratio"
+      },
+      {
+        "name": "the_report_is_bound_to_a_commit",
+        "ok": true,
+        "group": "report",
+        "commit": "dcc1bcba0fa924fd292f126df3f63f747834702e",
+        "dirty": false
+      }
+    ],
+    "scope": [
+      {
+        "name": "the_lane_bracket_argument_actually_moves_the_total",
+        "ok": true,
+        "group": "scope",
+        "totals": {
+          "DIVINE_IMMORTAL": 8681,
+          "HERALD_GUARDIAN": 4563,
+          "NO_FILTER": 65987
+        }
+      },
+      {
+        "name": "the_counter_bracket_argument_actually_moves_the_total",
+        "ok": true,
+        "group": "scope",
+        "totals": {
+          "DIVINE_IMMORTAL": 116390,
+          "HERALD_GUARDIAN": 68630,
+          "NO_FILTER": 923385
+        }
+      },
+      {
+        "name": "the_echoed_bracket_field_is_inert",
+        "ok": true,
+        "group": "scope",
+        "echoes": {
+          "lane_safelane": [
+            "UNCALIBRATED"
+          ],
+          "lane_bracket_low": [
+            "UNCALIBRATED"
+          ],
+          "lane_no_bracket": [
+            "UNCALIBRATED"
+          ]
+        }
+      },
+      {
+        "name": "the_default_query_equals_the_explicit_current_week",
+        "ok": true,
+        "group": "scope",
+        "identical": {
+          "lane": true,
+          "counter": true,
+          "synergy": true
+        }
+      },
+      {
+        "name": "the_current_week_is_pinned_by_its_ordinal",
+        "ok": true,
+        "group": "scope",
+        "echoed": [
+          2971
+        ],
+        "unix": 1796860800,
+        "expected_ordinal": 2971
+      },
+      {
+        "name": "the_cross_week_ratio_is_labelled_as_cross_week",
+        "ok": true,
+        "group": "scope",
+        "current": 8681,
+        "previous_full_week": 43039,
+        "ratio": 0.2017,
+        "note": "recorded for scale only; asserts the windows DIFFER"
+      },
+      {
+        "name": "the_week_argument_is_unix_seconds_while_the_echo_is_an_ordinal",
+        "ok": true,
+        "group": "scope",
+        "echoed": [
+          2970
+        ],
+        "expected": 2970
+      },
+      {
+        "name": "an_ordinal_week_argument_returns_nothing",
+        "ok": true,
+        "group": "scope"
+      },
+      {
+        "name": "the_argument_surface_denies_position_to_counter_and_synergy",
+        "ok": true,
+        "group": "scope",
+        "matchUp": [
+          "bracketBasicIds",
+          "heroId",
+          "heroIds",
+          "matchLimit",
+          "orderBy",
+          "skip",
+          "take",
+          "week"
+        ]
+      },
+      {
+        "name": "pair_counts_do_not_convert_into_match_counts",
+        "ok": true,
+        "group": "scope",
+        "matchCountVs": 116390,
+        "winweek": 35139,
+        "ratio": 3.312
+      }
+    ],
+    "secrets": [
+      {
+        "name": "no_sample_carries_a_bearer_token",
+        "ok": true,
+        "group": "secrets",
+        "leaks": []
+      },
+      {
+        "name": "every_archived_probe_succeeded",
+        "ok": true,
+        "group": "secrets",
+        "probes": 49,
+        "failed": []
+      },
+      {
+        "name": "the_queries_are_archived_for_replay",
+        "ok": true,
+        "group": "secrets"
+      }
+    ]
+  }
+}

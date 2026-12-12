@@ -1,0 +1,30 @@
+DATA-001-R2 同周对照（默认查询 vs 显式当前周）
+
+R1 的问题：把周 2971 的默认查询除以周 2970 的显式查询，得到 0.198-0.202，
+并称其为"只有整周的约五分之一"。两个窗口相除，不能衡量其中一个窗口的完成度。
+
+| 项 | 值 |
+|---|---|
+| 当前周序号 | 2971 |
+| 当前周 Unix 起始秒 | 1796860800 |
+| 起始时间 (UTC) | 2026-12-10 |
+| lane 回显周序号 | 2971 |
+| unix // 604800 == 回显 | True |
+
+默认 == 显式当前周（整份响应逐字节比较）：
+  lane     True
+  counter  True
+  synergy  True
+
+行数（默认查询）：
+  lane rows=124  counter opponents=127  synergy allies=127
+
+跨周体量（仅供参考，不是完成度）：
+  lane     current=8681    previous_full_week=43039  
+  counter  current=23270   previous_full_week=116390 
+  synergy  current=18476   previous_full_week=93108  
+  reading: different week windows; describes week-to-week volume only and must never be reported as a completion ratio
+
+同周二次采样（相隔约 9.5 小时）：
+  lane_delta=0  counter_delta=245  synergy_delta=0
+  reading: lane and synergy did not move in ~9.5h while counter did; the refresh cadence is unknown, so elapsed time does not imply a completeness fraction

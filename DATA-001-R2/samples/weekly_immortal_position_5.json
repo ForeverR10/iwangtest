@@ -1,0 +1,578 @@
+{
+ "data": {
+  "heroStats": {
+   "winWeek": [
+    {
+     "heroId": 1,
+     "week": 1796256000,
+     "winCount": 33,
+     "matchCount": 56
+    },
+    {
+     "heroId": 2,
+     "week": 1796256000,
+     "winCount": 56,
+     "matchCount": 148
+    },
+    {
+     "heroId": 8,
+     "week": 1796256000,
+     "winCount": 34,
+     "matchCount": 72
+    },
+    {
+     "heroId": 14,
+     "week": 1796256000,
+     "winCount": 2570,
+     "matchCount": 5476
+    },
+    {
+     "heroId": 44,
+     "week": 1796256000,
+     "winCount": 37,
+     "matchCount": 88
+    },
+    {
+     "heroId": 1,
+     "week": 1795651200,
+     "winCount": 32,
+     "matchCount": 71
+    },
+    {
+     "heroId": 2,
+     "week": 1795651200,
+     "winCount": 67,
+     "matchCount": 178
+    },
+    {
+     "heroId": 8,
+     "week": 1795651200,
+     "winCount": 15,
+     "matchCount": 37
+    },
+    {
+     "heroId": 14,
+     "week": 1795651200,
+     "winCount": 3590,
+     "matchCount": 7714
+    },
+    {
+     "heroId": 44,
+     "week": 1795651200,
+     "winCount": 33,
+     "matchCount": 87
+    },
+    {
+     "heroId": 1,
+     "week": 1795046400,
+     "winCount": 38,
+     "matchCount": 88
+    },
+    {
+     "heroId": 2,
+     "week": 1795046400,
+     "winCount": 69,
+     "matchCount": 202
+    },
+    {
+     "heroId": 8,
+     "week": 1795046400,
+     "winCount": 23,
+     "matchCount": 54
+    },
+    {
+     "heroId": 14,
+     "week": 1795046400,
+     "winCount": 3557,
+     "matchCount": 7734
+    },
+    {
+     "heroId": 44,
+     "week": 1795046400,
+     "winCount": 54,
+     "matchCount": 128
+    },
+    {
+     "heroId": 1,
+     "week": 1794441600,
+     "winCount": 27,
+     "matchCount": 84
+    },
+    {
+     "heroId": 2,
+     "week": 1794441600,
+     "winCount": 122,
+     "matchCount": 263
+    },
+    {
+     "heroId": 8,
+     "week": 1794441600,
+     "winCount": 26,
+     "matchCount": 59
+    },
+    {
+     "heroId": 14,
+     "week": 1794441600,
+     "winCount": 3748,
+     "matchCount": 7671
+    },
+    {
+     "heroId": 44,
+     "week": 1794441600,
+     "winCount": 46,
+     "matchCount": 87
+    },
+    {
+     "heroId": 1,
+     "week": 1793836800,
+     "winCount": 34,
+     "matchCount": 74
+    },
+    {
+     "heroId": 2,
+     "week": 1793836800,
+     "winCount": 116,
+     "matchCount": 266
+    },
+    {
+     "heroId": 8,
+     "week": 1793836800,
+     "winCount": 38,
+     "matchCount": 61
+    },
+    {
+     "heroId": 14,
+     "week": 1793836800,
+     "winCount": 3669,
+     "matchCount": 7394
+    },
+    {
+     "heroId": 44,
+     "week": 1793836800,
+     "winCount": 49,
+     "matchCount": 105
+    },
+    {
+     "heroId": 1,
+     "week": 1793232000,
+     "winCount": 36,
+     "matchCount": 90
+    },
+    {
+     "heroId": 2,
+     "week": 1793232000,
+     "winCount": 94,
+     "matchCount": 235
+    },
+    {
+     "heroId": 8,
+     "week": 1793232000,
+     "winCount": 15,
+     "matchCount": 34
+    },
+    {
+     "heroId": 14,
+     "week": 1793232000,
+     "winCount": 4012,
+     "matchCount": 8368
+    },
+    {
+     "heroId": 44,
+     "week": 1793232000,
+     "winCount": 23,
+     "matchCount": 57
+    },
+    {
+     "heroId": 1,
+     "week": 1792627200,
+     "winCount": 35,
+     "matchCount": 96
+    },
+    {
+     "heroId": 2,
+     "week": 1792627200,
+     "winCount": 112,
+     "matchCount": 281
+    },
+    {
+     "heroId": 8,
+     "week": 1792627200,
+     "winCount": 19,
+     "matchCount": 40
+    },
+    {
+     "heroId": 14,
+     "week": 1792627200,
+     "winCount": 4666,
+     "matchCount": 9617
+    },
+    {
+     "heroId": 44,
+     "week": 1792627200,
+     "winCount": 16,
+     "matchCount": 41
+    },
+    {
+     "heroId": 1,
+     "week": 1792022400,
+     "winCount": 37,
+     "matchCount": 82
+    },
+    {
+     "heroId": 2,
+     "week": 1792022400,
+     "winCount": 103,
+     "matchCount": 253
+    },
+    {
+     "heroId": 8,
+     "week": 1792022400,
+     "winCount": 18,
+     "matchCount": 42
+    },
+    {
+     "heroId": 14,
+     "week": 1792022400,
+     "winCount": 4536,
+     "matchCount": 9327
+    },
+    {
+     "heroId": 44,
+     "week": 1792022400,
+     "winCount": 22,
+     "matchCount": 55
+    },
+    {
+     "heroId": 1,
+     "week": 1791417600,
+     "winCount": 24,
+     "matchCount": 58
+    },
+    {
+     "heroId": 2,
+     "week": 1791417600,
+     "winCount": 111,
+     "matchCount": 285
+    },
+    {
+     "heroId": 8,
+     "week": 1791417600,
+     "winCount": 19,
+     "matchCount": 43
+    },
+    {
+     "heroId": 14,
+     "week": 1791417600,
+     "winCount": 5206,
+     "matchCount": 10451
+    },
+    {
+     "heroId": 44,
+     "week": 1791417600,
+     "winCount": 25,
+     "matchCount": 61
+    },
+    {
+     "heroId": 1,
+     "week": 1790812800,
+     "winCount": 26,
+     "matchCount": 61
+    },
+    {
+     "heroId": 2,
+     "week": 1790812800,
+     "winCount": 140,
+     "matchCount": 306
+    },
+    {
+     "heroId": 8,
+     "week": 1790812800,
+     "winCount": 18,
+     "matchCount": 49
+    },
+    {
+     "heroId": 14,
+     "week": 1790812800,
+     "winCount": 5121,
+     "matchCount": 10450
+    },
+    {
+     "heroId": 44,
+     "week": 1790812800,
+     "winCount": 18,
+     "matchCount": 59
+    },
+    {
+     "heroId": 1,
+     "week": 1790208000,
+     "winCount": 27,
+     "matchCount": 76
+    },
+    {
+     "heroId": 2,
+     "week": 1790208000,
+     "winCount": 150,
+     "matchCount": 363
+    },
+    {
+     "heroId": 8,
+     "week": 1790208000,
+     "winCount": 24,
+     "matchCount": 52
+    },
+    {
+     "heroId": 14,
+     "week": 1790208000,
+     "winCount": 4904,
+     "matchCount": 9981
+    },
+    {
+     "heroId": 44,
+     "week": 1790208000,
+     "winCount": 24,
+     "matchCount": 62
+    },
+    {
+     "heroId": 1,
+     "week": 1789603200,
+     "winCount": 25,
+     "matchCount": 63
+    },
+    {
+     "heroId": 2,
+     "week": 1789603200,
+     "winCount": 180,
+     "matchCount": 422
+    },
+    {
+     "heroId": 8,
+     "week": 1789603200,
+     "winCount": 24,
+     "matchCount": 70
+    },
+    {
+     "heroId": 14,
+     "week": 1789603200,
+     "winCount": 5825,
+     "matchCount": 11963
+    },
+    {
+     "heroId": 44,
+     "week": 1789603200,
+     "winCount": 18,
+     "matchCount": 49
+    },
+    {
+     "heroId": 1,
+     "week": 1788998400,
+     "winCount": 19,
+     "matchCount": 56
+    },
+    {
+     "heroId": 2,
+     "week": 1788998400,
+     "winCount": 103,
+     "matchCount": 273
+    },
+    {
+     "heroId": 8,
+     "week": 1788998400,
+     "winCount": 11,
+     "matchCount": 23
+    },
+    {
+     "heroId": 14,
+     "week": 1788998400,
+     "winCount": 4343,
+     "matchCount": 8893
+    },
+    {
+     "heroId": 44,
+     "week": 1788998400,
+     "winCount": 12,
+     "matchCount": 34
+    },
+    {
+     "heroId": 1,
+     "week": 1788393600,
+     "winCount": 12,
+     "matchCount": 46
+    },
+    {
+     "heroId": 2,
+     "week": 1788393600,
+     "winCount": 199,
+     "matchCount": 480
+    },
+    {
+     "heroId": 8,
+     "week": 1788393600,
+     "winCount": 23,
+     "matchCount": 52
+    },
+    {
+     "heroId": 14,
+     "week": 1788393600,
+     "winCount": 5123,
+     "matchCount": 10608
+    },
+    {
+     "heroId": 44,
+     "week": 1788393600,
+     "winCount": 17,
+     "matchCount": 50
+    },
+    {
+     "heroId": 1,
+     "week": 1787788800,
+     "winCount": 25,
+     "matchCount": 61
+    },
+    {
+     "heroId": 2,
+     "week": 1787788800,
+     "winCount": 283,
+     "matchCount": 638
+    },
+    {
+     "heroId": 8,
+     "week": 1787788800,
+     "winCount": 19,
+     "matchCount": 63
+    },
+    {
+     "heroId": 14,
+     "week": 1787788800,
+     "winCount": 6697,
+     "matchCount": 13560
+    },
+    {
+     "heroId": 44,
+     "week": 1787788800,
+     "winCount": 22,
+     "matchCount": 76
+    },
+    {
+     "heroId": 1,
+     "week": 1787184000,
+     "winCount": 14,
+     "matchCount": 56
+    },
+    {
+     "heroId": 2,
+     "week": 1787184000,
+     "winCount": 228,
+     "matchCount": 542
+    },
+    {
+     "heroId": 8,
+     "week": 1787184000,
+     "winCount": 22,
+     "matchCount": 46
+    },
+    {
+     "heroId": 14,
+     "week": 1787184000,
+     "winCount": 6195,
+     "matchCount": 12409
+    },
+    {
+     "heroId": 44,
+     "week": 1787184000,
+     "winCount": 16,
+     "matchCount": 70
+    },
+    {
+     "heroId": 1,
+     "week": 1786579200,
+     "winCount": 34,
+     "matchCount": 72
+    },
+    {
+     "heroId": 2,
+     "week": 1786579200,
+     "winCount": 203,
+     "matchCount": 450
+    },
+    {
+     "heroId": 8,
+     "week": 1786579200,
+     "winCount": 24,
+     "matchCount": 48
+    },
+    {
+     "heroId": 14,
+     "week": 1786579200,
+     "winCount": 6407,
+     "matchCount": 13120
+    },
+    {
+     "heroId": 44,
+     "week": 1786579200,
+     "winCount": 21,
+     "matchCount": 55
+    },
+    {
+     "heroId": 1,
+     "week": 1785974400,
+     "winCount": 23,
+     "matchCount": 72
+    },
+    {
+     "heroId": 2,
+     "week": 1785974400,
+     "winCount": 210,
+     "matchCount": 519
+    },
+    {
+     "heroId": 8,
+     "week": 1785974400,
+     "winCount": 19,
+     "matchCount": 45
+    },
+    {
+     "heroId": 14,
+     "week": 1785974400,
+     "winCount": 6311,
+     "matchCount": 12876
+    },
+    {
+     "heroId": 44,
+     "week": 1785974400,
+     "winCount": 20,
+     "matchCount": 52
+    },
+    {
+     "heroId": 1,
+     "week": 1785369600,
+     "winCount": 29,
+     "matchCount": 71
+    },
+    {
+     "heroId": 2,
+     "week": 1785369600,
+     "winCount": 192,
+     "matchCount": 478
+    },
+    {
+     "heroId": 8,
+     "week": 1785369600,
+     "winCount": 22,
+     "matchCount": 54
+    },
+    {
+     "heroId": 14,
+     "week": 1785369600,
+     "winCount": 6002,
+     "matchCount": 12213
+    },
+    {
+     "heroId": 44,
+     "week": 1785369600,
+     "winCount": 26,
+     "matchCount": 72
+    }
+   ]
+  }
+ }
+}
