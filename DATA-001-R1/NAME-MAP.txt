@@ -1,0 +1,12 @@
+DATA-001-R1 review ZIP — entry name map
+
+Only one path was renamed, so the ZIP stays usable on Windows shells
+that do not decode UTF-8 entry names. File bytes are unchanged.
+
+inside ZIP                                      original repo path
+----------------------------------------------  ----------------------------------------------
+changed-files/DATA-001-free-data-source-validation.md  changed-files/DATA-001-免费数据源验证.md
+
+Both SHA-256 values are identical, so you can verify the rename did not
+alter the content:
+  496624e7919e86195e16372686122ed2beb6cbef6d7787bac2a681fcaeeaaf6b  changed-files/DATA-001-free-data-source-validation.md

@@ -12,9 +12,24 @@
   },
   "files": [
     {
+      "path": "DATA-001-R1/INDEX.md",
+      "bytes": 6460,
+      "sha256": "1091ca66a249afafb6175df8ebb484dad4c07e790d4b2858db79cda9ebf210e7"
+    },
+    {
+      "path": "DATA-001-R1/NAME-MAP.txt",
+      "bytes": 656,
+      "sha256": "8aedec09735e05b482dead43c13d73658ee0400a89467bf1c9bf2b1ab970b17b"
+    },
+    {
       "path": "DATA-001-R1/REVIEW-NOTES.md",
       "bytes": 5386,
       "sha256": "66d61ee7909355da57010e48a11506005d7cc4d54a7030a36834b1db95fcdc2c"
+    },
+    {
+      "path": "DATA-001-R1/ZIP-README.txt",
+      "bytes": 2592,
+      "sha256": "687f63ed433cc02141c02bb36188fbd0de98e0f6a12dab1208bffe6277351bde"
     },
     {
       "path": "DATA-001-R1/changed-files/CHANGELOG.md",
@@ -22,7 +37,7 @@
       "sha256": "80ea85669c4d0060137a4af7d64f950b6d09a50d6f1bff6b1ffe48c397beb310"
     },
     {
-      "path": "DATA-001-R1/changed-files/DATA-001-免费数据源验证.md",
+      "path": "DATA-001-R1/changed-files/DATA-001-free-data-source-validation.md",
       "bytes": 17247,
       "sha256": "496624e7919e86195e16372686122ed2beb6cbef6d7787bac2a681fcaeeaaf6b"
     },
@@ -341,5 +356,16 @@
       "bytes": 10199,
       "sha256": "0e4e3fe44abae4826e35eeb9b7bf4a43320612cdd872d18f45b2443ee2cfb58c"
     }
-  ]
+  ],
+  "file_count": 69,
+  "zip_packaging": {
+    "note": "Entry names are ASCII-only; see ZIP-README.txt and NAME-MAP.txt.",
+    "renamed": {
+      "changed-files/DATA-001-免费数据源验证.md": "changed-files/DATA-001-free-data-source-validation.md"
+    },
+    "added_for_packaging": [
+      "NAME-MAP.txt",
+      "ZIP-README.txt"
+    ]
+  }
 }
