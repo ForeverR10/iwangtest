@@ -24,7 +24,8 @@ Product repo: `iwang/DotaBpAssistant`, branch `task/DATA-002-S0` = `7e36166` (ba
 | `reports/tests.json` | 61 offline assertions, same commit, `worktree_dirty=false` |
 | `reports/tests-run.txt` | the run itself, captured |
 | `samples/` | 99 raw responses, one per probe |
-| `changes-from-baseline.patch` | `c659a9b..7e36166`, the whole delivery |
+| `changes-source.patch` | `c659a9b..7e36166`: tools, docs, README, gitignore (the part that needs reading) |
+| `samples-blob-shas.txt` | git blob id of each sample, so sample integrity ties to the commit without a 4.9 MB patch |
 
 All links are pinned to the tag `data-002-s0`; nothing here points at `main`.
 

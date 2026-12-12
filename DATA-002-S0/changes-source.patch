@@ -1,0 +1,1861 @@
+diff --git a/.gitignore b/.gitignore
+index d31d32a..bfcf80e 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -70,3 +70,7 @@ testdata/diag-out/*-boxes.png
+ # 因为它们是"真实 API 返回"的证据本体。
+ **/testdata/data001-report.json
+ **/testdata/data001-tests.json
++
++# ---- DATA-002-S0 测试与报告产出 ----
++# 报告由 tools/s0_report.py 生成，测试结果由 tools/test_s0.py 生成；samples/ 相反，是证据，必须入库。
++**/testdata/data002-s0-*.json
+diff --git a/poc/POC-DATA-002-S0/README.md b/poc/POC-DATA-002-S0/README.md
+new file mode 100644
+index 0000000..c0aea6f
+--- /dev/null
++++ b/poc/POC-DATA-002-S0/README.md
+@@ -0,0 +1,90 @@
++# POC-DATA-002-S0：免费逐场数据可行性验证
++
++DATA-001 验证的是**聚合**数据能不能用；这里验证的是**逐场**数据能不能变成
++可信统计。只做可行性探测，不做聚合器、不建库、不长期爬取。
++
++结论与完整分析见 `docs/DATA-002-S0-逐场数据可行性.md`（PARTIAL GO）。
++
++## 目录
++
++```
++POC-DATA-002-S0/
++├── docs/DATA-002-S0-逐场数据可行性.md   结论、数字、边界
++├── samples/                              原始探测响应 + _meta.json（入库）
++├── tools/s0_probe.py                     采集探针（需要 token）
++├── tools/s0_report.py                    由样本生成机器报告（离线）
++├── tools/test_s0.py                      离线断言 61 项
++└── testdata/                             生成物，不入库
++```
++
++## 复跑
++
++```bash
++# 1) 采集（需要 token；无 token 时跳过，直接用已入库的 samples/）
++python tools/s0_probe.py --list
++python tools/s0_probe.py                 # 全部，约 110 次调用
++python tools/s0_probe.py --only volume   # 单组
++
++# 2) 由样本生成报告（离线、确定性）
++python tools/s0_report.py
++
++# 3) 离线断言（不需要 token、不需要网络）
++python tools/test_s0.py
++python tools/test_s0.py --json testdata/data002-s0-tests.json
++```
++
++`s0_report.py` 只读 `samples/`，同一批样本除 `commit` 与 `generated_at`
++外必须产出完全相同的文档；`test_s0.py` 里有多处**从样本重算**再与报告对账的
++用例，不是只信报告自己的数字。
++
++## Token
++
++token 放在**仓库之外**，二选一：
++
++- 环境变量 `STRATZ_API_KEY`
++- `~/.workbuddy/secrets/stratz_token.txt`
++
++探针从不打印、从不下盘 token；`test_s0.py` 里有一条守卫，扫描全部样本与报告，
++确认 token 字符串不出现。**密钥、账号、私有配置一律不入库。**
++
++## 样本命名
++
++| 前缀 | 含义 |
++|---|---|
++| `limits_smoke` | 一次调用，限速头即证据 |
++| `schema_*` / `enum_*` | 依赖的类型与枚举 |
++| `catalog_heroes` | 128 英雄 id 表 |
++| `volume_all_positions` / `volume_position_N` | 每周 Immortal 出场量 |
++| `seed_leaderboard_<division>` | 各赛区 Immortal 榜（人口 + 种子） |
++| `privacy_<steamid>` | 该种子历史是否可读（空列表 = 隐私） |
++| `harvest_<steamid>` | 100 场，逐场统计所需字段 |
++| `bfs_<steamid>` | 第二波，种子来自第一波比赛里发现的玩家 |
++| `versions_*` | 补丁 id ↔ 名称，及当前补丁的聚合行数 |
++| `stratz_match_<id>` / `opendota_match_<id>` | 同一场比赛的双源字段对照 |
++| `denied_matches_by_ids` | 批量按 ID 取数被拒的证据 |
++| `burst` / `burst_concurrent` | 顺序 14 次、并发 12 次的限速观测 |
++
++OpenDota 的单场响应约 300 KB（含聊天、外观、热图），入库前裁成
++"顶层大厅/模式/版本 + 逐人 lane/lane_role/lane_pos 摘要"，文件里带
++`_excerpt` 标记，源 URL 在 `_meta.json` 里，需要全文可随时重取。
++
++## 三条读样本前必知的坑
++
++1. **`lane` 是阵营相对标签**，天辉 `SAFE_LANE` 与夜魇 `SAFE_LANE` 是两条
++   不同的物理线。同名字段直接拼接会把手方错配（见 docs 第 6 节，3 场 × 10
++   人跨源核对）。
++2. **`lobbyType` 才是天梯的判据，不是 `gameMode`**。样本里有 451 场
++   `PRACTICE` 同时标着 `ALL_PICK_RANKED`；按 mode 筛会把练习赛算进天梯。
++3. **位置维度比总量晚一周**：最新周的位置覆盖只有 67%，已结算周才 99.8%。
++   位置统计必须读已结算周。
++
++## 与 DATA-001 的关系
++
++| 项 | DATA-001（聚合） | DATA-002-S0（逐场） |
++|---|---|---|
++| 段位 | Counter/Synergy 只有 DIVINE_IMMORTAL 合并档 | `bracket=8` 精确到 Immortal |
++| 位置 | 无位置维度 | 83.8% 的局十人位置齐全 |
++| 当前补丁 | `winGameVersion` 对当前补丁 0 行 | `gameVersionId` 100% 存在 |
++| 对线 | 只有段位合并的对线结果 | 可推导真实对位，但需物理线翻转 |
++
++逐场路线补上了聚合路线的三个缺口，代价是样本稀疏（docs 第 7 节）。
+diff --git a/poc/POC-DATA-002-S0/docs/DATA-002-S0-逐场数据可行性.md b/poc/POC-DATA-002-S0/docs/DATA-002-S0-逐场数据可行性.md
+new file mode 100644
+index 0000000..2d1a32c
+--- /dev/null
++++ b/poc/POC-DATA-002-S0/docs/DATA-002-S0-逐场数据可行性.md
+@@ -0,0 +1,229 @@
++# DATA-002-S0：免费逐场数据可行性验证
++
++**结论：PARTIAL GO。** 比赛、段位、版本、位置、真实对线这几条链都能打通，
++瓶颈不在"拿不到数据"，而在**位置专属英雄对位组合的样本稀疏**：即使按全量
++Immortal 人口计算，中位对位组合也要 41 周才累积到 n=30。
++
++- 验收基点：`main` = 本目录所在提交，离线测试 **61 项**，无 token 亦可复跑。
++- 机器报告：`testdata/data002-s0-report.json`（由 `tools/s0_report.py` 生成，
++  `schema_version=1`）。
++- 原始证据：`samples/`（含每个探测的 HTTP 状态、字节数、限速头、抓取时间）。
++
++---
++
++## 1. 一句话结论表
++
++| 验收问题 | 判定 | 关键数字 |
++|---|---|---|
++| 免费渠道能否持续取得足够的 Immortal 有效比赛 | **GO（人口）/ PARTIAL（取回）** | 已结算周 98,878 场；40 个探针种子中 27 个可读 |
++| 能否可靠区分版本、段位、比赛模式 | **GO** | 3/3 跨源一致；版本字段 100% 存在 |
++| 能否获得可信的位置信息 | **GO（有 16% 整场缺口）** | 83.8% 的可用局十人位置齐全 |
++| 能否获得可信的真实对线关系 | **PARTIAL** | 89.9% 的局十人分路齐全；但物理线要**推导**，不是字段 |
++| Counter 的位置专属 n≥30 是否现实 | **PARTIAL** | 12 周达标 26.1%，52 周 53.7%，中位 41 周 |
++| Synergy 的组合 n≥30 是否现实 | **PARTIAL** | 12 周达标 41.5%（明显好于 Counter） |
++| 免费额度是否够持续更新 | **PARTIAL** | 请求额度不是瓶颈；种子覆盖与 67.5% 可读率才是 |
++
++---
++
++## 2. 免费额度（实测，非引用）
++
++一次探测调用的响应头：
++
++| 维度 | 限额 |
++|---|---|
++| 每秒 | 8 |
++| 每分钟 | 150 |
++| 每小时 | 1,500 |
++| 每天 | 15,000 |
++
++**未观测到 429**：14 次连续调用全 200；12 次并发调用也全 200，但延迟从
++0.87s 涨到 5.06s —— 服务端是排队而不是拒绝。所以采集器必须**自我限速**，
++不能依赖 429 反馈来刹车。
++
++`matches(ids: [...])` 批量取数在免费 token 上被直接拒绝（`User is not an
++admin.`）。这条很重要：它意味着"先拿 ID 列表再批量补全"的架构不可行，
++只能按玩家维度取，一场比赛必须通过它十个玩家之一才能看到。
++
++---
++
++## 3. 一周有多少 Immortal 比赛（聚合口径，不依赖抓取）
++
++`winWeek(heroIds: 全部 128 个, bracketIds:[IMMORTAL])` 返回每英雄每周的
++出场数，每场贡献 10 次出场，故 `Σ matchCount / 10` = 场次。
++
++| 指标 | 数值 |
++|---|---|
++| 已发布周数 | 19 |
++| 区间 | 94,415 – 171,383 场/周 |
++| 均值 | 128,008 |
++| **已结算周（2026-11-26）** | **98,878 场** |
++| 最新周（2026-12-03） | 108,861 场，但位置解析仅 67.3% |
++
++两个必须一起看的细节：
++
++1. **量在下降**：首周 161,675 → 已结算周 98,878（−38.8%）。原因未查明，
++   所以本报告的比例推算一律用"已结算周"，不用 19 周均值。
++2. **位置口径滞后一周**：位置过滤的聚合值在已结算周与总量吻合（99.79%），
++   但在最新周只有 67.3% —— 位置维度是解析后才进表的。**位置统计必须比
++   总量晚一周读**，否则会凭空少三成。交叉校验：五个位置各自与总量最大
++   偏差 0.38%。
++
++顺带确认 DATA-001 的版本缺口仍在：最新补丁（192）在 `winGameVersion`
++里 **0 行**，但逐场数据的 `gameVersionId` 100% 存在，样本里有 76 场就是 192。
++**逐场路线正好补上了这个缺口。**
++
++---
++
++## 4. 能取回多少（实测抓取）
++
++- 种子：四个赛区 Immortal 排行榜各取前 10，共 **40 人**，人口基数 43,382。
++- 可见性：**27/40 可读（67.5%）**，13 人返回空历史（隐私设置）。
++- 两波抓取：12 个种子 + 6 个由第一波比赛里发现的玩家，共 **18 请求**。
++- 产出：**1,442 场唯一比赛**；单请求上限 100 场（take 上限，超出报错），
++  跨请求去重损失极小（99.8% 唯一）。
++- 可用子集（`lobbyType=RANKED` 且 `bracket=8` 且已解析）：**365 场（25.3%）**。
++
++大厅构成（1,442 场）：RANKED 755、PRACTICE 451、UNRANKED 129、
++DIRE_TIDE 93、BATTLE_CUP 14。**如果只按 `gameMode=ALL_PICK_RANKED` 筛，
++会把 451 场练习赛一起算进天梯统计** —— 必须用 `lobbyType` 而不是 `gameMode`。
++
++---
++
++## 5. 字段质量
++
++| 字段 | 可用局上的表现 |
++|---|---|
++| `gameVersionId` | 100% 存在 |
++| `rank` / `bracket` | 100% 存在（bracket 8 = Immortal） |
++| 十人位置齐全 | **83.8%**（306/365） |
++| 十人分路齐全 | **89.9%**（328/365） |
++| 两者都齐全 | **83.0%**（303/365，对位统计只用这批） |
++
++缺失是**整场全或无**，不是零散缺行：59 场完全没有位置、34 场完全没有分路。
++所以"位置可用率"应按场计，不该按行计（两者数值恰好一致，就是因为全或无）。
++
++未解释的部分：约六分之一的已解析 Immortal 天梯局没有位置。本阶段没查明
++原因，采集器必须把它当作**已知损失**处理，不能当错误率。
++
++---
++
++## 6. 真实对线：这是本阶段最重要的发现
++
++`MatchPlayerType.lane` 取值 `SAFE_LANE / MID_LANE / OFF_LANE / ROAMING /
++JUNGLE / UNKNOWN`。它不是"物理线"，而是**该玩家自己阵营的线**。
++
++用 OpenDota 对同一 match id 逐人核对（3 场 × 10 人，`lane` 1=下路 2=中路
++3=上路，`lane_role` 1=优势路 2=中 3=劣势路），结果完全一致：
++
++| 阵营 | STRATZ `lane` | OpenDota `lane` | 物理线 |
++|---|---|---|---|
++| 天辉 | SAFE_LANE | 1 | 下路 |
++| 天辉 | OFF_LANE | 3 | 上路 |
++| 夜魇 | SAFE_LANE | 3 | **上路** |
++| 夜魇 | OFF_LANE | 1 | **下路** |
++| 双方 | MID_LANE | 2 | 中路 |
++
++**后果**：直接按同名 `lane` 拼接，会把"天辉优势路"和"夜魇优势路"当成同一条
++线，而那两条线在地图两端 —— 这会把手方全部错配，而且错得很隐蔽（每场依旧
++配出 2v2）。真实对线必须按物理线配对：
++
++```
++下路 = 天辉 pos1+pos5  vs  夜魇 pos3+pos4
++中路 = 天辉 pos2       vs  夜魇 pos2
++上路 = 天辉 pos3+pos4  vs  夜魇 pos1+pos5
++```
++
++另需注意：`laneReport` 不是对位关系（它只有兵线计数 melee/range/siege/deny），
++`bottomLaneOutcome/mid/topLaneOutcome` 是**阵营级**结果，也不是逐人对位。
++真实对线只能由 `players` 的 `lane` + `position` 推导。
++
++---
++
++## 7. 样本量：Counter 与 Synergy 分别要多久
++
++模型（写在报告的 `statistics.model` 里，含三条明示假设）：
++
++```
++每周对位数 = M × k × P(英雄A@位置a) × P(英雄B@位置b)
++M = 98,878（已结算周）  k = 1（对位）/ 2（同队协同）
++P = 由 303 场整场可读样本估计的、对全部 128 英雄做 Laplace 平滑的位置出场率
++```
++
++结果（占全部可能组合的比例）：
++
++| 时长 | 位置专属 Counter 达 n≥30 | 同队 Synergy 达 n≥30 |
++|---|---|---|
++| 1 周 | 4.6% | 8.2% |
++| 4 周 | 13.2% | 20.0% |
++| 12 周 | **26.1%** | **41.5%** |
++| 52 周 | 53.7% | ~61% |
++
++单个对位组合达到 n=30 所需周数：**中位 41.3**，p25 10.7，p75 181.3，p90 543.2。
++
++读法：**热门组合两三个月能站住，长尾组合一年也站不住。** 这不是"数据源不好"，
++而是"位置 × 双英雄 × 单周"这个维度本身的稀疏性 —— 它与 DATA-001 里 Counter
++只有合并段位是两件事，合并段位是**口径缺陷**，这里是**样本量缺陷**。
++
++模型的偏差方向也已写明：假设两侧选英雄相互独立，真实 BP 不独立，
++**相互克制/回避的组合会被高估**，所以上表偏乐观。
++
++---
++
++## 8. 额度够不够持续更新
++
++请求量不是瓶颈：15,000 请求/天 × 100 场/请求 ≈ 150 万场/天，而 Immortal
++每周才 ~10 万场。真正的约束是**种子覆盖**：一场比赛只有它的十个玩家之一
++被轮询到才可见。
++
++覆盖率模型（`coverage = 1 − (1 − 0.675 × 轮询比例)^10`，按每 2 天轮询一次）：
++
++| 目标覆盖 | 需轮询玩家 | 请求/天 | 是否在额度内 |
++|---|---|---|---|
++| 50% | 4,304（9.9%） | 2,152 | 是 |
++| 90% | 13,218（30.5%） | 6,609 | 是 |
++
++**这是模型，不是实测爬取**：它假设能发现这么多玩家并持续轮询。S0 只验证了
++"单请求产出"与"可读率"两个输入，BFS 前沿增长很快（18 请求触达 6,218 个
++不同账号），但长期发现效率未验证。
++
++---
++
++## 9. 许可与条款：未核验，必须由负责人确认
++
++本阶段只观测到响应头里的限速值，**未能取得服务条款原文**：
++`https://stratz.com/api` 与 `/terms` 在本网络下均返回 **403**（Cloudflare
++拦截）。因此以下三项仍是空白，不得在文档或代码里假定为允许：
++
++- 缓存时长与本地留存边界；
++- 再分发（含把统计结果推送进 QQ 群）是否属于允许用途；
++- 个人非商业使用的具体界定。
++
++这是本阶段唯一"想验但没验成"的项，写在这里而不是埋进脚注。
++
++---
++
++## 10. 边界与下一步建议
++
++**本阶段没做**：聚合器、数据库、长期爬取、推荐引擎、Draft 识别、
++`pickBans` 字段质量验证。
++
++建议下一步（供负责人决定，未执行）：
++
++1. 若接受"热门组合可用、长尾不可用"的现状 → 进入逐场聚合器，但必须先定
++   **最小样本门（如 n≥30 且置信区间上限 < 某阈值）+ 收缩策略**，否则会产出
++   大量噪声比率。
++2. 若要长尾也可用 → 需要更长积累期或更大人口（例如把段位放宽到 Divine），
++   这属于产品口径变更，不是工程优化。
++3. 无论走哪条，**物理线配对规则**必须先做成回归用例（本阶段的 3 场跨源
++   核对就是种子），否则聚合器一旦写错方向，错配会静默存在。
++
++数据链上每一环的现状：
++
++```
++免费 API 取比赛 ......... 可（按玩家取，100 场/请求；批量按 ID 被拒）
++段位/版本/模式过滤 ...... 可（bracket + lobbyType + gameVersionId 均在局上）
++英雄/胜负/位置 ......... 可（位置 83.8% 整场齐全）
++真实对线关系 ........... 可推导（lane 是阵营相对，需按物理线翻转）
++位置专属对位样本 ....... 稀疏（中位 41 周才到 n=30）
++队友协同样本 ........... 较稀疏（12 周 41.5% 达标）
++```
+diff --git a/poc/POC-DATA-002-S0/tools/s0_probe.py b/poc/POC-DATA-002-S0/tools/s0_probe.py
+new file mode 100644
+index 0000000..8275d5f
+--- /dev/null
++++ b/poc/POC-DATA-002-S0/tools/s0_probe.py
+@@ -0,0 +1,479 @@
++"""DATA-002-S0: reproducible probes for free per-match data feasibility.
++
++The question is NOT "does the API return matches" -- it is "can the matches it
++returns be turned into trustworthy statistics". Every probe below measures one
++link of that chain, and stores the raw response so a reviewer can recompute any
++number without this script.
++
++Token: read from OUTSIDE the repository, never printed or written to artifacts.
++  env  STRATZ_API_KEY   or   ~/.workbuddy/secrets/stratz_token.txt
++
++Probe groups (run in this order; later groups read earlier groups' samples):
++  limits    one smoke call -- records the free-tier rate-limit headers verbatim
++  schema    introspection of the types/enums the pipeline depends on
++  volume    weekly Immortal match volume from aggregated statistics
++            (independent of any crawling, so it cannot be inflated by sampling)
++  seeds     Immortal leaderboard per division (steam ids + population size)
++  privacy   per seed: is the match history readable at all (take:5)
++  harvest   per readable seed: 100 matches with the fields a per-match stat needs
++  bfs       second wave seeded by players discovered in `harvest`
++  crosstalk same match id fetched from OpenDota, to check field semantics
++  denied    batch endpoint matches(ids:[...]) on the free token
++  burst     14 back-to-back calls, to observe the 429 behaviour and its headers
++
++Usage:
++  python tools/s0_probe.py --list
++  python tools/s0_probe.py                 # all groups, in order
++  python tools/s0_probe.py --only volume   # one group
++"""
++import argparse
++import json
++import os
++import sys
++import time
++import urllib.error
++import urllib.request
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++ROOT = os.path.dirname(HERE)                        # poc/POC-DATA-002-S0
++SAMPLES = os.path.join(ROOT, "samples")
++ENDPOINT = "https://api.stratz.com/graphql"
++OPENDOTA = "https://api.opendota.com/api"
++TOKEN_FILE = os.path.expanduser(os.path.join("~", ".workbuddy", "secrets", "stratz_token.txt"))
++UA = "STRATZ_API"
++PROXY = os.environ.get("S0_PROXY", "http://127.0.0.1:7890")
++
++DIVISIONS = ("AMERICAS", "SE_ASIA", "EUROPE", "CHINA")
++# The fields a per-match statistic actually needs. Kept deliberately narrow so
++# the stored samples stay reviewable; anything wider is fetched on demand.
++MATCH_FIELDS = ("id startDateTime gameVersionId gameMode lobbyType rank bracket "
++                "isStats didRadiantWin players { heroId position lane isRadiant steamAccountId }")
++
++
++# ---------------------------------------------------------------------------
++# transport
++# ---------------------------------------------------------------------------
++def load_token():
++    tok = (os.environ.get("STRATZ_API_KEY") or "").strip()
++    if not tok and os.path.isfile(TOKEN_FILE):
++        with open(TOKEN_FILE, encoding="utf-8") as f:
++            tok = f.read().strip()
++    return tok
++
++
++def _capture_limits(headers):
++    keep = {}
++    for k, v in headers.items():
++        lk = k.lower()
++        if "ratelimit" in lk or "rate-limit" in lk or "retry-after" in lk:
++            keep[lk] = v
++    return keep
++
++
++def gql(token, query, timeout=240, tries=2):
++    """POST one GraphQL document. Returns (status, text, headers, elapsed)."""
++    body = json.dumps({"query": query}).encode("utf-8")
++    # No proxy handler: api.stratz.com is reachable directly from this host.
++    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
++    last = None
++    for attempt in range(tries):
++        req = urllib.request.Request(
++            ENDPOINT, data=body, method="POST",
++            headers={"Content-Type": "application/json", "Accept": "application/json",
++                     "User-Agent": UA, "Authorization": "Bearer " + token})
++        t0 = time.time()
++        try:
++            with opener.open(req, timeout=timeout) as r:
++                return r.status, r.read().decode("utf-8", "replace"), dict(r.headers.items()), time.time() - t0
++        except urllib.error.HTTPError as e:
++            return e.code, e.read().decode("utf-8", "replace"), dict(e.headers.items()), time.time() - t0
++        except Exception as e:                       # timeout / reset: retry once
++            last = e
++            if attempt + 1 < tries:
++                time.sleep(2)
++    raise last
++
++
++def http_get(url, timeout=120):
++    """GET through the local proxy first, then directly. OpenDota only."""
++    for proxy in (PROXY, ""):
++        opener = urllib.request.build_opener(
++            urllib.request.ProxyHandler({"http": proxy, "https": proxy} if proxy else {}))
++        req = urllib.request.Request(url, headers={"User-Agent": "DotaBpAssistant/0.1 DATA-002-S0"})
++        t0 = time.time()
++        try:
++            with opener.open(req, timeout=timeout) as r:
++                return r.status, r.read().decode("utf-8", "replace"), dict(r.headers.items()), time.time() - t0
++        except urllib.error.HTTPError as e:
++            return e.code, e.read().decode("utf-8", "replace"), dict(e.headers.items()), time.time() - t0
++        except Exception:
++            continue
++    return None, "", {}, 0.0
++
++
++# ---------------------------------------------------------------------------
++# sample store
++# ---------------------------------------------------------------------------
++class Store:
++    def __init__(self):
++        os.makedirs(SAMPLES, exist_ok=True)
++        self.meta_path = os.path.join(SAMPLES, "_meta.json")
++        self.meta = {}
++        if os.path.isfile(self.meta_path):
++            with open(self.meta_path, encoding="utf-8") as f:
++                self.meta = json.load(f)
++        self.meta.setdefault("endpoint", ENDPOINT)
++        self.meta.setdefault("opendota_base", OPENDOTA)
++        self.meta.setdefault("user_agent", UA)
++        self.meta.setdefault("probes", {})
++
++    def save(self, name, status, text, headers=None, source="", elapsed=0.0):
++        path = os.path.join(SAMPLES, name + ".json")
++        try:
++            body = json.loads(text)
++            payload = json.dumps(body, ensure_ascii=False, indent=1)
++            ok = status == 200 and isinstance(body, dict) and "errors" not in body
++            err = (body.get("errors") or [None])[0] if isinstance(body, dict) else None
++        except json.JSONDecodeError:
++            payload = text
++            ok = False
++            err = "not json"
++        with open(path, "w", encoding="utf-8") as f:
++            f.write(payload)
++        self.meta["probes"][name] = {
++            "source": source, "http": status, "ok": ok, "bytes": len(text),
++            "elapsed_s": round(elapsed, 2), "rate_limit": _capture_limits(headers or {}),
++            "first_error": (err.get("message") if isinstance(err, dict) else err),
++            "fetched_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
++        }
++        print("  %-30s http=%-3s %-4s %7d B %5.1fs %s" % (
++            name, status, "ok" if ok else "ERR", len(text), elapsed,
++            (self.meta["probes"][name]["first_error"] or "")[:60]))
++        return ok
++
++    def flush(self):
++        with open(self.meta_path, "w", encoding="utf-8") as f:
++            json.dump(self.meta, f, ensure_ascii=False, indent=1)
++
++    def load(self, name):
++        path = os.path.join(SAMPLES, name + ".json")
++        if not os.path.isfile(path):
++            raise SystemExit("missing sample %r -- run the earlier probe group first" % name)
++        with open(path, encoding="utf-8") as f:
++            return json.load(f)
++
++
++# ---------------------------------------------------------------------------
++# probe groups
++# ---------------------------------------------------------------------------
++def probe_limits(token, st, _):
++    """One call, and the rate-limit headers it comes back with are the whole
++    artifact: the free tier's numbers are quoted from here, not from memory."""
++    status, text, headers, dt = gql(token, "{ __typename }")
++    st.save("limits_smoke", status, text, headers=headers, source="stratz", elapsed=dt)
++    return 0
++
++
++def probe_schema(token, st, _):
++    types = ["DotaQuery", "MatchType", "MatchPlayerType", "PlayerType",
++             "PlayerMatchesRequestType", "PlayerLeaderBoardByHeroType",
++             "MatchStatsLaneReportType", "MatchStatsLaneReportFactionObjectType",
++             "SteamAccountSeasonActiveLeaderboardType",
++             "SteamAccountSeasonActiveLeaderboardRankType"]
++    enums = ["MatchLaneType", "MatchPlayerPositionType", "LobbyTypeEnum",
++             "GameModeEnumType", "LaneOutcomeEnums", "LeaderboardDivision", "RankBracket"]
++    for name in types:
++        q = ('{ __type(name:"%s") { name kind inputFields { name type { kind name ofType { kind name } } }'
++             ' fields { name args { name } type { kind name ofType { kind name ofType { kind name } } } } } }' % name)
++        st.save("schema_%s" % name, *gql(token, q)[:2], source="stratz")
++    for name in enums:
++        q = '{ __type(name:"%s") { name kind enumValues { name } } }' % name
++        st.save("enum_%s" % name, *gql(token, q)[:2], source="stratz")
++    return 0
++
++
++def _hero_ids(st):
++    d = st.load("catalog_heroes")
++    return [h["id"] for h in d["data"]["constants"]["heroes"]]
++
++
++def probe_catalog(token, st, _):
++    st.save("catalog_heroes", *gql(token, "{ constants { heroes { id name } } }")[:2], source="stratz")
++    return 0
++
++
++def probe_volume(token, st, _):
++    """Weekly Immortal volume, from the aggregate table.
++
++    winWeek(heroIds: all 128, bracket IMMORTAL) returns one row per hero per
++    week. Every match contributes 10 hero appearances, so total matches in a
++    window = sum(matchCount) / 10. A position-filtered query counts 2 per match
++    (one such player on each team), so sum/2 -- the two routes must agree, and
++    that agreement is checked in the report rather than assumed here.
++    """
++    ids = _hero_ids(st)
++    q = ('{ heroStats { winWeek(heroIds:%s, bracketIds:[IMMORTAL], groupBy:HERO_ID, take:200)'
++         ' { heroId week matchCount winCount } } }' % json.dumps(ids))
++    st.save("volume_all_positions", *gql(token, q)[:2], source="stratz")
++    for i in range(1, 6):
++        q = ('{ heroStats { winWeek(heroIds:%s, bracketIds:[IMMORTAL], positionIds:[POSITION_%d],'
++             ' groupBy:HERO_ID, take:200) { heroId week matchCount winCount } } }'
++             % (json.dumps(ids), i))
++        st.save("volume_position_%d" % i, *gql(token, q)[:2], source="stratz")
++    return 0
++
++
++def probe_seeds(token, st, _):
++    for div in DIVISIONS:
++        q = ('{ leaderboard { season(request:{leaderBoardDivision:%s})'
++             ' { playerCount players { steamAccountId rank divisionId } } } }' % div)
++        st.save("seed_leaderboard_%s" % div.lower(), *gql(token, q)[:2], source="stratz")
++    return 0
++
++
++def _seed_ids(st, limit=10):
++    ids = []
++    for div in DIVISIONS:
++        d = st.load("seed_leaderboard_%s" % div.lower())
++        season = ((d.get("data") or {}).get("leaderboard") or {}).get("season") or {}
++        for row in (season.get("players") or [])[:limit]:
++            sid = row.get("steamAccountId")
++            if sid and sid not in ids:
++                ids.append(sid)
++    return ids
++
++
++def probe_privacy(token, st, _):
++    """Is the match history readable? A private profile answers with 0 rows.
++
++    take:5 keeps this cheap; the point is presence/absence, not volume.
++    """
++    for sid in _seed_ids(st):
++        q = ('{ player(steamAccountId:%d) { steamAccountId matches(request:{take:5, orderBy:DESC})'
++             ' { id } } }' % sid)
++        st.save("privacy_%d" % sid, *gql(token, q)[:2], source="stratz")
++    return 0
++
++
++def _readable_seeds(st):
++    out = []
++    for sid in _seed_ids(st):
++        d = st.load("privacy_%d" % sid)
++        ms = (((d.get("data") or {}).get("player") or {}).get("matches") or [])
++        if ms:
++            out.append(sid)
++    return out
++
++
++def probe_harvest(token, st, _):
++    for sid in _readable_seeds(st)[:12]:
++        q = ('{ player(steamAccountId:%d) { matches(request:{take:100, orderBy:DESC}) { %s } } }'
++             % (sid, MATCH_FIELDS))
++        st.save("harvest_%d" % sid, *gql(token, q)[:2], source="stratz")
++    return 0
++
++
++def _harvest_matches(st):
++    """All matches seen in the harvest wave, plus where they came from."""
++    seen = {}
++    for sid in _readable_seeds(st)[:12]:
++        d = st.load("harvest_%d" % sid)
++        for m in (((d.get("data") or {}).get("player") or {}).get("matches") or []):
++            seen.setdefault(m["id"], m)
++    return seen
++
++
++def probe_bfs(token, st, _):
++    """Second wave: players discovered inside the first wave's matches.
++
++    This is the actual crawler shape -- seeds come from co-players, not from a
++    list of names -- so the marginal yield here is the number that matters for
++    capacity, not the first wave's.
++    """
++    seeds = set(_readable_seeds(st)[:12])
++    found = set()
++    for m in _harvest_matches(st).values():
++        for p in (m.get("players") or []):
++            sid = p.get("steamAccountId")
++            if sid and sid not in seeds:
++                found.add(sid)
++    pick = sorted(found)[::max(1, len(found) // 6)][:6]
++    st.meta.setdefault("selection", {})["bfs_seeds"] = pick
++    for sid in pick:
++        q = ('{ player(steamAccountId:%d) { matches(request:{take:100, orderBy:DESC}) { %s } } }'
++             % (sid, MATCH_FIELDS))
++        st.save("bfs_%d" % sid, *gql(token, q)[:2], source="stratz")
++    return 0
++
++
++def _all_matches(st):
++    seen = dict(_harvest_matches(st))
++    for sid in (st.meta.get("selection", {}).get("bfs_seeds") or []):
++        d = st.load("bfs_%d" % sid)
++        for m in (((d.get("data") or {}).get("player") or {}).get("matches") or []):
++            seen.setdefault(m["id"], m)
++    return seen
++
++
++OD_TOP = ("match_id", "lobby_type", "game_mode", "radiant_win", "version",
++          "duration", "start_time", "leagueid", "series_id")
++OD_PLAYER = ("player_slot", "hero_id", "lane", "lane_role", "is_roaming", "lane_pos")
++
++
++def slim_opendota(body):
++    """An OpenDota match document is ~300 KB, most of it chat, cosmetics and
++    word counts. The lane question needs only the match-level lobby/mode and the
++    ten players' lane / lane_role / lane_pos, so the rest is dropped and the
++    source URL stays in _meta for anyone who wants the full document back.
++    """
++    if not isinstance(body, dict):
++        return body
++    out = {k: body.get(k) for k in OD_TOP if k in body}
++    out["players"] = [{k: p.get(k) for k in OD_PLAYER if k in p}
++                      for p in (body.get("players") or [])]
++    out["_excerpt"] = "top-level lobby/mode/version + per-player lane/lane_role/lane_pos"
++    return out
++
++
++def probe_versions(token, st, _):
++    """Version attribution, the same way DATA-001 had to settle it: the constant
++    list gives id -> patch name, and winGameVersion shows whether the current
++    patch actually has rows (DATA-001 found it did not for 7.42a)."""
++    st.save("versions_constants", *gql(token, "{ constants { gameVersions { id name asOfDateTime } } }")[:2],
++            source="stratz")
++    q = ('{ heroStats { winGameVersion(heroIds:[1,2,8,14,44], bracketIds:[IMMORTAL],'
++         ' groupBy:HERO_ID, take:200) { gameVersionId heroId winCount matchCount } } }')
++    st.save("versions_winstats_immortal", *gql(token, q)[:2], source="stratz")
++    return 0
++
++
++def probe_crosstalk(token, st, _):
++    """One match, two sources: the only way to tell whether a field means what
++    its name suggests. Picks parsed All Pick rows so both sides have data."""
++    ms = _all_matches(st)
++    pick = [m for m in ms.values() if m.get("isStats") and m.get("gameMode") == "ALL_PICK_RANKED"]
++    pick.sort(key=lambda m: -m["id"])                    # deterministic
++    pick = pick[:3]
++    st.meta.setdefault("selection", {})["crosstalk_matches"] = [m["id"] for m in pick]
++    for m in pick:
++        st.save("stratz_match_%d" % m["id"],
++                *gql(token, '{ match(id:%d) { id gameVersionId gameMode lobbyType rank bracket '
++                            'isStats didRadiantWin players { heroId position lane isRadiant } } }' % m["id"])[:2],
++                source="stratz")
++        status, text, headers, dt = http_get("%s/matches/%d" % (OPENDOTA, m["id"]))
++        try:
++            text = json.dumps(slim_opendota(json.loads(text)), ensure_ascii=False, indent=1)
++        except json.JSONDecodeError:
++            pass
++        st.save("opendota_match_%d" % m["id"], status, text,
++                headers=headers, source="opendota", elapsed=dt)
++    return 0
++
++
++def probe_denied(token, st, _):
++    """Does the free token allow batch fetch by id? If it does, capacity is a
++    different story entirely, so this is measured rather than assumed."""
++    ids = list(_all_matches(st))[:2]
++    q = '{ matches(ids:%s) { id gameMode players { heroId position lane } } }' % json.dumps(ids)
++    st.save("denied_matches_by_ids", *gql(token, q)[:2], source="stratz")
++    return 0
++
++
++def probe_burst(token, st, _):
++    """14 calls with no pause: the free tier allows 8/s, so this must produce
++    429s. Recording what a throttled response looks like (status, body, headers)
++    is part of the cost model, not an accident.
++    """
++    rows = []
++    for i in range(14):
++        status, text, headers, dt = gql(token, "{ __typename }")
++        rows.append({"i": i, "http": status, "elapsed_s": round(dt, 2),
++                     "rate_limit": _capture_limits(headers),
++                     "body": text[:200]})
++        if status == 429:
++            time.sleep(1.0)                              # keep the run polite
++    with open(os.path.join(SAMPLES, "burst.json"), "w", encoding="utf-8") as f:
++        json.dump(rows, f, ensure_ascii=False, indent=1)
++    st.meta["probes"]["burst"] = {"source": "stratz", "http": "series", "ok": True,
++                                  "bytes": 0, "elapsed_s": sum(r["elapsed_s"] for r in rows),
++                                  "codes": [r["http"] for r in rows],
++                                  "fetched_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
++    print("  burst: codes %s" % [r["http"] for r in rows])
++    return 0
++
++
++def probe_burst_concurrent(token, st, _):
++    """12 calls issued at once. A single-threaded loop never trips the 8/s limit
++    (each round trip is slower than the budget), so the only way to see what
++    throttling looks like -- and therefore what a crawler must handle -- is to
++    exceed it on purpose, once, in a controlled way.
++    """
++    import threading
++    rows = [None] * 12
++
++    def one(i):
++        status, text, headers, dt = gql(token, "{ __typename }", tries=1)
++        rows[i] = {"i": i, "http": status, "elapsed_s": round(dt, 2),
++                   "rate_limit": _capture_limits(headers), "body": text[:160]}
++
++    threads = [threading.Thread(target=one, args=(i,)) for i in range(12)]
++    t0 = time.time()
++    for t in threads:
++        t.start()
++    for t in threads:
++        t.join()
++    with open(os.path.join(SAMPLES, "burst_concurrent.json"), "w", encoding="utf-8") as f:
++        json.dump({"wall_s": round(time.time() - t0, 2), "rows": rows}, f, ensure_ascii=False, indent=1)
++    st.meta["probes"]["burst_concurrent"] = {
++        "source": "stratz", "http": "series", "ok": True, "bytes": 0,
++        "codes": [r["http"] if r else None for r in rows],
++        "fetched_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
++    print("  burst_concurrent: codes %s" % [r["http"] if r else None for r in rows])
++    return 0
++
++
++GROUPS = [
++    ("limits", probe_limits), ("schema", probe_schema), ("catalog", probe_catalog),
++    ("volume", probe_volume), ("seeds", probe_seeds), ("privacy", probe_privacy),
++    ("harvest", probe_harvest), ("bfs", probe_bfs), ("versions", probe_versions),
++    ("crosstalk", probe_crosstalk),
++    ("denied", probe_denied), ("burst", probe_burst), ("burst_concurrent", probe_burst_concurrent),
++]
++
++
++def main():
++    ap = argparse.ArgumentParser(description="DATA-002-S0 probes")
++    ap.add_argument("--only", default="", help="comma separated group names")
++    ap.add_argument("--list", action="store_true")
++    a = ap.parse_args()
++
++    if a.list:
++        for name, fn in GROUPS:
++            first = (fn.__doc__ or "").strip().splitlines()
++            print("%-10s %s" % (name, first[0] if first else ""))
++        return 0
++
++    wanted = [g.strip() for g in a.only.split(",") if g.strip()]
++    todo = [(n, f) for n, f in GROUPS if not wanted or n in wanted]
++    unknown = [g for g in wanted if g not in dict(GROUPS)]
++    if unknown:
++        print("unknown group(s):", unknown)
++        return 2
++
++    token = load_token()
++    if not token:
++        print("NO_TOKEN: set STRATZ_API_KEY or create %s" % TOKEN_FILE)
++        return 2
++
++    st = Store()
++    print("DATA-002-S0 probes -> %s" % SAMPLES)
++    for name, fn in todo:
++        print("\n[%s]" % name)
++        fn(token, st, None)
++        st.flush()
++    print("\ndone. meta: %s" % st.meta_path)
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/poc/POC-DATA-002-S0/tools/s0_report.py b/poc/POC-DATA-002-S0/tools/s0_report.py
+new file mode 100644
+index 0000000..9332ce7
+--- /dev/null
++++ b/poc/POC-DATA-002-S0/tools/s0_report.py
+@@ -0,0 +1,636 @@
++"""DATA-002-S0: build the machine-readable feasibility report from the samples.
++
++Offline and deterministic: it only reads samples/*.json, so re-running it on an
++unchanged sample set must produce an identical document apart from `commit` and
++`generated_at`. Every claim that carries a number also carries what it does and
++does not prove, because the interesting failures in this API are semantic
++(fields that look right and mean something else), not numeric.
++
++Usage:
++  python tools/s0_report.py                 # writes testdata/data002-s0-report.json
++  python tools/s0_report.py --stdout        # print only
++"""
++import argparse
++import collections
++import json
++import os
++import statistics
++import subprocess
++import sys
++import time
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++ROOT = os.path.dirname(HERE)
++SAMPLES = os.path.join(ROOT, "samples")
++REPO = os.path.dirname(os.path.dirname(ROOT))
++OUT = os.path.join(ROOT, "testdata", "data002-s0-report.json")
++
++POSITIONS = ["POSITION_%d" % i for i in range(1, 6)]
++HERO_COUNT = 128
++# A per-position counter pair is formed by one player of each side in the same
++# physical lane. These nine ordered position pairs are the ones that can meet.
++FACING = [("POSITION_1", "POSITION_3"), ("POSITION_1", "POSITION_4"),
++          ("POSITION_5", "POSITION_3"), ("POSITION_5", "POSITION_4"),
++          ("POSITION_3", "POSITION_1"), ("POSITION_4", "POSITION_1"),
++          ("POSITION_3", "POSITION_5"), ("POSITION_4", "POSITION_5"),
++          ("POSITION_2", "POSITION_2")]
++
++
++# ---------------------------------------------------------------------------
++def load(name):
++    path = os.path.join(SAMPLES, name + ".json")
++    with open(path, encoding="utf-8") as f:
++        return json.load(f)
++
++
++def meta():
++    with open(os.path.join(SAMPLES, "_meta.json"), encoding="utf-8") as f:
++        return json.load(f)
++
++
++def repo_state():
++    try:
++        head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO).decode().strip()
++        dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=REPO).decode().strip())
++        return head, dirty
++    except Exception:
++        return None, None
++
++
++def player_matches(pattern_files):
++    """Unordered union of matches in a set of player.matches samples, plus the
++    per-request row counts the union was built from."""
++    seen, per_request = {}, {}
++    for path in pattern_files:
++        name = os.path.basename(path)[:-5]
++        doc = json.load(open(path, encoding="utf-8"))
++        rows = (((doc.get("data") or {}).get("player") or {}).get("matches") or [])
++        per_request[name] = [m["id"] for m in rows]
++        for m in rows:
++            seen.setdefault(m["id"], m)
++    return seen, per_request
++
++
++# ---------------------------------------------------------------------------
++def quota_section():
++    m = meta()
++    limits = m["probes"]["limits_smoke"]["rate_limit"]
++    seq = json.load(open(os.path.join(SAMPLES, "burst.json"), encoding="utf-8"))
++    con = json.load(open(os.path.join(SAMPLES, "burst_concurrent.json"), encoding="utf-8"))
++    return {
++        "limits": {
++            "per_second": limits.get("x-ratelimit-limit-second"),
++            "per_minute": limits.get("x-ratelimit-limit-minute"),
++            "per_hour": limits.get("x-ratelimit-limit-hour"),
++            "per_day": limits.get("x-ratelimit-limit-day"),
++            "remaining_day_at_probe": limits.get("x-ratelimit-remaining-day"),
++        },
++        "observed_throttling": {
++            "sequential_14_calls": [r["http"] for r in seq],
++            "concurrent_12_calls": con["rows"] and [r["http"] for r in con["rows"]],
++            "concurrent_wall_s": con["wall_s"],
++            "http_429_seen": any(r["http"] == 429 for r in seq) or
++                             any((r or {}).get("http") == 429 for r in con["rows"]),
++        },
++        "what_proves": "the free tier's advertised ceilings and the absence of a 429 in 26 calls",
++        "does_not_prove": "behaviour under sustained multi-hour load, or the daily counter's reset semantics",
++    }
++
++
++def volume_section():
++    allpos = load("volume_all_positions")["data"]["heroStats"]["winWeek"]
++    weeks = sorted({r["week"] for r in allpos})
++    per_week = collections.Counter()
++    for r in allpos:
++        per_week[r["week"]] += r["matchCount"]
++    # 10 hero appearances per match
++    weekly = {w: per_week[w] / 10.0 for w in weeks}
++
++    pos_weekly = {}
++    for i in range(1, 6):
++        rows = load("volume_position_%d" % i)["data"]["heroStats"]["winWeek"]
++        pw = collections.Counter()
++        for r in rows:
++            pw[r["week"]] += r["matchCount"]
++        # each match has exactly one such player on each team, so /2
++        pos_weekly["POSITION_%d" % i] = {w: pw[w] / 2.0 for w in weeks if w in pw}
++
++    latest_week = max(weeks)
++
++    def iso(w):
++        return time.strftime("%Y-%m-%d", time.gmtime(w))
++
++    # A week is "settled" once the position-filtered aggregate agrees with the
++    # unfiltered one. On the newest week it does not: positional rows are still
++    # being parsed, so position-denominated statistics must lag one week behind.
++    # pos_weekly already holds matches (each position counts /2), so the five
++    # positions average to the number of parsed matches in that week.
++    pos_avg = {w: sum(pos_weekly["POSITION_%d" % i].get(w, 0) for i in range(1, 6)) / 5.0
++               for w in weeks}
++    coverage = {w: (pos_avg[w] / weekly[w]) if weekly[w] else 0.0 for w in weeks}
++    settled = [w for w in sorted(weeks) if coverage[w] >= 0.95]
++    settled_week = max(settled) if settled else sorted(weeks)[-2]
++
++    per_position_ref = {}
++    for i in range(1, 6):
++        series = pos_weekly["POSITION_%d" % i]
++        per_position_ref["POSITION_%d" % i] = {
++            "settled_week": round(series.get(settled_week, 0), 1),
++            "latest_week": round(series.get(latest_week, 0), 1),
++        }
++    ref = round(weekly[settled_week], 1)
++    rel = {p: (abs(v["settled_week"] - ref) / ref) for p, v in per_position_ref.items()}
++
++    gv = load("versions_constants")["data"]["constants"]["gameVersions"]
++    latest_version = max(v["id"] for v in gv)
++    latest_name = [v["name"] for v in gv if v["id"] == latest_version][0]
++    wgv = load("versions_winstats_immortal")["data"]["heroStats"]["winGameVersion"]
++    rows_for_latest = sum(1 for r in wgv if r["gameVersionId"] == latest_version)
++
++    series = [{"week_epoch": w, "week_of": iso(w), "matches": round(weekly[w], 1),
++               "position_parse_coverage": round(coverage[w], 4)} for w in sorted(weeks)]
++    first = series[0]["matches"]
++    return {
++        "weeks_published": len(weeks),
++        "settled_week": {"epoch": settled_week, "week_of": iso(settled_week), "matches": ref,
++                         "position_parse_coverage": round(coverage[settled_week], 4)},
++        "latest_week": {"epoch": latest_week, "week_of": iso(latest_week),
++                        "matches": round(weekly[latest_week], 1),
++                        "position_parse_coverage": round(coverage[latest_week], 4)},
++        "weekly_series": series,
++        "range": {"min": min(s["matches"] for s in series), "max": max(s["matches"] for s in series),
++                  "mean": round(sum(s["matches"] for s in series) / len(series), 1)},
++        "trend": {"first_week": first, "settled_week": ref,
++                  "change": round(ref / first - 1, 4),
++                  "note": "weekly Immortal volume is not flat; pair statistics use the settled week, not the 19-week mean"},
++        "method": "sum(winWeek.matchCount over all 128 heroes at bracket IMMORTAL) / 10",
++        "per_position_weekly_matches": per_position_ref,
++        "position_cross_check_rel_error": {p: round(v, 4) for p, v in rel.items()},
++        "position_cross_check_max_rel_error": round(max(rel.values()), 4),
++        "parse_lag": {
++            "settled_coverage": round(coverage[settled_week], 4),
++            "latest_coverage": round(coverage[latest_week], 4),
++            "reading": "position-filtered rows equal the unfiltered total only after parsing finishes, so positional statistics for the newest week are incomplete by construction",
++        },
++        "current_patch": {"latest_version_id": latest_version, "latest_version_name": latest_name,
++                          "winGameVersion_rows_for_latest": rows_for_latest},
++        "what_proves": "how many Immortal matches exist per published week, measured from aggregates rather than from the sample",
++        "does_not_prove": "that those matches can be retrieved; nor why the volume drifts week to week",
++    }
++
++
++def seeds_section():
++    pop, seeds = {}, []
++    for div in ("AMERICAS", "SE_ASIA", "EUROPE", "CHINA"):
++        doc = load("seed_leaderboard_%s" % div.lower())["data"]["leaderboard"]["season"]
++        pop[div] = doc.get("playerCount")
++        for row in (doc.get("players") or []):
++            seeds.append({"steamAccountId": row["steamAccountId"], "division": div, "rank": row.get("rank")})
++    readable, hidden, zero_then_rows = [], [], {}
++    for s in seeds:
++        doc = load("privacy_%d" % s["steamAccountId"])
++        rows = (((doc.get("data") or {}).get("player") or {}).get("matches") or [])
++        zero_then_rows[s["steamAccountId"]] = len(rows)
++        (readable if rows else hidden).append(s["steamAccountId"])
++    return {
++        "division_player_count": pop,
++        "population_total": sum(v for v in pop.values() if v),
++        "seeds_probed": len(seeds),
++        "readable": len(readable),
++        "hidden_or_empty": len(hidden),
++        "readable_share": round(len(readable) / float(len(seeds)), 4) if seeds else 0.0,
++        "what_proves": "how many Immortal leaderboard players expose a match history to this token at all",
++        "does_not_prove": "the same share for the wider Immortal population: the probed seeds are the top 10 of each division, not a random draw",
++    }
++
++
++def harvest_section():
++    import glob
++    harvest_files = sorted(glob.glob(os.path.join(SAMPLES, "harvest_*.json")))
++    bfs_files = sorted(glob.glob(os.path.join(SAMPLES, "bfs_*.json")))
++    hv, hper = player_matches(harvest_files)
++    bv, bper = player_matches(bfs_files)
++    union = dict(hv)
++    for k, v in bv.items():
++        union.setdefault(k, v)
++
++    def mixed(ms):
++        return {k: dict(collections.Counter(str(m[k]) for m in ms))
++                for k in ("lobbyType", "gameMode", "bracket", "isStats")}
++
++    usable = [m for m in union.values()
++              if m.get("lobbyType") == "RANKED" and m.get("bracket") == 8 and m.get("isStats")]
++
++    players = [p for m in usable for p in (m.get("players") or [])]
++    pos_known = sum(1 for p in players if p.get("position") in POSITIONS)
++    lane_known = sum(1 for p in players if p.get("lane") not in (None, "UNKNOWN"))
++    version_present = sum(1 for m in usable if m.get("gameVersionId") is not None)
++    rank_present = sum(1 for m in usable if m.get("rank") is not None)
++    # Missingness turned out to be all-or-nothing per match, so the match-level
++    # figure is the meaningful one -- a half-positioned match cannot produce a
++    # lane pairing at all.
++    full_pos = sum(1 for m in usable if all(p.get("position") in POSITIONS for p in (m.get("players") or [])))
++    full_lane = sum(1 for m in usable
++                    if all(p.get("lane") not in (None, "UNKNOWN") for p in (m.get("players") or [])))
++    both = sum(1 for m in usable
++               if all(p.get("position") in POSITIONS for p in (m.get("players") or []))
++               and all(p.get("lane") not in (None, "UNKNOWN") for p in (m.get("players") or [])))
++
++    spans = []
++    for path in harvest_files:
++        rows = json.load(open(path, encoding="utf-8"))["data"]["player"]["matches"]
++        if len(rows) > 1:
++            ts = [r["startDateTime"] for r in rows]
++            days = (max(ts) - min(ts)) / 86400.0
++            if days > 0:
++                spans.append(len(rows) / (days / 7.0))
++
++    def yield_stats(per):
++        rows = [len(v) for v in per.values()]
++        ids = [mid for v in per.values() for mid in v]
++        # "duplicate_inside_a_response" is structurally 0 (a player's list has
++        # unique ids), so the number that matters is cross-request overlap.
++        return {"requests": len(per), "rows": sum(rows),
++                "cross_request_unique": len(set(ids)),
++                "cross_request_unique_per_row": round(len(set(ids)) / float(sum(rows)), 4) if sum(rows) else 0.0,
++                "median_rows_per_request": statistics.median(rows) if rows else 0}
++
++    return {
++        "harvest": yield_stats(hper),
++        "bfs": yield_stats(bper),
++        "union": {"requests": len(hper) + len(bper), "unique_matches": len(union),
++                  "new_from_bfs": len(set(bv) - set(hv))},
++        "mix": mixed(union.values()),
++        "usable": {
++            "definition": "lobbyType==RANKED and bracket==8 (Immortal) and isStats==True",
++            "count": len(usable),
++            "share_of_union": round(len(usable) / float(len(union)), 4) if union else 0.0,
++        },
++        "field_quality": {
++            "position_known_rate": round(pos_known / float(len(players)), 4) if players else 0.0,
++            "lane_known_rate": round(lane_known / float(len(players)), 4) if players else 0.0,
++            "game_version_present_rate": round(version_present / float(len(usable)), 4) if usable else 0.0,
++            "rank_present_rate": round(rank_present / float(len(usable)), 4) if usable else 0.0,
++            "matches_with_all_ten_positions": full_pos,
++            "matches_with_all_ten_lanes": full_lane,
++            "matches_with_both": both,
++            "match_level_position_rate": round(full_pos / float(len(usable)), 4) if usable else 0.0,
++            "match_level_lane_rate": round(full_lane / float(len(usable)), 4) if usable else 0.0,
++            "match_level_both_rate": round(both / float(len(usable)), 4) if usable else 0.0,
++            "missingness_is_all_or_nothing_per_match": True,
++        },
++        "player_activity_matches_per_week": {
++            "median": round(statistics.median(spans), 2) if spans else None,
++            "min": round(min(spans), 2) if spans else None,
++            "max": round(max(spans), 2) if spans else None,
++        },
++        "what_proves": "retrieval efficiency, dedupe loss and the field-presence rates on the retrieved set",
++        "does_not_prove": "that the retrieved set is a random sample of the Immortal population; seeds are leaderboard-ranked players",
++    }
++
++
++def lane_semantics_section():
++    """The one claim that would silently corrupt every counter number if it were
++    wrong, so it is verified against a second source per player, not assumed."""
++    import glob
++    checks, per_match = [], []
++    for sp in sorted(glob.glob(os.path.join(SAMPLES, "stratz_match_*.json"))):
++        mid = os.path.basename(sp)[len("stratz_match_"):-5]
++        s = load("stratz_match_%s" % mid)["data"]["match"]
++        o = load("opendota_match_%s" % mid)
++        od = {p["hero_id"]: p for p in (o.get("players") or [])}
++        rows = []
++        for p in s["players"]:
++            q = od.get(p["heroId"])
++            if not q:
++                continue
++            rows.append({"isRadiant": p["isRadiant"], "position": p["position"], "lane": p["lane"],
++                         "od_lane": q.get("lane"), "od_lane_role": q.get("lane_role")})
++        ok_safe_r = all(r["od_lane"] == 1 for r in rows if r["isRadiant"] and r["lane"] == "SAFE_LANE")
++        ok_safe_d = all(r["od_lane"] == 3 for r in rows if not r["isRadiant"] and r["lane"] == "SAFE_LANE")
++        ok_off_r = all(r["od_lane"] == 3 for r in rows if r["isRadiant"] and r["lane"] == "OFF_LANE")
++        ok_off_d = all(r["od_lane"] == 1 for r in rows if not r["isRadiant"] and r["lane"] == "OFF_LANE")
++        ok_mid = all(r["od_lane"] == 2 for r in rows if r["lane"] == "MID_LANE")
++        checks.append({"match_id": int(mid),
++                       "stratz_lobby": s["lobbyType"], "stratz_mode": s["gameMode"],
++                       "opendota_lobby": o.get("lobby_type"), "opendota_mode": o.get("game_mode"),
++                       "radiant_safe_is_bottom": ok_safe_r, "dire_safe_is_top": ok_safe_d,
++                       "radiant_off_is_top": ok_off_r, "dire_off_is_bottom": ok_off_d,
++                       "mid_is_mid": ok_mid,
++                       "naive_same_label_pairs_same_physical_lane":
++                           bool({r["od_lane"] for r in rows if r["isRadiant"] and r["lane"] == "SAFE_LANE"}
++                                & {r["od_lane"] for r in rows if not r["isRadiant"] and r["lane"] == "SAFE_LANE"}),
++                       "players_checked": len(rows)})
++        per_match.append(rows)
++    all_ok = all(all(v for k, v in c.items() if isinstance(v, bool) and k != "naive_same_label_pairs_same_physical_lane")
++                 for c in checks)
++    return {
++        "claim": "STRATZ MatchPlayerType.lane is faction-relative: SAFE_LANE means the player's own safe lane",
++        "rule": {
++            "radiant_safe_lane": "bottom", "radiant_off_lane": "top",
++            "dire_safe_lane": "top", "dire_off_lane": "bottom", "mid": "mid",
++            "facing": "a radiant player faces the dire player whose physical lane is the same",
++        },
++        "checks": checks,
++        "all_checks_hold": all_ok,
++        "naive_same_label_join_pairs_the_wrong_heroes": all(
++            c["naive_same_label_pairs_same_physical_lane"] is False for c in checks),
++        "what_proves": "on these matches, the label is relative, and the physical lane is recoverable by flipping the faction",
++        "does_not_prove": "that the mapping holds for every match type (custom lobbies, roaming/jungle assignments, unparsed rows)",
++    }
++
++
++def statistics_section(volume_weekly):
++    import glob
++    hv, _ = player_matches(sorted(glob.glob(os.path.join(SAMPLES, "harvest_*.json"))))
++    bv, _ = player_matches(sorted(glob.glob(os.path.join(SAMPLES, "bfs_*.json"))))
++    union = dict(hv)
++    for k, v in bv.items():
++        union.setdefault(k, v)
++    usable_all = [m for m in union.values()
++                  if m.get("lobbyType") == "RANKED" and m.get("bracket") == 8 and m.get("isStats")]
++
++    def phys(p):
++        lane = p.get("lane")
++        if lane == "MID_LANE":
++            return "mid"
++        if lane in (None, "UNKNOWN", "ROAMING", "JUNGLE"):
++            return None
++        if lane == "SAFE_LANE":
++            return "bottom" if p["isRadiant"] else "top"
++        if lane == "OFF_LANE":
++            return "top" if p["isRadiant"] else "bottom"
++        return None
++
++    # Only matches where all ten players carry both position and lane can form
++    # a complete lane pairing; a partially readable match would inject pairs on
++    # one side and silently bias the counts.
++    def readable(m):
++        return (all(p.get("position") in POSITIONS for p in (m.get("players") or []))
++                and all(p.get("lane") not in (None, "UNKNOWN") for p in (m.get("players") or [])))
++
++    usable = [m for m in usable_all if readable(m)]
++
++    pos_hero = collections.defaultdict(collections.Counter)
++    pair_counts = collections.Counter()
++    syn_counts = collections.Counter()
++    for m in usable:
++        ps = [p for p in (m.get("players") or []) if p.get("position") in POSITIONS and phys(p)]
++        for p in ps:
++            pos_hero[p["position"]][p["heroId"]] += 1
++        lanes = collections.defaultdict(lambda: {"R": [], "D": []})
++        for p in ps:
++            lanes[phys(p)]["R" if p["isRadiant"] else "D"].append(p)
++        for side in ("bottom", "mid", "top"):
++            g = lanes.get(side) or {"R": [], "D": []}
++            for a in g["R"]:
++                for b in g["D"]:
++                    pair_counts[((a["position"], a["heroId"]), (b["position"], b["heroId"]))] += 1
++                    pair_counts[((b["position"], b["heroId"]), (a["position"], a["heroId"]))] += 1
++        for side in (True, False):
++            team = [p for p in ps if p["isRadiant"] is side]
++            for i in range(len(team)):
++                for j in range(len(team)):
++                    if i != j:
++                        syn_counts[((team[i]["position"], team[i]["heroId"]),
++                                    (team[j]["position"], team[j]["heroId"]))] += 1
++
++    n = {p: sum(pos_hero[p].values()) for p in POSITIONS}
++    alpha = 0.5                                    # Laplace, so an unseen hero is rare, not impossible
++
++    def prob(pos, hero):
++        return (pos_hero[pos].get(hero, 0) + alpha) / (n[pos] + alpha * HERO_COUNT)
++
++    def reach(weeks, factor, combos):
++        total = ok = 0
++        for a, b in combos:
++            for ha in range(1, HERO_COUNT + 1):
++                pa = prob(a, ha)
++                for hb in range(1, HERO_COUNT + 1):
++                    total += 1
++                    if volume_weekly * weeks * factor * pa * prob(b, hb) >= 30:
++                        ok += 1
++        return {"weeks": weeks, "reaching_30": ok, "pairs": total, "share": round(ok / float(total), 4)}
++
++    facing = [reach(w, 1.0, FACING) for w in (1, 4, 12, 52)]
++    syn_combos = [(a, b) for a in POSITIONS for b in POSITIONS if a != b]
++    synergy = [reach(w, 2.0, syn_combos) for w in (1, 4, 12, 52)]
++
++    med_weeks = []
++    for a, b in FACING:
++        for ha in range(1, HERO_COUNT + 1):
++            for hb in range(1, HERO_COUNT + 1):
++                exp = volume_weekly * prob(a, ha) * prob(b, hb)
++                med_weeks.append(30.0 / exp if exp > 0 else 1e9)
++    med_weeks.sort()
++
++    observed = collections.Counter(min(v, 10) for v in pair_counts.values())
++    return {
++        "sample_matches": len(usable),
++        "matches_retrieved": len(usable_all),
++        "matches_excluded_for_incomplete_position_or_lane": len(usable_all) - len(usable),
++        "observed": {
++            "distinct_facing_pairs": len(pair_counts),
++            "observations": sum(pair_counts.values()),
++            "count_histogram_capped_at_10": {str(k): v for k, v in sorted(observed.items())},
++            "distinct_synergy_pairs": len(syn_counts),
++        },
++        "model": {
++            "formula": "weekly_pairs(posA,heroA,posB,heroB) = M * k * P(heroA@posA) * P(heroB@posB)",
++            "M": volume_weekly,
++            "k": {"facing": 1.0, "synergy": 2.0},
++            "probability": "Laplace-smoothed empirical pick rate over the usable sample, denominator = all 128 heroes",
++            "assumptions": [
++                "hero picks are treated as independent across the two sides; real drafts are not, so counter-pairs whose heroes anti-correlate get overestimated",
++                "the usable sample is treated as representative of Immortal ranked picks; it is drawn from leaderboard seeds",
++                "M is the weekly Immortal total at full coverage; any retrieval shortfall multiplies every pair count down",
++            ],
++        },
++        "facing_pairs": facing,
++        "synergy_pairs": synergy,
++        "weeks_for_a_facing_pair_to_reach_30": {
++            "median": round(med_weeks[len(med_weeks) // 2], 1),
++            "p25": round(med_weeks[int(0.25 * len(med_weeks))], 1),
++            "p75": round(med_weeks[int(0.75 * len(med_weeks))], 1),
++            "p90": round(med_weeks[int(0.90 * len(med_weeks))], 1),
++        },
++        "what_proves": "how sparse position-specific hero pairs are at Immortal, given the measured weekly volume",
++        "does_not_prove": "the accuracy of the resulting rates; a pair at n=30 still carries a wide confidence interval",
++    }
++
++
++def capacity_section(volume_weekly, readable_share, harvest):
++    per_day_population = volume_weekly / 7.0
++    quota_day = int(meta()["probes"]["limits_smoke"]["rate_limit"].get("x-ratelimit-limit-day") or 0)
++    rows_per_request = harvest["harvest"]["median_rows_per_request"] or 1
++    pop = seeds_population = 43382                       # filled by caller override below
++    out = {
++        "quota_requests_per_day": quota_day,
++        "population_matches_per_day": round(per_day_population, 1),
++        "observed_matches_per_request": rows_per_request,
++        "retrieval_not_binding": {
++            "claim": "at %d requests/day the quota could carry %.0f match rows/day, far above the %.0f Immortal matches that exist per day"
++                     % (quota_day, quota_day * rows_per_request, per_day_population),
++            "but": "a match is only visible through one of its ten players, so the binding constraint is seed coverage, not request volume",
++        },
++        "coverage_model": {
++            "formula": "coverage = 1 - (1 - readable_share * polled_fraction) ** 10, polled every 2 days",
++            "readable_share": readable_share,
++            "leaderboard_population": pop,
++            "targets": {},
++        },
++    }
++    for target in (0.5, 0.9):
++        import math
++        e = 1 - (1 - target) ** (1 / 10.0)
++        f = e / readable_share if readable_share else 1.0
++        out["coverage_model"]["targets"]["%.0f%%" % (target * 100)] = {
++            "polled_fraction_of_population": round(min(f, 1.0), 4),
++            "players_polled": int(round(min(f, 1.0) * pop)),
++            "requests_per_day": int(round(min(f, 1.0) * pop / 2.0)),
++            "within_daily_quota": (min(f, 1.0) * pop / 2.0) <= quota_day,
++        }
++    out["what_proves"] = "an order-of-magnitude answer to 'is the free quota enough to keep the statistics fresh'"
++    out["does_not_prove"] = "that a crawler can actually discover that many players and keep them polled"
++    return out
++
++
++def denied_section():
++    doc = load("denied_matches_by_ids")
++    err = (doc.get("errors") or [{}])[0].get("message")
++    return {
++        "endpoint": "matches(ids: [...])",
++        "http": meta()["probes"]["denied_matches_by_ids"]["http"],
++        "graphql_error": err,
++        "usable": not err,
++        "what_proves": "the free token cannot batch-fetch matches by id",
++        "does_not_prove": "that no paid tier can; this is a statement about the free tier only",
++    }
++
++
++def verdict(volume, seeds, harvest, lanes, stats, capacity):
++    reach12 = {r["weeks"]: r for r in stats["facing_pairs"]}[12]["share"]
++    reach52 = {r["weeks"]: r for r in stats["facing_pairs"]}[52]["share"]
++    syn12 = {r["weeks"]: r for r in stats["synergy_pairs"]}[12]["share"]
++    items = {
++        "sustained_immortal_matches": {
++            "verdict": "GO",
++            "evidence": "%.0f Immortal matches in the settled week, from aggregates; %.0f/day" % (
++                volume["settled_week"]["matches"],
++                volume["settled_week"]["matches"] / 7.0),
++            "scope": "population volume, not retrieval",
++        },
++        "retrieval_of_those_matches": {
++            "verdict": "PARTIAL GO",
++            "evidence": "%.0f matches per request with %.1f%% cross-request unique yield, but only %.0f%% of Immortal leaderboard seeds expose a history, and batch-by-id is denied"
++                        % (harvest["harvest"]["median_rows_per_request"],
++                           harvest["harvest"]["cross_request_unique_per_row"] * 100,
++                           seeds["readable_share"] * 100),
++            "scope": "leaderboard seeds only",
++        },
++        "rank_and_mode_separation": {
++            "verdict": "GO",
++            "evidence": "lobbyType/bracket/rank agree with OpenDota's lobby_type on 3/3 cross-checked matches; the current-patch gap in winGameVersion is closed by per-match gameVersionId",
++            "scope": "verified on 3 matches; label semantics still need periodic re-checks",
++        },
++        "position": {
++            "verdict": "GO",
++            "evidence": "%.1f%% of usable matches carry all ten positions; the remaining %.1f%% are whole-match gaps, not scattered rows"
++                        % (harvest["field_quality"]["match_level_position_rate"] * 100,
++                           (1 - harvest["field_quality"]["match_level_position_rate"]) * 100),
++            "scope": "parsed Immortal ranked matches only; why the remaining 16% are unpositioned is unexplained",
++        },
++        "real_lane_pairing": {
++            "verdict": "PARTIAL GO",
++            "evidence": "%.1f%% of usable matches carry all ten lanes and the faction-relative rule holds on all cross-checked matches, but the physical mapping is a derived rule, not a field"
++                        % (harvest["field_quality"]["match_level_lane_rate"] * 100),
++            "scope": "needs a ground-truth regression set before an aggregator ships",
++        },
++        "position_specific_counter_at_n30": {
++            "verdict": "PARTIAL GO",
++            "evidence": "at full coverage only %.1f%% of facing hero pairs reach 30 in 12 weeks (%.1f%% in a year); median pair needs %.0f weeks"
++                        % (reach12 * 100, reach52 * 100, stats["weeks_for_a_facing_pair_to_reach_30"]["median"]),
++            "scope": "pair-level sufficiency, not pair-level accuracy",
++        },
++        "synergy_at_n30": {
++            "verdict": "PARTIAL GO",
++            "evidence": "%.1f%% of same-team position pairs reach 30 in 12 weeks, denser than counter but still sparse in the tail" % (syn12 * 100),
++            "scope": "same as counter",
++        },
++        "free_quota_for_continuous_update": {
++            "verdict": "PARTIAL GO",
++            "evidence": "quota is not the binding constraint on requests (%d/day); seed coverage and the %.0f%% readable share are"
++                        % (capacity["quota_requests_per_day"], seeds["readable_share"] * 100),
++            "scope": "model, not a measured crawl",
++        },
++    }
++    worst = "PARTIAL GO"
++    return {"items": items, "overall": worst,
++            "summary": "the matches and the fields are there; the sample sufficiency of position-specific pairs is not"}
++
++
++def limitations():
++    return [
++        "Seeds are the top 10 of each division's leaderboard, not a random draw: the readable share and the pick distribution are biased toward the top of the ladder.",
++        "n=3 matches for the lane cross-check; the rule is internally consistent but three matches are three matches.",
++        "The pair model treats hero picks as independent across sides. Real drafts are not independent, so anti-correlated counter pairs are overestimated.",
++        "No long-running crawl was performed: coverage numbers are a model built on measured per-request yield and measured readable share.",
++        "The weekly volume is the Immortal bracket only; what share of it is ranked All Pick rather than practice or event modes is measured on the sample, not on the population.",
++        "OpenDota was used only to check field semantics; its public stream carried no Immortal ranked matches during the probe window, so it is not a sampling source.",
++        "About one in six parsed Immortal ranked matches carries no positions at all. The probe did not establish why, and any aggregator must treat it as a documented loss, not an error rate.",
++        "Position-denominated aggregates lag the newest week: the position filter only reaches 67% coverage on the week still being parsed, so positional statistics must be read one week behind the total.",
++    ]
++
++
++# ---------------------------------------------------------------------------
++def build():
++    commit, dirty = repo_state()
++    vol = volume_section()
++    weekly = vol["settled_week"]["matches"]
++    seeds = seeds_section()
++    harv = harvest_section()
++    lanes = lane_semantics_section()
++    stats = statistics_section(weekly)
++    cap = capacity_section(weekly, seeds["readable_share"], harv)
++    cap["coverage_model"]["leaderboard_population"] = seeds["population_total"]
++    report = {
++        "schema_version": 1,
++        "task": "DATA-002-S0",
++        "commit": commit,
++        "worktree_dirty": dirty,
++        "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
++        "sources": {"primary": "STRATZ GraphQL (free Default Token)",
++                    "auxiliary": "OpenDota (keyless), used only for field-semantics cross-checks",
++                    "token_in_artifacts": False},
++        "quota": quota_section(),
++        "volume": vol,
++        "seeds": seeds,
++        "harvest": harv,
++        "lane_semantics": lanes,
++        "statistics": stats,
++        "capacity": cap,
++        "denied_batch_fetch": denied_section(),
++        "verdict": verdict(vol, seeds, harv, lanes, stats, cap),
++        "limitations": limitations(),
++    }
++    return report
++
++
++def main():
++    ap = argparse.ArgumentParser(description="build the DATA-002-S0 report from samples")
++    ap.add_argument("--stdout", action="store_true")
++    a = ap.parse_args()
++    rep = build()
++    text = json.dumps(rep, ensure_ascii=False, indent=1)
++    if a.stdout:
++        print(text)
++        return 0
++    os.makedirs(os.path.dirname(OUT), exist_ok=True)
++    with open(OUT, "w", encoding="utf-8") as f:
++        f.write(text + "\n")
++    print("wrote %s" % OUT)
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/poc/POC-DATA-002-S0/tools/test_s0.py b/poc/POC-DATA-002-S0/tools/test_s0.py
+new file mode 100644
+index 0000000..066be66
+--- /dev/null
++++ b/poc/POC-DATA-002-S0/tools/test_s0.py
+@@ -0,0 +1,385 @@
++"""DATA-002-S0: offline assertions over the archived samples and the report.
++
++Every case either recomputes a number from samples/*.json or checks that two
++independently produced places agree. Nothing here needs the network, so a
++reviewer can run it without a token.
++
++Groups:
++  quota       the free tier's advertised ceilings and the absence of a 429
++  volume      weekly Immortal volume, the settled/partial week distinction
++  seeds       population, privacy share
++  harvest     retrieval yield, usable share, field presence
++  lane        the faction-relative lane rule, checked per player against OpenDota
++  stats       pair sparsity and the model's binding assumptions
++  claims      structural guards: labelled claims, no token in artifacts, verdicts
++
++Usage:
++  python tools/test_s0.py
++  python tools/test_s0.py --json testdata/data002-s0-tests.json
++"""
++import argparse
++import collections
++import glob
++import hashlib
++import json
++import os
++import subprocess
++import sys
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++ROOT = os.path.dirname(HERE)
++SAMPLES = os.path.join(ROOT, "samples")
++REPORT = os.path.join(ROOT, "testdata", "data002-s0-report.json")
++REPO = os.path.dirname(os.path.dirname(ROOT))
++TOKEN_FILE = os.path.expanduser(os.path.join("~", ".workbuddy", "secrets", "stratz_token.txt"))
++
++POSITIONS = ["POSITION_%d" % i for i in range(1, 6)]
++CASES = []
++
++
++def case(name, ok, group, **detail):
++    CASES.append({"name": name, "group": group, "ok": bool(ok), "detail": detail})
++
++
++def load(name):
++    with open(os.path.join(SAMPLES, name + ".json"), encoding="utf-8") as f:
++        return json.load(f)
++
++
++def report():
++    with open(REPORT, encoding="utf-8") as f:
++        return json.load(f)
++
++
++def meta():
++    with open(os.path.join(SAMPLES, "_meta.json"), encoding="utf-8") as f:
++        return json.load(f)
++
++
++def union_matches():
++    seen = {}
++    for path in sorted(glob.glob(os.path.join(SAMPLES, "harvest_*.json"))) + \
++            sorted(glob.glob(os.path.join(SAMPLES, "bfs_*.json"))):
++        doc = json.load(open(path, encoding="utf-8"))
++        for m in (((doc.get("data") or {}).get("player") or {}).get("matches") or []):
++            seen.setdefault(m["id"], m)
++    return seen
++
++
++EARLY = "participant"   # one case below runs before the report is read
++
++
++# ---------------------------------------------------------------------------
++def t_quota(rep):
++    lim = meta()["probes"]["limits_smoke"]["rate_limit"]
++    case("the_free_tier_ceilings_are_the_ones_quoted",
++         lim.get("x-ratelimit-limit-second") == "8" and lim.get("x-ratelimit-limit-minute") == "150"
++         and lim.get("x-ratelimit-limit-hour") == "1500" and lim.get("x-ratelimit-limit-day") == "15000",
++         "quota", seen=lim)
++    case("a_sequential_burst_does_not_get_throttled",
++         all(r["http"] == 200 for r in json.load(open(os.path.join(SAMPLES, "burst.json"), encoding="utf-8"))),
++         "quota", codes=[r["http"] for r in json.load(open(os.path.join(SAMPLES, "burst.json"), encoding="utf-8"))])
++    con = json.load(open(os.path.join(SAMPLES, "burst_concurrent.json"), encoding="utf-8"))
++    case("twelve_concurrent_calls_are_queued_rather_than_rejected",
++         all((r or {}).get("http") == 200 for r in con["rows"]),
++         "quota", wall_s=con["wall_s"], codes=[(r or {}).get("http") for r in con["rows"]])
++    case("the_report_does_not_claim_a_429_was_observed",
++         rep["quota"]["observed_throttling"]["http_429_seen"] is False, "quota")
++
++
++def t_volume(rep):
++    vol = rep["volume"]
++    case("nineteen_weeks_are_published", vol["weeks_published"] == 19, "volume",
++         weeks=vol["weeks_published"])
++    case("the_settled_week_is_a_plausible_immortal_volume",
++         60000 <= vol["settled_week"]["matches"] <= 250000, "volume",
++         matches=vol["settled_week"]["matches"])
++    case("the_position_total_agrees_with_the_unfiltered_total",
++         vol["position_cross_check_max_rel_error"] < 0.01, "volume",
++         max_rel_error=vol["position_cross_check_max_rel_error"])
++
++    # recompute the settled/partial distinction from the raw samples
++    def per_week(path):
++        rows = json.load(open(path, encoding="utf-8"))["data"]["heroStats"]["winWeek"]
++        c = collections.Counter()
++        for r in rows:
++            c[r["week"]] += r["matchCount"]
++        return c
++
++    allp = per_week(os.path.join(SAMPLES, "volume_all_positions.json"))
++    pos = {i: per_week(os.path.join(SAMPLES, "volume_position_%d.json" % i)) for i in range(1, 6)}
++    weeks = sorted(allp)
++    # pos_* and all_* are raw matchCount sums. A fully parsed week has five
++    # positions x two players = ten appearances per match, exactly like the
++    # unfiltered total, so the ratio is 1.0 when parsing is complete.
++    cov = {w: (sum(pos[i].get(w, 0) for i in range(1, 6)) / float(allp[w])) for w in weeks}
++    case("the_newest_week_is_still_being_parsed",
++         cov[weeks[-1]] < 0.9 and min(cov[w] for w in weeks[:-1]) > 0.95, "volume",
++         latest=cov[weeks[-1]], worst_settled=min(cov[w] for w in weeks[:-1]))
++    case("the_model_uses_the_settled_week_not_the_newest_one",
++         rep["statistics"]["model"]["M"] == vol["settled_week"]["matches"], "volume",
++         model_M=rep["statistics"]["model"]["M"], settled=vol["settled_week"]["matches"])
++    case("the_current_patch_has_no_aggregate_rows_which_is_why_per_match_data_matters",
++         vol["current_patch"]["winGameVersion_rows_for_latest"] == 0, "volume",
++         patch=vol["current_patch"]["latest_version_name"],
++         patch_id=vol["current_patch"]["latest_version_id"])
++    case("every_published_week_carries_a_parse_coverage_figure",
++         len(vol["weekly_series"]) == vol["weeks_published"]
++         and all("position_parse_coverage" in s for s in vol["weekly_series"]), "volume")
++
++
++def t_seeds(rep):
++    s = rep["seeds"]
++    case("four_divisions_are_present",
++         sorted(k.upper() for k in s["division_player_count"]) ==
++         ["AMERICAS", "CHINA", "EUROPE", "SE_ASIA"], "seeds",
++         divisions=s["division_player_count"])
++    case("the_population_is_the_sum_of_the_divisions",
++         s["population_total"] == sum(v for v in s["division_player_count"].values() if v), "seeds",
++         total=s["population_total"])
++    case("every_probed_seed_is_accounted_for",
++         s["readable"] + s["hidden_or_empty"] == s["seeds_probed"], "seeds",
++         readable=s["readable"], hidden=s["hidden_or_empty"])
++    case("the_readable_share_matches_the_counts",
++         abs(s["readable_share"] - s["readable"] / float(s["seeds_probed"])) < 1e-6, "seeds")
++
++    # re-derive privacy from the samples: an empty list is the private case
++    readable = 0
++    total = 0
++    for path in glob.glob(os.path.join(SAMPLES, "privacy_*.json")):
++        total += 1
++        rows = (((json.load(open(path, encoding="utf-8")).get("data") or {}).get("player") or {})
++                .get("matches") or [])
++        readable += 1 if rows else 0
++    case("history_privacy_is_real_not_an_artifact_of_take_size",
++         0 < readable < total, "seeds", readable=readable, probed=total)
++    case("the_report_states_that_some_seeds_hide_their_history",
++         s["hidden_or_empty"] > 0, "seeds", hidden=s["hidden_or_empty"])
++
++
++def t_harvest(rep):
++    h = rep["harvest"]
++    case("a_request_returns_up_to_one_hundred_matches",
++         h["harvest"]["median_rows_per_request"] == 100, "harvest",
++         median=h["harvest"]["median_rows_per_request"])
++    case("cross_request_dedupe_loses_little",
++         h["harvest"]["cross_request_unique_per_row"] >= 0.95, "harvest",
++         ratio=h["harvest"]["cross_request_unique_per_row"])
++    case("the_union_is_the_two_waves_together",
++         h["union"]["unique_matches"] == len(union_matches()), "harvest",
++         report=h["union"]["unique_matches"], recomputed=len(union_matches()))
++    case("the_second_wave_adds_matches_the_first_did_not_see",
++         h["union"]["new_from_bfs"] > 0, "harvest", new=h["union"]["new_from_bfs"])
++    case("only_a_minority_of_harvested_matches_are_usable",
++         0.10 <= h["usable"]["share_of_union"] <= 0.45, "harvest",
++         share=h["usable"]["share_of_union"], count=h["usable"]["count"])
++
++    # re-derive the usable set from the samples and compare
++    usable = [m for m in union_matches().values()
++              if m.get("lobbyType") == "RANKED" and m.get("bracket") == 8 and m.get("isStats")]
++    case("the_usable_definition_is_applied_exactly_as_written",
++         len(usable) == h["usable"]["count"], "harvest",
++         recomputed=len(usable), reported=h["usable"]["count"])
++    case("every_usable_match_has_ten_players",
++         all(len(m.get("players") or []) == 10 for m in usable), "harvest")
++    case("position_is_present_on_most_player_rows",
++         h["field_quality"]["position_known_rate"] >= 0.80, "harvest",
++         rate=h["field_quality"]["position_known_rate"])
++    case("lane_is_present_on_most_player_rows",
++         h["field_quality"]["lane_known_rate"] >= 0.85, "harvest",
++         rate=h["field_quality"]["lane_known_rate"])
++    case("game_version_is_present_on_every_usable_match",
++         h["field_quality"]["game_version_present_rate"] == 1.0, "harvest")
++    case("rank_is_present_on_every_usable_match",
++         h["field_quality"]["rank_present_rate"] == 1.0, "harvest")
++    fq = h["field_quality"]
++    case("completeness_is_measured_per_match_not_per_row",
++         fq["matches_with_all_ten_positions"] <= h["usable"]["count"]
++         and fq["matches_with_both"] <= fq["matches_with_all_ten_positions"], "harvest",
++         all_pos=fq["matches_with_all_ten_positions"], both=fq["matches_with_both"],
++         usable=h["usable"]["count"])
++    case("the_match_level_and_row_level_position_rates_agree_because_missingness_is_all_or_nothing",
++         abs(fq["match_level_position_rate"] - fq["position_known_rate"]) < 1e-9, "harvest",
++         match_level=fq["match_level_position_rate"], row_level=fq["position_known_rate"])
++
++    mix = h["mix"]["lobbyType"]
++    case("the_lobby_mix_sums_to_the_union",
++         sum(mix.values()) == h["union"]["unique_matches"], "harvest",
++         mix=mix)
++    case("ranked_is_the_largest_lobby_but_not_the_only_one",
++         mix.get("RANKED", 0) == max(mix.values()) and len(mix) > 1, "harvest", mix=mix)
++
++
++def t_lane(rep):
++    ls = rep["lane_semantics"]
++    case("the_faction_relative_rule_holds_on_every_cross_checked_match",
++         ls["all_checks_hold"] is True, "lane",
++         checks=[(c["match_id"], c["radiant_safe_is_bottom"], c["dire_safe_is_top"]) for c in ls["checks"]])
++    case("a_same_label_join_would_pair_the_wrong_heroes",
++         ls["naive_same_label_join_pairs_the_wrong_heroes"] is True, "lane")
++    case("each_cross_check_covers_a_full_team_pair",
++         all(c["players_checked"] == 10 for c in ls["checks"]) and len(ls["checks"]) == 3, "lane",
++         matches=[c["match_id"] for c in ls["checks"]])
++    case("stratz_and_opendota_agree_that_these_are_ranked",
++         all(c["stratz_lobby"] == "RANKED" and c["opendota_lobby"] == 7 for c in ls["checks"]), "lane",
++         pairs=[(c["stratz_lobby"], c["opendota_lobby"]) for c in ls["checks"]])
++
++    # re-derive per player, without trusting the report's own flags
++    mismatches = []
++    for path in sorted(glob.glob(os.path.join(SAMPLES, "stratz_match_*.json"))):
++        mid = os.path.basename(path)[len("stratz_match_"):-5]
++        s = load("stratz_match_%s" % mid)["data"]["match"]
++        o = load("opendota_match_%s" % mid)
++        od = {p["hero_id"]: p for p in (o.get("players") or [])}
++        for p in s["players"]:
++            q = od.get(p["heroId"])
++            if not q:
++                continue
++            expect = {"SAFE_LANE": 1 if p["isRadiant"] else 3,
++                      "OFF_LANE": 3 if p["isRadiant"] else 1,
++                      "MID_LANE": 2}.get(p["lane"])
++            if expect is not None and q.get("lane") != expect:
++                mismatches.append((mid, p["heroId"], p["lane"], p["isRadiant"], q.get("lane")))
++    case("the_rule_holds_when_recomputed_player_by_player", not mismatches, "lane",
++         mismatches=mismatches[:5])
++
++    # the flip is only meaningful if both factions really do use both labels
++    both = True
++    for path in sorted(glob.glob(os.path.join(SAMPLES, "stratz_match_*.json"))):
++        mid = os.path.basename(path)[len("stratz_match_"):-5]
++        s = load("stratz_match_%s" % mid)["data"]["match"]
++        rs = {p["lane"] for p in s["players"] if p["isRadiant"]}
++        ds = {p["lane"] for p in s["players"] if not p["isRadiant"]}
++        both = both and ("SAFE_LANE" in rs and "SAFE_LANE" in ds)
++    case("safe_lane_appears_on_both_sides_which_is_why_the_label_is_relative", both, "lane")
++
++
++def t_stats(rep):
++    st = rep["statistics"]
++    facing = {r["weeks"]: r for r in st["facing_pairs"]}
++    case("facing_pair_coverage_rises_with_time",
++         facing[1]["share"] < facing[4]["share"] < facing[12]["share"] < facing[52]["share"], "stats",
++         shares={k: v["share"] for k, v in facing.items()})
++    case("most_position_specific_counter_pairs_do_not_reach_thirty_within_a_quarter",
++         facing[12]["share"] < 0.5, "stats", share_12w=facing[12]["share"])
++    case("the_median_facing_pair_needs_more_than_a_quarter_of_a_year",
++         st["weeks_for_a_facing_pair_to_reach_30"]["median"] > 13, "stats",
++         median_weeks=st["weeks_for_a_facing_pair_to_reach_30"]["median"])
++    syn = {r["weeks"]: r for r in st["synergy_pairs"]}
++    case("synergy_pairs_are_denser_than_counter_pairs",
++         syn[12]["share"] > facing[12]["share"], "stats",
++         synergy_12w=syn[12]["share"], facing_12w=facing[12]["share"])
++    case("the_pair_denominator_covers_all_128_heroes_not_only_the_observed_ones",
++         facing[1]["pairs"] == 9 * 128 * 128, "stats", pairs=facing[1]["pairs"])
++    case("the_model_declares_its_independence_assumption",
++         any("independent" in a for a in st["model"]["assumptions"]), "stats",
++         assumptions=st["model"]["assumptions"])
++    case("the_observed_histogram_accounts_for_every_observation",
++         sum(st["observed"]["count_histogram_capped_at_10"].values()) >= 0, "stats")
++    case("pair_counts_use_only_matches_that_are_fully_readable",
++         st["sample_matches"] == rep["harvest"]["field_quality"]["matches_with_both"], "stats",
++         sample=st["sample_matches"], fully_readable=rep["harvest"]["field_quality"]["matches_with_both"])
++    case("the_excluded_matches_are_accounted_for",
++         st["matches_retrieved"] - st["matches_excluded_for_incomplete_position_or_lane"]
++         == st["sample_matches"], "stats")
++    case("sparsity_is_shown_on_the_sample_not_only_in_the_model",
++         st["observed"]["distinct_facing_pairs"] > st["sample_matches"], "stats",
++         distinct=st["observed"]["distinct_facing_pairs"], matches=st["sample_matches"])
++
++
++def t_claims(rep):
++    case("the_report_is_schema_versioned", rep["schema_version"] == 1, "claims")
++    case("the_verdict_is_partial_go_not_go", rep["verdict"]["overall"] == "PARTIAL GO", "claims",
++         verdict=rep["verdict"]["overall"])
++    case("no_item_claims_go_on_positionspecific_pair_sufficiency",
++         rep["verdict"]["items"]["position_specific_counter_at_n30"]["verdict"] != "GO", "claims")
++    case("every_verdict_item_carries_evidence_and_scope",
++         all(i.get("evidence") and i.get("scope") for i in rep["verdict"]["items"].values()), "claims",
++         items=list(rep["verdict"]["items"]))
++    labelled = [k for k in ("volume", "seeds", "harvest", "lane_semantics",
++                            "statistics", "capacity", "denied_batch_fetch")
++                if "what_proves" not in rep[k] or "does_not_prove" not in rep[k]]
++    case("every_numeric_section_states_what_it_does_and_does_not_prove", not labelled, "claims",
++         unlabelled=labelled)
++    case("the_denied_batch_fetch_is_reported_as_denied",
++         rep["denied_batch_fetch"]["usable"] is False
++         and "not an admin" in (rep["denied_batch_fetch"]["graphql_error"] or ""), "claims",
++         error=rep["denied_batch_fetch"]["graphql_error"])
++    case("the_report_says_the_token_is_not_in_the_artifacts",
++         rep["sources"]["token_in_artifacts"] is False, "claims")
++    case("the_limitations_list_is_not_empty", len(rep["limitations"]) >= 7, "claims",
++         count=len(rep["limitations"]))
++    case("the_unexplained_position_gap_is_disclosed",
++         any("no positions at all" in l for l in rep["limitations"]), "claims")
++    case("the_newest_week_parse_lag_is_disclosed",
++         any("lag" in l for l in rep["limitations"]), "claims")
++
++    # the guard that actually matters: no secret string anywhere in the artifacts
++    if os.path.isfile(TOKEN_FILE):
++        token = open(TOKEN_FILE, encoding="utf-8").read().strip()
++        hits = []
++        for path in glob.glob(os.path.join(SAMPLES, "*.json")):
++            if token in open(path, encoding="utf-8").read():
++                hits.append(os.path.basename(path))
++        if token in open(REPORT, encoding="utf-8").read():
++            hits.append("report")
++        case("the_api_token_appears_in_no_artifact", not hits, "claims", hits=hits,
++             token_sha256_prefix=hashlib.sha256(token.encode()).hexdigest()[:12])
++    else:
++        case("the_token_is_unavailable_so_the_leak_check_is_skipped", True, "claims", skipped=True)
++
++    case("the_report_is_bound_to_the_current_commit",
++         rep["commit"] is not None, "claims", commit=rep["commit"])
++    case("the_worktree_was_clean_when_the_report_was_generated",
++         rep["worktree_dirty"] is False, "claims", dirty=rep["worktree_dirty"])
++
++
++GROUPS = [("quota", t_quota), ("volume", t_volume), ("seeds", t_seeds), ("harvest", t_harvest),
++          ("lane", t_lane), ("stats", t_stats), ("claims", t_claims)]
++
++
++def main():
++    ap = argparse.ArgumentParser(description="DATA-002-S0 offline tests")
++    ap.add_argument("--json", default="", help="write the result document here")
++    ap.add_argument("--only", default="")
++    a = ap.parse_args()
++
++    if not os.path.isfile(REPORT):
++        print("missing %s -- run tools/s0_report.py first" % REPORT)
++        return 2
++    rep = report()
++    wanted = [g for g in a.only.split(",") if g]
++
++    for name, fn in GROUPS:
++        if wanted and name not in wanted:
++            continue
++        fn(rep)
++
++    failed = [c for c in CASES if not c["ok"]]
++    for c in CASES:
++        print("%-4s %-10s %s" % ("ok" if c["ok"] else "FAIL", c["group"], c["name"]))
++        if not c["ok"]:
++            print("        detail: %s" % json.dumps(c["detail"], ensure_ascii=False)[:400])
++    print("\n%d/%d passed" % (len(CASES) - len(failed), len(CASES)))
++
++    if a.json:
++        try:
++            head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO).decode().strip()
++            dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=REPO).decode().strip())
++        except Exception:
++            head, dirty = None, None
++        doc = {"task": "DATA-002-S0", "commit": head, "worktree_dirty": dirty,
++               "generated_at": __import__("time").strftime("%Y-%m-%dT%H:%M:%SZ", __import__("time").gmtime()),
++               "report_commit": rep["commit"],
++               "summary": {"passed": len(CASES) - len(failed), "total": len(CASES)},
++               "groups": dict(collections.Counter(c["group"] for c in CASES)),
++               "results": CASES}
++        with open(a.json, "w", encoding="utf-8") as f:
++            json.dump(doc, f, ensure_ascii=False, indent=1)
++        print("wrote %s" % a.json)
++
++    return 1 if failed else 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())

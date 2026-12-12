@@ -1,4 +1,4 @@
-entries: 118
+entries: 119
 
         49  DATA-002-S0/samples/limits_smoke.json
         58  DATA-002-S0/samples/bfs_836585113.json
@@ -74,9 +74,10 @@ entries: 118
       3922  DATA-002-S0/reports/tests-run.txt
       4034  DATA-002-S0/evidence/claims-and-limits.txt
       4124  DATA-002-S0/README.md
-      5111  DATA-002-S0/INDEX.md
+      5267  DATA-002-S0/INDEX.md
       6121  DATA-002-S0/samples/schema_PlayerType.json
       6414  DATA-002-S0/samples/schema_PlayerMatchesRequestType.json
+      6726  DATA-002-S0/samples-blob-shas.txt
       6805  DATA-002-S0/samples/burst_concurrent.json
       7637  DATA-002-S0/samples/burst.json
       9060  DATA-002-S0/samples/schema_MatchPlayerType.json
@@ -98,6 +99,7 @@ entries: 118
      73077  DATA-002-S0/samples/opendota_match_9134117303.json
      76196  DATA-002-S0/samples/bfs_157609647.json
      79527  DATA-002-S0/samples/harvest_393758238.json
+     91052  DATA-002-S0/changes-source.patch
     154407  DATA-002-S0/samples/harvest_150982730.json
     158188  DATA-002-S0/samples/harvest_370295873.json
     177329  DATA-002-S0/samples/harvest_100594231.json
@@ -117,4 +119,3 @@ entries: 118
     260963  DATA-002-S0/samples/volume_position_4.json
     261259  DATA-002-S0/samples/volume_position_2.json
     267065  DATA-002-S0/samples/volume_all_positions.json
-   5034948  DATA-002-S0/changes-from-baseline.patch
