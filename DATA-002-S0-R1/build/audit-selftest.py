@@ -162,7 +162,9 @@ def main(argv):
 
     print("INDEX audit negative tests")
     print("  builder: %s" % os.path.basename(_builder_path()))
-    print("  bundle : %s" % bundle)
+    # The output is shipped as evidence, so it names the bundle rather than the machine
+    # it was built on: no drive letter, no home directory.
+    print("  bundle : %s" % os.path.basename(bundle))
     print("")
 
     control = run(mod, index, ctx)

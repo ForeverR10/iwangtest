@@ -32,8 +32,8 @@ SSH_KEY = os.environ.get("DOTA_BP_GIT_SSH_KEY", "").strip()
 POC_REL = "poc/POC-DATA-002-S0"
 POC = os.path.join(PRODUCT or ".", POC_REL)
 DELIV = "DATA-002-S0-R1"
-TAG = "data-002-s0-r1-fix-005"
-PREV_TAG = ("data-002-s0-r1-fix-004", "fcc8c1b")
+TAG = "data-002-s0-r1-fix-006"
+PREV_TAG = ("data-002-s0-r1-fix-005", "5a0f1cb")
 S0_COMMIT = "7e36166"
 REMOTE = os.environ.get("DOTA_BP_REMOTE", "ssh://git@github.com/ForeverR10/iwangtest.git")
 ENV = dict(os.environ, GIT_SSH_COMMAND=(
@@ -1050,6 +1050,10 @@ Byte-identical copies; the patch carries the repo path.
         [sys.executable, os.path.join(out, "build", "audit-selftest.py"), "--bundle", out],
         capture_output=True, text=True)
     report = selftest.stdout + ("\n[stderr]\n" + selftest.stderr if selftest.stderr else "")
+    # This file is published. A self-test that prints the path it ran from would leak the
+    # build machine into the artifact, so the leak is a build failure, not a style note.
+    leaked = re.search(r"[A-Za-z]:[\\/]|/Users/|/home/", report)
+    assert not leaked, "the self-test report contains an absolute path: %r" % (report[max(0, leaked.start() - 40):leaked.end() + 40],)
     w(os.path.join(out, "evidence"), "index-audit-selftest.txt", report.splitlines())
     assert selftest.returncode == 0, "the audit does not catch its own negative tests:\n" + report
     print(report.strip().splitlines()[-1])
@@ -1104,6 +1108,12 @@ Byte-identical copies; the patch carries the repo path.
 
 No aggregator, no database, no long crawl, no paid tier, no change to DATA-001. Nine new
 probe calls; every S0 sample is byte-identical.
+
+`reports/tests.json` still carries one authoring path. One test detail quotes the stdout of
+the S0 suite, which names the temp file it wrote under the user profile. That file is a
+product artifact, byte-identical to what the suite emitted, so it was not rewritten here:
+scrubbing it means changing the harness that records it, which is not this task. It is
+stated rather than left to be discovered.
 """
     open(os.path.join(out, "REVIEW-NOTES.md"), "w", encoding="utf-8", newline="\n").write(notes)
 
@@ -1133,7 +1143,7 @@ probe calls; every S0 sample is byte-identical.
     if staged:
         subprocess.check_call(["git", "-c", "user.name=ds-flash", "-c", "user.email=ds-flash@local",
                                "commit", "-q", "-m",
-                               "DATA-002-S0-R1-FIX-005: attribute every digit, and prove the guard bites\n\n"
+                               "DATA-002-S0-R1-FIX-006: attribute every digit, prove the guard bites, publish no paths\n\n"
                                "The audit reported that every numeric token was accounted for. It was\n"
                                "true only as a set-membership claim: a token passed if the same value\n"
                                "appeared in some allowed collection, so a correct 19.2 printed in a\n"
@@ -1161,6 +1171,12 @@ probe calls; every S0 sample is byte-identical.
                                "checkout, the scratch clone and any ssh identity come from the\n"
                                "environment (DOTA_BP_PRODUCT, DOTA_BP_WORK, DOTA_BP_GIT_SSH_KEY,\n"
                                "DOTA_BP_REMOTE) instead of a home directory and a key filename.\n\n"
+                               "The first cut of this round shipped its own evidence with the build\n"
+                               "machine in it: the self-test printed the absolute path it ran from, and\n"
+                               "that line went into evidence/index-audit-selftest.txt under the\n"
+                               "checksum. It now prints the bundle name only, and the build refuses to\n"
+                               "write the file if an absolute path appears in its output. fix-005 stays\n"
+                               "published with the leak so the correction is visible.\n\n"
                                "Statistics, assertions, samples, evidence and S0 are untouched; the\n"
                                "fourteen printed values are the same strings as fix-004.\n\n"
                                "Snapshot supersedes data-002-s0-r1-fix-004 (%s), which stays published." % PREV_TAG[1]],
@@ -1172,7 +1188,7 @@ probe calls; every S0 sample is byte-identical.
     print("bundle head %s (staged this run: %s)" % (head[:7], staged))
     subprocess.check_call(["git", "-c", "user.name=ds-flash", "-c", "user.email=ds-flash@local",
                            "tag", "-a", TAG, "-m",
-                           "DATA-002-S0-R1-FIX-005 review bundle (snapshot)\n\n"
+                           "DATA-002-S0-R1-FIX-006 review bundle (snapshot)\n\n"
                            "Supersedes snapshot data-002-s0-r1-fix-004 (%s), which is kept as published.\n"
                            "Lineage: data-002-s0-r1 printed 1918.0%% and 9493.0%% (one value scaled\n"
                            "twice); fix-001 corrected the cells; fix-002 replaced containment with exact\n"
@@ -1189,7 +1205,12 @@ probe calls; every S0 sample is byte-identical.
                            "before CHECKSUMS.sha256, so the guard's bite is evidence rather than a claim.\n"
                            "The published script carries no local paths and no key filename; those come\n"
                            "from the environment. Both asserts still run ahead of the checksum write.\n"
-                           "Statistics, tests, samples, evidence and S0 are untouched.\n\n"
+                           "fix-005 printed the absolute path it ran from into its own evidence file,\n"
+                           "which is the same hygiene problem the builder had; that output now names\n"
+                           "the bundle only, and the build fails if any absolute path reaches the\n"
+                           "evidence. fix-005 stays published so the correction is visible. The\n"
+                           "fourteen printed values, the statistics, the assertions, the samples and\n"
+                           "S0 are unchanged since fix-004.\n\n"
                            "Product branch task/DATA-002-S0 = %s, parent S0 = %s, main = %s.\n"
                            "Verdict PARTIAL GO: Immortal All Pick Ranked is measurable at\n"
                            "%s matches/week (%.2f%% of the bracket), the ranked share inside it is\n"

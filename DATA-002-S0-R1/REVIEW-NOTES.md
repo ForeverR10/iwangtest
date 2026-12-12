@@ -47,3 +47,9 @@
 
 No aggregator, no database, no long crawl, no paid tier, no change to DATA-001. Nine new
 probe calls; every S0 sample is byte-identical.
+
+`reports/tests.json` still carries one authoring path. One test detail quotes the stdout of
+the S0 suite, which names the temp file it wrote under the user profile. That file is a
+product artifact, byte-identical to what the suite emitted, so it was not rewritten here:
+scrubbing it means changing the harness that records it, which is not this task. It is
+stated rather than left to be discovered.

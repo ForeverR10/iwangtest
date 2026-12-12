@@ -52,7 +52,7 @@ entries: 138
        602  DATA-002-S0-R1/samples/enum_LobbyTypeEnum.json
        665  DATA-002-S0-R1/samples/schema_MatchStatsLaneReportType.json
        717  DATA-002-S0-R1/samples/schema_MatchStatsLaneReportFactionObjectType.json
-      1034  DATA-002-S0-R1/evidence/index-audit-selftest.txt
+       967  DATA-002-S0-R1/evidence/index-audit-selftest.txt
       1119  DATA-002-S0-R1/samples/seed_leaderboard_china.json
       1130  DATA-002-S0-R1/samples/seed_leaderboard_europe.json
       1139  DATA-002-S0-R1/samples/seed_leaderboard_se_asia.json
@@ -73,8 +73,8 @@ entries: 138
       3076  DATA-002-S0-R1/evidence/questions.txt
       3401  DATA-002-S0-R1/reports/probe-matrix.json
       3430  DATA-002-S0-R1/evidence/mutation-probes.txt
-      3456  DATA-002-S0-R1/REVIEW-NOTES.md
       3568  DATA-002-S0-R1/samples/schema_DotaQuery.json
+      3856  DATA-002-S0-R1/REVIEW-NOTES.md
       4322  DATA-002-S0-R1/tools/r1_probe.py
       4764  DATA-002-S0-R1/reports/tests-run.txt
       5033  DATA-002-S0-R1/evidence/claims-and-limits.txt
@@ -86,7 +86,7 @@ entries: 138
       7364  DATA-002-S0-R1/samples-blob-shas.txt
       7500  DATA-002-S0-R1/README.md
       7637  DATA-002-S0-R1/samples/burst.json
-      8415  DATA-002-S0-R1/build/audit-selftest.py
+      8580  DATA-002-S0-R1/build/audit-selftest.py
       9060  DATA-002-S0-R1/samples/schema_MatchPlayerType.json
       9155  DATA-002-S0-R1/samples/catalog_heroes.json
      10111  DATA-002-S0-R1/samples/schema_MatchType.json
@@ -105,7 +105,7 @@ entries: 138
      58290  DATA-002-S0-R1/samples/harvest_850854679.json
      68174  DATA-002-S0-R1/samples/versions_winstats_immortal.json
      68432  DATA-002-S0-R1/samples/bfs_126186207.json
-     70098  DATA-002-S0-R1/build/bundle-builder.py
+     71990  DATA-002-S0-R1/build/bundle-builder.py
      72714  DATA-002-S0-R1/samples/opendota_match_9136436089.json
      73058  DATA-002-S0-R1/samples/opendota_match_9136252130.json
      73077  DATA-002-S0-R1/samples/opendota_match_9134117303.json

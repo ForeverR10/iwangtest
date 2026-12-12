@@ -1,6 +1,6 @@
 INDEX audit negative tests
   builder: bundle-builder.py
-  bundle : C:/Users/Mr_da/WorkBuddy/选人插件/.workbuddy/tmp/gh-review-002\DATA-002-S0-R1
+  bundle : DATA-002-S0-R1
 
   PASS control                        the untouched document
 
