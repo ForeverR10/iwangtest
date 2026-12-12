@@ -1,0 +1,237 @@
+{
+ "endpoint": "https://api.stratz.com/graphql",
+ "user_agent": "STRATZ_API",
+ "probes": {
+  "weekly_immortal_position_1": {
+   "http": 200,
+   "ok": true,
+   "bytes": 6176,
+   "query": "{ heroStats { winWeek(heroIds:[1, 2, 8, 14, 44], bracketIds:[IMMORTAL], positionIds:[POSITION_1], groupBy:HERO_ID, take:50) { heroId week winCount matchCount } } }",
+   "fetched_at": "2026-12-12T13:21:44Z"
+  },
+  "weekly_immortal_position_2": {
+   "http": 200,
+   "ok": true,
+   "bytes": 6042,
+   "query": "{ heroStats { winWeek(heroIds:[1, 2, 8, 14, 44], bracketIds:[IMMORTAL], positionIds:[POSITION_2], groupBy:HERO_ID, take:50) { heroId week winCount matchCount } } }",
+   "fetched_at": "2026-12-12T13:21:45Z"
+  },
+  "weekly_immortal_position_3": {
+   "http": 200,
+   "ok": true,
+   "bytes": 6085,
+   "query": "{ heroStats { winWeek(heroIds:[1, 2, 8, 14, 44], bracketIds:[IMMORTAL], positionIds:[POSITION_3], groupBy:HERO_ID, take:50) { heroId week winCount matchCount } } }",
+   "fetched_at": "2026-12-12T13:21:46Z"
+  },
+  "weekly_immortal_position_4": {
+   "http": 200,
+   "ok": true,
+   "bytes": 5999,
+   "query": "{ heroStats { winWeek(heroIds:[1, 2, 8, 14, 44], bracketIds:[IMMORTAL], positionIds:[POSITION_4], groupBy:HERO_ID, take:50) { heroId week winCount matchCount } } }",
+   "fetched_at": "2026-12-12T13:21:47Z"
+  },
+  "weekly_immortal_position_5": {
+   "http": 200,
+   "ok": true,
+   "bytes": 5990,
+   "query": "{ heroStats { winWeek(heroIds:[1, 2, 8, 14, 44], bracketIds:[IMMORTAL], positionIds:[POSITION_5], groupBy:HERO_ID, take:50) { heroId week winCount matchCount } } }",
+   "fetched_at": "2026-12-12T13:21:49Z"
+  },
+  "weekly_divine_position_1": {
+   "http": 200,
+   "ok": true,
+   "bytes": 6309,
+   "query": "{ heroStats { winWeek(heroIds:[1, 2, 8, 14, 44], bracketIds:[DIVINE], positionIds:[POSITION_1], groupBy:HERO_ID, take:50) { heroId week winCount matchCount } } }",
+   "fetched_at": "2026-12-12T13:21:50Z"
+  },
+  "weekly_divine_position_2": {
+   "http": 200,
+   "ok": true,
+   "bytes": 6139,
+   "query": "{ heroStats { winWeek(heroIds:[1, 2, 8, 14, 44], bracketIds:[DIVINE], positionIds:[POSITION_2], groupBy:HERO_ID, take:50) { heroId week winCount matchCount } } }",
+   "fetched_at": "2026-12-12T13:21:51Z"
+  },
+  "weekly_divine_position_3": {
+   "http": 200,
+   "ok": true,
+   "bytes": 6204,
+   "query": "{ heroStats { winWeek(heroIds:[1, 2, 8, 14, 44], bracketIds:[DIVINE], positionIds:[POSITION_3], groupBy:HERO_ID, take:50) { heroId week winCount matchCount } } }",
+   "fetched_at": "2026-12-12T13:21:54Z"
+  },
+  "weekly_divine_position_4": {
+   "http": 200,
+   "ok": true,
+   "bytes": 6129,
+   "query": "{ heroStats { winWeek(heroIds:[1, 2, 8, 14, 44], bracketIds:[DIVINE], positionIds:[POSITION_4], groupBy:HERO_ID, take:50) { heroId week winCount matchCount } } }",
+   "fetched_at": "2026-12-12T13:21:56Z"
+  },
+  "weekly_divine_position_5": {
+   "http": 200,
+   "ok": true,
+   "bytes": 6136,
+   "query": "{ heroStats { winWeek(heroIds:[1, 2, 8, 14, 44], bracketIds:[DIVINE], positionIds:[POSITION_5], groupBy:HERO_ID, take:50) { heroId week winCount matchCount } } }",
+   "fetched_at": "2026-12-12T13:21:57Z"
+  },
+  "weekly_immortal_allpos": {
+   "http": 200,
+   "ok": true,
+   "bytes": 6352,
+   "query": "{ heroStats { winWeek(heroIds:[1, 2, 8, 14, 44], bracketIds:[IMMORTAL], groupBy:HERO_ID, take:50) { heroId week winCount matchCount } } }",
+   "fetched_at": "2026-12-12T13:22:01Z"
+  },
+  "weekly_divine_allpos": {
+   "http": 200,
+   "ok": true,
+   "bytes": 6449,
+   "query": "{ heroStats { winWeek(heroIds:[1, 2, 8, 14, 44], bracketIds:[DIVINE], groupBy:HERO_ID, take:50) { heroId week winCount matchCount } } }",
+   "fetched_at": "2026-12-12T13:22:04Z"
+  },
+  "counter_1": {
+   "http": 200,
+   "ok": true,
+   "bytes": 13854,
+   "query": "{ heroStats { matchUp(heroId:1, bracketBasicIds:[DIVINE_IMMORTAL], take:200) { heroId matchCountVs vs { heroId2 matchCount winCount winRateHeroId1 winRateHeroId2 synergy } } } }",
+   "fetched_at": "2026-12-12T13:29:00Z"
+  },
+  "counter_2": {
+   "http": 200,
+   "ok": true,
+   "bytes": 13834,
+   "query": "{ heroStats { matchUp(heroId:2, bracketBasicIds:[DIVINE_IMMORTAL], take:200) { heroId matchCountVs vs { heroId2 matchCount winCount winRateHeroId1 winRateHeroId2 synergy } } } }",
+   "fetched_at": "2026-12-12T13:29:01Z"
+  },
+  "counter_8": {
+   "http": 200,
+   "ok": true,
+   "bytes": 13831,
+   "query": "{ heroStats { matchUp(heroId:8, bracketBasicIds:[DIVINE_IMMORTAL], take:200) { heroId matchCountVs vs { heroId2 matchCount winCount winRateHeroId1 winRateHeroId2 synergy } } } }",
+   "fetched_at": "2026-12-12T13:29:04Z"
+  },
+  "counter_14": {
+   "http": 200,
+   "ok": true,
+   "bytes": 13948,
+   "query": "{ heroStats { matchUp(heroId:14, bracketBasicIds:[DIVINE_IMMORTAL], take:200) { heroId matchCountVs vs { heroId2 matchCount winCount winRateHeroId1 winRateHeroId2 synergy } } } }",
+   "fetched_at": "2026-12-12T13:29:07Z"
+  },
+  "counter_44": {
+   "http": 200,
+   "ok": true,
+   "bytes": 13852,
+   "query": "{ heroStats { matchUp(heroId:44, bracketBasicIds:[DIVINE_IMMORTAL], take:200) { heroId matchCountVs vs { heroId2 matchCount winCount winRateHeroId1 winRateHeroId2 synergy } } } }",
+   "fetched_at": "2026-12-12T13:29:09Z"
+  },
+  "synergy_1": {
+   "http": 200,
+   "ok": true,
+   "bytes": 15990,
+   "query": "{ heroStats { heroVsHeroMatchup(heroId:1, bracketBasicIds:[DIVINE_IMMORTAL], take:200) { advantage { heroId matchCountWith matchCountVs with { heroId2 matchCount winCount synergy } vs { heroId2 matchCount winCount synergy } } } } }",
+   "fetched_at": "2026-12-12T13:22:17Z"
+  },
+  "lane_safelane": {
+   "http": 200,
+   "ok": true,
+   "bytes": 25693,
+   "query": "{ heroStats { laneOutcome(heroId:1, isWith:false, bracketBasicIds:[DIVINE_IMMORTAL], positionIds:[POSITION_1]) { heroId1 heroId2 week position bracketBasicIds matchCount winCount lossCount drawCount stompWinCount stompLossCount csCount } } }",
+   "fetched_at": "2026-12-12T13:22:19Z"
+  },
+  "lane_offlane": {
+   "http": 200,
+   "ok": true,
+   "bytes": 25445,
+   "query": "{ heroStats { laneOutcome(heroId:2, isWith:false, bracketBasicIds:[DIVINE_IMMORTAL], positionIds:[POSITION_3]) { heroId1 heroId2 week position bracketBasicIds matchCount winCount lossCount drawCount stompWinCount stompLossCount csCount } } }",
+   "fetched_at": "2026-12-12T13:22:22Z"
+  },
+  "lane_with": {
+   "http": 200,
+   "ok": true,
+   "bytes": 14818,
+   "query": "{ heroStats { laneOutcome(heroId:1, isWith:true, bracketBasicIds:[DIVINE_IMMORTAL], positionIds:[POSITION_1]) { heroId1 heroId2 week position bracketBasicIds matchCount winCount lossCount drawCount } } }",
+   "fetched_at": "2026-12-12T13:22:26Z"
+  },
+  "game_versions": {
+   "http": 200,
+   "ok": true,
+   "bytes": 9804,
+   "query": "{ constants { gameVersions { id name asOfDateTime } } }",
+   "fetched_at": "2026-12-12T13:22:27Z"
+  },
+  "game_version_stats": {
+   "http": 200,
+   "ok": true,
+   "bytes": 24625,
+   "query": "{ heroStats { winGameVersion(heroIds:[1, 2, 8], bracketIds:[IMMORTAL], groupBy:HERO_ID, take:200) { gameVersionId heroId winCount matchCount } } }",
+   "fetched_at": "2026-12-12T13:22:28Z"
+  },
+  "game_modes": {
+   "http": 200,
+   "ok": true,
+   "bytes": 824,
+   "query": "{ constants { gameModes { id name } } }",
+   "fetched_at": "2026-12-12T13:22:32Z"
+  },
+  "mode_all_pick_ranked": {
+   "http": 200,
+   "ok": true,
+   "bytes": 232,
+   "query": "{ heroStats { winWeek(heroIds:[1], bracketIds:[IMMORTAL], positionIds:[POSITION_1], gameModeIds:[ALL_PICK_RANKED], groupBy:HERO_ID, take:3) { heroId week winCount matchCount } } }",
+   "fetched_at": "2026-12-12T13:22:33Z"
+  },
+  "mode_random_draft": {
+   "http": 200,
+   "ok": true,
+   "bytes": 37,
+   "query": "{ heroStats { winWeek(heroIds:[1], bracketIds:[IMMORTAL], positionIds:[POSITION_1], gameModeIds:[RANDOM_DRAFT], groupBy:HERO_ID, take:3) { heroId week winCount matchCount } } }",
+   "fetched_at": "2026-12-12T13:22:34Z"
+  },
+  "mode_captains_mode": {
+   "http": 200,
+   "ok": true,
+   "bytes": 218,
+   "query": "{ heroStats { winWeek(heroIds:[1], bracketIds:[IMMORTAL], positionIds:[POSITION_1], gameModeIds:[CAPTAINS_MODE], groupBy:HERO_ID, take:3) { heroId week winCount matchCount } } }",
+   "fetched_at": "2026-12-12T13:22:37Z"
+  },
+  "enum_rankbracket": {
+   "http": 200,
+   "ok": true,
+   "bytes": 246,
+   "query": "{ __type(name:\"RankBracket\") { name kind enumValues { name } } }",
+   "fetched_at": "2026-12-12T13:22:39Z"
+  },
+  "enum_rankbracketbasicenum": {
+   "http": 200,
+   "ok": true,
+   "bytes": 246,
+   "query": "{ __type(name:\"RankBracketBasicEnum\") { name kind enumValues { name } } }",
+   "fetched_at": "2026-12-12T13:22:41Z"
+  },
+  "enum_matchplayerpositiontype": {
+   "http": 200,
+   "ok": true,
+   "bytes": 247,
+   "query": "{ __type(name:\"MatchPlayerPositionType\") { name kind enumValues { name } } }",
+   "fetched_at": "2026-12-12T13:22:43Z"
+  },
+  "enum_gamemodeenumtype": {
+   "http": 200,
+   "ok": true,
+   "bytes": 681,
+   "query": "{ __type(name:\"GameModeEnumType\") { name kind enumValues { name } } }",
+   "fetched_at": "2026-12-12T13:22:49Z"
+  },
+  "type_matchstats_pickban": {
+   "http": 200,
+   "ok": true,
+   "bytes": 306,
+   "query": "{ __type(name:\"MatchStatsPickBanType\") { name fields { name } } }",
+   "fetched_at": "2026-12-12T13:22:51Z"
+  },
+  "type_matchtype_draftfields": {
+   "http": 200,
+   "ok": true,
+   "bytes": 1386,
+   "query": "{ __type(name:\"MatchType\") { name fields { name } } }",
+   "fetched_at": "2026-12-12T13:22:52Z"
+  }
+ }
+}

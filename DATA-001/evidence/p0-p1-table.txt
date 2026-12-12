@@ -1,0 +1,41 @@
+DATA-001 P0/P1 可用性表（由 data001-report.json 渲染）
+
+== P0 ==
+  当前版本英雄胜率/出场率/样本量                 STRATZ=available   OpenDota=partial
+      stratz: winWeek 逐英雄逐周计数；winGameVersion 逐补丁计数
+      opendota: heroStats 有 pub_* 与分段位字段，但无版本、无窗口、无更新时间
+  Divine / Immortal 段位筛选           STRATZ=available   OpenDota=unavailable
+      stratz: winWeek bracketIds=[IMMORTAL] 与 [DIVINE] 均返回；Counter/Synergy 只有 DIVINE_IMMORTAL 合并档
+      opendota: 8_pick/8_win 在 128/128 英雄上全为 0；explorer 无段位列
+  五个位置的区分                          STRATZ=available   OpenDota=partial
+      stratz: positionIds POSITION_1..5 各自返回样本与胜率
+      opendota: 只有 lane_role(1..4) 与 is_roaming；单场可取，聚合样本极小
+  Counter / Matchup                STRATZ=available   OpenDota=partial
+      stratz: matchUp.vs 全 127 对手，单对位中位 141
+      opendota: matchups 合计 3035 场、单对位最少 2 场；口径为全场对阵
+  Synergy / 阵容组合                   STRATZ=available   OpenDota=unavailable
+      stratz: heroVsHeroMatchup.with 全 127 队友，中位 111，n>=30 共 106 条
+      opendota: 无组合接口，只能靠逐场 picks_bans 自建
+  数据更新时间 / 版本归属 / 时间窗口             STRATZ=partial     OpenDota=unavailable
+      stratz: 周桶 19 个（2026-07-30..2026-12-03）；补丁号来自 gameVersions；无显式 lastUpdated，最新补丁在 winGameVersion 中尚无行
+      opendota: 聚合接口不返回版本/窗口/更新时间
+  真实对线结果 vs 全场对阵                   STRATZ=available   OpenDota=partial
+      stratz: laneOutcome 有 win/loss/draw/stomp，平局占 23.6%
+      opendota: 只有单场 lane/lane_pos，无对线聚合
+
+== P1 ==
+  对线阶段独立统计及位置归属                    STRATZ=available   OpenDota=partial
+      stratz: laneOutcome 带对手 position，可 isWith=false/true
+      opendota: match 单场 lane_role 可推，但样本不可聚合
+  更细段位区间                           STRATZ=available   OpenDota=partial
+      stratz: RankBracket 九档（HERALD..IMMORTAL）用于 winWeek
+      opendota: B1..B7 有数据，B8 恒空
+  Ranked AP / 普通 AP / RD 区分        STRATZ=available   OpenDota=partial
+      stratz: GameModeEnumType 含 ALL_PICK_RANKED/RANDOM_DRAFT；RD 在 Immortal 档为空
+      opendota: game_mode + lobby_type 可筛，但无段位交叉
+  历史版本与版本切换                        STRATZ=partial     OpenDota=unavailable
+      stratz: 191 个补丁常量、逐补丁计数 367 行；最新补丁(7.42a)无行
+      opendota: 无版本维度
+  Immortal Draft 可识别性              STRATZ=unavailable OpenDota=unavailable
+      stratz: 无模式枚举、无标志位；仅 pickBans(order/isCaptain) 顺序，不能据此判定
+      opendota: 同样无标志位

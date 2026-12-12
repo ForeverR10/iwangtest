@@ -1,0 +1,31 @@
+[
+  {
+    "what": "unfiltered aggregate diverges from the sum over positions",
+    "bracket": "immortal",
+    "hero": 2,
+    "sum_positions": 7345,
+    "unfiltered": 23921,
+    "ratio": 3.257,
+    "unfiltered_wr": 65.913,
+    "consequence": "never use the position-less aggregate; query per position and compare the sum"
+  },
+  {
+    "what": "unfiltered aggregate diverges from the sum over positions",
+    "bracket": "divine",
+    "hero": 2,
+    "sum_positions": 28257,
+    "unfiltered": 159583,
+    "ratio": 5.648,
+    "unfiltered_wr": 64.309,
+    "consequence": "never use the position-less aggregate; query per position and compare the sum"
+  },
+  {
+    "what": "current patch has no winGameVersion rows",
+    "patch": "7.42a",
+    "consequence": "current-patch winrate must come from winWeek buckets, not from version attribution"
+  },
+  {
+    "what": "RANDOM_DRAFT empty inside the Immortal bracket",
+    "consequence": "RD cannot be crossed with rank; treat as unranked-only"
+  }
+]

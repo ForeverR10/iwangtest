@@ -1,0 +1,93 @@
+{
+ "match_id": 9137539677,
+ "version": 22,
+ "od_data": {
+  "has_api": true,
+  "has_gcdata": true,
+  "has_parsed": true,
+  "has_archive": false
+ },
+ "picks_bans": 16,
+ "players": [
+  {
+   "hero_id": 52,
+   "lane": 1,
+   "lane_role": 1,
+   "is_roaming": false,
+   "rank_tier": 33,
+   "lane_pos_non_empty": true
+  },
+  {
+   "hero_id": 71,
+   "lane": 2,
+   "lane_role": 2,
+   "is_roaming": true,
+   "rank_tier": 80,
+   "lane_pos_non_empty": true
+  },
+  {
+   "hero_id": 19,
+   "lane": 3,
+   "lane_role": 3,
+   "is_roaming": false,
+   "rank_tier": 44,
+   "lane_pos_non_empty": true
+  },
+  {
+   "hero_id": 35,
+   "lane": 2,
+   "lane_role": 2,
+   "is_roaming": false,
+   "rank_tier": 52,
+   "lane_pos_non_empty": true
+  },
+  {
+   "hero_id": 91,
+   "lane": 1,
+   "lane_role": 1,
+   "is_roaming": false,
+   "rank_tier": 80,
+   "lane_pos_non_empty": true
+  },
+  {
+   "hero_id": 12,
+   "lane": 3,
+   "lane_role": 1,
+   "is_roaming": false,
+   "rank_tier": 80,
+   "lane_pos_non_empty": true
+  },
+  {
+   "hero_id": 93,
+   "lane": 2,
+   "lane_role": 2,
+   "is_roaming": false,
+   "rank_tier": 55,
+   "lane_pos_non_empty": true
+  },
+  {
+   "hero_id": 81,
+   "lane": 1,
+   "lane_role": 3,
+   "is_roaming": false,
+   "rank_tier": 41,
+   "lane_pos_non_empty": true
+  },
+  {
+   "hero_id": 150,
+   "lane": 3,
+   "lane_role": 1,
+   "is_roaming": false,
+   "rank_tier": 33,
+   "lane_pos_non_empty": true
+  },
+  {
+   "hero_id": 22,
+   "lane": 1,
+   "lane_role": 3,
+   "is_roaming": false,
+   "rank_tier": 80,
+   "lane_pos_non_empty": true
+  }
+ ]
+}
