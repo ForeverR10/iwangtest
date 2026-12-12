@@ -22,20 +22,34 @@ import subprocess
 import sys
 from collections import Counter
 
-PRODUCT = r"C:\Users\Mr_da\WorkBuddy\选人插件\repo\DotaBpAssistant"
+# Nothing below hard-codes this machine. The product checkout, the scratch clone and
+# (when it is needed at all) the ssh identity come from the environment, because this
+# script ships with the bundle it produced: a public copy has no business carrying a
+# home directory, a user name or the path of a private key.
+PRODUCT = os.environ.get("DOTA_BP_PRODUCT", "").strip()
+WORK = os.environ.get("DOTA_BP_WORK", "").strip()
+SSH_KEY = os.environ.get("DOTA_BP_GIT_SSH_KEY", "").strip()
 POC_REL = "poc/POC-DATA-002-S0"
-POC = os.path.join(PRODUCT, POC_REL)
-WORK = r"C:\Users\Mr_da\WorkBuddy\选人插件\.workbuddy\tmp\gh-review-002"
+POC = os.path.join(PRODUCT or ".", POC_REL)
 DELIV = "DATA-002-S0-R1"
-TAG = "data-002-s0-r1-fix-004"
-PREV_TAG = ("data-002-s0-r1-fix-003", "ce78ec2")
+TAG = "data-002-s0-r1-fix-005"
+PREV_TAG = ("data-002-s0-r1-fix-004", "fcc8c1b")
 S0_COMMIT = "7e36166"
-REMOTE = "ssh://git@github.com/ForeverR10/iwangtest.git"
-KEY = os.path.expanduser("~/.ssh/id_ed25519_github_review").replace("\\", "/")
+REMOTE = os.environ.get("DOTA_BP_REMOTE", "ssh://git@github.com/ForeverR10/iwangtest.git")
 ENV = dict(os.environ, GIT_SSH_COMMAND=(
-    'ssh -i %s -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=accept-new' % KEY))
-COMMIT = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=PRODUCT).decode().strip()
-BASE = subprocess.check_output(["git", "rev-parse", "main"], cwd=PRODUCT).decode().strip()
+    "ssh %s-o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=accept-new"
+    % ("-i %s " % SSH_KEY if SSH_KEY else "")))
+
+
+def _git(*args):
+    return subprocess.check_output(["git"] + list(args), cwd=PRODUCT).decode().strip()
+
+
+# Imported for its audit function -- which the negative tests do -- the script must not
+# need a product checkout, so the two git reads are skipped when there is none.
+_HAS_PRODUCT = bool(PRODUCT) and os.path.isdir(os.path.join(POC, "tools"))
+COMMIT = _git("rev-parse", "HEAD") if _HAS_PRODUCT else "0" * 40
+BASE = _git("rev-parse", "main") if _HAS_PRODUCT else "0" * 40
 
 
 def jload(path):
@@ -76,66 +90,149 @@ def w(out, name, lines):
 
 
 NUM_RE = re.compile(r"\d[\d,]*(?:\.\d+)?")
-# `S0`, `R1`, `L1`..`L3`, `sha256`: letters followed by digits name a thing, they do
-# not measure one. Stripped before the inventory so "S0" never counts as a zero.
+# `S0`, `R1`, `sha256`: letters followed by digits name a thing, they do not measure
+# one. Applied to prose only; inside a backtick span the span rules below decide.
 IDENT_RE = re.compile(r"\b[A-Za-z]+\d+\b")
+# `tools/s0_report.py`, `reports/report.json`: a file name is a name, and the
+# reproduce block is built out of them. A number with no extension attached is not.
+FILE_RE = re.compile(r"\b(?=[\w.-]*[A-Za-z])[\w.-]*\.(?:py|json|txt|md|patch|sha256)\b")
+
+# Inline code holds paths, commit ids, tag names and field names. Their digits belong
+# to a name, so they are ignored -- but only when the span matches one of these kinds,
+# and every span ignored is printed in the audit with its kind so a reviewer sees what
+# was waved through. A span containing a digit that matches nothing is *not* ignored:
+# its digits fall back into the ledger and have to be accounted for like any other,
+# which is how a 19.2 cannot hide inside backticks.
+SPAN_KINDS = (
+    ("commit id", re.compile(r"^[0-9a-f]{6,40}(?:\.\.[0-9a-f]{6,40})?$")),
+    ("task or tag id", re.compile(r"^(?:DATA|POC)-[0-9A-Za-z._-]+$|^data-\d+-[a-z0-9-]+$")),
+    ("versioned field name", re.compile(r"^[a-z_]+=\d+$")),
+    ("short identifier", re.compile(r"^[A-Za-z]+\d+$")),
+    ("path or file name", re.compile(r"^(?=[\w./-]*[A-Za-z])[\w./-]+$")),
+)
 
 # What tools/test_s0.py reports. test_r1 asserts that suite still reaches this, so the
 # number is a checked constant rather than a typed one.
 S0_TESTS = 61
 
-# Digits that remain in the INDEX after names are stripped and that cannot come from
-# the report. Each is declared with the reason it is a constant, so the inventory can
-# account for every digit a reader sees instead of only the cells someone remembered.
+# Digits in the INDEX that are neither report values nor counts of artefacts: the
+# reason each one is fixed, and the number of times it must appear. The count is not
+# decoration. If a constant starts appearing twice, the second occurrence is a new
+# claim about the document, and the build stops until someone explains it -- which is
+# exactly what a set-membership test cannot notice.
 DECLARED = {
-    "002": "the task id DATA-002-S0-R1 in the title; an identifier, not a quantity",
-    "2": "the 2v2 lane shape in the findings; a shape, not a measurement",
-    "1.0": "the s = 1.0 assumption being rejected, quoted in order to reject it",
-    "96": "the ~96k rounding of the All Pick Ranked weekly volume, in prose",
-    "403": "the HTTP status stratz.com returned, quoted as why ToS is unobtained",
+    "002": ("the task id DATA-002, in the title and once in prose", 2),
+    "2": ("the 2v2 lane shape; a shape, not a measurement", 2),
+    "1.0": ("the s = 1.0 assumption being rejected, quoted in order to reject it", 1),
+    "90": ("the 90% threshold named in the patch-churn caveat; a label, not a result", 1),
+    "96": ("the ~96k rounding of the All Pick Ranked weekly volume, in prose", 1),
+    "403": ("the HTTP status stratz.com returned, quoted as why ToS is unobtainable", 1),
 }
 
 
-def _numbers(text):
-    """Numeric tokens, with a trailing list comma dropped ("n>=30," -> "30")."""
+def _tokens(text):
+    """Numeric tokens with a trailing list comma dropped ("n>=30," -> "30")."""
     return [m.group(0).rstrip(",") for m in NUM_RE.finditer(text)
             if m.group(0).rstrip(",")]
 
 
-def _body_without_names(index):
-    """The INDEX with the parts that are not quantities removed.
+def _normalise(line):
+    """Strip what is a name; keep every digit that is a quantity.
 
-    Link targets, inline code, ordered-list markers and letter+digit identifiers are
-    stripped: a tag name, a blob id, a file name or an `S0` is a name, not a figure
-    that can be wrong. What is left is either something the report produced or a
-    declared constant, and the inventory requires every one of those to be accounted
-    for, so a number cannot hide outside the summary table.
+    Returns (text, spans) where spans lists (content, kind) for each digit-bearing
+    backtick span, with kind None when nothing recognised it. A None kind means the
+    span's digits were left in the text, so they still have to be accounted for.
     """
-    body = re.sub(r"\]\([^)]*\)", "", index)
-    body = re.sub(r"https?://\S+", "", body)
-    body = re.sub(r"`[^`]*`", "", body)
-    body = re.sub(r"^\s*\d+\.\s", "", body, flags=re.M)
-    return IDENT_RE.sub("", body)
+    s = re.sub(r"\]\([^)]*\)", "", line)        # link target
+    s = re.sub(r"https?://\S+", "", s)          # bare url
+    s = re.sub(r"^\s*\d+\.\s", "", s)           # ordered-list marker
+    spans = []
+
+    def _span(m):
+        inner = m.group(1)
+        if not NUM_RE.search(inner):
+            return ""
+        for kind, pat in SPAN_KINDS:
+            if pat.match(inner):
+                spans.append((inner, kind))
+                return ""
+        spans.append((inner, None))
+        return inner
+
+    s = re.sub(r"`([^`]*)`", _span, s)
+    s = FILE_RE.sub("", s)
+    s = IDENT_RE.sub("", s)
+    return s, spans
+
+
+def prose_rules(r, tr, nsamples, n_r1, n_probes):
+    """Every numeric line outside the table, as (anchor, expected digits in order).
+
+    The expected digits are produced by rendering the *value* again -- not by copying
+    the sentence -- so a rule cannot agree with a wrong line just because both were
+    typed the same way. Each anchor has to occur on exactly one numeric line: if the
+    phrase starts appearing twice, which line the rule governs becomes ambiguous and
+    the audit says so instead of picking one.
+    """
+    t = r["target_mode"]
+    v = r["version"]
+    s0 = r["statistics"]["revision_vs_s0"]["s0_reported"]
+    total = tr["summary"]["total"]
+    return [
+        ("matches/week, ",
+         "%s matches/week, %s%%" % (format(t["alp_weekly_matches"], ",.0f"),
+                                    # the report holds a fraction; the page prints percent
+                                    format(t["alp_share_of_bracket"] * 100, ".2f"))),
+        ("current patch is ",
+         "%d/%s; %d readable sample matches; %d aggregate rows"
+         % (v["constant_table_max_id"], v["constant_table_max_name"],
+            v["sample_matches_on_current_patch"],
+            v["population_aggregate_rows_for_current_patch"])),
+        ("the hero-universe bug and where the ",
+         "%.1f weeks" % s0["median_weeks"]),
+        ("probes showing the assertions",
+         "%d probes" % n_probes),
+        ("offline assertions, same commit",
+         "%d offline assertions" % total),
+        ("raw responses: the ",
+         "%d raw responses: the %d ones plus %d new ones"
+         % (nsamples, nsamples - n_r1, n_r1)),
+        ("so the bundle yields",
+         "%d/%d and %d/%d rather than %d/%d and %d/%d"
+         % (total - 3, total, S0_TESTS - 2, S0_TESTS, total, total, S0_TESTS, S0_TESTS)),
+        ("aggregates carry no rows for patch",
+         "patch %d" % v["constant_table_max_id"]),
+        # The reproduce block: the file names in it are stripped as names, but the
+        # counts in its comments are claims and are checked like any other.
+        ("assertions, offline",
+         "%d assertions, offline" % total),
+        ("mutations against the report",
+         "%d mutations against the report" % n_probes),
+        ("must still pass",
+         "%d must still pass" % S0_TESTS),
+    ]
 
 
 def audit_index(index, r, s, f12, w52, tr, nsamples, n_r1, n_probes):
-    """Recompute every number in the INDEX and refuse to ship a document that lies.
+    """Refuse to ship an INDEX whose numbers are not the ones the report produces.
 
-    The table is generated from the same dict the report is, but through a *second*
-    formatting pass: `{p12:.1%}` over a value that had already been multiplied by 100
-    printed 1918.0% where the evidence said 19.2%. A duplicated scale factor is
-    invisible to review unless something recomputes it.
+    Three checks, and the point of the third is that it is positional:
 
-    Two checks, strongest first:
-      A. each summary cell must equal the recomputed string *exactly*. Containment
-         (`want in got`) would pass a cell that holds the right number next to a
-         wrong one, which is precisely the shape of the defect this guards.
-      B. every numeric token in the whole document must be produced by the report or
-         declared above with a reason. The fourteen rows are not a sample of the
-         numbers in this file; between them they are all of them.
+      A. the summary table is exactly the declared rows -- header, rule line, fourteen
+         rows, each label once, in order, nothing extra. A correct table plus one
+         unannounced row is a document that makes a claim nobody checked.
+      B. each row's value cells equal the recomputed string exactly. Containment
+         (`want in got`) would pass a cell holding the right number beside a wrong
+         one, which is the shape of the defect this guards.
+      C. every digit outside that table is attributed *where it stands*: a backtick
+         span it can name, a prose line whose digit slots it can fill from the report,
+         or a constant whose occurrence count is pinned. A number that merely exists
+         somewhere allowed does not pass -- an earlier version of this check asked
+         that question and then reported "62/62 accounted for", which was true and
+         meant much less than it sounded.
 
-    Both asserts sit before the checksum block, so a failure leaves no CHECKSUMS and
-    no commit -- see the call site.
+    All asserts sit before the checksum block, so a failure leaves no CHECKSUMS and no
+    commit -- see the call site.
     """
     t = r["target_mode"]
     v = r["version"]
@@ -177,105 +274,240 @@ def audit_index(index, r, s, f12, w52, tr, nsamples, n_r1, n_probes):
         ("the Laplace prior's own implied figure",
          "%d weeks" % round(s0["why_s0_tail_was_an_artifact"]["prior_implied_weeks"])),
     ]
-    table = {}
-    for line in index.splitlines():
-        if line.startswith("| ") and line.count("|") >= 4:
-            cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            if len(cells) == 3:
-                table[cells[0]] = cells[1]
+    labels = [label for label, _ in rows]
+    lines = index.splitlines()
 
-    # -- A. exact cell match -------------------------------------------------
     out = ["INDEX number audit.",
            "",
-           "Two independent checks. The defect this guards was one duplicated scale factor",
-           "(a value multiplied by 100 in the format dict and again by the .1% spec), but the",
-           "first version of this guard would not have caught a cell that kept the right",
-           "number next to a wrong one, and said nothing about numbers outside its table.",
-           "",
-           "A. every summary cell must equal the recomputed string exactly. The table is",
-           "   never used as its own source, so a duplicated scale factor cannot pass; and",
-           "   agreement is equality rather than containment, so a cell cannot carry the",
-           "   right number beside a wrong one.",
-           "",
-           "%-4s | %-46s | %-40s | printed" % ("", "row", "recomputed from the report")]
-    bad = []
+           "Three checks. The defect behind them was one duplicated scale factor -- a value",
+           "multiplied by 100 in the format dict and again by the .1% spec -- which printed",
+           "1918.0% where the evidence said 19.2%. Each earlier version of this guard was",
+           "weaker than it claimed: containment passed a cell holding the right number beside",
+           "a wrong one, and a set of allowed numbers passed a repeat that no source could",
+           "justify. The checks below are positional rather than membership tests.",
+           ""]
+
+    # -- A. table structure --------------------------------------------------
+    start = None
+    for i, line in enumerate(lines):
+        if line.startswith("## ") and "Numbers a reader" in line:
+            start = i
+            break
+    assert start is not None, "INDEX has no 'Numbers a reader' section"
+    end = len(lines)
+    for i in range(start + 1, len(lines)):
+        if lines[i].startswith("## "):
+            end = i
+            break
+
+    table_rows = []
+    structural = []
+    for i in range(start, end):
+        if lines[i].lstrip().startswith("|"):
+            table_rows.append((i, lines[i]))
+    expected_table_lines = len(labels) + 2
+    if len(table_rows) != expected_table_lines:
+        structural.append("expected %d table lines (header, rule, %d rows), found %d"
+                          % (expected_table_lines, len(labels), len(table_rows)))
+
+    parsed = []
+    for i, line in table_rows[2:]:
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) != 3:
+            structural.append("line %d has %d cells, not 3: %r" % (i + 1, len(cells), line[:60]))
+            continue
+        parsed.append((i, cells[0], cells[1]))
+    cell_by_label = {}
+    for _i, label, value in parsed:
+        cell_by_label.setdefault(label, value)
+
+    seen_labels = {}
+    for i, label, _value in parsed:
+        if label in seen_labels:
+            structural.append("row %r appears twice (lines %d and %d)"
+                              % (label, seen_labels[label] + 1, i + 1))
+        else:
+            seen_labels[label] = i
+    for label in seen_labels:
+        if label not in labels:
+            structural.append("unexpected row %r -- not one of the %d declared"
+                              % (label, len(labels)))
+    got_order = [label for _i, label, _v in parsed]
+    if got_order != labels:
+        for pos, (got, want) in enumerate(zip(got_order, labels)):
+            if got != want:
+                structural.append("row %d is %r, declared %r" % (pos + 1, got, want))
+                break
+        else:
+            structural.append("row order differs in length: %d found, %d declared"
+                              % (len(got_order), len(labels)))
+    if len(table_rows) >= 2:
+        head = [c.strip() for c in table_rows[0][1].strip().strip("|").split("|")]
+        if head != ["Quantity", "Value", "Where"]:
+            structural.append("header row is %r, declared ['Quantity', 'Value', 'Where']" % (head,))
+        rule = table_rows[1][1].strip().strip("|")
+        if set(rule) - set("-| "):
+            structural.append("separator row is not a dashed rule: %r" % (rule,))
+
+    out += ["A. the summary table is exactly the declared rows: header, rule line, %d rows,"
+            % len(labels),
+            "   each label once, in order, nothing extra. A correct table plus one",
+            "   unannounced row is a claim nobody checked, and the cell check below would",
+            "   never look at it.",
+            "",
+            "   %-4s %s" % ("", "structure")]
+    if structural:
+        for msg in structural:
+            out.append("   %-4s %s" % ("FAIL", msg))
+    else:
+        out.append("   %-4s %d rows, no duplicates, no extras, order as declared"
+                   % ("PASS", len(parsed)))
+    out.append("")
+
+    # -- B. exact cell match -------------------------------------------------
+    out += ["B. each row's two value cells equal the recomputed string exactly. The table is",
+            "   never used as its own source, and agreement is equality rather than",
+            "   containment, so a cell cannot carry the right number beside a wrong one.",
+            "",
+            "%-4s | %-46s | %-40s | printed" % ("", "row", "recomputed from the report")]
+    bad_cells = []
     for label, want in rows:
-        got = table.get(label, "<row missing>")
+        got = cell_by_label.get(label, "<row missing>")
         ok = got == want
         out.append("%-4s | %-46s | %-40s | %s" % ("PASS" if ok else "FAIL", label, want, got))
         if not ok:
-            bad.append((label, want, got))
-    out += ["", "%d/%d cells exact" % (len(rows) - len(bad), len(rows)), ""]
+            bad_cells.append((label, want, got))
+    out += ["", "%d/%d cells exact" % (len(rows) - len(bad_cells), len(rows)), ""]
 
-    # -- B. every number in the document -------------------------------------
-    # A reader cannot tell which digit was checked and which was remembered, so the
-    # check covers the file rather than the fourteen cells. Counts the prose repeats
-    # are derived above from the same inputs; anything left must be declared.
-    value_tokens = Counter()
-    label_tokens = Counter()
-    count_tokens = Counter()
-    for label, want in rows:
-        value_tokens.update(_numbers(want))
-        # Label digits ("12 weeks", "s=0.85", "50/80/90/95%") are template constants,
-        # not report output. They are accounted for separately: a changed label would
-        # stop being A's join key, so it cannot drift unnoticed.
-        label_tokens.update(_numbers(label))
-    count_tokens.update(_numbers("%d offline assertions" % tr["summary"]["total"]))
-    count_tokens.update(_numbers("%d/%d" % (tr["summary"]["total"], tr["summary"]["total"])))
-    count_tokens.update(_numbers("%d/%d and %d/%d" % (tr["summary"]["total"] - 3,
-                                                      tr["summary"]["total"],
-                                                      S0_TESTS - 2, S0_TESTS)))
-    count_tokens.update(_numbers("%d raw responses: the %d S0 ones plus %d new R1 ones"
-                                 % (nsamples, nsamples - n_r1, n_r1)))
-    count_tokens.update(_numbers("%d probes" % n_probes))
+    # -- C. every digit outside the table, at the position it occupies --------
+    table_span = set(range(start, end))
+    rules = prose_rules(r, tr, nsamples, n_r1, n_probes)
+    rule_hits = {anchor: [] for anchor, _frag in rules}
+    expected = {}
+    for anchor, fragment in rules:
+        expected[anchor] = _tokens(_normalise(fragment)[0])
 
-    seen = Counter(_numbers(_body_without_names(index)))
-    kinds = ("cell values, recomputed in A", "row labels, fixed in the template",
-             "derived counts (tests, samples, probes)", "declared constants, listed below")
-    tally = Counter()
-    unaccounted = []
-    declared_seen = []
-    for tok, n in sorted(seen.items()):
-        for kind, source in zip(kinds[:3], (value_tokens, label_tokens, count_tokens)):
-            if tok in source:
-                tally[kind] += n
-                break
-        else:
-            if tok in DECLARED:
-                tally[kinds[3]] += n
-                declared_seen.append(tok)
+    unresolved = []
+    wrong = []
+    span_ledger = {}
+    allowed_digits = {}
+    used_declared = {}
+    rule_lines = []
+    for i, raw in enumerate(lines):
+        if i in table_span:
+            continue
+        text, spans = _normalise(raw)
+        for content, kind in spans:
+            if kind is None:
+                unresolved.append((i + 1, "backtick span %r is not a name this audit knows, "
+                                          "so its digits still need a source" % content))
             else:
-                unaccounted.append((tok, n))
-    out += ["B. every numeric token in this file, after removing what is not a quantity",
-           "   (link targets, inline code, list markers, names such as S0/R1/L1/sha256).",
-           "",
-           "   tokens scanned            : %d (%d distinct)" % (sum(seen.values()), len(seen))]
-    for kind in kinds:
-        out.append("     %-40s: %d" % (kind, tally[kind]))
-    out.append("     %-40s: %d" % ("unaccounted", sum(n for _t, n in unaccounted)))
-    out += ["",
-            "   %-8s %s" % ("token", "why it is a constant and not a checked figure")]
-    if declared_seen:
-        for tok in declared_seen:
-            out.append("   %-8s %s" % (tok, DECLARED[tok]))
-    else:
-        out.append("   %-8s %s" % ("-", "none present"))
-    if unaccounted:
-        out += ["", "   unaccounted tokens: %s" % ", ".join("%s x%d" % t for t in unaccounted)]
+                span_ledger[(content, kind)] = span_ledger.get((content, kind), 0) + 1
+        toks = _tokens(text)
+        if not toks:
+            continue
+        hits = [anchor for anchor in expected if anchor in text]
+        for anchor in hits:
+            rule_hits[anchor].append(i)
+        if len(hits) > 1:
+            unresolved.append((i + 1, "line matches several rules (%r); which one governs it "
+                                      "is ambiguous" % (hits,)))
+            continue
+        if hits:
+            want = expected[hits[0]]
+            if toks != want:
+                wrong.append((i + 1, hits[0], want, toks))
+            rule_lines.append(i)
+            continue
+        strays = []
+        for tok in toks:
+            if tok in DECLARED:
+                used_declared[tok] = used_declared.get(tok, 0) + 1
+            else:
+                strays.append(tok)
+        if strays:
+            unresolved.append((i + 1, "digits %r have no rule and are not declared: %r"
+                               % (strays, text.strip()[:80])))
 
-    accounted = sum(seen.values()) - sum(n for _t, n in unaccounted)
+    for anchor, hit_lines in rule_hits.items():
+        if not hit_lines:
+            unresolved.append((0, "rule %r matches no line -- a rule that no longer applies "
+                                  "is a check that silently stopped running" % anchor))
+
+    count_problems = []
+    for tok, (reason, want_n) in DECLARED.items():
+        got_n = used_declared.get(tok, 0)
+        if got_n != want_n:
+            count_problems.append("%r appears %d time(s), declared %d (%s)"
+                                  % (tok, got_n, want_n, reason))
+
+    out += ["C. every digit outside the table is attributed where it stands: an inline-code",
+            "   span the audit can name, a prose line whose digit slots it fills from the",
+            "   report, or a constant whose occurrence count is pinned. A number that merely",
+            "   exists somewhere allowed does not pass.",
+            "",
+            "   inline code, ignored as names:"]
+    if span_ledger:
+        for (content, kind), n in sorted(span_ledger.items(), key=lambda kv: (kv[0][1], kv[0][0])):
+            out.append("     %-22s %-24s x%d" % (kind, content, n))
+    else:
+        out.append("     %-22s %-24s x%d" % ("-", "none", 0))
+
+    out += ["", "   prose lines bound to a rule:"]
+    for i in rule_lines:
+        text, _spans = _normalise(lines[i])
+        anchor = [a for a in expected if a in text][0]
+        ok = not [w for w in wrong if w[0] == i + 1]
+        out.append("     %-4s line %-4d %-30s %s" % ("PASS" if ok else "FAIL", i + 1,
+                                                    anchor, " ".join(expected[anchor])))
+
+    out += ["", "   constants, with the count each must appear:"]
+    for tok, (reason, want_n) in sorted(DECLARED.items()):
+        got_n = used_declared.get(tok, 0)
+        out.append("     %-4s %-6s x%d (declared x%d)  %s"
+                   % ("PASS" if got_n == want_n else "FAIL", tok, got_n, want_n, reason))
+
+    if wrong:
+        out += ["", "   digits that are not what their line calls for:"]
+        for line_no, anchor, want, got in wrong:
+            out += ["     line %d  %r" % (line_no, anchor),
+                    "       expected %r" % (want,), "       printed  %r" % (got,)]
+    if count_problems:
+        out += ["", "   constant counts that do not match:"]
+        out += ["     %s" % c for c in count_problems]
+    if unresolved:
+        out += ["", "   digits or spans with no source:"]
+        for line_no, msg in unresolved:
+            out += ["     line %d  %s" % (line_no, msg) if line_no else "     %s" % msg]
+
+    prose_total = sum(len(v) for v in expected.values())
+    prose_bad_slots = 0
+    for _line_no, _anchor, want, got in wrong:
+        matched = sum(1 for a, b in zip(want, got) if a == b)
+        prose_bad_slots += max(len(want), len(got)) - matched
+    const_ok = sum(1 for tok, (_r, want_n) in DECLARED.items()
+                   if used_declared.get(tok, 0) == want_n)
     out += ["",
-            "C. both asserts below run before CHECKSUMS.sha256, MANIFEST.txt, the commit and",
+            "D. all asserts below run before CHECKSUMS.sha256, MANIFEST.txt, the commit and",
             "   the tag. A mismatch stops the build at the assert: no checksums are written",
             "   for material that failed its own audit.",
             "",
-            "%d/%d cells exact; %d/%d numeric tokens accounted for"
-            % (len(rows) - len(bad), len(rows), accounted, sum(seen.values()))]
+            "%d/%d table rows present, %d/%d cells exact, %d/%d prose digits at the position "
+            "their line calls for, %d/%d constants at their declared count"
+            % (len(parsed) if not structural else 0, len(labels),
+               len(rows) - len(bad_cells), len(rows),
+               prose_total - prose_bad_slots, prose_total,
+               const_ok, len(DECLARED))]
 
-    assert not bad, "INDEX cells do not equal the recomputed values: %r" % (bad,)
-    assert not unaccounted, (
-        "INDEX contains numbers that are neither recomputed from the report nor declared: %r. "
-        "Every digit in this file has to be one or the other." % (unaccounted,))
+    assert not structural, "INDEX summary table is not the declared shape: %r" % (structural,)
+    assert not bad_cells, "INDEX cells do not equal the recomputed values: %r" % (bad_cells,)
+    assert not wrong, "INDEX digits do not match their line's values: %r" % (wrong,)
+    assert not count_problems, "INDEX constants appear the wrong number of times: %r" \
+        % (count_problems,)
+    assert not unresolved, (
+        "INDEX has digits or spans with no source: %r. Every digit is either recomputed "
+        "from the report, counted from an artefact, pinned as a constant, or part of a "
+        "name the audit can classify." % (unresolved,))
     return out
 
 
@@ -554,6 +786,9 @@ def ev_probes(out):
 
 # ---------------------------------------------------------------------------
 def main():
+    assert PRODUCT and WORK, (
+        "set DOTA_BP_PRODUCT to the product checkout and DOTA_BP_WORK to the scratch "
+        "clone; optional: DOTA_BP_GIT_SSH_KEY, DOTA_BP_REMOTE")
     if os.path.isdir(WORK):
         shutil.rmtree(WORK)
     subprocess.check_call(["git", "clone", "-q", REMOTE, WORK], env=ENV)
@@ -568,6 +803,10 @@ def main():
     # it runs, before CHECKSUMS.sha256 is computed, so the checksum binds the exact
     # bytes that executed. Paths inside it are this machine's, not relative.
     shutil.copy2(os.path.abspath(__file__), os.path.join(out, "build", "bundle-builder.py"))
+    # The negative tests for that guard ship with it and run below, so the claim "this
+    # audit bites" is checkable inside the same snapshot as the audit itself.
+    shutil.copy2(os.path.join(os.path.dirname(os.path.abspath(__file__)), "audit_selftest.py"),
+                 os.path.join(out, "build", "audit-selftest.py"))
 
     for name in ("s0_probe.py", "s0_report.py", "test_s0.py",
                  "r1_probe.py", "r1_report.py", "test_r1.py", "probe_r1_mutations.py"):
@@ -659,6 +898,7 @@ questions and answers them separately:
 | `changes-source.patch` | `{s0}..{commit}`: the six files that actually changed |
 | `samples-blob-shas.txt` | blob id of every sample, so integrity ties to the commit |
 | `build/bundle-builder.py` | the script that produced this bundle, `audit_index()` included |
+| `build/audit-selftest.py` | ten corruptions of this INDEX, each of which the audit must catch |
 
 ## Pinned paths
 
@@ -720,14 +960,20 @@ and `worktree_dirty` fields, protected by `CHECKSUMS.sha256`.
 | the Laplace prior's own implied figure | {priorw:.0f} weeks | `evidence/s0-correction.txt` |
 
 Every value above equals, byte for byte, a string recomputed from `reports/report.json` at
-build time -- not "contains", equals. Every numeric token anywhere in this file is accounted
-for in `evidence/index-number-audit.txt` as one of four things: a cell value recomputed from
-the report, a digit fixed in a row label the audit keys on, a count derived from the test /
-sample / probe artefacts, or a declared constant with a stated reason. The build stops before
-it writes `CHECKSUMS.sha256` if either check fails, so this bundle cannot ship a number it did
-not account for. No value in this table is typed by hand. The code that does the checking
-ships as `build/bundle-builder.py`, copied from the running script before the checksums were
-computed, so the audit can be read and its ordering verified rather than taken on trust.
+build time -- not "contains", equals. Outside this table every digit is attributed **where it
+stands**, not merely somewhere: an inline-code span the audit can name by kind (commit id,
+path, tag, field name), a prose line whose digit slots it fills from the report, or a
+constant whose occurrence count is pinned. A number that exists somewhere allowed does not
+pass; an earlier version of this audit asked that weaker question and reported every token
+"accounted for", which was true and meant much less than it sounded. `evidence/index-number-audit.txt`
+shows each of those decisions with the value it was checked against, and
+`build/audit-selftest.py` runs ten deliberate corruptions of this file -- a scaled cell, an
+extra row, a duplicated row, a changed label, an altered and a repeated prose value, a number
+hidden in inline code, a repeated constant, an orphaned rule -- and requires each to be caught
+by the check meant to catch it. The build stops before it writes `CHECKSUMS.sha256` if the
+audit or that self-test fails, so this bundle cannot ship a number it did not account for. No
+value in this table is typed by hand, and the script that does the checking ships as
+`build/bundle-builder.py`, copied from the running file before the checksums were computed.
 
 ## The three findings that should survive this round
 
@@ -798,6 +1044,15 @@ Byte-identical copies; the patch carries the repo path.
                         len(matrix()["probes"]))
     w(os.path.join(out, "evidence"), "index-number-audit.txt", audit)
     print(audit[-1])
+
+    # Then prove the guard bites, using the copy that ships -- not this working file.
+    selftest = subprocess.run(
+        [sys.executable, os.path.join(out, "build", "audit-selftest.py"), "--bundle", out],
+        capture_output=True, text=True)
+    report = selftest.stdout + ("\n[stderr]\n" + selftest.stderr if selftest.stderr else "")
+    w(os.path.join(out, "evidence"), "index-audit-selftest.txt", report.splitlines())
+    assert selftest.returncode == 0, "the audit does not catch its own negative tests:\n" + report
+    print(report.strip().splitlines()[-1])
 
 
     notes = """# Review notes -- DATA-002-S0-R1
@@ -878,17 +1133,37 @@ probe calls; every S0 sample is byte-identical.
     if staged:
         subprocess.check_call(["git", "-c", "user.name=ds-flash", "-c", "user.email=ds-flash@local",
                                "commit", "-q", "-m",
-                               "DATA-002-S0-R1-FIX-004: ship the builder so the guard is auditable\n\n"
-                               "The audit was the one claim in this bundle that a reviewer could only take\n"
-                               "on trust: audit_index() lived in a local build script, so the artifact\n"
-                               "said 14/14 and 62/62 without carrying the code that computed it. The\n"
-                               "builder is now copied into the bundle at build/bundle-builder.py from\n"
-                               "__file__ while it runs, before the checksums are hashed, so\n"
-                               "CHECKSUMS.sha256 binds the exact bytes that executed.\n\n"
-                               "Nothing about the content changed: the fourteen cells, the evidence files,\n"
-                               "the seventy-nine samples, the patch and both reports are the same bytes\n"
-                               "as fix-003. Statistics, assertions, samples and S0 are untouched.\n\n"
-                               "Snapshot supersedes data-002-s0-r1-fix-003 (%s), which stays published." % PREV_TAG[1]],
+                               "DATA-002-S0-R1-FIX-005: attribute every digit, and prove the guard bites\n\n"
+                               "The audit reported that every numeric token was accounted for. It was\n"
+                               "true only as a set-membership claim: a token passed if the same value\n"
+                               "appeared in some allowed collection, so a correct 19.2 printed in a\n"
+                               "place that called for something else passed, and a number repeated ten\n"
+                               "times needed one source. It also deleted every backtick span, so a\n"
+                               "digit inside inline code was invisible, and it never noticed an extra\n"
+                               "table row: fourteen correct rows plus a fifteenth claim nobody checked\n"
+                               "read as 14/14.\n\n"
+                               "The audit is now positional. The table must be exactly the declared\n"
+                               "rows -- header, rule, fourteen rows, each label once, in order -- and\n"
+                               "each cell must equal its recomputed string. Outside the table, every\n"
+                               "digit must be attributed where it stands: an inline-code span the\n"
+                               "audit can name by kind, a prose line whose digit slots it fills from\n"
+                               "the report, or a constant whose occurrence count is pinned. A span\n"
+                               "that is not a recognised name keeps its digits and fails. A rule that\n"
+                               "no longer matches a line fails, because a check that stopped running\n"
+                               "is worse than none.\n\n"
+                               "The guard also ships its own negative tests, and the build runs them\n"
+                               "before writing checksums: ten corruptions of this INDEX -- scaled\n"
+                               "cell, extra row, duplicated row, missing row, relabelled row, altered\n"
+                               "and repeated prose value, a number hidden in inline code, a repeated\n"
+                               "constant, an orphaned rule -- each required to fail under the check\n"
+                               "meant to catch it.\n\n"
+                               "The published script no longer carries this machine: the product\n"
+                               "checkout, the scratch clone and any ssh identity come from the\n"
+                               "environment (DOTA_BP_PRODUCT, DOTA_BP_WORK, DOTA_BP_GIT_SSH_KEY,\n"
+                               "DOTA_BP_REMOTE) instead of a home directory and a key filename.\n\n"
+                               "Statistics, assertions, samples, evidence and S0 are untouched; the\n"
+                               "fourteen printed values are the same strings as fix-004.\n\n"
+                               "Snapshot supersedes data-002-s0-r1-fix-004 (%s), which stays published." % PREV_TAG[1]],
                               cwd=WORK, env=ENV)
         subprocess.check_call(["git", "push", REMOTE, "main"], cwd=WORK, env=ENV)
     subprocess.run(["git", "tag", "-d", TAG], cwd=WORK, env=ENV, capture_output=True)
@@ -897,18 +1172,24 @@ probe calls; every S0 sample is byte-identical.
     print("bundle head %s (staged this run: %s)" % (head[:7], staged))
     subprocess.check_call(["git", "-c", "user.name=ds-flash", "-c", "user.email=ds-flash@local",
                            "tag", "-a", TAG, "-m",
-                           "DATA-002-S0-R1-FIX-004 review bundle (snapshot)\n\n"
-                           "Supersedes snapshot data-002-s0-r1-fix-003 (%s), which is kept as published.\n"
-                           "Lineage: data-002-s0-r1 printed 1918.0%% and 9493.0%% (one value scaled twice);\n"
-                           "fix-001 corrected the cells; fix-002 replaced the containment check with exact\n"
-                           "equality and the fourteen-row coverage with a document-wide inventory; fix-003\n"
-                           "corrected that inventory's own report, which had called label digits report\n"
-                           "output; fix-004 ships the builder itself, because a claim about a build guard\n"
-                           "is not checkable unless the guard travels with the artifact. The builder is\n"
-                           "copied from the running script before CHECKSUMS.sha256 is hashed, so the\n"
-                           "checksum binds the bytes that executed. Both asserts run ahead of the\n"
-                           "checksum write; a mismatch stops the build with no CHECKSUMS and no commit.\n"
-                           "Content is byte-identical to fix-003 apart from the added build/ file.\n\n"
+                           "DATA-002-S0-R1-FIX-005 review bundle (snapshot)\n\n"
+                           "Supersedes snapshot data-002-s0-r1-fix-004 (%s), which is kept as published.\n"
+                           "Lineage: data-002-s0-r1 printed 1918.0%% and 9493.0%% (one value scaled\n"
+                           "twice); fix-001 corrected the cells; fix-002 replaced containment with exact\n"
+                           "equality; fix-003 corrected that inventory's own wording; fix-004 shipped the\n"
+                           "builder. This snapshot corrects what the audit actually guarantees. It used\n"
+                           "to test membership -- a token passed if the same value existed in some\n"
+                           "allowed collection -- so a correct number in a wrong place passed, repeats\n"
+                           "needed one source, every backtick span was deleted unseen, and an extra\n"
+                           "table row went unexamined. The audit is now positional: table structure is\n"
+                           "pinned, each cell must equal its recomputed string, and every digit outside\n"
+                           "the table is attributed where it stands -- a named inline-code span, a prose\n"
+                           "line whose digit slots are filled from the report, or a constant with a\n"
+                           "pinned occurrence count. It ships ten negative tests and the build runs them\n"
+                           "before CHECKSUMS.sha256, so the guard's bite is evidence rather than a claim.\n"
+                           "The published script carries no local paths and no key filename; those come\n"
+                           "from the environment. Both asserts still run ahead of the checksum write.\n"
+                           "Statistics, tests, samples, evidence and S0 are untouched.\n\n"
                            "Product branch task/DATA-002-S0 = %s, parent S0 = %s, main = %s.\n"
                            "Verdict PARTIAL GO: Immortal All Pick Ranked is measurable at\n"
                            "%s matches/week (%.2f%% of the bracket), the ranked share inside it is\n"

@@ -1,14 +1,23 @@
 INDEX number audit.
 
-Two independent checks. The defect this guards was one duplicated scale factor
-(a value multiplied by 100 in the format dict and again by the .1% spec), but the
-first version of this guard would not have caught a cell that kept the right
-number next to a wrong one, and said nothing about numbers outside its table.
+Three checks. The defect behind them was one duplicated scale factor -- a value
+multiplied by 100 in the format dict and again by the .1% spec -- which printed
+1918.0% where the evidence said 19.2%. Each earlier version of this guard was
+weaker than it claimed: containment passed a cell holding the right number beside
+a wrong one, and a set of allowed numbers passed a repeat that no source could
+justify. The checks below are positional rather than membership tests.
 
-A. every summary cell must equal the recomputed string exactly. The table is
-   never used as its own source, so a duplicated scale factor cannot pass; and
-   agreement is equality rather than containment, so a cell cannot carry the
-   right number beside a wrong one.
+A. the summary table is exactly the declared rows: header, rule line, 14 rows,
+   each label once, in order, nothing extra. A correct table plus one
+   unannounced row is a claim nobody checked, and the cell check below would
+   never look at it.
+
+        structure
+   PASS 14 rows, no duplicates, no extras, order as declared
+
+B. each row's two value cells equal the recomputed string exactly. The table is
+   never used as its own source, and agreement is equality rather than
+   containment, so a cell cannot carry the right number beside a wrong one.
 
      | row                                            | recomputed from the report               | printed
 PASS | Immortal bracket, settled week                 | 98,878 matches/week                      | 98,878 matches/week
@@ -28,25 +37,49 @@ PASS | the Laplace prior's own implied figure         | 545 weeks               
 
 14/14 cells exact
 
-B. every numeric token in this file, after removing what is not a quantity
-   (link targets, inline code, list markers, names such as S0/R1/L1/sha256).
+C. every digit outside the table is attributed where it stands: an inline-code
+   span the audit can name, a prose line whose digit slots it fills from the
+   report, or a constant whose occurrence count is pinned. A number that merely
+   exists somewhere allowed does not pass.
 
-   tokens scanned            : 62 (44 distinct)
-     cell values, recomputed in A            : 32
-     row labels, fixed in the template       : 10
-     derived counts (tests, samples, probes) : 13
-     declared constants, listed below        : 7
-     unaccounted                             : 0
+   inline code, ignored as names:
+     commit id              0cf85f1                  x2
+     commit id              7e36166                  x1
+     commit id              7e36166..0cf85f1         x1
+     commit id              c659a9b                  x1
+     path or file name      CHECKSUMS.sha256         x1
+     path or file name      DATA-002-S0-R1/          x1
+     path or file name      docs/DATA-002-S0-R1-boundaries.md x1
+     path or file name      evidence/s0-correction.txt x1
+     path or file name      poc/POC-DATA-002-S0      x1
+     path or file name      poc/POC-DATA-002-S0/docs/DATA-002-S0-R1-统计边界修正.md x1
+     path or file name      task/DATA-002-S0         x1
+     path or file name      tools/s0_report.py       x1
+     versioned field name   schema_version=1         x1
 
-   token    why it is a constant and not a checked figure
-   002      the task id DATA-002-S0-R1 in the title; an identifier, not a quantity
-   1.0      the s = 1.0 assumption being rejected, quoted in order to reject it
-   2        the 2v2 lane shape in the findings; a shape, not a measurement
-   403      the HTTP status stratz.com returned, quoted as why ToS is unobtained
-   96       the ~96k rounding of the All Pick Ranked weekly volume, in prose
+   prose lines bound to a rule:
+     PASS line 17   matches/week,                  95,940 97.03
+     PASS line 26   current patch is               192 7.42 70 0
+     PASS line 30   the hero-universe bug and where the  41.3
+     PASS line 32   probes showing the assertions  7
+     PASS line 35   offline assertions, same commit 81
+     PASS line 37   raw responses: the             108 99 9
+     PASS line 70   assertions, offline            81
+     PASS line 71   mutations against the report   7
+     PASS line 72   must still pass                61
+     PASS line 78   so the bundle yields           78 81 59 61 81 81 61 61
+     PASS line 143  aggregates carry no rows for patch 192
 
-C. both asserts below run before CHECKSUMS.sha256, MANIFEST.txt, the commit and
+   constants, with the count each must appear:
+     PASS 002    x2 (declared x2)  the task id DATA-002, in the title and once in prose
+     PASS 1.0    x1 (declared x1)  the s = 1.0 assumption being rejected, quoted in order to reject it
+     PASS 2      x2 (declared x2)  the 2v2 lane shape; a shape, not a measurement
+     PASS 403    x1 (declared x1)  the HTTP status stratz.com returned, quoted as why ToS is unobtainable
+     PASS 90     x1 (declared x1)  the 90% threshold named in the patch-churn caveat; a label, not a result
+     PASS 96     x1 (declared x1)  the ~96k rounding of the All Pick Ranked weekly volume, in prose
+
+D. all asserts below run before CHECKSUMS.sha256, MANIFEST.txt, the commit and
    the tag. A mismatch stops the build at the assert: no checksums are written
    for material that failed its own audit.
 
-14/14 cells exact; 62/62 numeric tokens accounted for
+14/14 table rows present, 14/14 cells exact, 24/24 prose digits at the position their line calls for, 6/6 constants at their declared count

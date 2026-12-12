@@ -1,0 +1,19 @@
+INDEX audit negative tests
+  builder: bundle-builder.py
+  bundle : C:/Users/Mr_da/WorkBuddy/选人插件/.workbuddy/tmp/gh-review-002\DATA-002-S0-R1
+
+  PASS control                        the untouched document
+
+       mutation                       intended check       result
+  PASS cell value scaled twice        B cells              B cells
+  PASS extra table row                A structure          A structure
+  PASS duplicated table row           A structure          A structure
+  PASS missing table row              A structure          A structure
+  PASS row label digit changed        A structure          A structure
+  PASS prose value changed            C position           C position
+  PASS prose value repeated           C no source          C no source
+  PASS number inside backticks        C no source          C no source
+  PASS constant repeated              C constant count     C constant count
+  PASS rule orphaned                  C no source          C no source
+
+10/10 mutations caught by the intended check
