@@ -1,0 +1,42 @@
+DATA-001-R6 - report field vs test output, side by side
+
+report  reports/data001-report.json
+        stratz.scope_controls.same_week_control.comparison_method
+  what           : Python object equality after json.load() on both archived samples
+  proves         : the two parsed objects compare equal under Python's == semantics
+  does_not_prove : strict JSON type identity: Python == treats true and 1 as equal, and 1 and 1.0 as equal, so a bool/number or int/float retype would not be caught; raw HTTP bytes are not compared either (whitespace, key order, framing)
+
+test    reports/data001-tests.json
+        results.scope[the_test_output_and_the_report_describe_the_same_comparison]
+  method         : Python object equality under == semantics; not strict JSON type identity or HTTP byte equality
+  claims         :
+      what_names_python_object_equality          True
+      what_names_json_load_not_json_loads        True
+      proves_names_python_eq_semantics           True
+      does_not_prove_states_type_identity_limit  True
+      does_not_prove_states_http_bytes_limit     True
+      method_names_python_object_equality        True
+      method_excludes_type_identity              True
+      method_excludes_http_byte_equality         True
+      no_retired_wording                         True
+  failed         : none
+
+Stale wording counts over the whole data001-tests.json (case-insensitive):
+  identical              0
+  same values            0
+  same document          0
+  parsed json equality   0
+  structure + values     0
+  same_json_document     0
+
+For comparison, the same counts on the archived R5 bundle:
+  identical              0
+  same values            0
+  same document          0
+  parsed json equality   0
+  structure + values     0
+  same_json_document     0
+
+Regeneration: report and tests both bound to c659a9b, worktree_dirty=False.
+The report differs from R5 only in $.commit and $.generated_at (2 leaves);
+P0/P1 status, scope, schema_version=2 and comparison_method are untouched.

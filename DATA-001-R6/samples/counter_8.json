@@ -1,0 +1,1030 @@
+{
+ "data": {
+  "heroStats": {
+   "matchUp": [
+    {
+     "heroId": 8,
+     "matchCountVs": 16870,
+     "vs": [
+      {
+       "heroId2": 96,
+       "matchCount": 36,
+       "winCount": 27,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.47,
+       "synergy": 20.739
+      },
+      {
+       "heroId2": 28,
+       "matchCount": 75,
+       "winCount": 50,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.492,
+       "synergy": 14.627
+      },
+      {
+       "heroId2": 73,
+       "matchCount": 45,
+       "winCount": 30,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.478,
+       "synergy": 13.168
+      },
+      {
+       "heroId2": 120,
+       "matchCount": 73,
+       "winCount": 48,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.465,
+       "synergy": 11.044
+      },
+      {
+       "heroId2": 155,
+       "matchCount": 54,
+       "winCount": 35,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.467,
+       "synergy": 10.242
+      },
+      {
+       "heroId2": 128,
+       "matchCount": 88,
+       "winCount": 60,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.433,
+       "synergy": 10.156
+      },
+      {
+       "heroId2": 105,
+       "matchCount": 127,
+       "winCount": 74,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.519,
+       "synergy": 8.869
+      },
+      {
+       "heroId2": 110,
+       "matchCount": 80,
+       "winCount": 46,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.513,
+       "synergy": 7.48
+      },
+      {
+       "heroId2": 81,
+       "matchCount": 49,
+       "winCount": 28,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.514,
+       "synergy": 7.147
+      },
+      {
+       "heroId2": 35,
+       "matchCount": 197,
+       "winCount": 117,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.484,
+       "synergy": 6.481
+      },
+      {
+       "heroId2": 27,
+       "matchCount": 179,
+       "winCount": 93,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.552,
+       "synergy": 5.928
+      },
+      {
+       "heroId2": 77,
+       "matchCount": 51,
+       "winCount": 27,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.543,
+       "synergy": 5.899
+      },
+      {
+       "heroId2": 101,
+       "matchCount": 142,
+       "winCount": 80,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.502,
+       "synergy": 5.238
+      },
+      {
+       "heroId2": 109,
+       "matchCount": 40,
+       "winCount": 23,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.489,
+       "synergy": 5.117
+      },
+      {
+       "heroId2": 135,
+       "matchCount": 149,
+       "winCount": 82,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.512,
+       "synergy": 4.922
+      },
+      {
+       "heroId2": 131,
+       "matchCount": 139,
+       "winCount": 78,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.501,
+       "synergy": 4.868
+      },
+      {
+       "heroId2": 107,
+       "matchCount": 51,
+       "winCount": 28,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.512,
+       "synergy": 4.796
+      },
+      {
+       "heroId2": 99,
+       "matchCount": 46,
+       "winCount": 28,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.451,
+       "synergy": 4.662
+      },
+      {
+       "heroId2": 75,
+       "matchCount": 178,
+       "winCount": 93,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.535,
+       "synergy": 4.401
+      },
+      {
+       "heroId2": 67,
+       "matchCount": 102,
+       "winCount": 55,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.518,
+       "synergy": 4.362
+      },
+      {
+       "heroId2": 17,
+       "matchCount": 126,
+       "winCount": 69,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.507,
+       "synergy": 4.193
+      },
+      {
+       "heroId2": 23,
+       "matchCount": 122,
+       "winCount": 64,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.529,
+       "synergy": 4.144
+      },
+      {
+       "heroId2": 36,
+       "matchCount": 115,
+       "winCount": 68,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.463,
+       "synergy": 4.069
+      },
+      {
+       "heroId2": 2,
+       "matchCount": 182,
+       "winCount": 108,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.459,
+       "synergy": 3.89
+      },
+      {
+       "heroId2": 47,
+       "matchCount": 74,
+       "winCount": 41,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.494,
+       "synergy": 3.477
+      },
+      {
+       "heroId2": 72,
+       "matchCount": 69,
+       "winCount": 42,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.438,
+       "synergy": 3.355
+      },
+      {
+       "heroId2": 62,
+       "matchCount": 86,
+       "winCount": 44,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.534,
+       "synergy": 3.278
+      },
+      {
+       "heroId2": 13,
+       "matchCount": 70,
+       "winCount": 35,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.544,
+       "synergy": 3.079
+      },
+      {
+       "heroId2": 79,
+       "matchCount": 87,
+       "winCount": 48,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.491,
+       "synergy": 3.013
+      },
+      {
+       "heroId2": 64,
+       "matchCount": 85,
+       "winCount": 49,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.467,
+       "synergy": 2.963
+      },
+      {
+       "heroId2": 88,
+       "matchCount": 166,
+       "winCount": 84,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.536,
+       "synergy": 2.92
+      },
+      {
+       "heroId2": 48,
+       "matchCount": 204,
+       "winCount": 109,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.508,
+       "synergy": 2.896
+      },
+      {
+       "heroId2": 39,
+       "matchCount": 174,
+       "winCount": 94,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.501,
+       "synergy": 2.802
+      },
+      {
+       "heroId2": 102,
+       "matchCount": 206,
+       "winCount": 101,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.549,
+       "synergy": 2.604
+      },
+      {
+       "heroId2": 98,
+       "matchCount": 65,
+       "winCount": 39,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.438,
+       "synergy": 2.518
+      },
+      {
+       "heroId2": 19,
+       "matchCount": 150,
+       "winCount": 84,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.474,
+       "synergy": 2.141
+      },
+      {
+       "heroId2": 123,
+       "matchCount": 110,
+       "winCount": 62,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.47,
+       "synergy": 2.071
+      },
+      {
+       "heroId2": 114,
+       "matchCount": 421,
+       "winCount": 219,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.513,
+       "synergy": 2.022
+      },
+      {
+       "heroId2": 53,
+       "matchCount": 58,
+       "winCount": 34,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.447,
+       "synergy": 1.984
+      },
+      {
+       "heroId2": 90,
+       "matchCount": 33,
+       "winCount": 18,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.487,
+       "synergy": 1.92
+      },
+      {
+       "heroId2": 74,
+       "matchCount": 317,
+       "winCount": 162,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.52,
+       "synergy": 1.75
+      },
+      {
+       "heroId2": 93,
+       "matchCount": 272,
+       "winCount": 149,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.48,
+       "synergy": 1.453
+      },
+      {
+       "heroId2": 68,
+       "matchCount": 192,
+       "winCount": 102,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.493,
+       "synergy": 1.093
+      },
+      {
+       "heroId2": 103,
+       "matchCount": 23,
+       "winCount": 12,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.5,
+       "synergy": 0.896
+      },
+      {
+       "heroId2": 7,
+       "matchCount": 357,
+       "winCount": 177,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.525,
+       "synergy": 0.839
+      },
+      {
+       "heroId2": 6,
+       "matchCount": 121,
+       "winCount": 66,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.473,
+       "synergy": 0.541
+      },
+      {
+       "heroId2": 31,
+       "matchCount": 188,
+       "winCount": 94,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.517,
+       "synergy": 0.418
+      },
+      {
+       "heroId2": 1,
+       "matchCount": 226,
+       "winCount": 123,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.473,
+       "synergy": 0.349
+      },
+      {
+       "heroId2": 50,
+       "matchCount": 128,
+       "winCount": 61,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.539,
+       "synergy": 0.335
+      },
+      {
+       "heroId2": 95,
+       "matchCount": 51,
+       "winCount": 25,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.526,
+       "synergy": 0.27
+      },
+      {
+       "heroId2": 11,
+       "matchCount": 111,
+       "winCount": 59,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.484,
+       "synergy": 0.264
+      },
+      {
+       "heroId2": 41,
+       "matchCount": 168,
+       "winCount": 85,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.509,
+       "synergy": 0.205
+      },
+      {
+       "heroId2": 78,
+       "matchCount": 38,
+       "winCount": 18,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.54,
+       "synergy": 0.126
+      },
+      {
+       "heroId2": 106,
+       "matchCount": 63,
+       "winCount": 34,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.474,
+       "synergy": 0.067
+      },
+      {
+       "heroId2": 5,
+       "matchCount": 183,
+       "winCount": 95,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.494,
+       "synergy": 0.008
+      },
+      {
+       "heroId2": 4,
+       "matchCount": 41,
+       "winCount": 20,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.525,
+       "synergy": -0.041
+      },
+      {
+       "heroId2": 56,
+       "matchCount": 89,
+       "winCount": 41,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.551,
+       "synergy": -0.092
+      },
+      {
+       "heroId2": 18,
+       "matchCount": 235,
+       "winCount": 114,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.527,
+       "synergy": -0.105
+      },
+      {
+       "heroId2": 15,
+       "matchCount": 81,
+       "winCount": 42,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.493,
+       "synergy": -0.141
+      },
+      {
+       "heroId2": 150,
+       "matchCount": 1397,
+       "winCount": 812,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.427,
+       "synergy": -0.48
+      },
+      {
+       "heroId2": 43,
+       "matchCount": 73,
+       "winCount": 39,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.474,
+       "synergy": -0.508
+      },
+      {
+       "heroId2": 108,
+       "matchCount": 54,
+       "winCount": 30,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.451,
+       "synergy": -0.572
+      },
+      {
+       "heroId2": 30,
+       "matchCount": 213,
+       "winCount": 105,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.511,
+       "synergy": -0.861
+      },
+      {
+       "heroId2": 85,
+       "matchCount": 130,
+       "winCount": 63,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.518,
+       "synergy": -1.038
+      },
+      {
+       "heroId2": 119,
+       "matchCount": 136,
+       "winCount": 68,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.502,
+       "synergy": -1.128
+      },
+      {
+       "heroId2": 61,
+       "matchCount": 34,
+       "winCount": 17,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.501,
+       "synergy": -1.166
+      },
+      {
+       "heroId2": 136,
+       "matchCount": 62,
+       "winCount": 30,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.517,
+       "synergy": -1.189
+      },
+      {
+       "heroId2": 121,
+       "matchCount": 167,
+       "winCount": 78,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.534,
+       "synergy": -1.213
+      },
+      {
+       "heroId2": 10,
+       "matchCount": 93,
+       "winCount": 47,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.496,
+       "synergy": -1.219
+      },
+      {
+       "heroId2": 137,
+       "matchCount": 202,
+       "winCount": 100,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.505,
+       "synergy": -1.348
+      },
+      {
+       "heroId2": 91,
+       "matchCount": 37,
+       "winCount": 18,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.513,
+       "synergy": -1.355
+      },
+      {
+       "heroId2": 20,
+       "matchCount": 105,
+       "winCount": 50,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.523,
+       "synergy": -1.371
+      },
+      {
+       "heroId2": 58,
+       "matchCount": 38,
+       "winCount": 18,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.524,
+       "synergy": -1.456
+      },
+      {
+       "heroId2": 26,
+       "matchCount": 323,
+       "winCount": 159,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.506,
+       "synergy": -1.473
+      },
+      {
+       "heroId2": 12,
+       "matchCount": 125,
+       "winCount": 63,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.494,
+       "synergy": -1.494
+      },
+      {
+       "heroId2": 71,
+       "matchCount": 176,
+       "winCount": 94,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.463,
+       "synergy": -1.603
+      },
+      {
+       "heroId2": 14,
+       "matchCount": 495,
+       "winCount": 259,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.474,
+       "synergy": -1.614
+      },
+      {
+       "heroId2": 69,
+       "matchCount": 95,
+       "winCount": 49,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.48,
+       "synergy": -1.684
+      },
+      {
+       "heroId2": 60,
+       "matchCount": 126,
+       "winCount": 60,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.52,
+       "synergy": -1.703
+      },
+      {
+       "heroId2": 54,
+       "matchCount": 201,
+       "winCount": 95,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.522,
+       "synergy": -1.761
+      },
+      {
+       "heroId2": 84,
+       "matchCount": 152,
+       "winCount": 76,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.495,
+       "synergy": -1.845
+      },
+      {
+       "heroId2": 87,
+       "matchCount": 242,
+       "winCount": 115,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.518,
+       "synergy": -2.005
+      },
+      {
+       "heroId2": 33,
+       "matchCount": 20,
+       "winCount": 10,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.49,
+       "synergy": -2.291
+      },
+      {
+       "heroId2": 57,
+       "matchCount": 139,
+       "winCount": 60,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.558,
+       "synergy": -2.309
+      },
+      {
+       "heroId2": 9,
+       "matchCount": 108,
+       "winCount": 53,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.498,
+       "synergy": -2.388
+      },
+      {
+       "heroId2": 44,
+       "matchCount": 193,
+       "winCount": 94,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.501,
+       "synergy": -2.525
+      },
+      {
+       "heroId2": 86,
+       "matchCount": 386,
+       "winCount": 188,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.5,
+       "synergy": -2.598
+      },
+      {
+       "heroId2": 70,
+       "matchCount": 144,
+       "winCount": 71,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.494,
+       "synergy": -2.632
+      },
+      {
+       "heroId2": 100,
+       "matchCount": 96,
+       "winCount": 45,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.517,
+       "synergy": -2.676
+      },
+      {
+       "heroId2": 129,
+       "matchCount": 155,
+       "winCount": 79,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.473,
+       "synergy": -2.976
+      },
+      {
+       "heroId2": 97,
+       "matchCount": 285,
+       "winCount": 138,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.498,
+       "synergy": -3.146
+      },
+      {
+       "heroId2": 22,
+       "matchCount": 130,
+       "winCount": 66,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.473,
+       "synergy": -3.2
+      },
+      {
+       "heroId2": 38,
+       "matchCount": 95,
+       "winCount": 40,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.56,
+       "synergy": -3.251
+      },
+      {
+       "heroId2": 138,
+       "matchCount": 44,
+       "winCount": 21,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.503,
+       "synergy": -3.292
+      },
+      {
+       "heroId2": 126,
+       "matchCount": 190,
+       "winCount": 90,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.506,
+       "synergy": -3.343
+      },
+      {
+       "heroId2": 59,
+       "matchCount": 49,
+       "winCount": 25,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.466,
+       "synergy": -3.677
+      },
+      {
+       "heroId2": 145,
+       "matchCount": 110,
+       "winCount": 58,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.449,
+       "synergy": -3.693
+      },
+      {
+       "heroId2": 42,
+       "matchCount": 179,
+       "winCount": 80,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.529,
+       "synergy": -3.695
+      },
+      {
+       "heroId2": 51,
+       "matchCount": 56,
+       "winCount": 26,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.51,
+       "synergy": -3.944
+      },
+      {
+       "heroId2": 76,
+       "matchCount": 100,
+       "winCount": 50,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.471,
+       "synergy": -4.254
+      },
+      {
+       "heroId2": 40,
+       "matchCount": 139,
+       "winCount": 70,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.466,
+       "synergy": -4.301
+      },
+      {
+       "heroId2": 55,
+       "matchCount": 56,
+       "winCount": 25,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.522,
+       "synergy": -4.551
+      },
+      {
+       "heroId2": 3,
+       "matchCount": 37,
+       "winCount": 16,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.534,
+       "synergy": -4.743
+      },
+      {
+       "heroId2": 65,
+       "matchCount": 125,
+       "winCount": 60,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.484,
+       "synergy": -4.943
+      },
+      {
+       "heroId2": 63,
+       "matchCount": 113,
+       "winCount": 50,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.521,
+       "synergy": -5.007
+      },
+      {
+       "heroId2": 16,
+       "matchCount": 268,
+       "winCount": 118,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.523,
+       "synergy": -5.038
+      },
+      {
+       "heroId2": 113,
+       "matchCount": 49,
+       "winCount": 21,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.533,
+       "synergy": -5.135
+      },
+      {
+       "heroId2": 111,
+       "matchCount": 68,
+       "winCount": 27,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.564,
+       "synergy": -5.192
+      },
+      {
+       "heroId2": 34,
+       "matchCount": 43,
+       "winCount": 19,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.517,
+       "synergy": -5.415
+      },
+      {
+       "heroId2": 29,
+       "matchCount": 121,
+       "winCount": 56,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.495,
+       "synergy": -5.46
+      },
+      {
+       "heroId2": 104,
+       "matchCount": 197,
+       "winCount": 87,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.515,
+       "synergy": -5.555
+      },
+      {
+       "heroId2": 21,
+       "matchCount": 321,
+       "winCount": 141,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.518,
+       "synergy": -5.594
+      },
+      {
+       "heroId2": 49,
+       "matchCount": 107,
+       "winCount": 51,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.479,
+       "synergy": -5.657
+      },
+      {
+       "heroId2": 45,
+       "matchCount": 50,
+       "winCount": 23,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.495,
+       "synergy": -5.79
+      },
+      {
+       "heroId2": 32,
+       "matchCount": 155,
+       "winCount": 64,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.533,
+       "synergy": -6.693
+      },
+      {
+       "heroId2": 92,
+       "matchCount": 41,
+       "winCount": 15,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.579,
+       "synergy": -6.776
+      },
+      {
+       "heroId2": 46,
+       "matchCount": 60,
+       "winCount": 29,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.454,
+       "synergy": -7.63
+      },
+      {
+       "heroId2": 82,
+       "matchCount": 23,
+       "winCount": 9,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.535,
+       "synergy": -8.729
+      },
+      {
+       "heroId2": 37,
+       "matchCount": 78,
+       "winCount": 33,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.498,
+       "synergy": -9.208
+      },
+      {
+       "heroId2": 80,
+       "matchCount": 16,
+       "winCount": 7,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.471,
+       "synergy": -10.409
+      },
+      {
+       "heroId2": 25,
+       "matchCount": 81,
+       "winCount": 38,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.436,
+       "synergy": -10.825
+      },
+      {
+       "heroId2": 83,
+       "matchCount": 19,
+       "winCount": 9,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.429,
+       "synergy": -10.961
+      },
+      {
+       "heroId2": 112,
+       "matchCount": 71,
+       "winCount": 26,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.522,
+       "synergy": -12.532
+      },
+      {
+       "heroId2": 94,
+       "matchCount": 26,
+       "winCount": 10,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.478,
+       "synergy": -14.956
+      },
+      {
+       "heroId2": 66,
+       "matchCount": 22,
+       "winCount": 6,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.548,
+       "synergy": -19.162
+      },
+      {
+       "heroId2": 89,
+       "matchCount": 15,
+       "winCount": 5,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.464,
+       "synergy": -21.643
+      },
+      {
+       "heroId2": 52,
+       "matchCount": 26,
+       "winCount": 8,
+       "winRateHeroId1": 0.513,
+       "winRateHeroId2": 0.473,
+       "synergy": -23.186
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

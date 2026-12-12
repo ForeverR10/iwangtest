@@ -1,0 +1,31 @@
+{
+ "data": {
+  "__type": {
+   "name": "RankBracketBasicEnum",
+   "kind": "ENUM",
+   "enumValues": [
+    {
+     "name": "UNCALIBRATED"
+    },
+    {
+     "name": "HERALD_GUARDIAN"
+    },
+    {
+     "name": "CRUSADER_ARCHON"
+    },
+    {
+     "name": "LEGEND_ANCIENT"
+    },
+    {
+     "name": "DIVINE_IMMORTAL"
+    },
+    {
+     "name": "FILTERED"
+    },
+    {
+     "name": "ALL"
+    }
+   ]
+  }
+ }
+}

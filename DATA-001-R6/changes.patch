@@ -1,0 +1,54 @@
+diff --git a/poc/POC-DATA-001/tools/test_data001.py b/poc/POC-DATA-001/tools/test_data001.py
+index 3f0fea0..52905d5 100644
+--- a/poc/POC-DATA-001/tools/test_data001.py
++++ b/poc/POC-DATA-001/tools/test_data001.py
+@@ -400,19 +400,40 @@ def t11_scope():
+     # comparison. R4 fixed comparison_method in the report but left this file
+     # still printing the R3 wording, so a regenerated data001-tests.json
+     # contradicted the report it is supposed to support.
++    #
++    # R6: each claim is checked on the field that has to carry it. R5 searched
++    # the concatenation of all three report fields for the type-identity words
++    # and asked does_not_prove for the substring "byte", so deleting the
++    # "raw HTTP bytes are not compared" clause (or moving a claim into another
++    # field) still passed. A claim now only counts where it belongs.
+     cm = ((((load_report().get("stratz") or {}).get("scope_controls") or {})
+            .get("same_week_control")) or {}).get("comparison_method") or {}
+-    said = " ".join(str(cm.get(k, "")) for k in ("what", "proves", "does_not_prove"))
++    what = str(cm.get("what", ""))
++    proves = str(cm.get("proves", ""))
++    dnp = str(cm.get("does_not_prove", ""))
+     stale = ("structure + values", "same JSON document", "parsed JSON equality")
++    claims = {
++        # 1. what: names the mechanism, and names the loader the code really uses.
++        "what_names_python_object_equality": "Python object equality" in what,
++        "what_names_json_load_not_json_loads": "json.load" in what and "json.loads" not in what,
++        # 2. proves: states the Python == semantics, not merely "equal".
++        "proves_names_python_eq_semantics": "python" in proves.lower() and "==" in proves
++                                            and "semantics" in proves.lower(),
++        # 3. does_not_prove: both limits, each spelled out as a limit.
++        "does_not_prove_states_type_identity_limit": "strict JSON type identity" in dnp,
++        "does_not_prove_states_http_bytes_limit": "http bytes" in dnp.lower()
++                                                  and "not compared" in dnp.lower(),
++        # 4. the test output's own method string excludes the same two things.
++        "method_names_python_object_equality": "Python object equality" in METHOD,
++        "method_excludes_type_identity": "not strict JSON type identity" in METHOD,
++        "method_excludes_http_byte_equality": "HTTP byte equality" in METHOD,
++        # 5. neither side may fall back on the retired R3 wording.
++        "no_retired_wording": not any(s in METHOD or s in what + proves + dnp
++                                      for s in stale),
++    }
+     out.append(case("the_test_output_and_the_report_describe_the_same_comparison",
+-                    "Python object equality" in METHOD
+-                    and "strict JSON type identity" in METHOD
+-                    and "byte equality" in METHOD
+-                    and "Python object equality" in str(cm.get("what", ""))
+-                    and "strict JSON type identity" in said
+-                    and not any(s in METHOD or s in said for s in stale),
+-                    "scope", method=METHOD, report_what=cm.get("what"),
+-                    stale_terms_found=[s for s in stale if s in METHOD or s in said]))
++                    all(claims.values()), "scope", method=METHOD, claims=claims,
++                    failed=[k for k, v in claims.items() if not v]))
+ 
+     cur_echo = sorted({x["week"] for x in hs("r2_lane_default", "laneOutcome")})
+     out.append(case("the_current_week_is_pinned_by_its_ordinal",

@@ -1,0 +1,37 @@
+{
+ "url_base": "https://api.opendota.com/api",
+ "proxy_used": true,
+ "probes": {
+  "heroStats": {
+   "http": 200,
+   "limits": {
+    "x-rate-limit-remaining-minute": "59",
+    "x-rate-limit-remaining-day": "2741",
+    "x-ip-address": "103.151.172.89",
+    "cf-cache-status": "DYNAMIC"
+   },
+   "bytes": 168436,
+   "fetched_at": "2026-12-12T13:29:10Z"
+  },
+  "matchups_1": {
+   "http": 200,
+   "limits": {
+    "x-rate-limit-remaining-minute": "58",
+    "x-rate-limit-remaining-day": "2740",
+    "x-ip-address": "103.151.172.89",
+    "cf-cache-status": "DYNAMIC"
+   },
+   "bytes": 7243
+  },
+  "match_9137539677": {
+   "http": 200,
+   "limits": {
+    "x-rate-limit-remaining-minute": "57",
+    "x-rate-limit-remaining-day": "2739",
+    "x-ip-address": "103.151.172.89",
+    "cf-cache-status": "DYNAMIC"
+   },
+   "bytes": 201973
+  }
+ }
+}

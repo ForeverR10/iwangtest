@@ -1,0 +1,49 @@
+DATA-001-R6 - the claim ladder, and how each claim is now pinned
+
+Five revisions narrowed this claim, each because the previous one said more
+than the code did:
+  R2: "byte for byte"                       -- it never compared HTTP bytes
+  R3: "JSON content (structure and values)"  -- still not type-strict
+  R4: Python object equality under ==         -- but only in the REPORT
+  R5: the TEST output says the same thing     -- but the cross-check searched
+                                                 all three fields at once
+  R6: each claim is checked on its own field  -- this round
+
+comparison_method (machine-readable, same_week_control.comparison_method):
+  what            : Python object equality after json.load() on both archived samples
+  proves          : the two parsed objects compare equal under Python's == semantics
+  does_not_prove  : strict JSON type identity: Python == treats true and 1 as equal, and 1 and 1.0 as equal, so a bool/number or int/float retype would not be caught; raw HTTP bytes are not compared either (whitespace, key order, framing)
+  why             : stratz_probe.py writes json.dumps(body, indent=1), so the archived file is a re-serialisation, not the wire bytes
+
+Per-sample result (the comparison the suite actually runs):
+  lane     True
+  counter  True
+  synergy  True
+
+The R6 cross-check - nine named claims, each on the field that must carry it:
+  PASS  what_names_python_object_equality        report what contains 'Python object equality'
+  PASS  what_names_json_load_not_json_loads      report what contains json.load and NOT json.loads
+  PASS  proves_names_python_eq_semantics         report proves contains Python + == + semantics
+  PASS  does_not_prove_states_type_identity_limit report does_not_prove contains 'strict JSON type identity'
+  PASS  does_not_prove_states_http_bytes_limit   report does_not_prove contains 'HTTP bytes' AND 'not compared'
+  PASS  method_names_python_object_equality      test METHOD contains 'Python object equality'
+  PASS  method_excludes_type_identity            test METHOD contains 'not strict JSON type identity'
+  PASS  method_excludes_http_byte_equality       test METHOD contains 'HTTP byte equality'
+  PASS  no_retired_wording                       neither side carries structure + values / same JSON document / parsed JSON equality
+
+  failed sub-claims as published: none
+
+Previous guards still in place:
+  PASS  the_equality_claim_is_scoped_in_the_report       json.load in what, json.loads rejected, 'byte' in does_not_prove
+  PASS  the_comparison_method_names_the_python_equality_limit Python + == in proves; type + true + 1.0 in does_not_prove
+  PASS  the_default_query_returns_equal_python_objects   the pair comparison itself (R5 rename: was ..._the_same_json_document)
+  PASS  no_completion_ratio_or_byte_claim_anywhere_in_the_report walks the whole report; banned: fifth / 1/5 / 五分之一 / 逐字节 / byte for byte
+
+Known limits (unchanged, stated rather than hidden):
+  - the case NAME is not guarded by any assertion (a literal in the same
+    function cannot meaningfully assert itself); it is reviewed by eye.
+  - 'not compared' and 'HTTP bytes' are literal phrases. A future paraphrase
+    of does_not_prove would need the assertion edited too -- deliberately,
+    because a looser match is what let R5 through.
+
+Suite: 60/60, bound to c659a9b, worktree_dirty=False

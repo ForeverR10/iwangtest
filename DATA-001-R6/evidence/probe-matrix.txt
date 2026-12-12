@@ -1,0 +1,35 @@
+DATA-001-R6 - negative mutations against comparison_method (measured)
+
+Method: the report artifact is copied, one field is replaced, the suite runs,
+and the artifact is restored byte-for-byte (verified: bytes identical: True).
+No source file and no sample is touched.
+
+baseline: 60/60, no red
+
+A  proves := the two parsed objects compare equal
+   58/60
+   red: the_comparison_method_names_the_python_equality_limit, the_test_output_and_the_report_describe_the_same_comparison
+
+B  does_not_prove := strict JSON type identity: ... retype would not be caught; byte order within the response is not normalised
+   59/60
+   red: the_test_output_and_the_report_describe_the_same_comparison
+
+C  does_not_prove := raw HTTP bytes are not compared either (whitespace, key order, framing), so a bool/number or int/float retype would not be caught
+   58/60
+   red: the_comparison_method_names_the_python_equality_limit, the_test_output_and_the_report_describe_the_same_comparison
+
+D  what := Python object equality on both archived samples
+   58/60
+   red: the_equality_claim_is_scoped_in_the_report, the_test_output_and_the_report_describe_the_same_comparison
+
+Why B is the decisive one: it keeps the word 'byte' (so the R5-era check
+'byte' in does_not_prove still passes) and only drops the statement that raw
+HTTP bytes are not compared. Measured against the same mutation:
+
+  6f507fe (R5 assertion, from git)   60/60 passed   red: none          <- missed it
+  c659a9b (R6 assertion)             59/60 passed   red: the cross-check
+
+That pair is the whole argument for R6: the strengthened assertion catches a
+regression the R5 assertion provably let through.
+
+Restoration check after all four probes: 60/60, no red, report bytes identical.

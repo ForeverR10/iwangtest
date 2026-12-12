@@ -1,0 +1,522 @@
+{
+ "data": {
+  "heroStats": {
+   "matchUp": [
+    {
+     "heroId": 1,
+     "matchCountVs": 68630,
+     "vs": [
+      {
+       "heroId2": 94,
+       "matchCount": 297
+      },
+      {
+       "heroId2": 34,
+       "matchCount": 260
+      },
+      {
+       "heroId2": 138,
+       "matchCount": 223
+      },
+      {
+       "heroId2": 80,
+       "matchCount": 74
+      },
+      {
+       "heroId2": 72,
+       "matchCount": 182
+      },
+      {
+       "heroId2": 89,
+       "matchCount": 206
+      },
+      {
+       "heroId2": 129,
+       "matchCount": 179
+      },
+      {
+       "heroId2": 111,
+       "matchCount": 174
+      },
+      {
+       "heroId2": 10,
+       "matchCount": 302
+      },
+      {
+       "heroId2": 57,
+       "matchCount": 384
+      },
+      {
+       "heroId2": 40,
+       "matchCount": 612
+      },
+      {
+       "heroId2": 126,
+       "matchCount": 319
+      },
+      {
+       "heroId2": 17,
+       "matchCount": 421
+      },
+      {
+       "heroId2": 78,
+       "matchCount": 106
+      },
+      {
+       "heroId2": 112,
+       "matchCount": 334
+      },
+      {
+       "heroId2": 96,
+       "matchCount": 213
+      },
+      {
+       "heroId2": 92,
+       "matchCount": 129
+      },
+      {
+       "heroId2": 45,
+       "matchCount": 410
+      },
+      {
+       "heroId2": 77,
+       "matchCount": 281
+      },
+      {
+       "heroId2": 73,
+       "matchCount": 225
+      },
+      {
+       "heroId2": 66,
+       "matchCount": 70
+      },
+      {
+       "heroId2": 22,
+       "matchCount": 1025
+      },
+      {
+       "heroId2": 67,
+       "matchCount": 666
+      },
+      {
+       "heroId2": 86,
+       "matchCount": 835
+      },
+      {
+       "heroId2": 108,
+       "matchCount": 242
+      },
+      {
+       "heroId2": 36,
+       "matchCount": 878
+      },
+      {
+       "heroId2": 102,
+       "matchCount": 584
+      },
+      {
+       "heroId2": 37,
+       "matchCount": 497
+      },
+      {
+       "heroId2": 53,
+       "matchCount": 668
+      },
+      {
+       "heroId2": 150,
+       "matchCount": 13
+      },
+      {
+       "heroId2": 42,
+       "matchCount": 969
+      },
+      {
+       "heroId2": 12,
+       "matchCount": 895
+      },
+      {
+       "heroId2": 113,
+       "matchCount": 404
+      },
+      {
+       "heroId2": 107,
+       "matchCount": 82
+      },
+      {
+       "heroId2": 98,
+       "matchCount": 235
+      },
+      {
+       "heroId2": 131,
+       "matchCount": 290
+      },
+      {
+       "heroId2": 46,
+       "matchCount": 348
+      },
+      {
+       "heroId2": 41,
+       "matchCount": 801
+      },
+      {
+       "heroId2": 119,
+       "matchCount": 464
+      },
+      {
+       "heroId2": 97,
+       "matchCount": 416
+      },
+      {
+       "heroId2": 62,
+       "matchCount": 377
+      },
+      {
+       "heroId2": 21,
+       "matchCount": 1167
+      },
+      {
+       "heroId2": 43,
+       "matchCount": 449
+      },
+      {
+       "heroId2": 71,
+       "matchCount": 922
+      },
+      {
+       "heroId2": 101,
+       "matchCount": 1132
+      },
+      {
+       "heroId2": 25,
+       "matchCount": 886
+      },
+      {
+       "heroId2": 20,
+       "matchCount": 631
+      },
+      {
+       "heroId2": 9,
+       "matchCount": 547
+      },
+      {
+       "heroId2": 51,
+       "matchCount": 165
+      },
+      {
+       "heroId2": 35,
+       "matchCount": 1728
+      },
+      {
+       "heroId2": 99,
+       "matchCount": 805
+      },
+      {
+       "heroId2": 68,
+       "matchCount": 742
+      },
+      {
+       "heroId2": 50,
+       "matchCount": 599
+      },
+      {
+       "heroId2": 54,
+       "matchCount": 582
+      },
+      {
+       "heroId2": 81,
+       "matchCount": 418
+      },
+      {
+       "heroId2": 100,
+       "matchCount": 195
+      },
+      {
+       "heroId2": 128,
+       "matchCount": 287
+      },
+      {
+       "heroId2": 93,
+       "matchCount": 814
+      },
+      {
+       "heroId2": 85,
+       "matchCount": 738
+      },
+      {
+       "heroId2": 84,
+       "matchCount": 1447
+      },
+      {
+       "heroId2": 8,
+       "matchCount": 1027
+      },
+      {
+       "heroId2": 55,
+       "matchCount": 180
+      },
+      {
+       "heroId2": 31,
+       "matchCount": 739
+      },
+      {
+       "heroId2": 26,
+       "matchCount": 1705
+      },
+      {
+       "heroId2": 13,
+       "matchCount": 143
+      },
+      {
+       "heroId2": 110,
+       "matchCount": 165
+      },
+      {
+       "heroId2": 74,
+       "matchCount": 994
+      },
+      {
+       "heroId2": 121,
+       "matchCount": 333
+      },
+      {
+       "heroId2": 38,
+       "matchCount": 200
+      },
+      {
+       "heroId2": 28,
+       "matchCount": 439
+      },
+      {
+       "heroId2": 14,
+       "matchCount": 1666
+      },
+      {
+       "heroId2": 91,
+       "matchCount": 219
+      },
+      {
+       "heroId2": 90,
+       "matchCount": 286
+      },
+      {
+       "heroId2": 49,
+       "matchCount": 486
+      },
+      {
+       "heroId2": 79,
+       "matchCount": 210
+      },
+      {
+       "heroId2": 29,
+       "matchCount": 472
+      },
+      {
+       "heroId2": 2,
+       "matchCount": 1066
+      },
+      {
+       "heroId2": 70,
+       "matchCount": 467
+      },
+      {
+       "heroId2": 123,
+       "matchCount": 666
+      },
+      {
+       "heroId2": 63,
+       "matchCount": 716
+      },
+      {
+       "heroId2": 76,
+       "matchCount": 370
+      },
+      {
+       "heroId2": 61,
+       "matchCount": 348
+      },
+      {
+       "heroId2": 106,
+       "matchCount": 188
+      },
+      {
+       "heroId2": 5,
+       "matchCount": 1304
+      },
+      {
+       "heroId2": 135,
+       "matchCount": 307
+      },
+      {
+       "heroId2": 11,
+       "matchCount": 838
+      },
+      {
+       "heroId2": 3,
+       "matchCount": 213
+      },
+      {
+       "heroId2": 39,
+       "matchCount": 601
+      },
+      {
+       "heroId2": 64,
+       "matchCount": 593
+      },
+      {
+       "heroId2": 104,
+       "matchCount": 1012
+      },
+      {
+       "heroId2": 23,
+       "matchCount": 355
+      },
+      {
+       "heroId2": 47,
+       "matchCount": 889
+      },
+      {
+       "heroId2": 145,
+       "matchCount": 297
+      },
+      {
+       "heroId2": 16,
+       "matchCount": 700
+      },
+      {
+       "heroId2": 82,
+       "matchCount": 202
+      },
+      {
+       "heroId2": 75,
+       "matchCount": 862
+      },
+      {
+       "heroId2": 103,
+       "matchCount": 129
+      },
+      {
+       "heroId2": 69,
+       "matchCount": 215
+      },
+      {
+       "heroId2": 109,
+       "matchCount": 251
+      },
+      {
+       "heroId2": 15,
+       "matchCount": 480
+      },
+      {
+       "heroId2": 87,
+       "matchCount": 359
+      },
+      {
+       "heroId2": 27,
+       "matchCount": 1330
+      },
+      {
+       "heroId2": 95,
+       "matchCount": 412
+      },
+      {
+       "heroId2": 56,
+       "matchCount": 589
+      },
+      {
+       "heroId2": 58,
+       "matchCount": 322
+      },
+      {
+       "heroId2": 105,
+       "matchCount": 710
+      },
+      {
+       "heroId2": 137,
+       "matchCount": 288
+      },
+      {
+       "heroId2": 30,
+       "matchCount": 1281
+      },
+      {
+       "heroId2": 4,
+       "matchCount": 513
+      },
+      {
+       "heroId2": 44,
+       "matchCount": 1427
+      },
+      {
+       "heroId2": 7,
+       "matchCount": 1245
+      },
+      {
+       "heroId2": 33,
+       "matchCount": 255
+      },
+      {
+       "heroId2": 136,
+       "matchCount": 370
+      },
+      {
+       "heroId2": 52,
+       "matchCount": 132
+      },
+      {
+       "heroId2": 120,
+       "matchCount": 103
+      },
+      {
+       "heroId2": 6,
+       "matchCount": 1028
+      },
+      {
+       "heroId2": 48,
+       "matchCount": 882
+      },
+      {
+       "heroId2": 114,
+       "matchCount": 1051
+      },
+      {
+       "heroId2": 19,
+       "matchCount": 343
+      },
+      {
+       "heroId2": 88,
+       "matchCount": 396
+      },
+      {
+       "heroId2": 65,
+       "matchCount": 194
+      },
+      {
+       "heroId2": 32,
+       "matchCount": 924
+      },
+      {
+       "heroId2": 18,
+       "matchCount": 775
+      },
+      {
+       "heroId2": 59,
+       "matchCount": 444
+      },
+      {
+       "heroId2": 83,
+       "matchCount": 147
+      },
+      {
+       "heroId2": 60,
+       "matchCount": 330
+      },
+      {
+       "heroId2": 155,
+       "matchCount": 103
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

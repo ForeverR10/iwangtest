@@ -1,0 +1,34 @@
+{
+ "data": {
+  "__type": {
+   "name": "MatchPlayerPositionType",
+   "kind": "ENUM",
+   "enumValues": [
+    {
+     "name": "POSITION_1"
+    },
+    {
+     "name": "POSITION_2"
+    },
+    {
+     "name": "POSITION_3"
+    },
+    {
+     "name": "POSITION_4"
+    },
+    {
+     "name": "POSITION_5"
+    },
+    {
+     "name": "UNKNOWN"
+    },
+    {
+     "name": "FILTERED"
+    },
+    {
+     "name": "ALL"
+    }
+   ]
+  }
+ }
+}
