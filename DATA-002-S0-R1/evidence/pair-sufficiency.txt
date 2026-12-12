@@ -1,0 +1,41 @@
+Position-level pair sufficiency, rebuilt on a measured denominator.
+
+  M_alp = 95,940 matches/week (Immortal, gameMode ALL_PICK_RANKED, settled week)
+  s     = lobbyType RANKED share of that, not measurable -> swept
+  P     = population aggregates for the settled week (Immortal, All Pick Ranked, per position)
+  k     = 1 facing / 2 same-team;  mass check 9.0 / 40.0
+  universe = 128 heroes from constants.heroes
+
+  s      M(matches/wk)  facing pairs >=30 @1/4/12/52w      observations covered @12w   synergy >=30 @12w
+  1.00       95,940     4.8%  12.5%  20.5%  35.7%       95.5%                     27.8%
+  0.85       81,549     4.2%  11.4%  19.2%  33.7%       94.9%                     26.2%
+  0.70       67,158     3.5%  10.2%  17.7%  31.5%       94.1%                     24.2%
+  0.50       47,970     2.4%   8.3%  15.2%  27.8%       92.3%                     21.2%
+  0.25       23,985     0.9%   4.8%  10.7%  21.2%       86.7%                     15.5%
+
+  s      weeks to cover 50/80/90/95%% of facing observations   head median   mean obs/pair @12w
+  1.00   1/2/6/12                            1.4 weeks     70.3
+  0.85   1/3/6/16                            1.7 weeks     59.7
+  0.70   1/3/8/16                            2.0 weeks     49.2
+  0.50   1/4/12/26                           2.8 weeks     35.1
+  0.25   2/8/26/52                           5.7 weeks     17.6
+
+Two different questions, two different numbers:
+
+  - 'how many of the 147,456 possible pairs reach n>=30' is unweighted and stays small;
+    most pairs are combinations nobody drafts together.
+  - 'how much of what a player actually sees is backed by n>=30' is weighted and is
+    high, because the pairs that matter are drafted often.
+
+  The weighted figure is a deterministic transform of the same pick distribution that
+  drives the counts, so on its own it is close to a restatement. The non-circular
+  anchor is the mean observations per pair: 59.7 at 12 weeks at s=0.85.
+
+Model assumptions, as written:
+  - the settled week's per-position pick distribution is the distribution that keeps producing matches; S0 used the 303-match sample instead and R1 shows that sample is not a random draw
+  - hero picks are independent across the two sides; real drafts are not, so anti-correlated pairs are overestimated -- unchanged from S0
+  - s multiplies every pair count, so the whole table scales with an unmeasured quantity; the table is a band, not a point estimate
+  - the frequency-weighted coverage is a deterministic transform of the same pick distribution that drives the counts, so it says which pairs matter -- it is not independent evidence that the data are dense; the non-tautological anchor is `mean_observations_per_facing_pair`
+
+proves       : how long it takes, under a stated ranked share, for position-level pairs to reach n=30 in the target mode, and how much of what a player would actually see that covers
+does not prove: the ranked share itself, or that a pair at n=30 is a stable estimate

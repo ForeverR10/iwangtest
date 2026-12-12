@@ -1,0 +1,850 @@
+{
+ "schema_version": 1,
+ "task": "DATA-002-S0-R1",
+ "supersedes": "DATA-002-S0",
+ "commit": "c4bf3a69e19b5f89c9fc4e02582fe2dfce9fc680",
+ "worktree_dirty": false,
+ "generated_at": "2026-12-12T17:57:55Z",
+ "sources": {
+  "primary": "STRATZ GraphQL (free Default Token)",
+  "auxiliary": "OpenDota (keyless), field-semantics cross-checks only",
+  "token_in_artifacts": false
+ },
+ "questions": {
+  "is_immortal_ranked_all_pick_weekly_volume_measurable": {
+   "answer": "two stages measurable, the last stage is not",
+   "measured": "Immortal All Pick Ranked is 95940 matches/week, 97.0% of the 98878-match bracket",
+   "not_measured": "the lobbyType RANKED share inside it: HeroStatsQuery has no lobby argument at all",
+   "so": "the target-mode volume is a swept range of 23985 to 95940 matches/week (the swept lobby share is 0.25 to 1.0 of All Pick Ranked), not a point"
+  },
+  "is_position_hero_pair_sample_estimable_on_the_current_patch": {
+   "answer": "not from the sample; yes from the aggregates for the settled week",
+   "from_sample": "70 readable current-patch matches, 1.09 observations per hero-position cell",
+   "from_aggregates": "the settled week begins after 7.42a shipped, so that week's position aggregates are a current-patch distribution",
+   "caveat": "the aggregate tables carry no rows for the current patch, so this is a calendar argument, not a version-attributed measurement"
+  },
+  "does_the_data_prove_same_lane_pairs_or_real_individual_laning": {
+   "answer": "same physical lane enemy combination only",
+   "l2_available": false,
+   "l3_available": false,
+   "so": "the statistic is `same_lane_enemy_combination`; calling it a counter or a laning matchup claims more than the fields support"
+  },
+  "is_303_matches_enough_to_estimate_the_population_pick_distribution": {
+   "answer": "no",
+   "evidence": "every position's TV distance from the population (0.23-0.31) is above the 95th percentile of a same-size multinomial draw (0.13-0.16), and the matches come from 9 sources with about 6.1 independent clusters",
+   "mitigation": "the model no longer uses sample probabilities, so the limitation stops being load-bearing"
+  },
+  "is_the_accumulation_time_for_position_level_pairs_acceptable": {
+   "answer": "yes for what players actually see, no for the full pair table",
+   "at_12_weeks_unweighted": "19.2% of facing pairs reach 30 (base case); 20.5% if every All Pick Ranked game counted",
+   "at_12_weeks_weighted_by_frequency": "94.9% of facing observations are backed by a pair at n>=30 (base case; an upper bound, because picks are modelled as independent)",
+   "mean_observations_per_pair": "60 at 12 weeks, 20 at 4 weeks (base case)",
+   "weeks_to_cover": "50% of facing observations in 1 week(s), 80% in 3, 90% in 6, 95% in 16",
+   "head_median": "the 19072 pairs that make up 90% of what a player sees reach a median of n=30 in 1.7 weeks",
+   "reading": "under the model, the pairs people actually draft saturate inside one patch cycle; the long tail of rarely-drafted pairs never reaches 30, and no amount of free quota changes that because the limit is how often a pair is drafted, not how fast it can be fetched"
+  }
+ },
+ "target_mode": {
+  "immortal_weekly_matches": 98878.0,
+  "alp_weekly_matches": 95940.0,
+  "alp_share_of_bracket": 0.9703,
+  "week_used": {
+   "epoch": 1795651200,
+   "week_of": "2026-11-26"
+  },
+  "per_position_cross_check": {
+   "POSITION_1": {
+    "immortal_weekly": 98637.0,
+    "alp_weekly": 95885.5,
+    "ratio": 0.9721
+   },
+   "POSITION_2": {
+    "immortal_weekly": 98506.0,
+    "alp_weekly": 95793.5,
+    "ratio": 0.9725
+   },
+   "POSITION_3": {
+    "immortal_weekly": 98623.5,
+    "alp_weekly": 95877.0,
+    "ratio": 0.9722
+   },
+   "POSITION_4": {
+    "immortal_weekly": 99032.0,
+    "alp_weekly": 96116.0,
+    "ratio": 0.9706
+   },
+   "POSITION_5": {
+    "immortal_weekly": 98529.0,
+    "alp_weekly": 95725.5,
+    "ratio": 0.9715
+   }
+  },
+  "per_position_ratio_min": 0.9706,
+  "per_position_ratio_max": 0.9725,
+  "latest_week_alp_share": 0.6594,
+  "mode_attribution_also_lags": true,
+  "lobby_filter_in_aggregates": {
+   "available": false,
+   "winWeek_arguments": [
+    "heroIds",
+    "take",
+    "skip",
+    "bracketIds",
+    "positionIds",
+    "regionIds",
+    "gameModeIds",
+    "groupBy"
+   ],
+   "lobby_arguments_found": [],
+   "note": "no field in HeroStatsQuery takes a lobby argument, so lobbyType RANKED cannot be isolated in any aggregate"
+  },
+  "sample_lobby_mix_within_target_mode": {
+   "RANKED": 753,
+   "UNRANKED": 114,
+   "PRACTICE": 19
+  },
+  "sample_matches_in_target_mode": 886,
+  "sample_is_pre_filter": "measured on the unfiltered union, before the RANKED filter, so it can differ from 100%",
+  "sample_ranked_share": 0.8499,
+  "ranked_weekly_is_measurable": false,
+  "ranked_share_bias": {
+   "direction": "overstated",
+   "reason": "the sample is the recent history of top-10 leaderboard players; the Immortal bracket as a whole includes unranked games played by lower-ranked immortal accounts, which the seeds under-represent"
+  },
+  "what_proves": "the target gameMode's share of the bracket, measured on the population, and that no lobby filter exists to narrow it further",
+  "does_not_prove": "the ranked share inside All Pick Ranked; that number has no population-level source in this API"
+ },
+ "version": {
+  "constant_table_max_id": 192,
+  "constant_table_max_name": "7.42a",
+  "constant_table_as_of": "2026-11-24T00:00:00Z",
+  "constant_table_entries": 191,
+  "population_aggregate_rows_for_current_patch": 0,
+  "population_route_measured": false,
+  "settled_week_starts_after_patch": true,
+  "settled_week": {
+   "epoch": 1795651200,
+   "week_of": "2026-11-26"
+  },
+  "sample_versions_readable": {
+   "175": 79,
+   "178": 51,
+   "189": 27,
+   "190": 57,
+   "191": 19,
+   "192": 70
+  },
+  "sample_versions_usable": {
+   "175": 79,
+   "178": 53,
+   "189": 67,
+   "190": 68,
+   "191": 22,
+   "192": 76
+  },
+  "sample_matches_on_current_patch": 70,
+  "sample_share_on_current_patch": 0.231,
+  "observations_per_hero_position_cell_on_current_patch": 1.094,
+  "current_patch_distribution_estimable_from_sample": false,
+  "current_patch_distribution_estimable_from_population": true,
+  "why": "70 readable current-patch matches give about one observation per hero-position cell, which cannot estimate a 128-outcome distribution; the aggregate tables carry no rows for the current patch at all. The one route that does work is the settled week's position aggregates, and that week begins after the patch shipped.",
+  "what_proves": "where version support stops: per-match records carry the current patch, the aggregates do not",
+  "does_not_prove": "that a player's client was already on the patch during that week; STRATZ attributes by match, this argument attributes by calendar"
+ },
+ "lane_capability": {
+  "levels": {
+   "L1_same_physical_lane_enemy_combination": {
+    "available": true,
+    "how": "players.lane (faction-relative) + players.position, mapped to bottom/mid/top",
+    "unit": "one ordered (position, hero) x (position, hero) pair per match, for the two sides of one physical lane",
+    "status": "computed in this report and in S0"
+   },
+   "L2_actual_individual_matchup": {
+    "available": false,
+    "why": "no field states which enemy hero a player actually laned against or for how long; lane_pos in OpenDota is a per-player position sample grid, not an interaction record, and STRATZ exposes no equivalent"
+   },
+   "L3_per_player_lane_outcome": {
+    "available": false,
+    "why": "laneReport is creep counts per faction, and bottom/mid/topLaneOutcome are faction-level outcomes; neither is per player"
+   }
+  },
+  "renamed_statistic": "same_lane_enemy_combination",
+  "must_not_be_called": [
+   "counter matchup",
+   "laning counter",
+   "individual lane matchup"
+  ],
+  "pairing_requires": "players.lane and players.position on all ten players; a match missing either is dropped whole",
+  "positions_are_crossed_not_paired": "the two players of one lane on one side are each paired with both enemy laners, so a 2v2 lane yields four pairs, not two",
+  "unpairable_lane_slots": {
+   "roaming_or_jungle": 12,
+   "total_player_slots": 3030,
+   "share": 0.004,
+   "note": "roaming and jungle assignments carry no physical lane, so those players are dropped from pairing; the share is small in this sample"
+  },
+  "what_proves": "which pairs are physically in the same lane",
+  "does_not_prove": "that those heroes traded with each other, or for how long"
+ },
+ "lane_semantics_s0": {
+  "claim": "STRATZ MatchPlayerType.lane is faction-relative: SAFE_LANE means the player's own safe lane",
+  "rule": {
+   "radiant_safe_lane": "bottom",
+   "radiant_off_lane": "top",
+   "dire_safe_lane": "top",
+   "dire_off_lane": "bottom",
+   "mid": "mid",
+   "facing": "a radiant player faces the dire player whose physical lane is the same"
+  },
+  "checks": [
+   {
+    "match_id": 9134117303,
+    "stratz_lobby": "RANKED",
+    "stratz_mode": "ALL_PICK_RANKED",
+    "opendota_lobby": 7,
+    "opendota_mode": 22,
+    "radiant_safe_is_bottom": true,
+    "dire_safe_is_top": true,
+    "radiant_off_is_top": true,
+    "dire_off_is_bottom": true,
+    "mid_is_mid": true,
+    "naive_same_label_pairs_same_physical_lane": false,
+    "players_checked": 10
+   },
+   {
+    "match_id": 9136252130,
+    "stratz_lobby": "RANKED",
+    "stratz_mode": "ALL_PICK_RANKED",
+    "opendota_lobby": 7,
+    "opendota_mode": 22,
+    "radiant_safe_is_bottom": true,
+    "dire_safe_is_top": true,
+    "radiant_off_is_top": true,
+    "dire_off_is_bottom": true,
+    "mid_is_mid": true,
+    "naive_same_label_pairs_same_physical_lane": false,
+    "players_checked": 10
+   },
+   {
+    "match_id": 9136436089,
+    "stratz_lobby": "RANKED",
+    "stratz_mode": "ALL_PICK_RANKED",
+    "opendota_lobby": 7,
+    "opendota_mode": 22,
+    "radiant_safe_is_bottom": true,
+    "dire_safe_is_top": true,
+    "radiant_off_is_top": true,
+    "dire_off_is_bottom": true,
+    "mid_is_mid": true,
+    "naive_same_label_pairs_same_physical_lane": false,
+    "players_checked": 10
+   }
+  ],
+  "all_checks_hold": true,
+  "naive_same_label_join_pairs_the_wrong_heroes": true,
+  "what_proves": "on these matches, the label is relative, and the physical lane is recoverable by flipping the faction",
+  "does_not_prove": "that the mapping holds for every match type (custom lobbies, roaming/jungle assignments, unparsed rows)"
+ },
+ "statistics": {
+  "model": {
+   "formula": "weekly_pairs(posA,heroA,posB,heroB) = M_alp * s * P(heroA|posA) * P(heroB|posB)",
+   "M_alp": 95940.0,
+   "s": "lobbyType RANKED share of All Pick Ranked, not measurable; swept in `sensitivity`",
+   "s_base": 0.85,
+   "hero_universe": {
+    "count": 128,
+    "source": "constants.heroes",
+    "note": "catalogue ids, not range(1,128): real ids reach 155 with 28 gaps"
+   },
+   "probability_source": "population aggregates for the settled week (Immortal, All Pick Ranked, per position)",
+   "smoothing": {
+    "alpha": 0.5,
+    "prior_share_of_each_position": 0.095522,
+    "note": "on population counts the prior is 0.033% of the distribution, versus 9.55% on S0's 606-observation sample, so smoothing no longer shapes the tail"
+   },
+   "k": {
+    "facing": 1.0,
+    "synergy": 2.0
+   },
+   "mass_check": {
+    "facing_mass": 9.0,
+    "expected": 9.0,
+    "synergy_mass": 40.0,
+    "synergy_expected": 40.0
+   },
+   "assumptions": [
+    "the settled week's per-position pick distribution is the distribution that keeps producing matches; S0 used the 303-match sample instead and R1 shows that sample is not a random draw",
+    "hero picks are independent across the two sides; real drafts are not, so anti-correlated pairs are overestimated -- unchanged from S0",
+    "s multiplies every pair count, so the whole table scales with an unmeasured quantity; the table is a band, not a point estimate",
+    "the frequency-weighted coverage is a deterministic transform of the same pick distribution that drives the counts, so it says which pairs matter -- it is not independent evidence that the data are dense; the non-tautological anchor is `mean_observations_per_facing_pair`"
+   ]
+  },
+  "revision_vs_s0": {
+   "s0_reported": {
+    "facing_share_12w": 0.2605,
+    "facing_share_52w": 0.5372,
+    "median_weeks": 41.3,
+    "p90_weeks": 543.2,
+    "denominator_matches_per_week": 98878.0,
+    "probability_source": "the 303-match sample, Laplace 0.5"
+   },
+   "what_changed": [
+    "denominator: the whole Immortal bracket became the All Pick Ranked slice of it, and the ranked share inside that slice became a swept parameter instead of 1.0",
+    "probabilities: the 303-match leaderboard-seed sample was replaced by the settled week's population aggregates, because the sample fails a representativeness test (see `representativeness`)",
+    "hero universe: range(1,128) became the catalogue; the old range covered 119 real heroes plus 9 nonexistent ids and omitted 9 real ones",
+    "smoothing: the Laplace prior fell from 9.55% of each position distribution to 0.033%, so the tail is now data rather than prior"
+   ],
+   "why_s0_tail_was_an_artifact": {
+    "prior_share": 0.095522,
+    "per_hero_prior_probability": 0.00074627,
+    "prior_implied_weeks": 544.8,
+    "s0_p90_reported": 543.2,
+    "reading": "S0's 90th percentile sits on the Laplace prior's own value, so it measured the prior rather than the API"
+   },
+   "comparability": "the two tables answer different questions and must not be read side by side; this one is conditioned on a ranked share the other one assumed to be 1.0 and on a hero universe the other one got wrong"
+  },
+  "sensitivity": [
+   {
+    "ranked_share_assumed": 1.0,
+    "target_mode_weekly_matches": 95940.0,
+    "facing": [
+     {
+      "weeks": 1,
+      "reaching_30": 7109,
+      "pairs": 147456,
+      "share_of_pairs": 0.0482,
+      "share_of_observations": 0.6911
+     },
+     {
+      "weeks": 4,
+      "reaching_30": 18383,
+      "pairs": 147456,
+      "share_of_pairs": 0.1247,
+      "share_of_observations": 0.8942
+     },
+     {
+      "weeks": 12,
+      "reaching_30": 30230,
+      "pairs": 147456,
+      "share_of_pairs": 0.205,
+      "share_of_observations": 0.9554
+     },
+     {
+      "weeks": 52,
+      "reaching_30": 52656,
+      "pairs": 147456,
+      "share_of_pairs": 0.3571,
+      "share_of_observations": 0.9879
+     }
+    ],
+    "synergy": [
+     {
+      "weeks": 1,
+      "reaching_30": 27288,
+      "pairs": 327680,
+      "share_of_pairs": 0.0833,
+      "share_of_observations": 0.8112
+     },
+     {
+      "weeks": 4,
+      "reaching_30": 58226,
+      "pairs": 327680,
+      "share_of_pairs": 0.1777,
+      "share_of_observations": 0.9367
+     },
+     {
+      "weeks": 12,
+      "reaching_30": 91078,
+      "pairs": 327680,
+      "share_of_pairs": 0.2779,
+      "share_of_observations": 0.9747
+     },
+     {
+      "weeks": 52,
+      "reaching_30": 149320,
+      "pairs": 327680,
+      "share_of_pairs": 0.4557,
+      "share_of_observations": 0.9941
+     }
+    ],
+    "facing_weeks_to_cover_mass": {
+     "50pct": 1,
+     "80pct": 2,
+     "90pct": 6,
+     "95pct": 12
+    },
+    "facing_head_median_weeks": {
+     "pairs_in_head": 19072,
+     "share_of_mass_covered": 0.9,
+     "median_weeks": 1.4
+    },
+    "mean_observations_per_facing_pair": {
+     "at_4_weeks": 23.42,
+     "at_12_weeks": 70.27
+    }
+   },
+   {
+    "ranked_share_assumed": 0.85,
+    "target_mode_weekly_matches": 81549.0,
+    "facing": [
+     {
+      "weeks": 1,
+      "reaching_30": 6178,
+      "pairs": 147456,
+      "share_of_pairs": 0.0419,
+      "share_of_observations": 0.656
+     },
+     {
+      "weeks": 4,
+      "reaching_30": 16871,
+      "pairs": 147456,
+      "share_of_pairs": 0.1144,
+      "share_of_observations": 0.88
+     },
+     {
+      "weeks": 12,
+      "reaching_30": 28282,
+      "pairs": 147456,
+      "share_of_pairs": 0.1918,
+      "share_of_observations": 0.9493
+     },
+     {
+      "weeks": 52,
+      "reaching_30": 49704,
+      "pairs": 147456,
+      "share_of_pairs": 0.3371,
+      "share_of_observations": 0.9858
+     }
+    ],
+    "synergy": [
+     {
+      "weeks": 1,
+      "reaching_30": 24302,
+      "pairs": 327680,
+      "share_of_pairs": 0.0742,
+      "share_of_observations": 0.7858
+     },
+     {
+      "weeks": 4,
+      "reaching_30": 53868,
+      "pairs": 327680,
+      "share_of_pairs": 0.1644,
+      "share_of_observations": 0.9274
+     },
+     {
+      "weeks": 12,
+      "reaching_30": 85730,
+      "pairs": 327680,
+      "share_of_pairs": 0.2616,
+      "share_of_observations": 0.9709
+     },
+     {
+      "weeks": 52,
+      "reaching_30": 142280,
+      "pairs": 327680,
+      "share_of_pairs": 0.4342,
+      "share_of_observations": 0.9929
+     }
+    ],
+    "facing_weeks_to_cover_mass": {
+     "50pct": 1,
+     "80pct": 3,
+     "90pct": 6,
+     "95pct": 16
+    },
+    "facing_head_median_weeks": {
+     "pairs_in_head": 19072,
+     "share_of_mass_covered": 0.9,
+     "median_weeks": 1.7
+    },
+    "mean_observations_per_facing_pair": {
+     "at_4_weeks": 19.91,
+     "at_12_weeks": 59.73
+    }
+   },
+   {
+    "ranked_share_assumed": 0.7,
+    "target_mode_weekly_matches": 67158.0,
+    "facing": [
+     {
+      "weeks": 1,
+      "reaching_30": 5112,
+      "pairs": 147456,
+      "share_of_pairs": 0.0347,
+      "share_of_observations": 0.608
+     },
+     {
+      "weeks": 4,
+      "reaching_30": 15110,
+      "pairs": 147456,
+      "share_of_pairs": 0.1025,
+      "share_of_observations": 0.8602
+     },
+     {
+      "weeks": 12,
+      "reaching_30": 26111,
+      "pairs": 147456,
+      "share_of_pairs": 0.1771,
+      "share_of_observations": 0.9411
+     },
+     {
+      "weeks": 52,
+      "reaching_30": 46491,
+      "pairs": 147456,
+      "share_of_pairs": 0.3153,
+      "share_of_observations": 0.983
+     }
+    ],
+    "synergy": [
+     {
+      "weeks": 1,
+      "reaching_30": 20986,
+      "pairs": 327680,
+      "share_of_pairs": 0.064,
+      "share_of_observations": 0.7522
+     },
+     {
+      "weeks": 4,
+      "reaching_30": 49094,
+      "pairs": 327680,
+      "share_of_pairs": 0.1498,
+      "share_of_observations": 0.9153
+     },
+     {
+      "weeks": 12,
+      "reaching_30": 79376,
+      "pairs": 327680,
+      "share_of_pairs": 0.2422,
+      "share_of_observations": 0.9655
+     },
+     {
+      "weeks": 52,
+      "reaching_30": 134008,
+      "pairs": 327680,
+      "share_of_pairs": 0.409,
+      "share_of_observations": 0.9913
+     }
+    ],
+    "facing_weeks_to_cover_mass": {
+     "50pct": 1,
+     "80pct": 3,
+     "90pct": 8,
+     "95pct": 16
+    },
+    "facing_head_median_weeks": {
+     "pairs_in_head": 19072,
+     "share_of_mass_covered": 0.9,
+     "median_weeks": 2.0
+    },
+    "mean_observations_per_facing_pair": {
+     "at_4_weeks": 16.4,
+     "at_12_weeks": 49.19
+    }
+   },
+   {
+    "ranked_share_assumed": 0.5,
+    "target_mode_weekly_matches": 47970.0,
+    "facing": [
+     {
+      "weeks": 1,
+      "reaching_30": 3538,
+      "pairs": 147456,
+      "share_of_pairs": 0.024,
+      "share_of_observations": 0.5155
+     },
+     {
+      "weeks": 4,
+      "reaching_30": 12210,
+      "pairs": 147456,
+      "share_of_pairs": 0.0828,
+      "share_of_observations": 0.8175
+     },
+     {
+      "weeks": 12,
+      "reaching_30": 22403,
+      "pairs": 147456,
+      "share_of_pairs": 0.1519,
+      "share_of_observations": 0.9229
+     },
+     {
+      "weeks": 52,
+      "reaching_30": 40973,
+      "pairs": 147456,
+      "share_of_pairs": 0.2779,
+      "share_of_observations": 0.9767
+     }
+    ],
+    "synergy": [
+     {
+      "weeks": 1,
+      "reaching_30": 15836,
+      "pairs": 327680,
+      "share_of_pairs": 0.0483,
+      "share_of_observations": 0.684
+     },
+     {
+      "weeks": 4,
+      "reaching_30": 41368,
+      "pairs": 327680,
+      "share_of_pairs": 0.1262,
+      "share_of_observations": 0.8897
+     },
+     {
+      "weeks": 12,
+      "reaching_30": 69338,
+      "pairs": 327680,
+      "share_of_pairs": 0.2116,
+      "share_of_observations": 0.9545
+     },
+     {
+      "weeks": 52,
+      "reaching_30": 120230,
+      "pairs": 327680,
+      "share_of_pairs": 0.3669,
+      "share_of_observations": 0.9878
+     }
+    ],
+    "facing_weeks_to_cover_mass": {
+     "50pct": 1,
+     "80pct": 4,
+     "90pct": 12,
+     "95pct": 26
+    },
+    "facing_head_median_weeks": {
+     "pairs_in_head": 19072,
+     "share_of_mass_covered": 0.9,
+     "median_weeks": 2.8
+    },
+    "mean_observations_per_facing_pair": {
+     "at_4_weeks": 11.71,
+     "at_12_weeks": 35.13
+    }
+   },
+   {
+    "ranked_share_assumed": 0.25,
+    "target_mode_weekly_matches": 23985.0,
+    "facing": [
+     {
+      "weeks": 1,
+      "reaching_30": 1308,
+      "pairs": 147456,
+      "share_of_pairs": 0.0089,
+      "share_of_observations": 0.2994
+     },
+     {
+      "weeks": 4,
+      "reaching_30": 7109,
+      "pairs": 147456,
+      "share_of_pairs": 0.0482,
+      "share_of_observations": 0.6911
+     },
+     {
+      "weeks": 12,
+      "reaching_30": 15714,
+      "pairs": 147456,
+      "share_of_pairs": 0.1066,
+      "share_of_observations": 0.8674
+     },
+     {
+      "weeks": 52,
+      "reaching_30": 31254,
+      "pairs": 147456,
+      "share_of_pairs": 0.212,
+      "share_of_observations": 0.9583
+     }
+    ],
+    "synergy": [
+     {
+      "weeks": 1,
+      "reaching_30": 7616,
+      "pairs": 327680,
+      "share_of_pairs": 0.0232,
+      "share_of_observations": 0.5019
+     },
+     {
+      "weeks": 4,
+      "reaching_30": 27288,
+      "pairs": 327680,
+      "share_of_pairs": 0.0833,
+      "share_of_observations": 0.8112
+     },
+     {
+      "weeks": 12,
+      "reaching_30": 50818,
+      "pairs": 327680,
+      "share_of_pairs": 0.1551,
+      "share_of_observations": 0.9199
+     },
+     {
+      "weeks": 52,
+      "reaching_30": 93902,
+      "pairs": 327680,
+      "share_of_pairs": 0.2866,
+      "share_of_observations": 0.9765
+     }
+    ],
+    "facing_weeks_to_cover_mass": {
+     "50pct": 2,
+     "80pct": 8,
+     "90pct": 26,
+     "95pct": 52
+    },
+    "facing_head_median_weeks": {
+     "pairs_in_head": 19072,
+     "share_of_mass_covered": 0.9,
+     "median_weeks": 5.7
+    },
+    "mean_observations_per_facing_pair": {
+     "at_4_weeks": 5.86,
+     "at_12_weeks": 17.57
+    }
+   }
+  ],
+  "observed_in_sample": {
+   "matches": 303,
+   "note": "the sample's own pair counts are context only; they are not model inputs"
+  },
+  "what_proves": "how long it takes, under a stated ranked share, for position-level pairs to reach n=30 in the target mode, and how much of what a player would actually see that covers",
+  "does_not_prove": "the ranked share itself, or that a pair at n=30 is a stable estimate"
+ },
+ "representativeness": {
+  "sample_matches": 303,
+  "distinct_source_players": 9,
+  "distinct_players_in_sample": 1859,
+  "source_contribution": {
+   "harvest:484899620": 79,
+   "harvest:373066595": 51,
+   "bfs:19744": 48,
+   "harvest:124846584": 42,
+   "harvest:370295873": 28,
+   "bfs:338977573": 27,
+   "harvest:162094694": 25,
+   "harvest:150982730": 2,
+   "harvest:905826735": 1
+  },
+  "largest_source_share": 0.2607,
+  "top3_source_share": 0.5875,
+  "hhi": 0.164,
+  "effective_independent_clusters": 6.1,
+  "tv_vs_population": [
+   {
+    "position": "POSITION_1",
+    "sample_observations": 606,
+    "distinct_heroes_in_sample": 67,
+    "distinct_heroes_in_population": 127,
+    "tv_distance": 0.2996,
+    "noise_band_p05": 0.095,
+    "noise_band_p95": 0.1334,
+    "outside_noise_band": true,
+    "max_single_hero_gap": 0.0472
+   },
+   {
+    "position": "POSITION_2",
+    "sample_observations": 606,
+    "distinct_heroes_in_sample": 74,
+    "distinct_heroes_in_population": 127,
+    "tv_distance": 0.309,
+    "noise_band_p05": 0.1177,
+    "noise_band_p95": 0.1569,
+    "outside_noise_band": true,
+    "max_single_hero_gap": 0.0648
+   },
+   {
+    "position": "POSITION_3",
+    "sample_observations": 606,
+    "distinct_heroes_in_sample": 83,
+    "distinct_heroes_in_population": 127,
+    "tv_distance": 0.2865,
+    "noise_band_p05": 0.1097,
+    "noise_band_p95": 0.1489,
+    "outside_noise_band": true,
+    "max_single_hero_gap": 0.0449
+   },
+   {
+    "position": "POSITION_4",
+    "sample_observations": 606,
+    "distinct_heroes_in_sample": 81,
+    "distinct_heroes_in_population": 127,
+    "tv_distance": 0.23,
+    "noise_band_p05": 0.1137,
+    "noise_band_p95": 0.1542,
+    "outside_noise_band": true,
+    "max_single_hero_gap": 0.0228
+   },
+   {
+    "position": "POSITION_5",
+    "sample_observations": 606,
+    "distinct_heroes_in_sample": 81,
+    "distinct_heroes_in_population": 127,
+    "tv_distance": 0.2709,
+    "noise_band_p05": 0.1084,
+    "noise_band_p95": 0.1456,
+    "outside_noise_band": true,
+    "max_single_hero_gap": 0.041
+   }
+  ],
+  "all_positions_outside_noise_band": true,
+  "verdict": "not representative",
+  "verdict_basis": "every position's distance from the population distribution exceeds the 95th percentile of a same-size multinomial draw from that population, so the gap is structural rather than small-sample noise; on top of that, 303 matches come from 9 sources whose concentration index implies about 6 independent clusters",
+  "consequence_for_the_model": "pick probabilities are taken from the population aggregates, not from this sample; the sample is used for field quality, lobby mix, version mix and pair counts, and each of those is reported as sample-scoped",
+  "what_proves": "that this sample cannot stand in for the population's hero distribution",
+  "does_not_prove": "that the population aggregates are correct; they are the provider's own totals and were not independently reconstructed"
+ },
+ "verdict": {
+  "items": {
+   "immortal_ranked_all_pick_volume": {
+    "verdict": "PARTIAL GO",
+    "evidence": "All Pick Ranked is 97.0% of the Immortal bracket and is measurable; the ranked share inside it is not measurable because no aggregate field takes a lobby filter",
+    "scope": "population aggregates; lobby share carried as a swept parameter"
+   },
+   "current_patch_volume": {
+    "verdict": "GO",
+    "evidence": "the settled week starts after 7.42a shipped, so its All Pick Ranked volume is current-patch volume",
+    "scope": "calendar argument; the aggregate table itself has 0 rows for this patch"
+   },
+   "current_patch_position_distribution": {
+    "verdict": "PARTIAL GO",
+    "evidence": "not estimable from 70 current-patch sample matches (1.09 observations per cell); estimable from the settled week's population aggregates",
+    "scope": "aggregates are not version-attributed; the mapping is by week start, not by match field"
+   },
+   "same_lane_pairing": {
+    "verdict": "PARTIAL GO",
+    "evidence": "same physical lane enemy combinations are computable and verified per player; actual individual matchups and per-player lane outcomes have no field",
+    "scope": "L1 only; the statistic is named same_lane_enemy_combination"
+   },
+   "sample_representativeness": {
+    "verdict": "NO-GO",
+    "evidence": "TV distance 0.23-0.31 against a 0.13-0.16 noise band on every position, and about 6.1 independent clusters behind 303 matches",
+    "scope": "as a stand-in for population pick rates; the sample is still valid for field semantics and quality"
+   },
+   "position_specific_pair_sufficiency": {
+    "verdict": "PARTIAL GO",
+    "evidence": "at the base ranked share 19.2% of facing pairs reach 30 in 12 weeks but 94.9% of facing observations are covered; the head median is 1.7 weeks while the unweighted pair table stays thin",
+    "scope": "band across the unmeasured ranked share; independence assumption still optimistic"
+   },
+   "synergy_sufficiency": {
+    "verdict": "PARTIAL GO",
+    "evidence": "26.2% of same-team position pairs reach 30 in 12 weeks at the base share",
+    "scope": "same as facing"
+   },
+   "s0_statistics_reporting_defect": {
+    "verdict": "NO-GO",
+    "evidence": "S0's median 41.3 weeks and p90 543.2 weeks were produced with a hero universe that covered 119 real heroes plus 9 nonexistent ids and a Laplace prior worth 9.55% of each position distribution; the p90 sits on that prior's own value (545 weeks), so it measured the prior",
+    "scope": "the S0 pair tables are superseded by this report; S0's field, retrieval and volume findings are not affected"
+   }
+  },
+  "overall": "PARTIAL GO",
+  "summary": "the denominator is now a measured bracket share plus a swept lobby share, not an assumption that every Immortal match is ranked All Pick; with the denominator, the probabilities and the hero universe corrected, the pair shortage is a tail problem rather than a whole-table problem -- what players actually see is covered within a patch cycle, and the rare pairs never are"
+ },
+ "limitations": [
+  "The ranked share of All Pick Ranked is unmeasured. No aggregate field accepts a lobby filter, so the sensitivity table is a band: every number scales linearly with a quantity the API does not expose.",
+  "Hero picks are still treated as independent across sides. This is the second error and it is unchanged from S0: anti-correlated counter pairs are overestimated, which makes the frequency-weighted coverage an upper bound. The direction is known, the size is not.",
+  "The sample's ranked share (85.0%) is the top of the plausible band, not the middle: leaderboard seeds are top-10 players who under-play unranked relative to the bracket, so the true share is more likely below it than above.",
+  "Accumulation competes with patch churn. The weeks in this table are calendar weeks on a frozen pick distribution, and the 90%-of-observations point lands around one patch cycle; a new patch resets the distribution, so a live aggregator would be re-learning continuously rather than converging once.",
+  "The current-patch mapping is a calendar argument (settled week starts after the patch date), not a version-attributed measurement. The aggregate tables carry no rows for this patch, so the two sources cannot be cross-checked.",
+  "The population aggregates are the provider's own totals. They were not independently reconstructed, and a systematic error in them would move every number in this report.",
+  "Same-lane pairing crosses the two players of a lane with both enemy laners, so a 2v2 lane contributes four pairs. Those four pairs are not four independent observations of the same interaction.",
+  "Roaming and jungle assignments carry no physical lane and are dropped from pairing; in this sample that is a small share, but a future meta with more roaming would silently shrink the usable set.",
+  "Position-denominated aggregates lag the newest week in both the bracket total and the mode filter, so mode-filtered positional reads must stay one week behind.",
+  "S0's pair tables are superseded: they used a hero universe that omitted nine real heroes, a sample-derived pick distribution that fails the representativeness test, and a denominator that counted every Immortal match. S0's retrieval, field-quality and volume findings are not affected by any of that."
+ ]
+}

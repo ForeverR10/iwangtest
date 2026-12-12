@@ -1,0 +1,48 @@
+Sections that carry numbers, and the scope each declares:
+
+[target_mode]
+  proves        : the target gameMode's share of the bracket, measured on the population, and that no lobby filter exists to narrow it further
+  does not prove: the ranked share inside All Pick Ranked; that number has no population-level source in this API
+
+[version]
+  proves        : where version support stops: per-match records carry the current patch, the aggregates do not
+  does not prove: that a player's client was already on the patch during that week; STRATZ attributes by match, this argument attributes by calendar
+
+[lane_capability]
+  proves        : which pairs are physically in the same lane
+  does not prove: that those heroes traded with each other, or for how long
+
+[statistics]
+  proves        : how long it takes, under a stated ranked share, for position-level pairs to reach n=30 in the target mode, and how much of what a player would actually see that covers
+  does not prove: the ranked share itself, or that a pair at n=30 is a stable estimate
+
+[representativeness]
+  proves        : that this sample cannot stand in for the population's hero distribution
+  does not prove: that the population aggregates are correct; they are the provider's own totals and were not independently reconstructed
+
+Verdict items and their scope:
+
+  immortal_ranked_all_pick_volume        PARTIAL GO  population aggregates; lobby share carried as a swept parameter
+  current_patch_volume                   GO          calendar argument; the aggregate table itself has 0 rows for this patch
+  current_patch_position_distribution    PARTIAL GO  aggregates are not version-attributed; the mapping is by week start, not by match field
+  same_lane_pairing                      PARTIAL GO  L1 only; the statistic is named same_lane_enemy_combination
+  sample_representativeness              NO-GO       as a stand-in for population pick rates; the sample is still valid for field semantics and quality
+  position_specific_pair_sufficiency     PARTIAL GO  band across the unmeasured ranked share; independence assumption still optimistic
+  synergy_sufficiency                    PARTIAL GO  same as facing
+  s0_statistics_reporting_defect         NO-GO       the S0 pair tables are superseded by this report; S0's field, retrieval and volume findings are not affected
+
+Overall: PARTIAL GO
+
+the denominator is now a measured bracket share plus a swept lobby share, not an assumption that every Immortal match is ranked All Pick; with the denominator, the probabilities and the hero universe corrected, the pair shortage is a tail problem rather than a whole-table problem -- what players actually see is covered within a patch cycle, and the rare pairs never are
+
+Limitations, verbatim:
+  - The ranked share of All Pick Ranked is unmeasured. No aggregate field accepts a lobby filter, so the sensitivity table is a band: every number scales linearly with a quantity the API does not expose.
+  - Hero picks are still treated as independent across sides. This is the second error and it is unchanged from S0: anti-correlated counter pairs are overestimated, which makes the frequency-weighted coverage an upper bound. The direction is known, the size is not.
+  - The sample's ranked share (85.0%) is the top of the plausible band, not the middle: leaderboard seeds are top-10 players who under-play unranked relative to the bracket, so the true share is more likely below it than above.
+  - Accumulation competes with patch churn. The weeks in this table are calendar weeks on a frozen pick distribution, and the 90%-of-observations point lands around one patch cycle; a new patch resets the distribution, so a live aggregator would be re-learning continuously rather than converging once.
+  - The current-patch mapping is a calendar argument (settled week starts after the patch date), not a version-attributed measurement. The aggregate tables carry no rows for this patch, so the two sources cannot be cross-checked.
+  - The population aggregates are the provider's own totals. They were not independently reconstructed, and a systematic error in them would move every number in this report.
+  - Same-lane pairing crosses the two players of a lane with both enemy laners, so a 2v2 lane contributes four pairs. Those four pairs are not four independent observations of the same interaction.
+  - Roaming and jungle assignments carry no physical lane and are dropped from pairing; in this sample that is a small share, but a future meta with more roaming would silently shrink the usable set.
+  - Position-denominated aggregates lag the newest week in both the bracket total and the mode filter, so mode-filtered positional reads must stay one week behind.
+  - S0's pair tables are superseded: they used a hero universe that omitted nine real heroes, a sample-derived pick distribution that fails the representativeness test, and a denominator that counted every Immortal match. S0's retrieval, field-quality and volume findings are not affected by any of that.

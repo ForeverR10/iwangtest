@@ -1,0 +1,118 @@
+{
+ "task": "DATA-002-S0-R1",
+ "report_untouched": true,
+ "probes": [
+  {
+   "mutation": "denominator_back_to_the_whole_bracket",
+   "why": "the exact mistake S0 made: put the bracket total back in place of the target-mode slice",
+   "red": [
+    "the_reported_alp_volume_recomputes_from_the_sample"
+   ],
+   "expected": [
+    "the_reported_alp_volume_recomputes_from_the_sample"
+   ],
+   "missing": [],
+   "extra": [],
+   "summary": "80/81 passed",
+   "ok": true
+  },
+  {
+   "mutation": "s0_smoothing_mass_restored",
+   "why": "the S0-era probability mass (7.96 instead of 9.0), which the range(1,128) universe produced",
+   "red": [
+    "the_facing_probabilities_sum_to_nine"
+   ],
+   "expected": [
+    "the_facing_probabilities_sum_to_nine"
+   ],
+   "missing": [],
+   "extra": [],
+   "summary": "80/81 passed",
+   "ok": true
+  },
+  {
+   "mutation": "lane_claim_upgraded_to_a_counter",
+   "why": "renaming the statistic to what the fields cannot support",
+   "red": [
+    "the_statistic_is_renamed_to_what_the_fields_support"
+   ],
+   "expected": [
+    "the_statistic_is_renamed_to_what_the_fields_support"
+   ],
+   "missing": [],
+   "extra": [],
+   "summary": "80/81 passed",
+   "ok": true
+  },
+  {
+   "mutation": "sample_declared_representative",
+   "why": "hiding the bias instead of reporting it",
+   "red": [
+    "every_position_is_outside_the_sampling_noise_band",
+    "the_verdict_is_not_representative"
+   ],
+   "expected": [
+    "the_verdict_is_not_representative",
+    "every_position_is_outside_the_sampling_noise_band"
+   ],
+   "missing": [],
+   "extra": [],
+   "summary": "79/81 passed",
+   "ok": true
+  },
+  {
+   "mutation": "current_patch_sample_inflated",
+   "why": "claiming the current patch is estimable when it holds 70 readable matches",
+   "red": [
+    "the_current_patch_share_of_the_sample_recomputes",
+    "the_current_patch_has_too_few_readable_matches_to_estimate_a_distribution",
+    "the_sample_is_not_silently_mixed_across_versions"
+   ],
+   "expected": [
+    "the_current_patch_has_too_few_readable_matches_to_estimate_a_distribution",
+    "the_current_patch_share_of_the_sample_recomputes",
+    "the_sample_is_not_silently_mixed_across_versions"
+   ],
+   "missing": [],
+   "extra": [],
+   "summary": "78/81 passed",
+   "ok": true
+  },
+  {
+   "mutation": "ranked_share_declared_measured",
+   "why": "the reviewer's original complaint: pretending the lobby share is known",
+   "red": [
+    "the_report_does_not_claim_the_ranked_volume_is_measured"
+   ],
+   "expected": [
+    "the_report_does_not_claim_the_ranked_volume_is_measured"
+   ],
+   "missing": [],
+   "extra": [],
+   "summary": "80/81 passed",
+   "ok": true
+  },
+  {
+   "mutation": "limitations_emptied",
+   "why": "the cheapest way to make a report look clean",
+   "red": [
+    "the_ranked_share_gap_is_disclosed",
+    "the_independence_assumption_is_disclosed",
+    "the_patch_churn_is_disclosed",
+    "the_s0_supersede_is_disclosed",
+    "the_limitations_list_is_not_short"
+   ],
+   "expected": [
+    "the_ranked_share_gap_is_disclosed",
+    "the_independence_assumption_is_disclosed",
+    "the_patch_churn_is_disclosed",
+    "the_s0_supersede_is_disclosed",
+    "the_limitations_list_is_not_short"
+   ],
+   "missing": [],
+   "extra": [],
+   "summary": "76/81 passed",
+   "ok": true
+  }
+ ]
+}

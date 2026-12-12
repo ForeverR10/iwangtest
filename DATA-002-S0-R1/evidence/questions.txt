@@ -1,0 +1,34 @@
+The five questions the task asked, answered in the report's own words.
+
+[is_immortal_ranked_all_pick_weekly_volume_measurable]
+  answer                       : two stages measurable, the last stage is not
+  measured                     : Immortal All Pick Ranked is 95940 matches/week, 97.0% of the 98878-match bracket
+  not_measured                 : the lobbyType RANKED share inside it: HeroStatsQuery has no lobby argument at all
+  so                           : the target-mode volume is a swept range of 23985 to 95940 matches/week (the swept lobby share is 0.25 to 1.0 of All Pick Ranked), not a point
+
+[is_position_hero_pair_sample_estimable_on_the_current_patch]
+  answer                       : not from the sample; yes from the aggregates for the settled week
+  from_sample                  : 70 readable current-patch matches, 1.09 observations per hero-position cell
+  from_aggregates              : the settled week begins after 7.42a shipped, so that week's position aggregates are a current-patch distribution
+  caveat                       : the aggregate tables carry no rows for the current patch, so this is a calendar argument, not a version-attributed measurement
+
+[does_the_data_prove_same_lane_pairs_or_real_individual_laning]
+  answer                       : same physical lane enemy combination only
+  l2_available                 : False
+  l3_available                 : False
+  so                           : the statistic is `same_lane_enemy_combination`; calling it a counter or a laning matchup claims more than the fields support
+
+[is_303_matches_enough_to_estimate_the_population_pick_distribution]
+  answer                       : no
+  evidence                     : every position's TV distance from the population (0.23-0.31) is above the 95th percentile of a same-size multinomial draw (0.13-0.16), and the matches come from 9 sources with about 6.1 independent clusters
+  mitigation                   : the model no longer uses sample probabilities, so the limitation stops being load-bearing
+
+[is_the_accumulation_time_for_position_level_pairs_acceptable]
+  answer                       : yes for what players actually see, no for the full pair table
+  at_12_weeks_unweighted       : 19.2% of facing pairs reach 30 (base case); 20.5% if every All Pick Ranked game counted
+  at_12_weeks_weighted_by_frequency : 94.9% of facing observations are backed by a pair at n>=30 (base case; an upper bound, because picks are modelled as independent)
+  mean_observations_per_pair   : 60 at 12 weeks, 20 at 4 weeks (base case)
+  weeks_to_cover               : 50% of facing observations in 1 week(s), 80% in 3, 90% in 6, 95% in 16
+  head_median                  : the 19072 pairs that make up 90% of what a player sees reach a median of n=30 in 1.7 weeks
+  reading                      : under the model, the pairs people actually draft saturate inside one patch cycle; the long tail of rarely-drafted pairs never reaches 30, and no amount of free quota changes that because the limit is how often a pair is drafted, not how fast it can be fetched
+

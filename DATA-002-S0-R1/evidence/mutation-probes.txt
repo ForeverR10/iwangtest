@@ -1,0 +1,64 @@
+Mutation probes: do the 81 assertions actually bite?
+
+Each probe edits one field of the generated report, reruns the whole suite, and
+compares the set of red cases with the set that should go red. The report is then
+restored and its bytes compared.
+
+  probe                                   result         red / expected
+  denominator_back_to_the_whole_bracket   80/81 passed   1 / 1
+  s0_smoothing_mass_restored              80/81 passed   1 / 1
+  lane_claim_upgraded_to_a_counter        80/81 passed   1 / 1
+  sample_declared_representative          79/81 passed   2 / 2
+  current_patch_sample_inflated           78/81 passed   3 / 3
+  ranked_share_declared_measured          80/81 passed   1 / 1
+  limitations_emptied                     76/81 passed   5 / 5
+
+Detail:
+
+[denominator_back_to_the_whole_bracket]
+  why      : the exact mistake S0 made: put the bracket total back in place of the target-mode slice
+  red      : the_reported_alp_volume_recomputes_from_the_sample
+  expected : the_reported_alp_volume_recomputes_from_the_sample
+  verdict  : as intended
+
+[s0_smoothing_mass_restored]
+  why      : the S0-era probability mass (7.96 instead of 9.0), which the range(1,128) universe produced
+  red      : the_facing_probabilities_sum_to_nine
+  expected : the_facing_probabilities_sum_to_nine
+  verdict  : as intended
+
+[lane_claim_upgraded_to_a_counter]
+  why      : renaming the statistic to what the fields cannot support
+  red      : the_statistic_is_renamed_to_what_the_fields_support
+  expected : the_statistic_is_renamed_to_what_the_fields_support
+  verdict  : as intended
+
+[sample_declared_representative]
+  why      : hiding the bias instead of reporting it
+  red      : every_position_is_outside_the_sampling_noise_band, the_verdict_is_not_representative
+  expected : the_verdict_is_not_representative, every_position_is_outside_the_sampling_noise_band
+  verdict  : as intended
+
+[current_patch_sample_inflated]
+  why      : claiming the current patch is estimable when it holds 70 readable matches
+  red      : the_current_patch_share_of_the_sample_recomputes, the_current_patch_has_too_few_readable_matches_to_estimate_a_distribution, the_sample_is_not_silently_mixed_across_versions
+  expected : the_current_patch_has_too_few_readable_matches_to_estimate_a_distribution, the_current_patch_share_of_the_sample_recomputes, the_sample_is_not_silently_mixed_across_versions
+  verdict  : as intended
+
+[ranked_share_declared_measured]
+  why      : the reviewer's original complaint: pretending the lobby share is known
+  red      : the_report_does_not_claim_the_ranked_volume_is_measured
+  expected : the_report_does_not_claim_the_ranked_volume_is_measured
+  verdict  : as intended
+
+[limitations_emptied]
+  why      : the cheapest way to make a report look clean
+  red      : the_ranked_share_gap_is_disclosed, the_independence_assumption_is_disclosed, the_patch_churn_is_disclosed, the_s0_supersede_is_disclosed, the_limitations_list_is_not_short
+  expected : the_ranked_share_gap_is_disclosed, the_independence_assumption_is_disclosed, the_patch_churn_is_disclosed, the_s0_supersede_is_disclosed, the_limitations_list_is_not_short
+  verdict  : as intended
+
+A probe that changes no verdict would mean the assertion only looks like a test;
+a probe that reddens everything would mean it is not targeted. Both count as failure,
+and the tool exits non-zero on either.
+
+report restored byte-for-byte after the run: True

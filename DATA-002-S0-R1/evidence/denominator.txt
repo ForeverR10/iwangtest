@@ -1,0 +1,45 @@
+The denominator S0 used, split into what this API can measure and what it cannot.
+
+  Immortal, all modes          : 98,878 matches/week
+  x gameMode ALL_PICK_RANKED   : 95,940 matches/week  (97.03% of the bracket)
+  x lobbyType RANKED           : NOT MEASURABLE -- swept as a parameter
+
+Step two is a query; step three has no query to write. The full argument list of
+winWeek, quoted from samples/r1_schema_herostats.json:
+
+  heroIds, take, skip, bracketIds, positionIds, regionIds, gameModeIds, groupBy
+
+  lobby arguments found: none
+  every other aggregate field (winDay/winWeek/winMonth/winGameVersion) has the same
+  argument set, so the gap is the API's shape, not a missed option.
+
+The mode filter is coherent, not a per-position accident -- settled week:
+
+  position     immortal     ALP      ratio
+  POSITION_1     98,637    95,886   0.9721
+  POSITION_2     98,506    95,794   0.9725
+  POSITION_3     98,624    95,877   0.9722
+  POSITION_4     99,032    96,116   0.9706
+  POSITION_5     98,529    95,726   0.9715
+
+  ratio range 0.9706 - 0.9725
+
+The mode filter also lags the newest week: 65.94% there versus 97.03% on the settled
+week. Mode-filtered positional reads must stay one week behind, like every other
+positional read.
+
+Lobby mix inside All Pick Ranked, measured on the 886 such rows in the archive and
+deliberately BEFORE the ranked filter (after it the answer is 100%% by construction):
+
+  RANKED      753  (85.0%)
+  UNRANKED    114  (12.9%)
+  PRACTICE     19  (2.1%)
+
+  sample ranked share: 0.8499  ->  bias direction: overstated
+  the sample is the recent history of top-10 leaderboard players; the Immortal bracket as a whole includes unranked games played by lower-ranked immortal accounts, which the seeds under-represent
+
+0.85 is therefore the TOP of the plausible band, not its middle. The report sweeps
+1.00 / 0.85 / 0.70 / 0.50 / 0.25 rather than adopting the sample's figure.
+
+proves       : the target gameMode's share of the bracket, measured on the population, and that no lobby filter exists to narrow it further
+does not prove: the ranked share inside All Pick Ranked; that number has no population-level source in this API

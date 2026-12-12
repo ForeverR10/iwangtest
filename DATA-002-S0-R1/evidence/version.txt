@@ -1,0 +1,30 @@
+Where version support stops.
+
+  constant table max      : id 192 = 7.42a, as of 2026-11-24T00:00:00Z (191 entries; ids have gaps)
+  aggregate rows for that patch : 0   <- winGameVersion stops at 191
+  settled week                  : 2026-11-26, starts after the patch: True
+
+Sample version mix (readable = all ten positions and all ten lanes):
+
+  gameVersionId   usable   readable
+  175                79         79
+  178                53         51
+  189                67         27
+  190                68         57
+  191                22         19
+  192                76         70
+
+  current patch: 70 readable matches, 23.1% of the readable sample,
+  1.09 observations per hero-position cell.
+
+One observation per cell cannot estimate a 128-outcome distribution, so the current
+patch is NOT estimable from the sample. The aggregates have no rows for it either.
+The one route that works is the settled week's position aggregates, and that week
+begins after the patch shipped -- a calendar argument, not a version-attributed
+measurement. That distinction is stated in the report rather than smoothed over.
+
+Note the 189 row: 67 usable matches, only 27 readable. Version and 'are positions
+present' are not independent, so a version filter can change the readable share.
+
+proves       : where version support stops: per-match records carry the current patch, the aggregates do not
+does not prove: that a player's client was already on the patch during that week; STRATZ attributes by match, this argument attributes by calendar

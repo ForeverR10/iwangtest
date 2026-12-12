@@ -1,0 +1,216 @@
+{
+ "data": {
+  "__type": {
+   "name": "DotaQuery",
+   "kind": "OBJECT",
+   "inputFields": null,
+   "fields": [
+    {
+     "name": "match",
+     "args": [
+      {
+       "name": "id"
+      }
+     ],
+     "type": {
+      "kind": "OBJECT",
+      "name": "MatchType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "matches",
+     "args": [
+      {
+       "name": "ids"
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "MatchType",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "player",
+     "args": [
+      {
+       "name": "steamAccountId"
+      }
+     ],
+     "type": {
+      "kind": "OBJECT",
+      "name": "PlayerType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "players",
+     "args": [
+      {
+       "name": "steamAccountIds"
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "PlayerType",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "team",
+     "args": [
+      {
+       "name": "teamId"
+      }
+     ],
+     "type": {
+      "kind": "OBJECT",
+      "name": "TeamType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "teams",
+     "args": [
+      {
+       "name": "teamIds"
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "TeamType",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "league",
+     "args": [
+      {
+       "name": "id"
+      }
+     ],
+     "type": {
+      "kind": "OBJECT",
+      "name": "LeagueType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "leagues",
+     "args": [
+      {
+       "name": "request"
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "LeagueType",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "guild",
+     "args": [
+      {
+       "name": "id"
+      }
+     ],
+     "type": {
+      "kind": "OBJECT",
+      "name": "GuildType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "yogurt",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "YogurtQuery",
+      "ofType": null
+     }
+    },
+    {
+     "name": "plus",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "PlusQuery",
+      "ofType": null
+     }
+    },
+    {
+     "name": "stratz",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "StratzQuery",
+      "ofType": null
+     }
+    },
+    {
+     "name": "heroStats",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "HeroStatsQuery",
+      "ofType": null
+     }
+    },
+    {
+     "name": "constants",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "ConstantQuery",
+      "ofType": null
+     }
+    },
+    {
+     "name": "leaderboard",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "LeaderboardQuery",
+      "ofType": null
+     }
+    },
+    {
+     "name": "live",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "LiveQuery",
+      "ofType": null
+     }
+    },
+    {
+     "name": "vendor",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "VendorQuery",
+      "ofType": null
+     }
+    }
+   ]
+  }
+ }
+}

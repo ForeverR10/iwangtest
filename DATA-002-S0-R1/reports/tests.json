@@ -1,0 +1,815 @@
+{
+ "task": "DATA-002-S0-R1",
+ "commit": "c4bf3a69e19b5f89c9fc4e02582fe2dfce9fc680",
+ "worktree_dirty": false,
+ "generated_at": "2026-12-12T17:57:57Z",
+ "report_commit": "c4bf3a69e19b5f89c9fc4e02582fe2dfce9fc680",
+ "summary": {
+  "passed": 81,
+  "total": 81
+ },
+ "groups": {
+  "reuse": 5,
+  "target": 11,
+  "version": 8,
+  "lane": 7,
+  "stats": 27,
+  "rep": 9,
+  "claims": 14
+ },
+ "results": [
+  {
+   "name": "r1_added_nine_probes",
+   "group": "reuse",
+   "ok": true,
+   "detail": {
+    "probes": [
+     "r1_alp_all",
+     "r1_alp_gameversion",
+     "r1_alp_pos1",
+     "r1_alp_pos2",
+     "r1_alp_pos3",
+     "r1_alp_pos4",
+     "r1_alp_pos5",
+     "r1_enum_groupby",
+     "r1_schema_herostats"
+    ]
+   }
+  },
+  {
+   "name": "no_s0_sample_was_rewritten",
+   "group": "reuse",
+   "ok": true,
+   "detail": {
+    "newest_s0": "2026-12-12T17:18:33Z",
+    "oldest_r1": "2026-12-12T17:47:49Z"
+   }
+  },
+  {
+   "name": "the_probe_set_is_still_a_probe_and_not_a_crawl",
+   "group": "reuse",
+   "ok": true,
+   "detail": {
+    "s0_probes": 98
+   }
+  },
+  {
+   "name": "the_s0_suite_still_passes",
+   "group": "reuse",
+   "ok": true,
+   "detail": {
+    "summary": {
+     "passed": 61,
+     "total": 61
+    },
+    "tail": "ted\n\n61/61 passed\nwrote C:\\Users\\Mr_da\\AppData\\Local\\Temp\\s0-suite-from-r1.json\n"
+   }
+  },
+  {
+   "name": "the_api_token_appears_in_no_artifact",
+   "group": "reuse",
+   "ok": true,
+   "detail": {
+    "hits": [],
+    "token_sha256_prefix": "bb9b59db5d4c"
+   }
+  },
+  {
+   "name": "the_aggregate_api_takes_no_lobby_filter",
+   "group": "target",
+   "ok": true,
+   "detail": {
+    "winWeek_args": [
+     "heroIds",
+     "take",
+     "skip",
+     "bracketIds",
+     "positionIds",
+     "regionIds",
+     "gameModeIds",
+     "groupBy"
+    ]
+   }
+  },
+  {
+   "name": "every_aggregate_field_has_the_same_argument_shape",
+   "group": "target",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "all_pick_ranked_is_most_of_the_bracket",
+   "group": "target",
+   "ok": true,
+   "detail": {
+    "share": 0.9703
+   }
+  },
+  {
+   "name": "the_reported_alp_volume_recomputes_from_the_sample",
+   "group": "target",
+   "ok": true,
+   "detail": {
+    "recomputed": 95940.0,
+    "reported": 95940.0
+   }
+  },
+  {
+   "name": "the_reported_bracket_volume_recomputes_from_the_sample",
+   "group": "target",
+   "ok": true,
+   "detail": {
+    "recomputed": 98878.0,
+    "reported": 98878.0
+   }
+  },
+  {
+   "name": "every_position_sees_the_same_mode_share",
+   "group": "target",
+   "ok": true,
+   "detail": {
+    "ratios": [
+     0.9721,
+     0.9725,
+     0.9722,
+     0.9706,
+     0.9715
+    ]
+   }
+  },
+  {
+   "name": "the_mode_filter_also_lags_the_newest_week",
+   "group": "target",
+   "ok": true,
+   "detail": {
+    "latest_share": 0.6594
+   }
+  },
+  {
+   "name": "the_lobby_mix_is_measured_before_the_ranked_filter",
+   "group": "target",
+   "ok": true,
+   "detail": {
+    "mix": {
+     "RANKED": 753,
+     "UNRANKED": 114,
+     "PRACTICE": 19
+    },
+    "n": 886
+   }
+  },
+  {
+   "name": "the_sample_ranked_share_recomputes",
+   "group": "target",
+   "ok": true,
+   "detail": {
+    "recomputed": 0.8499
+   }
+  },
+  {
+   "name": "the_report_does_not_claim_the_ranked_volume_is_measured",
+   "group": "target",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "the_bias_direction_of_the_sample_share_is_stated",
+   "group": "target",
+   "ok": true,
+   "detail": {
+    "reason": "the sample is the recent history of top-10 leaderboard playe"
+   }
+  },
+  {
+   "name": "the_constant_table_names_the_current_patch",
+   "group": "version",
+   "ok": true,
+   "detail": {
+    "patch_id": 192,
+    "patch_name": "7.42a"
+   }
+  },
+  {
+   "name": "the_patch_predates_the_settled_week",
+   "group": "version",
+   "ok": true,
+   "detail": {
+    "patch_as_of": "2026-11-24T00:00:00Z",
+    "week": "2026-11-26"
+   }
+  },
+  {
+   "name": "the_aggregate_has_no_rows_for_the_current_patch",
+   "group": "version",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "the_sample_version_counts_recompute",
+   "group": "version",
+   "ok": true,
+   "detail": {
+    "recomputed": {
+     "175": 79,
+     "178": 51,
+     "189": 27,
+     "190": 57,
+     "191": 19,
+     "192": 70
+    }
+   }
+  },
+  {
+   "name": "the_current_patch_share_of_the_sample_recomputes",
+   "group": "version",
+   "ok": true,
+   "detail": {
+    "recomputed": 0.231
+   }
+  },
+  {
+   "name": "the_current_patch_has_too_few_readable_matches_to_estimate_a_distribution",
+   "group": "version",
+   "ok": true,
+   "detail": {
+    "matches": 70,
+    "per_cell": 1.094
+   }
+  },
+  {
+   "name": "the_sample_is_not_silently_mixed_across_versions",
+   "group": "version",
+   "ok": true,
+   "detail": {
+    "versions": [
+     "175",
+     "178",
+     "189",
+     "190",
+     "191",
+     "192"
+    ]
+   }
+  },
+  {
+   "name": "the_calendar_argument_is_labelled_as_one",
+   "group": "version",
+   "ok": true,
+   "detail": {
+    "does_not_prove": "that a player's client was already on the patch during that "
+   }
+  },
+  {
+   "name": "only_the_first_lane_level_is_available",
+   "group": "lane",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "the_statistic_is_renamed_to_what_the_fields_support",
+   "group": "lane",
+   "ok": true,
+   "detail": {
+    "renamed": "same_lane_enemy_combination"
+   }
+  },
+  {
+   "name": "the_names_it_must_not_be_called_are_listed",
+   "group": "lane",
+   "ok": true,
+   "detail": {
+    "list": [
+     "counter matchup",
+     "laning counter",
+     "individual lane matchup"
+    ]
+   }
+  },
+  {
+   "name": "every_unavailable_level_says_why",
+   "group": "lane",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "the_unpairable_lane_share_recomputes_and_is_small",
+   "group": "lane",
+   "ok": true,
+   "detail": {
+    "recomputed": 0.004,
+    "count": 12
+   }
+  },
+  {
+   "name": "the_faction_relative_rule_still_holds_on_the_s0_cross_check",
+   "group": "lane",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "the_crossing_is_disclosed_as_four_pairs_not_two",
+   "group": "lane",
+   "ok": true,
+   "detail": {
+    "text": "the two players of one lane on one side are each paired with both enemy laners, so a 2v2 lane yields four pairs, not two"
+   }
+  },
+  {
+   "name": "the_hero_universe_is_the_catalogue_not_a_range",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "count": 128,
+    "max_id": 155
+   }
+  },
+  {
+   "name": "the_hero_universe_includes_the_nine_ids_a_range_would_miss",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "above_128": [
+     129,
+     131,
+     135,
+     136,
+     137,
+     138,
+     145,
+     150,
+     155
+    ]
+   }
+  },
+  {
+   "name": "the_pair_count_matches_nine_facing_positions_times_the_real_roster",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "pairs": 147456
+   }
+  },
+  {
+   "name": "the_facing_probabilities_sum_to_nine",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "mass": 9.0
+   }
+  },
+  {
+   "name": "the_synergy_probabilities_sum_to_forty",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "mass": 40.0
+   }
+  },
+  {
+   "name": "facing_share_rises_with_time_at_share_1.00",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "shares": [
+     0.0482,
+     0.1247,
+     0.205,
+     0.3571
+    ]
+   }
+  },
+  {
+   "name": "observation_coverage_rises_with_time_at_share_1.00",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "coverage": [
+     0.6911,
+     0.8942,
+     0.9554,
+     0.9879
+    ]
+   }
+  },
+  {
+   "name": "facing_share_rises_with_time_at_share_0.85",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "shares": [
+     0.0419,
+     0.1144,
+     0.1918,
+     0.3371
+    ]
+   }
+  },
+  {
+   "name": "observation_coverage_rises_with_time_at_share_0.85",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "coverage": [
+     0.656,
+     0.88,
+     0.9493,
+     0.9858
+    ]
+   }
+  },
+  {
+   "name": "facing_share_rises_with_time_at_share_0.70",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "shares": [
+     0.0347,
+     0.1025,
+     0.1771,
+     0.3153
+    ]
+   }
+  },
+  {
+   "name": "observation_coverage_rises_with_time_at_share_0.70",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "coverage": [
+     0.608,
+     0.8602,
+     0.9411,
+     0.983
+    ]
+   }
+  },
+  {
+   "name": "facing_share_rises_with_time_at_share_0.50",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "shares": [
+     0.024,
+     0.0828,
+     0.1519,
+     0.2779
+    ]
+   }
+  },
+  {
+   "name": "observation_coverage_rises_with_time_at_share_0.50",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "coverage": [
+     0.5155,
+     0.8175,
+     0.9229,
+     0.9767
+    ]
+   }
+  },
+  {
+   "name": "facing_share_rises_with_time_at_share_0.25",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "shares": [
+     0.0089,
+     0.0482,
+     0.1066,
+     0.212
+    ]
+   }
+  },
+  {
+   "name": "observation_coverage_rises_with_time_at_share_0.25",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "coverage": [
+     0.2994,
+     0.6911,
+     0.8674,
+     0.9583
+    ]
+   }
+  },
+  {
+   "name": "the_base_case_is_present_and_matches_the_model",
+   "group": "stats",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "a_lower_ranked_share_never_increases_coverage",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "base": 0.9493,
+    "lower": [
+     0.9411,
+     0.9229,
+     0.8674
+    ]
+   }
+  },
+  {
+   "name": "the_mean_observations_per_pair_recompute",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "recomputed": 59.73,
+    "reported": 59.73
+   }
+  },
+  {
+   "name": "the_coverage_targets_are_ordered",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "weeks": {
+     "50pct": 1,
+     "80pct": 3,
+     "90pct": 6,
+     "95pct": 16
+    }
+   }
+  },
+  {
+   "name": "the_quoted_s0_median_is_what_the_s0_code_produces",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "produced": 41.3,
+    "quoted": 41.3
+   }
+  },
+  {
+   "name": "the_quoted_s0_p90_is_what_the_s0_code_produces",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "produced": 543.2,
+    "quoted": 543.2
+   }
+  },
+  {
+   "name": "the_quoted_s0_share_is_what_the_s0_code_produces",
+   "group": "stats",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "the_prior_implied_weeks_land_on_the_s0_p90",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "prior_weeks": 544.8,
+    "s0_p90": 543.2
+   }
+  },
+  {
+   "name": "the_prior_share_is_about_tenth_of_the_s0_distribution",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "prior_share": 0.095522
+   }
+  },
+  {
+   "name": "the_revision_lists_four_changes",
+   "group": "stats",
+   "ok": true,
+   "detail": {
+    "changes": [
+     "denominator: the whole Immortal bracket became the All Pick Ranked slice of it, and the ranked share inside that slice became a swept parameter instead of 1.0",
+     "probabilities: the 303-match leaderboard-seed sample was replaced by the settled week's population aggregates, because the sample fails a representativeness test (see `representativeness`)",
+     "hero universe: range(1,128) became the catalogue; the old range covered 119 real heroes plus 9 nonexistent ids and omitted 9 real ones",
+     "smoothing: the Laplace prior fell from 9.55% of each position distribution to 0.033%, so the tail is now data rather than prior"
+    ]
+   }
+  },
+  {
+   "name": "the_revision_says_the_two_tables_are_not_comparable",
+   "group": "stats",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "the_model_says_the_coverage_is_a_transform_of_the_pick_distribution",
+   "group": "stats",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "the_sample_is_the_303_readable_matches",
+   "group": "rep",
+   "ok": true,
+   "detail": {
+    "reported": 303,
+    "recomputed": 303
+   }
+  },
+  {
+   "name": "the_cluster_concentration_recomputes",
+   "group": "rep",
+   "ok": true,
+   "detail": {
+    "hhi": 0.164,
+    "clusters": 6.1
+   }
+  },
+  {
+   "name": "the_effective_cluster_count_is_far_below_the_match_count",
+   "group": "rep",
+   "ok": true,
+   "detail": {
+    "clusters": 6.1,
+    "matches": 303
+   }
+  },
+  {
+   "name": "the_largest_source_share_recomputes",
+   "group": "rep",
+   "ok": true,
+   "detail": {
+    "recomputed": 0.2607
+   }
+  },
+  {
+   "name": "every_position_is_outside_the_sampling_noise_band",
+   "group": "rep",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "the_tv_distances_are_recomputable_and_large",
+   "group": "rep",
+   "ok": true,
+   "detail": {
+    "tv": [
+     0.2996,
+     0.309,
+     0.2865,
+     0.23,
+     0.2709
+    ],
+    "noise": [
+     0.1334,
+     0.1569,
+     0.1489,
+     0.1542,
+     0.1456
+    ]
+   }
+  },
+  {
+   "name": "the_sample_covers_far_fewer_heroes_than_the_population",
+   "group": "rep",
+   "ok": true,
+   "detail": {
+    "coverage": [
+     [
+      67,
+      127
+     ],
+     [
+      74,
+      127
+     ],
+     [
+      83,
+      127
+     ],
+     [
+      81,
+      127
+     ],
+     [
+      81,
+      127
+     ]
+    ]
+   }
+  },
+  {
+   "name": "the_verdict_is_not_representative",
+   "group": "rep",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "the_consequence_names_the_model_change",
+   "group": "rep",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "all_five_required_questions_are_answered",
+   "group": "claims",
+   "ok": true,
+   "detail": {
+    "missing": []
+   }
+  },
+  {
+   "name": "every_question_answer_carries_evidence",
+   "group": "claims",
+   "ok": true,
+   "detail": {
+    "sizes": {
+     "is_immortal_ranked_all_pick_weekly_volume_measurable": 4,
+     "is_position_hero_pair_sample_estimable_on_the_current_patch": 4,
+     "does_the_data_prove_same_lane_pairs_or_real_individual_laning": 4,
+     "is_303_matches_enough_to_estimate_the_population_pick_distribution": 3,
+     "is_the_accumulation_time_for_position_level_pairs_acceptable": 7
+    }
+   }
+  },
+  {
+   "name": "every_verdict_item_has_evidence_and_scope",
+   "group": "claims",
+   "ok": true,
+   "detail": {
+    "missing": []
+   }
+  },
+  {
+   "name": "the_overall_verdict_is_one_of_the_three_allowed",
+   "group": "claims",
+   "ok": true,
+   "detail": {
+    "overall": "PARTIAL GO"
+   }
+  },
+  {
+   "name": "every_numeric_section_states_what_it_does_and_does_not_prove",
+   "group": "claims",
+   "ok": true,
+   "detail": {
+    "unlabelled": []
+   }
+  },
+  {
+   "name": "the_report_says_it_supersedes_s0",
+   "group": "claims",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "the_report_says_the_token_is_not_in_the_artifacts",
+   "group": "claims",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "the_ranked_share_gap_is_disclosed",
+   "group": "claims",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "the_independence_assumption_is_disclosed",
+   "group": "claims",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "the_patch_churn_is_disclosed",
+   "group": "claims",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "the_s0_supersede_is_disclosed",
+   "group": "claims",
+   "ok": true,
+   "detail": {}
+  },
+  {
+   "name": "the_limitations_list_is_not_short",
+   "group": "claims",
+   "ok": true,
+   "detail": {
+    "count": 10
+   }
+  },
+  {
+   "name": "the_report_is_bound_to_the_current_commit",
+   "group": "claims",
+   "ok": true,
+   "detail": {
+    "commit": "c4bf3a69e19b5f89c9fc4e02582fe2dfce9fc680"
+   }
+  },
+  {
+   "name": "the_worktree_was_clean_when_the_report_was_generated",
+   "group": "claims",
+   "ok": true,
+   "detail": {
+    "dirty": false
+   }
+  }
+ ]
+}

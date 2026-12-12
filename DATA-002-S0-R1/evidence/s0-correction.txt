@@ -1,0 +1,43 @@
+Two corrections to S0's own artifacts. Neither is a wording fix: both move numbers.
+
+What S0 published, as its own code produced it:
+
+  facing_share_12w                 0.2605
+  facing_share_52w                 0.5372
+  median_weeks                     41.3
+  p90_weeks                        543.2
+  denominator_matches_per_week     98878.0
+  probability_source               the 303-match sample, Laplace 0.5
+
+What changed:
+
+  1. denominator: the whole Immortal bracket became the All Pick Ranked slice of it, and the ranked share inside that slice became a swept parameter instead of 1.0
+  2. probabilities: the 303-match leaderboard-seed sample was replaced by the settled week's population aggregates, because the sample fails a representativeness test (see `representativeness`)
+  3. hero universe: range(1,128) became the catalogue; the old range covered 119 real heroes plus 9 nonexistent ids and omitted 9 real ones
+  4. smoothing: the Laplace prior fell from 9.55% of each position distribution to 0.033%, so the tail is now data rather than prior
+
+Correction 1 -- the hero universe.
+
+  S0 iterated range(1, 128) as if hero ids were contiguous. They are not: the
+  catalogue runs to 155 with 28 gaps. That range covered 119 real heroes plus 9 ids
+  that do not exist, and omitted 9 real heroes: 129, 131, 135, 136, 137, 138, 145,
+  150, 155 -- which is every recent hero. An omitted popular hero understates pairs;
+  a phantom id creates a pair that can never be drafted.
+  After the fix the facing probabilities sum to exactly 9.0 (S0's sum was 7.9639).
+
+Correction 2 -- the tail was the smoothing prior.
+
+  S0 added Laplace alpha=0.5 over 128 heroes on a 606-observation per-position
+  sample, so the prior held 9.55% of each position distribution.
+  A pair made only of prior has probability 0.00074627^2, and 30 such observations take
+  544.8 weeks at S0's weekly volume -- against a reported p90 of 543.2 weeks.
+  The 90th percentile is therefore the prior's own value, not a measurement.
+
+  On population counts the prior is 9.552% of the distribution, which is why the tail
+  behaves differently here.
+
+Two tests in the suite pin this down by rerunning S0's own statistics function and
+comparing with the quoted figures, so the revision note is not arguing with a number
+nobody computed.
+
+Comparability: the two tables answer different questions and must not be read side by side; this one is conditioned on a ranked share the other one assumed to be 1.0 and on a hero universe the other one got wrong

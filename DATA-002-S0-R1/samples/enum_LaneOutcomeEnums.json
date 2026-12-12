@@ -1,0 +1,25 @@
+{
+ "data": {
+  "__type": {
+   "name": "LaneOutcomeEnums",
+   "kind": "ENUM",
+   "enumValues": [
+    {
+     "name": "TIE"
+    },
+    {
+     "name": "RADIANT_VICTORY"
+    },
+    {
+     "name": "RADIANT_STOMP"
+    },
+    {
+     "name": "DIRE_VICTORY"
+    },
+    {
+     "name": "DIRE_STOMP"
+    }
+   ]
+  }
+ }
+}

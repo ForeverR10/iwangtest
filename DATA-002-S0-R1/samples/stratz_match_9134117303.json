@@ -1,0 +1,76 @@
+{
+ "data": {
+  "match": {
+   "id": 9134117303,
+   "gameVersionId": 192,
+   "gameMode": "ALL_PICK_RANKED",
+   "lobbyType": "RANKED",
+   "rank": 80,
+   "bracket": 8,
+   "isStats": true,
+   "didRadiantWin": false,
+   "players": [
+    {
+     "heroId": 150,
+     "position": "POSITION_5",
+     "lane": "SAFE_LANE",
+     "isRadiant": true
+    },
+    {
+     "heroId": 103,
+     "position": "POSITION_4",
+     "lane": "OFF_LANE",
+     "isRadiant": true
+    },
+    {
+     "heroId": 145,
+     "position": "POSITION_2",
+     "lane": "MID_LANE",
+     "isRadiant": true
+    },
+    {
+     "heroId": 97,
+     "position": "POSITION_3",
+     "lane": "OFF_LANE",
+     "isRadiant": true
+    },
+    {
+     "heroId": 93,
+     "position": "POSITION_1",
+     "lane": "SAFE_LANE",
+     "isRadiant": true
+    },
+    {
+     "heroId": 137,
+     "position": "POSITION_3",
+     "lane": "OFF_LANE",
+     "isRadiant": false
+    },
+    {
+     "heroId": 84,
+     "position": "POSITION_5",
+     "lane": "SAFE_LANE",
+     "isRadiant": false
+    },
+    {
+     "heroId": 112,
+     "position": "POSITION_4",
+     "lane": "OFF_LANE",
+     "isRadiant": false
+    },
+    {
+     "heroId": 72,
+     "position": "POSITION_1",
+     "lane": "SAFE_LANE",
+     "isRadiant": false
+    },
+    {
+     "heroId": 28,
+     "position": "POSITION_2",
+     "lane": "MID_LANE",
+     "isRadiant": false
+    }
+   ]
+  }
+ }
+}

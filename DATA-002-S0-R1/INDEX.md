@@ -1,0 +1,125 @@
+# DATA-002-S0-R1 review bundle
+
+**Task**: fix the statistical boundary of S0's position-level sample-size model.
+**Verdict**: **PARTIAL GO**.
+**Not an acceptance**: product `main` is untouched, no accepted tag exists for DATA-002.
+
+Product repo: `iwang/DotaBpAssistant`, branch `task/DATA-002-S0` = `c4bf3a6`
+(this round's parent is S0 at `7e36166`, `main` = `c659a9b`).
+
+## What this round changes
+
+S0 asked "how many Immortal matches are there per week" and multiplied that by a
+pick probability drawn from a leaderboard-seed sample. R1 splits that into three
+questions and answers them separately:
+
+1. **How much of the bracket is the target mode** -- measurable, and measured:
+   95,940 matches/week, 97.03% of the bracket.
+2. **How much of that is ranked** -- *not* measurable: no field in `HeroStatsQuery`
+   takes a lobby argument. It is now a swept parameter, not an assumption of 1.0.
+3. **How strong is the pick distribution** -- no longer taken from the sample,
+   because the sample fails a representativeness test.
+
+| File | What it settles |
+|---|---|
+| `evidence/denominator.txt` | the two measurable stages, the missing third, and the lobby mix |
+| `evidence/version.txt` | current patch is 192/7.42a; 70 readable sample matches; 0 aggregate rows |
+| `evidence/lane-capability.txt` | L1 vs L2 vs L3, and why the statistic is renamed |
+| `evidence/representativeness.txt` | TV distance vs a same-size noise band, and effective clusters |
+| `evidence/pair-sufficiency.txt` | the sensitivity table and how to read its two halves |
+| `evidence/s0-correction.txt` | the hero-universe bug and where the 41.3 weeks came from |
+| `evidence/questions.txt` | the five required answers, verbatim |
+| `evidence/mutation-probes.txt` | 7 probes showing the assertions bite, and only where intended |
+| `evidence/claims-and-limits.txt` | every section's proves / does-not-prove, limitations verbatim |
+| `reports/report.json` | machine report, `schema_version=1`, bound to `c4bf3a6` |
+| `reports/tests.json` | 81 offline assertions, same commit, `worktree_dirty=false` |
+| `reports/probe-matrix.json` | the mutation results in machine form |
+| `samples/` | 108 raw responses: the 99 S0 ones (unchanged) plus 9 new R1 ones |
+| `changes-source.patch` | `7e36166..c4bf3a6`: the six files that actually changed |
+| `samples-blob-shas.txt` | blob id of every sample, so integrity ties to the commit |
+
+## Pinned paths
+
+- [INDEX.md](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1/DATA-002-S0-R1/INDEX.md)
+- [browse the directory](https://github.com/ForeverR10/iwangtest/tree/data-002-s0-r1/DATA-002-S0-R1)
+- [REVIEW-NOTES.md](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1/DATA-002-S0-R1/REVIEW-NOTES.md)
+- [evidence/denominator.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1/DATA-002-S0-R1/evidence/denominator.txt)
+- [evidence/version.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1/DATA-002-S0-R1/evidence/version.txt)
+- [evidence/lane-capability.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1/DATA-002-S0-R1/evidence/lane-capability.txt)
+- [evidence/representativeness.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1/DATA-002-S0-R1/evidence/representativeness.txt)
+- [evidence/pair-sufficiency.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1/DATA-002-S0-R1/evidence/pair-sufficiency.txt)
+- [evidence/s0-correction.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1/DATA-002-S0-R1/evidence/s0-correction.txt)
+- [evidence/questions.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1/DATA-002-S0-R1/evidence/questions.txt)
+- [evidence/mutation-probes.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1/DATA-002-S0-R1/evidence/mutation-probes.txt)
+- [evidence/claims-and-limits.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1/DATA-002-S0-R1/evidence/claims-and-limits.txt)
+- [reports/report.json](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1/DATA-002-S0-R1/reports/report.json)
+- [reports/tests.json](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1/DATA-002-S0-R1/reports/tests.json)
+- [reports/tests-run.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1/DATA-002-S0-R1/reports/tests-run.txt)
+- [reports/probe-matrix.json](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1/DATA-002-S0-R1/reports/probe-matrix.json)
+- [changes-source.patch](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1/DATA-002-S0-R1/changes-source.patch)
+- [samples-blob-shas.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1/DATA-002-S0-R1/samples-blob-shas.txt)
+
+## Reproduce without a token
+
+Run these inside `poc/POC-DATA-002-S0` of the product repo (the bundle carries copies for reading):
+
+```bash
+python tools/r1_report.py             # rebuilds reports/report.json from samples/
+python tools/test_r1.py               # 81 assertions, offline
+python tools/probe_r1_mutations.py    # 7 mutations against the report, then restores it
+python tools/test_s0.py               # S0's 61 must still pass
+```
+
+## Numbers a reader should be able to quote back
+
+| Quantity | Value | Where |
+|---|---|---|
+| Immortal bracket, settled week | 98,878 matches/week | `evidence/denominator.txt` |
+| of which gameMode All Pick Ranked | 95,940 matches/week (97.03%) | `evidence/denominator.txt` |
+| of which lobbyType RANKED | **not measurable** | `evidence/denominator.txt` |
+| sample's ranked share inside All Pick Ranked | 85.0%, biased upward | `evidence/denominator.txt` |
+| current patch | 192 = 7.42a | `evidence/version.txt` |
+| sample matches on current patch | 70 (1.09 obs per hero-position cell) | `evidence/version.txt` |
+| aggregate rows for current patch | 0 | `evidence/version.txt` |
+| sample representativeness | TV 0.23-0.31 vs noise 0.13-0.16 | `evidence/representativeness.txt` |
+| effective independent clusters | 6.1 behind 303 matches | `evidence/representativeness.txt` |
+| facing pairs at n>=30, 12 weeks, s=0.85 | 1918.0% of pairs | `evidence/pair-sufficiency.txt` |
+| facing observations covered, 12 weeks, s=0.85 | 9493.0% | `evidence/pair-sufficiency.txt` |
+| weeks to cover 50/80/90/95% of observations | 1/3/6/16 | `evidence/pair-sufficiency.txt` |
+| S0's published median / p90 | 41.3 / 543.2 weeks | `evidence/s0-correction.txt` |
+| the Laplace prior's own implied figure | 545 weeks | `evidence/s0-correction.txt` |
+
+## The three findings that should survive this round
+
+1. `players.lane` is **faction-relative**. A same-label join pairs radiant safe lane with
+   dire safe lane -- opposite ends of the map -- and still produces 2v2 per lane, so the
+   error is invisible in counts and visible only as wrong heroes.
+2. `laneReport` is creep counts and the lane outcomes are faction-level. Real per-player
+   laning has **no field**; only same-lane enemy combinations are computable.
+3. Even at ~96k ranked All Pick matches a week, position-level hero pairs are sparse at
+   the tail. Volume is not the constraint; how often a pair is drafted is. Anything an
+   aggregator ships must carry a minimum-sample rule, and the rule decides which pairs
+   exist rather than merely filtering them.
+
+## Known gaps, stated rather than buried
+
+- **The ranked share is unmeasured.** No aggregate field accepts a lobby filter, so the
+  whole table scales with a number this API does not expose. The sweep is the honest
+  answer, and it is why the verdict is PARTIAL GO rather than GO.
+- **Independence is still assumed.** Anti-correlated counter pairs are still
+  overestimated, so the observation-coverage column is an upper bound.
+- **Patch churn.** 90% observation coverage lands around one patch cycle; a new patch
+  resets the distribution, so a live aggregator re-learns continuously rather than
+  converging.
+- **Terms of service still not obtained.** `stratz.com/api` and `/terms` return 403 from
+  this network. Caching, redistribution and the non-commercial boundary remain unverified.
+- **The current-patch mapping is a calendar argument**, not a version-attributed
+  measurement: the aggregates carry no rows for patch 192.
+
+## Name mapping
+
+| Bundle path | Product repo path |
+|---|---|
+| `docs/DATA-002-S0-R1-boundaries.md` | `poc/POC-DATA-002-S0/docs/DATA-002-S0-R1-统计边界修正.md` |
+
+Byte-identical copies; the patch carries the repo path.

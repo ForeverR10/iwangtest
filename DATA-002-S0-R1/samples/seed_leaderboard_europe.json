@@ -1,0 +1,61 @@
+{
+ "data": {
+  "leaderboard": {
+   "season": {
+    "playerCount": 7937,
+    "players": [
+     {
+      "steamAccountId": 485772385,
+      "rank": 1,
+      "divisionId": "EUROPE"
+     },
+     {
+      "steamAccountId": 1267986232,
+      "rank": 2,
+      "divisionId": "EUROPE"
+     },
+     {
+      "steamAccountId": 1150772339,
+      "rank": 2,
+      "divisionId": "EUROPE"
+     },
+     {
+      "steamAccountId": 153071409,
+      "rank": 3,
+      "divisionId": "EUROPE"
+     },
+     {
+      "steamAccountId": 114040350,
+      "rank": 4,
+      "divisionId": "EUROPE"
+     },
+     {
+      "steamAccountId": 904539938,
+      "rank": 5,
+      "divisionId": "EUROPE"
+     },
+     {
+      "steamAccountId": 356400427,
+      "rank": 5,
+      "divisionId": "EUROPE"
+     },
+     {
+      "steamAccountId": 93618577,
+      "rank": 5,
+      "divisionId": "EUROPE"
+     },
+     {
+      "steamAccountId": 1767474797,
+      "rank": 6,
+      "divisionId": "EUROPE"
+     },
+     {
+      "steamAccountId": 1116768636,
+      "rank": 6,
+      "divisionId": "EUROPE"
+     }
+    ]
+   }
+  }
+ }
+}

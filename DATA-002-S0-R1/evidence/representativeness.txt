@@ -1,0 +1,42 @@
+Can the 303-match sample stand in for the population's hero distribution?
+
+  matches            : 303
+  distinct sources   : 9
+  distinct players   : 1,859
+  largest source     : 26.1% of the readable matches
+  top three sources  : 58.8%
+  concentration HHI  : 0.1640  ->  6.10 effective independent clusters
+
+Source contributions:
+  harvest:484899620   79  (26.1%)
+  harvest:373066595   51  (16.8%)
+  bfs:19744          48  (15.8%)
+  harvest:124846584   42  (13.9%)
+  harvest:370295873   28  (9.2%)
+  bfs:338977573      27  (8.9%)
+  harvest:162094694   25  (8.3%)
+  harvest:150982730    2  (0.7%)
+  harvest:905826735    1  (0.3%)
+
+Distance from the population distribution, per position. The noise band is the
+5th-95th percentile of 400 multinomial draws of the same size from that population,
+so it is what this sample size alone would produce if the draw were random:
+
+  position     TV    noise[p05,p95]      outside?   heroes in sample/population
+  POSITION_1  0.300  [0.095, 0.133]        True        67 / 127
+  POSITION_2  0.309  [0.118, 0.157]        True        74 / 127
+  POSITION_3  0.286  [0.110, 0.149]        True        83 / 127
+  POSITION_4  0.230  [0.114, 0.154]        True        81 / 127
+  POSITION_5  0.271  [0.108, 0.146]        True        81 / 127
+
+Every position lands outside the band, so the gap is structural, not small-sample
+noise. Combined with 6.1 effective clusters behind 303 matches, the sample cannot
+supply population pick rates.
+
+Verdict: not representative
+Basis  : every position's distance from the population distribution exceeds the 95th percentile of a same-size multinomial draw from that population, so the gap is structural rather than small-sample noise; on top of that, 303 matches come from 9 sources whose concentration index implies about 6 independent clusters
+
+Consequence: pick probabilities are taken from the population aggregates, not from this sample; the sample is used for field quality, lobby mix, version mix and pair counts, and each of those is reported as sample-scoped
+
+proves       : that this sample cannot stand in for the population's hero distribution
+does not prove: that the population aggregates are correct; they are the provider's own totals and were not independently reconstructed

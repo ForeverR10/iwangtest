@@ -1,0 +1,27 @@
+What the pairing claim is allowed to say.
+
+[L1_same_physical_lane_enemy_combination]  available: True
+  how   : players.lane (faction-relative) + players.position, mapped to bottom/mid/top
+  unit  : one ordered (position, hero) x (position, hero) pair per match, for the two sides of one physical lane
+  status: computed in this report and in S0
+
+[L2_actual_individual_matchup]  available: False
+  why   : no field states which enemy hero a player actually laned against or for how long; lane_pos in OpenDota is a per-player position sample grid, not an interaction record, and STRATZ exposes no equivalent
+
+[L3_per_player_lane_outcome]  available: False
+  why   : laneReport is creep counts per faction, and bottom/mid/topLaneOutcome are faction-level outcomes; neither is per player
+
+  statistic name : same_lane_enemy_combination
+  must not be called: counter matchup, laning counter, individual lane matchup
+
+  pairing requires: players.lane and players.position on all ten players; a match missing either is dropped whole
+  the two players of one lane on one side are each paired with both enemy laners, so a 2v2 lane yields four pairs, not two
+
+  roaming/jungle slots with no physical lane: 12 of 3030 (0.40%)
+
+The faction-relative rule that makes L1 computable was verified per player against
+OpenDota in S0 and is re-asserted here: all_checks_hold=True,
+a same-label join pairs the wrong heroes=True.
+
+proves       : which pairs are physically in the same lane
+does not prove: that those heroes traded with each other, or for how long
