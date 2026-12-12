@@ -37,27 +37,28 @@ questions and answers them separately:
 | `samples/` | 108 raw responses: the 99 S0 ones (unchanged) plus 9 new R1 ones |
 | `changes-source.patch` | `7e36166..0cf85f1`: the six files that actually changed |
 | `samples-blob-shas.txt` | blob id of every sample, so integrity ties to the commit |
+| `build/bundle-builder.py` | the script that produced this bundle, `audit_index()` included |
 
 ## Pinned paths
 
-- [INDEX.md](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-003/DATA-002-S0-R1/INDEX.md)
-- [browse the directory](https://github.com/ForeverR10/iwangtest/tree/data-002-s0-r1-fix-003/DATA-002-S0-R1)
-- [REVIEW-NOTES.md](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-003/DATA-002-S0-R1/REVIEW-NOTES.md)
-- [evidence/denominator.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-003/DATA-002-S0-R1/evidence/denominator.txt)
-- [evidence/version.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-003/DATA-002-S0-R1/evidence/version.txt)
-- [evidence/lane-capability.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-003/DATA-002-S0-R1/evidence/lane-capability.txt)
-- [evidence/representativeness.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-003/DATA-002-S0-R1/evidence/representativeness.txt)
-- [evidence/pair-sufficiency.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-003/DATA-002-S0-R1/evidence/pair-sufficiency.txt)
-- [evidence/s0-correction.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-003/DATA-002-S0-R1/evidence/s0-correction.txt)
-- [evidence/questions.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-003/DATA-002-S0-R1/evidence/questions.txt)
-- [evidence/mutation-probes.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-003/DATA-002-S0-R1/evidence/mutation-probes.txt)
-- [evidence/claims-and-limits.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-003/DATA-002-S0-R1/evidence/claims-and-limits.txt)
-- [reports/report.json](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-003/DATA-002-S0-R1/reports/report.json)
-- [reports/tests.json](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-003/DATA-002-S0-R1/reports/tests.json)
-- [reports/tests-run.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-003/DATA-002-S0-R1/reports/tests-run.txt)
-- [reports/probe-matrix.json](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-003/DATA-002-S0-R1/reports/probe-matrix.json)
-- [changes-source.patch](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-003/DATA-002-S0-R1/changes-source.patch)
-- [samples-blob-shas.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-003/DATA-002-S0-R1/samples-blob-shas.txt)
+- [INDEX.md](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-004/DATA-002-S0-R1/INDEX.md)
+- [browse the directory](https://github.com/ForeverR10/iwangtest/tree/data-002-s0-r1-fix-004/DATA-002-S0-R1)
+- [REVIEW-NOTES.md](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-004/DATA-002-S0-R1/REVIEW-NOTES.md)
+- [evidence/denominator.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-004/DATA-002-S0-R1/evidence/denominator.txt)
+- [evidence/version.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-004/DATA-002-S0-R1/evidence/version.txt)
+- [evidence/lane-capability.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-004/DATA-002-S0-R1/evidence/lane-capability.txt)
+- [evidence/representativeness.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-004/DATA-002-S0-R1/evidence/representativeness.txt)
+- [evidence/pair-sufficiency.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-004/DATA-002-S0-R1/evidence/pair-sufficiency.txt)
+- [evidence/s0-correction.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-004/DATA-002-S0-R1/evidence/s0-correction.txt)
+- [evidence/questions.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-004/DATA-002-S0-R1/evidence/questions.txt)
+- [evidence/mutation-probes.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-004/DATA-002-S0-R1/evidence/mutation-probes.txt)
+- [evidence/claims-and-limits.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-004/DATA-002-S0-R1/evidence/claims-and-limits.txt)
+- [reports/report.json](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-004/DATA-002-S0-R1/reports/report.json)
+- [reports/tests.json](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-004/DATA-002-S0-R1/reports/tests.json)
+- [reports/tests-run.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-004/DATA-002-S0-R1/reports/tests-run.txt)
+- [reports/probe-matrix.json](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-004/DATA-002-S0-R1/reports/probe-matrix.json)
+- [changes-source.patch](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-004/DATA-002-S0-R1/changes-source.patch)
+- [samples-blob-shas.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-004/DATA-002-S0-R1/samples-blob-shas.txt)
 
 ## Reproduce without a token
 
@@ -103,7 +104,9 @@ for in `evidence/index-number-audit.txt` as one of four things: a cell value rec
 the report, a digit fixed in a row label the audit keys on, a count derived from the test /
 sample / probe artefacts, or a declared constant with a stated reason. The build stops before
 it writes `CHECKSUMS.sha256` if either check fails, so this bundle cannot ship a number it did
-not account for. No value in this table is typed by hand.
+not account for. No value in this table is typed by hand. The code that does the checking
+ships as `build/bundle-builder.py`, copied from the running script before the checksums were
+computed, so the audit can be read and its ordering verified rather than taken on trust.
 
 ## The three findings that should survive this round
 
