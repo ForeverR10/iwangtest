@@ -1,0 +1,26 @@
+A_observation_counts_as_confirmed          rc=1  red=2  观察被当成确认
+      - an_occupied_slot_is_never_a_confirmed_pick
+      - a_seen_hero_leaves_the_pool_without_joining_the_roster
+B_reveal_skips_the_completeness_check      rc=1  red=1  接受不完整轮次
+      - reveal_requires_both_sides_to_finish
+C_submit_accepts_a_stale_round             rc=1  red=1  提交不校验轮次
+      - stale_and_future_round_events_are_refused
+D_submit_confirms_immediately              rc=1  red=4  提交即确认
+      - a_round_only_publishes_on_reveal
+      - repeat_events_are_refused_and_do_not_change_state
+      - a_submission_is_tentative_until_the_reveal
+      - an_observation_cannot_overwrite_a_decided_slot
+E_available_keeps_seen_heroes              rc=1  red=1  已见英雄仍在可选池
+      - a_seen_hero_leaves_the_pool_without_joining_the_roster
+F_position_duplicate_allowed               rc=1  red=1  允许同一位置重复
+      - an_inferred_position_is_always_flagged
+
+restored: rc=0 ['27/27 passed (0 failed)']
+
+summary
+  A_observation_counts_as_confirmed          2 red
+  B_reveal_skips_the_completeness_check      1 red
+  C_submit_accepts_a_stale_round             1 red
+  D_submit_confirms_immediately              4 red
+  E_available_keeps_seen_heroes              1 red
+  F_position_duplicate_allowed               1 red

@@ -1,3 +1,4 @@
 # 评审目录按字节原样存储，不做行尾转换；
 # 否则 CHECKSUMS.sha256 与 raw 下载内容会对不上。
 POC-CV-005-R2/** -text
+POC-DRAFT-001/** -text

@@ -1,0 +1,455 @@
+{
+  "baseline": "accepted-poc-cv-005 / cb9ba46",
+  "commit": "268009f",
+  "commit_subject": "feat(draft001): 选人状态与阵容输入模型",
+  "dirty_paths": [],
+  "evidence_policy": {
+    "scenario": "a draft played through the real event path",
+    "structural": "shape, vocabulary, serialisation and refusal rules",
+    "synthetic": "one hand-built input isolating a single rule",
+    "what_a_pass_does_not_mean": [
+      "no claim about recognising a real BP screen (that is POC-CV-00x)",
+      "no recommendation, scoring or hero-attribute model",
+      "no faithful Random Draft turn order: RD shares the 2-2-1 machine by task decision, documented in the module",
+      "team-mate positions are never verified, only labelled as inferred"
+    ],
+    "what_a_pass_means": [
+      "illegal transitions are refused instead of producing a roster",
+      "an observed portrait never becomes a confirmed pick",
+      "a submission becomes confirmed only through reveal()",
+      "the same event log replays to a byte-identical context"
+    ]
+  },
+  "generated_at": "2026-12-12T19:53:41",
+  "model": {
+    "confirmation_states": [
+      "Confirmed",
+      "Tentative",
+      "Unknown"
+    ],
+    "kind": "roster_context",
+    "mode_family": {
+      "immortal_draft": "ap",
+      "normal_ap": "ap",
+      "normal_rd": "rd",
+      "ranked_ap": "ap"
+    },
+    "modes": [
+      "ranked_ap",
+      "normal_ap",
+      "immortal_draft",
+      "normal_rd"
+    ],
+    "picks_per_side": 5,
+    "position_sources": [
+      "queue_marker",
+      "manual",
+      "inferred",
+      "unknown"
+    ],
+    "presence_states": [
+      "NotDrawn",
+      "Empty",
+      "Occupied",
+      "Unknown"
+    ],
+    "roster_size": 128,
+    "round_shape": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "schema_version": 1
+  },
+  "results": {
+    "T1_model": [
+      {
+        "draft_confirmation": [
+          "Confirmed",
+          "Tentative",
+          "Unknown"
+        ],
+        "draft_presence": [
+          "NotDrawn",
+          "Empty",
+          "Occupied",
+          "Unknown"
+        ],
+        "evidence": "structural",
+        "name": "vocabularies_match_the_cv005_contract",
+        "note": "one vocabulary, asserted equal instead of copied by comment",
+        "ok": true,
+        "player_bar_confirmation": [
+          "Confirmed",
+          "Tentative",
+          "Unknown"
+        ],
+        "player_bar_presence": [
+          "NotDrawn",
+          "Empty",
+          "Occupied",
+          "Unknown"
+        ]
+      },
+      {
+        "evidence": "structural",
+        "name": "round_shape_is_two_two_one_per_side",
+        "note": "both sides move simultaneously, so each round carries one quota per side, not an alternating order",
+        "ok": true,
+        "picks_per_side": 5,
+        "round_shape": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "evidence": "structural",
+        "families": {
+          "immortal_draft": "ap",
+          "normal_rd": "rd",
+          "ranked_ap": "ap"
+        },
+        "name": "mode_is_an_input_and_is_never_inferred_from_the_pool",
+        "note": "an identical short pool yields identical availability under AP and RD: only the declared mode decides the family; immortal_draft is the AP flow without position markers",
+        "ok": true,
+        "pool_size": 3
+      },
+      {
+        "duplicate": "pool: 'npc_dota_hero_abaddon' appears twice",
+        "empty_pool": "pool must not be empty: the candidate pool is an input, never inferred from the mode",
+        "evidence": "structural",
+        "name": "pool_is_an_input_and_is_validated",
+        "note": "the pool is never derived from the mode or from a hero count",
+        "ok": true,
+        "unknown_hero": "pool: 'npc_dota_hero_not_a_hero' is not a hero this client knows (128 in roster)"
+      },
+      {
+        "ban": "banned/unavailable: 'npc_dota_hero_nope' is not a hero this client knows (128 in roster)",
+        "evidence": "structural",
+        "mode": "unknown mode 'captains_mode'; expected one of ranked_ap, normal_ap, immortal_draft, normal_rd",
+        "name": "unknown_mode_and_unknown_banned_hero_are_refused",
+        "ok": true
+      }
+    ],
+    "T2_rounds": [
+      {
+        "after_reveal": {
+          "radiant_confirmed": [
+            {
+              "hero_id": "npc_dota_hero_abaddon",
+              "slot_index": 0
+            },
+            {
+              "hero_id": "npc_dota_hero_alchemist",
+              "slot_index": 1
+            }
+          ],
+          "round": 2
+        },
+        "before_reveal": {
+          "phase": "pick",
+          "radiant_confirmed": [],
+          "round": 1,
+          "slot0": "Tentative"
+        },
+        "evidence": "scenario",
+        "name": "a_round_only_publishes_on_reveal",
+        "note": "simultaneous picks stay tentative for the whole round",
+        "ok": true
+      },
+      {
+        "evidence": "scenario",
+        "message": "round 1 cannot be revealed: dire submitted 1 of 2 picks",
+        "name": "reveal_requires_both_sides_to_finish",
+        "ok": true,
+        "state_unchanged": true
+      },
+      {
+        "evidence": "scenario",
+        "message": "submit: radiant already submitted 2 pick(s) in round 1; the round quota is 2",
+        "name": "round_quota_is_enforced",
+        "note": "a third pick in round 1 is refused instead of being queued",
+        "ok": true
+      },
+      {
+        "after_complete": "cannot submit in phase 'complete'",
+        "complete": true,
+        "evidence": "scenario",
+        "name": "five_picks_apiece_completes_the_draft",
+        "ok": true,
+        "radiant": [
+          "npc_dota_hero_abaddon",
+          "npc_dota_hero_abyssal_underlord",
+          "npc_dota_hero_antimage",
+          "npc_dota_hero_arc_warden",
+          "npc_dota_hero_batrider"
+        ],
+        "round": 3
+      },
+      {
+        "evidence": "synthetic",
+        "name": "stale_and_future_round_events_are_refused",
+        "note": "an event tagged with another round would rewind or skip the machine",
+        "ok": true,
+        "reveal": "reveal is for round 3, but round 1 is open",
+        "submit": "event is for round 2, but round 1 is open: stale and future events are refused, never applied"
+      },
+      {
+        "duplicate_hero": "submit: 'npc_dota_hero_abaddon' is already picked by a side",
+        "evidence": "synthetic",
+        "name": "repeat_events_are_refused_and_do_not_change_state",
+        "note": "a replayed event cannot double-count a pick or reopen a slot",
+        "ok": true,
+        "repeated_event": "submit: 'npc_dota_hero_abaddon' is already picked by a side",
+        "slot_reuse": "submit: slot radiant:0 already has a submission this round"
+      },
+      {
+        "evidence": "scenario",
+        "families": {
+          "normal_rd": "rd",
+          "ranked_ap": "ap"
+        },
+        "name": "rd_shares_the_ap_machine_and_only_restricts_the_pool",
+        "note": "the two modes differ in pool and label only; the machine is shared",
+        "ok": true,
+        "outside_pick": "submit: 'npc_dota_hero_death_prophet' is not in the candidate pool"
+      }
+    ],
+    "T3_roster": [
+      {
+        "confirmed": [],
+        "evidence": "scenario",
+        "name": "an_occupied_slot_is_never_a_confirmed_pick",
+        "note": "the portrait is evidence of an avatar, not of a locked pick -- the POC-CV-005 rule, enforced by the model instead of by convention",
+        "ok": true,
+        "slot": {
+          "hero_id": "npc_dota_hero_abaddon",
+          "index": 0,
+          "position": null,
+          "position_is_inference": false,
+          "position_source": "unknown",
+          "presence_state": "Occupied",
+          "selection_confirmation": "Unknown",
+          "slot_id": "radiant:0"
+        }
+      },
+      {
+        "before_reveal": "Tentative",
+        "evidence": "scenario",
+        "name": "a_submission_is_tentative_until_the_reveal",
+        "note": "in a simultaneous round nothing is published, so nothing is confirmed",
+        "ok": true,
+        "roster": []
+      },
+      {
+        "after_reveal": "Confirmed",
+        "evidence": "scenario",
+        "name": "only_the_reveal_turns_a_submission_into_a_confirmed_pick",
+        "ok": true,
+        "roster": [
+          "npc_dota_hero_abaddon",
+          "npc_dota_hero_alchemist",
+          "npc_dota_hero_abyssal_underlord",
+          "npc_dota_hero_ancient_apparition"
+        ]
+      },
+      {
+        "confirmed": [],
+        "evidence": "scenario",
+        "excluded_hero": "npc_dota_hero_arc_warden",
+        "name": "a_seen_hero_leaves_the_pool_without_joining_the_roster",
+        "note": "the same hero cannot be picked twice, so it is not offered; that is duplicate prevention, not a confirmation",
+        "ok": true,
+        "still_available": false
+      },
+      {
+        "evidence": "synthetic",
+        "name": "untouched_slots_are_unknown_not_guessed",
+        "ok": true,
+        "slot": {
+          "hero_id": "",
+          "index": 0,
+          "position": null,
+          "position_is_inference": false,
+          "position_source": "unknown",
+          "presence_state": "Unknown",
+          "selection_confirmation": "Unknown",
+          "slot_id": "dire:0"
+        },
+        "unknown_slots": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "available_size": 19,
+        "banned": [
+          "npc_dota_hero_abaddon"
+        ],
+        "evidence": "synthetic",
+        "name": "banned_unavailable_and_picked_heroes_leave_the_pool",
+        "ok": true,
+        "pool_size": 22,
+        "unavailable": [
+          "npc_dota_hero_abyssal_underlord"
+        ]
+      },
+      {
+        "evidence": "scenario",
+        "name": "queue_markers_are_facts_and_cannot_be_overridden",
+        "note": "the player's real queue position wins over any correction or guess",
+        "ok": true,
+        "override": "slot radiant:0 already carries a queue marker (1); a marker outranks a manual or inferred position",
+        "positions": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "sources": [
+          "queue_marker",
+          "queue_marker",
+          "queue_marker",
+          "queue_marker",
+          "queue_marker"
+        ]
+      },
+      {
+        "duplicate_position": "radiant already has a slot marked position 3",
+        "evidence": "scenario",
+        "inference_over_manual": "slot radiant:0 already has a manual position; an inference may not overwrite an explicit correction",
+        "inferred_slot": {
+          "hero_id": "",
+          "index": 2,
+          "position": 3,
+          "position_is_inference": true,
+          "position_source": "inferred",
+          "presence_state": "Unknown",
+          "selection_confirmation": "Unknown",
+          "slot_id": "radiant:2"
+        },
+        "name": "an_inferred_position_is_always_flagged",
+        "note": "a guess about a team-mate is labelled, and a manual correction is never silently replaced by a guess",
+        "ok": true
+      },
+      {
+        "bad": [],
+        "evidence": "structural",
+        "fields": [
+          "hero_id",
+          "index",
+          "position",
+          "position_is_inference",
+          "position_source",
+          "presence_state",
+          "selection_confirmation",
+          "slot_id"
+        ],
+        "name": "roster_slots_speak_the_cv005_field_names",
+        "note": "same three field names and the same closed enums as the player-bar contract, plus draft-only position fields that the contract does not have",
+        "ok": true,
+        "slots": 10
+      }
+    ],
+    "T4_robustness": [
+      {
+        "bad_presence": "presence_state 'Selected' is not one of NotDrawn, Empty, Occupied, Unknown",
+        "evidence": "synthetic",
+        "hero_on_empty": "an unoccupied slot cannot name a hero ('npc_dota_hero_abaddon')",
+        "name": "invalid_observations_are_refused",
+        "ok": true,
+        "unknown_hero": "observe: 'npc_dota_hero_nope' is not a hero this client knows (128 in roster)"
+      },
+      {
+        "confirmed_slot": "slot radiant:0 is confirmed; an observation cannot overwrite a decided pick",
+        "evidence": "synthetic",
+        "name": "an_observation_cannot_overwrite_a_decided_slot",
+        "note": "a submission, and even more a confirmed pick, outranks an observation of the same slot",
+        "ok": true,
+        "open_submission": "slot radiant:0 has an open submission; a submission outranks an observation"
+      },
+      {
+        "evidence": "synthetic",
+        "name": "unknown_side_and_out_of_range_slots_are_refused",
+        "negative": "slot -1 is not an index 0..4",
+        "ok": true,
+        "side": "unknown side 'mid'; expected radiant/dire",
+        "slot": "slot 5 is not an index 0..4",
+        "string": "slot '0' is not an index 0..4"
+      },
+      {
+        "digest": "0f526972e45cfc85d315514de05c427ceed9563c2522eb60a0af709093e363f8",
+        "dump_bytes": 4904,
+        "evidence": "structural",
+        "name": "the_same_event_log_replays_to_the_same_state",
+        "note": "dump is byte-identical across calls and across two independent replays; the digest survives a JSON round trip",
+        "ok": true
+      },
+      {
+        "evidence": "structural",
+        "image_modules": [],
+        "imports": [
+          "argparse",
+          "hashlib",
+          "json",
+          "os"
+        ],
+        "name": "the_model_does_not_import_the_image_stack",
+        "note": "the model takes values, not pixels; running it needs no OpenCV",
+        "ok": true
+      },
+      {
+        "contract_input": "not a roster_context document (kind='player_bar_contract')",
+        "evidence": "structural",
+        "list_input": "not a roster_context document (kind='list')",
+        "name": "the_roster_reader_fails_closed_on_foreign_input",
+        "note": "a list of player-bar slots is not a roster, so it is refused rather than filtered",
+        "ok": true
+      }
+    ]
+  },
+  "summary": {
+    "by_evidence": {
+      "scenario": {
+        "passed": 11,
+        "total": 11
+      },
+      "structural": {
+        "passed": 9,
+        "total": 9
+      },
+      "synthetic": {
+        "passed": 7,
+        "total": 7
+      }
+    },
+    "failed": 0,
+    "passed": 27,
+    "total": 27
+  },
+  "task": "POC-DRAFT-001",
+  "worktree_dirty": false
+}

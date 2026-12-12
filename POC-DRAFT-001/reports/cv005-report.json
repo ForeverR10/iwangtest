@@ -1,0 +1,433 @@
+{
+  "task": "POC-CV-005",
+  "generated_at": "2026-12-12T19:51:46",
+  "commit": "268009f",
+  "commit_subject": "feat(draft001): 选人状态与阵容输入模型",
+  "worktree_dirty": false,
+  "dirty_paths": [],
+  "baseline": "accepted-poc-cv-004-s1 / 676b7b7",
+  "contract": {
+    "kind": "player_bar_contract",
+    "version": 1,
+    "presence_states": [
+      "NotDrawn",
+      "Empty",
+      "Occupied",
+      "Unknown"
+    ],
+    "confirmation_states": [
+      "Confirmed",
+      "Tentative",
+      "Unknown"
+    ],
+    "document_fields": [
+      "kind",
+      "contract_version",
+      "frame",
+      "slots"
+    ],
+    "slot_fields": [
+      "slot_id",
+      "side",
+      "index",
+      "presence_state",
+      "hero_id",
+      "selection_confirmation"
+    ],
+    "frame_fields": [
+      "source",
+      "size",
+      "scale",
+      "scale_source"
+    ],
+    "field_set": "exact in both directions at document, slot and frame level: a missing field is refused, an extra field is refused, and a new field requires a contract_version bump",
+    "field_set_evidence": {
+      "missing_fields": [
+        "load_refuses_missing_frame_fields"
+      ],
+      "extra_fields": [
+        "load_refuses_extra_document_fields",
+        "load_refuses_extra_slot_fields",
+        "load_refuses_extra_frame_fields"
+      ]
+    },
+    "confirmation_source": "build() sets Unknown unconditionally and never reads the key from a raw record",
+    "accessor": "player_contract.confirmed_heroes"
+  },
+  "evidence_policy": {
+    "dev_regression": "the five archived captures; the only real frames that exist, all part of the development set",
+    "structural": "contract shape, enum closure, refusal rules, and scans over every other tools module",
+    "synthetic": "hand-built records isolating one contract rule; they prove the contract, not real-game confirmation detection",
+    "independent_acceptance_set": "absent -- no frame outside the dev set exists",
+    "guarantee_scope": {
+      "established": [
+        "one public accessor returns confirmed hero ids",
+        "it validates structure, so raw read_frame lists and contradictory slots are refused",
+        "no slot built from current recognition is anything but Unknown",
+        "a string-literal scan over tools/*.py flags a second roster door written the obvious way",
+        "a non-Unknown confirmation cannot originate in a raw record"
+      ],
+      "not_established": [
+        "runtime access control: any dict that validates is a document, and a consumer may walk doc['slots'] itself",
+        "that a real downstream call chain was exercised -- the repository has no roster builder and no recommendation engine",
+        "that a computed bypass is caught; the scan reads literal spellings only (e.g. filtering raw records on state == 'Occupied' is invisible)"
+      ],
+      "deferred_to": "recommendation-engine integration, where a real call chain exists to constrain"
+    },
+    "what_a_pass_means": "the contract is exported, it cannot produce a confirmation, and its single accessor returns an empty roster on the archive",
+    "what_a_pass_does_not_mean": "that a production consumer is constrained, or that tentative/confirmed picks can be detected"
+  },
+  "summary": {
+    "passed": 28,
+    "failed": 0,
+    "total": 28,
+    "by_evidence": {
+      "structural": 21,
+      "dev_regression": 4,
+      "synthetic": 3
+    }
+  },
+  "results": {
+    "T1_contract": [
+      {
+        "name": "contract_document_shape_is_fixed",
+        "ok": true,
+        "evidence": "structural",
+        "document_keys": [
+          "contract_version",
+          "frame",
+          "kind",
+          "slots"
+        ],
+        "slot_keys": [
+          "hero_id",
+          "index",
+          "presence_state",
+          "selection_confirmation",
+          "side",
+          "slot_id"
+        ],
+        "expected_slot_keys": [
+          "hero_id",
+          "index",
+          "presence_state",
+          "selection_confirmation",
+          "side",
+          "slot_id"
+        ],
+        "note": "exactly three decision fields plus slot identity; diagnostics stay in the raw records so nothing extra can be read as a pick signal"
+      },
+      {
+        "name": "enums_are_closed",
+        "ok": true,
+        "evidence": "structural",
+        "presence": [
+          "NotDrawn",
+          "Empty",
+          "Occupied",
+          "Unknown"
+        ],
+        "confirmation": [
+          "Confirmed",
+          "Tentative",
+          "Unknown"
+        ],
+        "note": "no player-bar Unavailable, and no fourth confirmation label"
+      },
+      {
+        "name": "presence_state_mirrors_the_recogniser",
+        "ok": true,
+        "evidence": "dev_regression",
+        "slots_compared": 50,
+        "drift": [],
+        "note": "the contract maps `state` to `presence_state` and copies hero_id; it never re-classifies a slot"
+      },
+      {
+        "name": "confirmation_is_unknown_on_every_archived_slot",
+        "ok": true,
+        "evidence": "dev_regression",
+        "confirmation": {
+          "Unknown": 50
+        },
+        "occupied_slots": 9,
+        "note": "9 slots carry an identified portrait and none of them is a confirmed pick; that is the S1 semantics, now expressed in the output"
+      },
+      {
+        "name": "confirmed_roster_is_empty_on_every_archived_frame",
+        "ok": true,
+        "evidence": "dev_regression",
+        "rosters": {
+          "steam-ap-01.jpg": [],
+          "steam-ap-02.jpg": [],
+          "lobby-ap-picker-01.jpg": [],
+          "lobby-ap-picker-02.jpg": [],
+          "native-1440p-01.png": []
+        },
+        "note": "empty is the correct answer: with no confirmation rule, nothing may be promoted to the roster"
+      },
+      {
+        "name": "raw_records_stay_free_of_confirmation_fields",
+        "ok": true,
+        "evidence": "structural",
+        "record_keys": [
+          "candidate",
+          "confidence",
+          "h",
+          "hero_id",
+          "hero_name",
+          "index",
+          "note",
+          "present",
+          "score_margin",
+          "side",
+          "slot_edge_pct",
+          "slot_id",
+          "slot_lap",
+          "slot_mean",
+          "slot_sat_pct",
+          "slot_std",
+          "state",
+          "w",
+          "x",
+          "y"
+        ],
+        "offending": [],
+        "note": "the field was added on top, not inside the recogniser; S1 froze the raw record vocabulary and it must not grow a pick flag"
+      },
+      {
+        "name": "presence_and_identity_matrix_is_enforced",
+        "ok": true,
+        "evidence": "synthetic",
+        "accepted": {
+          "NotDrawn+none": true,
+          "NotDrawn+hero": false,
+          "Empty+none": true,
+          "Empty+hero": false,
+          "Occupied+none": false,
+          "Occupied+hero": true,
+          "Unknown+none": true,
+          "Unknown+hero": false
+        },
+        "unexpected": [],
+        "note": "only Occupied may carry a hero_id, and every other presence must carry an empty one; contradictions are refused, not repaired"
+      },
+      {
+        "name": "raw_records_cannot_supply_a_confirmation",
+        "ok": true,
+        "evidence": "synthetic",
+        "injected": {
+          "Confirmed": "Unknown",
+          "Tentative": "Unknown",
+          "Unknown": "Unknown"
+        },
+        "leaked": [],
+        "note": "build() does not read the key at all, so an Occupied slot whose raw record claims Confirmed still yields Unknown and an empty roster; S1 separately forbids the key from existing on the record"
+      },
+      {
+        "name": "confirmation_requires_an_occupied_identified_slot",
+        "ok": true,
+        "evidence": "synthetic",
+        "accepted": [
+          "Occupied+Confirmed",
+          "Occupied+Tentative"
+        ],
+        "all_combinations": {
+          "Occupied+Confirmed": true,
+          "Occupied+Tentative": true,
+          "Unknown+Confirmed": false,
+          "Unknown+Tentative": false,
+          "Empty+Confirmed": false,
+          "Empty+Tentative": false,
+          "NotDrawn+Confirmed": false,
+          "NotDrawn+Tentative": false
+        },
+        "note": "a pick confirmation behind an Empty or a not-yet-identified slot is a producer bug; the contract refuses it instead of choosing a side"
+      },
+      {
+        "name": "slot_identity_is_validated_and_unique",
+        "ok": true,
+        "evidence": "structural",
+        "unguarded": [],
+        "duplicate_refused": true,
+        "duplicate_message": "raw record state None is not one of ('NotDrawn', 'Empty', 'Occupied', 'Unknown')",
+        "note": "a roster needs stable slot ids; duplicates would silently collapse two players into one entry"
+      },
+      {
+        "name": "unknown_raw_state_is_refused",
+        "ok": true,
+        "evidence": "structural",
+        "message": "raw record state 'Available' is not one of ('NotDrawn', 'Empty', 'Occupied', 'Unknown')",
+        "note": "the contract does not map a novel label to the nearest known one"
+      }
+    ],
+    "T2_serialisation": [
+      {
+        "name": "round_trip_preserves_every_field",
+        "ok": true,
+        "evidence": "structural",
+        "frames": 5,
+        "mismatched": [],
+        "note": "presence, identity and confirmation survive dump/load unchanged"
+      },
+      {
+        "name": "dump_is_deterministic",
+        "ok": true,
+        "evidence": "structural",
+        "bytes": 2164,
+        "note": "sorted keys, no timestamps: two identical inputs give identical bytes, so a contract diff is meaningful in review"
+      },
+      {
+        "name": "load_refuses_to_infer_confirmation",
+        "ok": true,
+        "evidence": "structural",
+        "message": "slot 'radiant:0' is missing required field(s) selection_confirmation; the field set is exact in both directions (slot_id, side, index, presence_state, hero_id, selection_confirmation)",
+        "note": "Occupied + hero_id without a confirmation is rejected, not promoted to Confirmed and not silently downgraded: the producer must say"
+      },
+      {
+        "name": "load_refuses_unknown_presence",
+        "ok": true,
+        "evidence": "structural",
+        "message": "presence_state 'Available' is not one of ('NotDrawn', 'Empty', 'Occupied', 'Unknown')"
+      },
+      {
+        "name": "load_refuses_unknown_confirmation",
+        "ok": true,
+        "evidence": "structural",
+        "message": "selection_confirmation 'Locked' is not one of ('Confirmed', 'Tentative', 'Unknown')"
+      },
+      {
+        "name": "load_refuses_a_foreign_contract_version",
+        "ok": true,
+        "evidence": "structural",
+        "message": "contract_version 2 is not 1",
+        "note": "a newer producer's document is not read as if it were v1"
+      },
+      {
+        "name": "load_refuses_input_that_is_not_a_document",
+        "ok": true,
+        "evidence": "structural",
+        "raw_list_message": "contract document must be a dict, got list",
+        "empty_message": "document is missing required field(s) kind, contract_version, frame; the field set is exact in both directions (kind, contract_version, frame, slots)"
+      },
+      {
+        "name": "load_enforces_the_same_rules_as_build",
+        "ok": true,
+        "evidence": "structural",
+        "hero_on_notdrawn": "NotDrawn slot carries hero_id 'npc_dota_hero_axe'; only an Occupied slot has an identified portrait",
+        "empty_occupied": "Occupied slot has no hero_id",
+        "duplicate": "duplicate slot_id in document",
+        "note": "editing JSON by hand cannot create a state the builder refuses"
+      },
+      {
+        "name": "load_refuses_missing_frame_fields",
+        "ok": true,
+        "evidence": "structural",
+        "refused": {
+          "source": true,
+          "size": true,
+          "scale": true,
+          "scale_source": true
+        },
+        "undetected": [],
+        "empty_frame_message": "frame is missing required field(s) source, size, scale, scale_source; the field set is exact in both directions (source, size, scale, scale_source)",
+        "build_frame_keys": [
+          "scale",
+          "scale_source",
+          "size",
+          "source"
+        ],
+        "note": "each of the four provenance fields is required, so a frame cannot be silently read as four Nones -- including the empty `{\"frame\": {}}` that passed in R1.  build() still fills all four from a sparse info dict, which is why normal output is unaffected"
+      },
+      {
+        "name": "load_refuses_extra_document_fields",
+        "ok": true,
+        "evidence": "structural",
+        "level": "document",
+        "message": "document carries field(s) picked_heroes outside the contract; the field set is exact (kind, contract_version, frame, slots), so a new field needs a contract_version bump",
+        "note": "the field set is exact at this level in both directions; a new field is a contract_version bump, not a free extension that consumers start reading"
+      },
+      {
+        "name": "load_refuses_extra_slot_fields",
+        "ok": true,
+        "evidence": "structural",
+        "level": "slot",
+        "message": "slot 'radiant:0' carries field(s) is_pick outside the contract; the field set is exact (slot_id, side, index, presence_state, hero_id, selection_confirmation), so a new field needs a contract_version bump",
+        "note": "the field set is exact at this level in both directions; a new field is a contract_version bump, not a free extension that consumers start reading"
+      },
+      {
+        "name": "load_refuses_extra_frame_fields",
+        "ok": true,
+        "evidence": "structural",
+        "level": "frame",
+        "message": "frame carries field(s) captured_at outside the contract; the field set is exact (source, size, scale, scale_source), so a new field needs a contract_version bump",
+        "note": "the field set is exact at this level in both directions; a new field is a contract_version bump, not a free extension that consumers start reading"
+      }
+    ],
+    "T3_consumers": [
+      {
+        "name": "raw_recognition_records_cannot_be_read_as_a_roster",
+        "ok": true,
+        "evidence": "structural",
+        "raw_records_message": "contract document must be a dict, got list",
+        "bare_slot_list_message": "contract document must be a dict, got list",
+        "note": "handing the accessor a read_frame list fails closed because it is not a document.  It says nothing about a consumer that filters those records itself -- that bypass is not detectable from here, see the scan case"
+      },
+      {
+        "name": "no_other_module_touches_the_confirmation_field",
+        "ok": true,
+        "evidence": "structural",
+        "modules_scanned": 26,
+        "offenders": [],
+        "note": "a scan of string literals in tools/*.py: no module outside the contract compares selection_confirmation or spells Confirmed.  This is a review-time convention check, not runtime access control, and it sees only the literal spellings listed above"
+      },
+      {
+        "name": "the_bypass_scan_actually_fires",
+        "ok": true,
+        "evidence": "structural",
+        "planted": "selection_confirmation == Confirmed in a copy of audit_states.py",
+        "caught": [
+          {
+            "module": "audit_states.py",
+            "literals": [
+              "Confirmed",
+              "selection_confirmation"
+            ]
+          }
+        ],
+        "note": "a guard that never fires proves nothing; this plants the exact bypass the rule forbids and expects the same scan to report it"
+      },
+      {
+        "name": "there_is_exactly_one_public_confirmed_roster_function",
+        "ok": true,
+        "evidence": "structural",
+        "entries": {
+          "player_contract.py": [
+            "confirmed_heroes"
+          ]
+        },
+        "extra": [],
+        "note": "one public function returns confirmed hero ids, and it lives in the contract module.  Being one function is a naming fact; it does not stop a caller from reading the slots itself"
+      },
+      {
+        "name": "the_accessor_returns_an_empty_roster_on_the_archive",
+        "ok": true,
+        "evidence": "dev_regression",
+        "rosters": {
+          "steam-ap-01.jpg": [],
+          "steam-ap-02.jpg": [],
+          "lobby-ap-picker-01.jpg": [],
+          "lobby-ap-picker-02.jpg": [],
+          "native-1440p-01.png": []
+        },
+        "occupied_per_frame": {
+          "steam-ap-01.jpg": 0,
+          "steam-ap-02.jpg": 6,
+          "lobby-ap-picker-01.jpg": 1,
+          "lobby-ap-picker-02.jpg": 1,
+          "native-1440p-01.png": 1
+        },
+        "note": "9 identified portraits reach the accessor and none becomes a pick; the empty roster is the semantics working, not the detector failing.  No production consumer exists yet, so this is the accessor's own output"
+      }
+    ]
+  }
+}

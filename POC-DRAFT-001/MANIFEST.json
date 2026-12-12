@@ -1,0 +1,112 @@
+{
+  "delivery": "POC-DRAFT-001",
+  "task": "选人状态与阵容输入模型（AP/RD 共用 2-2-1 状态机，输出 roster_context）",
+  "source_repository": {
+    "url": "ssh://git@106.54.204.9:2222/iwang/DotaBpAssistant.git",
+    "visibility": "private",
+    "branch": "task/POC-DRAFT-001",
+    "baseline_commit": "cb9ba46",
+    "head_commit": "268009f",
+    "main_commit": "cb9ba46",
+    "merged": false,
+    "accepted_tag": null
+  },
+  "review_package": {
+    "changes_patch": "changes.patch  (cb9ba46..268009f，5 文件 +1224/−0)",
+    "changed_files_dir": "changed-files/  (head 版本完整文件)",
+    "reports_dir": "reports/  (draft001 + CV 侧五份，含受客户端更新的原样红报告)",
+    "evidence_dir": "evidence/"
+  },
+  "tests": {
+    "test_draft001": "27/27（T1 5 / T2 7 / T3 9 / T4 6），不需要 DOTA2 与 OpenCV",
+    "mutation": "6 项源码变异全部被捕获",
+    "test_cv005": "28/28",
+    "test_cv004s1": "22/22",
+    "test_r2": "35/46 — 环境漂移，见 evidence/cv-suite-environment-drift.txt",
+    "test_cv002": "63/64 — 同上",
+    "test_cv003": "17/27（2 skipped）— 同上",
+    "worktree_dirty": false,
+    "report_commit": "268009f"
+  },
+  "environment_finding": {
+    "summary": "本机 DOTA2 客户端已从记录值更新，读实时客户端的 CV 用例因此失效",
+    "recorded_client": {
+      "ClientVersion": 7026,
+      "SourceRevision": 11333096
+    },
+    "live_client": {
+      "ClientVersion": "7029",
+      "SourceRevision": "11336523"
+    },
+    "attribution": "在基线 cb9ba46 的干净检出上同样 35/46，与本任务无关",
+    "not_in_scope": "未用新客户端重建表/index，未改动任何冻结数据"
+  },
+  "files": [
+    {
+      "path": "POC-DRAFT-001/REVIEW-NOTES.md",
+      "bytes": 7173,
+      "sha256": "a62fe9f231125e50e86cb816af62772618e7e591873e6f3f8c11174d8c37af40"
+    },
+    {
+      "path": "POC-DRAFT-001/changes.patch",
+      "bytes": 61182,
+      "sha256": "4b49ce208e40f37a942f122b8f454202c6500d34b6a739e807dffa78c6dae8e9"
+    },
+    {
+      "path": "POC-DRAFT-001/changed-files/README.md",
+      "bytes": 5609,
+      "sha256": "26bff1a3ef1b6d212cdb4b54713450a8bd23ef5f124e1e99f3037b308eef616c"
+    },
+    {
+      "path": "POC-DRAFT-001/changed-files/draft_model.py",
+      "bytes": 21669,
+      "sha256": "a5567ff51c353d1bb1a6ee29f3c99eb4715d5996499df0bac9c95bf89076fb0e"
+    },
+    {
+      "path": "POC-DRAFT-001/changed-files/test_draft001.py",
+      "bytes": 28710,
+      "sha256": "d6487d8077400f730b4eca7028e7b1c07169c984c496f90df79dd3301bdd808e"
+    },
+    {
+      "path": "POC-DRAFT-001/evidence/cv-suite-environment-drift.txt",
+      "bytes": 2071,
+      "sha256": "08df6326004432337ea5580241979d2504d39f73b2f1b10e78c31167aaf554b0"
+    },
+    {
+      "path": "POC-DRAFT-001/evidence/mutation-results.txt",
+      "bytes": 1380,
+      "sha256": "11319c1bc8828dbabe8f685f09664810b6457da5a47e0354535d005eb1604196"
+    },
+    {
+      "path": "POC-DRAFT-001/reports/cv002-report.json",
+      "bytes": 15109,
+      "sha256": "9b86c9b0819143a9b9531ca647d2b934e104f8f56c76038d6cf9959da2763ed8"
+    },
+    {
+      "path": "POC-DRAFT-001/reports/cv003-report.json",
+      "bytes": 6735,
+      "sha256": "28b0a4cdc717723c0c9e48da8db93db800513c10f2e332389cca649d5039f309"
+    },
+    {
+      "path": "POC-DRAFT-001/reports/cv004s1-report.json",
+      "bytes": 20737,
+      "sha256": "71aad144d2f1b4763de52313b022cf726fc8ebd8488bca7b7b98962199b8d7e7"
+    },
+    {
+      "path": "POC-DRAFT-001/reports/cv005-report.json",
+      "bytes": 17300,
+      "sha256": "b5d23ce1f70d19e0cf85fb6f37615b3c70875aa257479303217b1bea7f42fb5c"
+    },
+    {
+      "path": "POC-DRAFT-001/reports/draft001-report.json",
+      "bytes": 14598,
+      "sha256": "1409584476105e5416e65da6e63af81809fb32dfb5cdafea3e2b42af40ea2eb7"
+    },
+    {
+      "path": "POC-DRAFT-001/reports/r2-report.json",
+      "bytes": 12912,
+      "sha256": "1484b78880b1342f2be066c0c2f0026f42d82a26ba9289dc05e400d5d0c61eb5"
+    }
+  ],
+  "disclaimer": "本目录只含评审材料；产品仓库仍为私有，未在此镜像。所有文件可逐字节用 sha256 核对。"
+}

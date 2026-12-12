@@ -1,0 +1,37 @@
+CV 侧“读实时客户端”用例在当前机器上的状态（POC-DRAFT-001 交付时采集）
+
+## 结论
+
+失败由 **本机 DOTA2 客户端今天 13:17 更新** 引起，与 POC-DRAFT-001 无关。
+`poc/POC-CV-001/` 在本任务中一字节未改（`git diff --stat cb9ba46 HEAD -- poc/POC-CV-001` 为空）。
+
+## 版本对照
+
+| 来源 | ClientVersion | SourceRevision | 备注 |
+|---|---|---|---|
+| 冻结数据 `data/grid_order.json` | 7026 | 11333096 | VersionDate Dec 10 2026 17:29:28 |
+| 本机 `game/dota/steam.inf` | 7029 | 11336523 | 采集时刻本机实际值 |
+
+## 实跑结果（commit=268009f, worktree_dirty=False）
+
+| 套件 | 结果 | 失败原因 |
+|---|---|---|
+| test_cv005 | 28/28 | 不读客户端 |
+| test_cv004s1 | 22/22 | 用归档帧与冻结记录 |
+| test_r2 | 35/46 | 11 项 `version_mismatch` → `fallback_scan`，`failed_checks=[steam_inf.ClientVersion, steam_inf.SourceRevision]` |
+| test_cv002 | 63/64 | `committed_index_matches_live_client`：committed 32d9f239fd5ad440 vs live 150d2c7d28586fb2 |
+| test_cv003 | 17/27（2 skipped） | 8 项 `version_mismatch`，`guard_reads_the_installed_build {client_version: 7029}` |
+
+## 归因证据
+
+在基线 `cb9ba46` 的干净 detached worktree（只补了一份本地未跟踪的 `testdata/synthetic/` 夹具）上复跑
+`test_r2`，结果同样是 **35/46**、同样的 `tools_digest=9766908b458256f2`。即：这些失败在
+合并 `268009f` 之前就已存在，不是本任务引入。
+
+## 这是守护逻辑的设计行为，不是缺陷
+
+客户端 build 一变，冻结的 4x33 网格表在严格策略下即失效（`policy_effective` 恒为 `strict`，
+没有可降级的开关；R2 Rev2 已删掉 `policy=fingerprint` 的“版本变化仅告警”模式，理由是 art
+不变不构成 slot 身份不变的证据）。恢复途径只有一条：用新客户端重新构建表 / card fingerprint /
+asset index 并重新 corroborate、重新验收——那是独立的 CV 任务，不在 POC-DRAFT-001 范围内，
+本次**没有执行，也没有改动任何冻结数据**。

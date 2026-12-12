@@ -1,0 +1,244 @@
+{
+  "task": "POC-CV-003",
+  "generated_at": "2026-12-12T19:54:21",
+  "commit": "268009f",
+  "commit_subject": "feat(draft001): 选人状态与阵容输入模型",
+  "worktree_dirty": false,
+  "client_available": true,
+  "index_status": "version_mismatch",
+  "index_manifest_sha256": "32d9f239fd5ad440c2f5bb94a906c71f61d0b2192727be45abeec817995e1d7f",
+  "summary": {
+    "passed": 17,
+    "failed": 8,
+    "skipped": 2,
+    "total": 27,
+    "by_evidence": {
+      "client": 3,
+      "structural": 3,
+      "fixture": 7,
+      "real_frame": 6,
+      "synthetic": 6
+    }
+  },
+  "results": {
+    "T1_index_gate": [
+      {
+        "name": "index_trusted_on_this_client",
+        "ok": false,
+        "evidence": "client",
+        "status": "version_mismatch",
+        "action": "use_local_tables"
+      },
+      {
+        "name": "every_guard_check_passes_on_this_client",
+        "ok": false,
+        "evidence": "client",
+        "checks": 3,
+        "failed": [
+          "client.ClientVersion",
+          "client.SourceRevision"
+        ]
+      },
+      {
+        "name": "guard_reads_the_installed_build",
+        "ok": false,
+        "evidence": "client",
+        "client_version": 7029
+      },
+      {
+        "name": "missing_index_is_reported_not_ignored",
+        "ok": true,
+        "evidence": "structural",
+        "status": "index_missing"
+      },
+      {
+        "name": "corrupt_index_is_reported",
+        "ok": true,
+        "evidence": "structural",
+        "status": "index_unreadable"
+      },
+      {
+        "name": "structurally_invalid_index_is_rejected",
+        "ok": true,
+        "evidence": "fixture",
+        "status": "index_invalid",
+        "failed": [
+          "index.structure"
+        ]
+      },
+      {
+        "name": "client_build_mismatch_blocks_the_index",
+        "ok": true,
+        "evidence": "fixture",
+        "status": "version_mismatch",
+        "check": "client.ClientVersion",
+        "expected": 7027,
+        "actual": 7029,
+        "failed": [
+          "client.ClientVersion",
+          "client.SourceRevision"
+        ]
+      },
+      {
+        "name": "vpk_manifest_mismatch_blocks_the_index",
+        "ok": false,
+        "evidence": "fixture",
+        "status": "version_mismatch"
+      },
+      {
+        "name": "hero_card_set_mismatch_blocks_the_index",
+        "ok": false,
+        "evidence": "fixture",
+        "status": "version_mismatch"
+      },
+      {
+        "name": "missing_template_blocks_the_index",
+        "ok": false,
+        "evidence": "fixture",
+        "status": "version_mismatch",
+        "missing": 0
+      },
+      {
+        "name": "local_metadata_mismatch_blocks_the_index",
+        "ok": false,
+        "evidence": "fixture",
+        "status": "version_mismatch",
+        "failed": [
+          "client.ClientVersion",
+          "client.SourceRevision"
+        ]
+      },
+      {
+        "name": "grid_and_index_provenance_must_agree",
+        "ok": false,
+        "evidence": "fixture",
+        "status": "version_mismatch"
+      },
+      {
+        "name": "missing_client_degrades_instead_of_failing",
+        "ok": true,
+        "evidence": "structural",
+        "status": "client_missing",
+        "explain": "asset index client_missing: NOT trusted -> recognition uses the local tables as "
+      }
+    ],
+    "T2_index_identity": [
+      {
+        "name": "index_identity_needs_a_trusted_index",
+        "ok": true,
+        "evidence": "client",
+        "skipped": true,
+        "status": "version_mismatch",
+        "note": "index not trusted here, so identity wiring cannot be exercised"
+      }
+    ],
+    "T3_no_silent_stale": [
+      {
+        "name": "stale_index_handling_needs_a_trusted_index",
+        "ok": true,
+        "evidence": "client",
+        "skipped": true,
+        "status": "version_mismatch",
+        "note": "no trusted index to age artificially"
+      }
+    ],
+    "T4_archived_parity": [
+      {
+        "name": "archived_steam-ap-01.jpg_slots_identical_with_and_without_index",
+        "ok": true,
+        "evidence": "real_frame",
+        "slots": 132,
+        "diffs": [],
+        "table_state_same": true,
+        "identity_source_same": true
+      },
+      {
+        "name": "archived_steam-ap-02.jpg_slots_identical_with_and_without_index",
+        "ok": true,
+        "evidence": "real_frame",
+        "slots": 132,
+        "diffs": [],
+        "table_state_same": true,
+        "identity_source_same": true
+      },
+      {
+        "name": "archived_lobby-ap-picker-01.jpg_slots_identical_with_and_without_index",
+        "ok": true,
+        "evidence": "real_frame",
+        "slots": 132,
+        "diffs": [],
+        "table_state_same": true,
+        "identity_source_same": true
+      },
+      {
+        "name": "archived_lobby-ap-picker-02.jpg_slots_identical_with_and_without_index",
+        "ok": true,
+        "evidence": "real_frame",
+        "slots": 132,
+        "diffs": [],
+        "table_state_same": true,
+        "identity_source_same": true
+      },
+      {
+        "name": "archived_native-1440p-01.png_slots_identical_with_and_without_index",
+        "ok": true,
+        "evidence": "real_frame",
+        "slots": 132,
+        "diffs": [],
+        "table_state_same": true,
+        "identity_source_same": true
+      },
+      {
+        "name": "archived_aggregate_no_slot_field_changed",
+        "ok": true,
+        "evidence": "real_frame",
+        "frames": 5,
+        "diffs": 0
+      }
+    ],
+    "T5_synthetic_parity": [
+      {
+        "name": "synthetic_all-empty_slots_identical",
+        "ok": true,
+        "evidence": "synthetic",
+        "slots": 132,
+        "diffs": []
+      },
+      {
+        "name": "synthetic_full-ten_slots_identical",
+        "ok": true,
+        "evidence": "synthetic",
+        "slots": 132,
+        "diffs": []
+      },
+      {
+        "name": "synthetic_four-v-four_slots_identical",
+        "ok": true,
+        "evidence": "synthetic",
+        "slots": 132,
+        "diffs": []
+      },
+      {
+        "name": "synthetic_mixed-both_slots_identical",
+        "ok": true,
+        "evidence": "synthetic",
+        "slots": 132,
+        "diffs": []
+      },
+      {
+        "name": "synthetic_radiant-three_slots_identical",
+        "ok": true,
+        "evidence": "synthetic",
+        "slots": 132,
+        "diffs": []
+      },
+      {
+        "name": "synthetic_scenes_no_slot_field_changed",
+        "ok": true,
+        "evidence": "synthetic",
+        "scenes": 5,
+        "diffs": 0
+      }
+    ]
+  }
+}
