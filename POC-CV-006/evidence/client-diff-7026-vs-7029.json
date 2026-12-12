@@ -1,0 +1,22 @@
+{
+  "changed": true,
+  "diff": {
+    "build": {
+      "ClientVersion": {
+        "old": 7026,
+        "new": 7029
+      },
+      "SourceRevision": {
+        "old": 11333096,
+        "new": 11336523
+      },
+      "manifest_sha256": {
+        "old": "32d9f239fd5ad440",
+        "new": "150d2c7d28586fb2"
+      }
+    },
+    "heroes": {},
+    "art": {},
+    "panorama": {}
+  }
+}

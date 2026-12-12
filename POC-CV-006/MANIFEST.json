@@ -1,0 +1,152 @@
+{
+  "delivery": "POC-CV-006",
+  "task": "重建并验证 7029 版英雄网格所需数据；补齐结构一致性守卫；不通过放宽校验让旧测试变绿",
+  "source_repository": {
+    "url": "ssh://git@106.54.204.9:2222/iwang/DotaBpAssistant.git",
+    "visibility": "private",
+    "branch": "task/POC-CV-006",
+    "baseline_commit": "6f2a019",
+    "head_commit": "ef58327",
+    "main_commit": "6f2a019",
+    "main_untouched": true,
+    "merged": false,
+    "accepted_tag": null
+  },
+  "target_client": {
+    "ClientVersion": 7029,
+    "SourceRevision": 11336523
+  },
+  "previous_stamp": {
+    "ClientVersion": 7026,
+    "SourceRevision": 11333096
+  },
+  "review_package": {
+    "changes_patch": "changes.patch  (6f2a019..ef58327, 9 files changed, 1554 insertions(+), 10 deletions(-))",
+    "note": "基线即 main，本轮单次提交，增量与累积为同一份",
+    "changed_files_dir": "changed-files/  (head 版本完整文件, 含两份数据交付物)",
+    "reports_dir": "reports/  (六套中的四份; cv004s1/cv005 不受影响, 未纳入)",
+    "evidence_dir": "evidence/  (客户端差异 / 对照实验 / 变异结果)"
+  },
+  "what_changed_in_the_client": {
+    "build": "ClientVersion 7026->7029, SourceRevision 11333096->11336523, VPK manifest 32d9f239->150d2c7d",
+    "hero_set": "unchanged (128)",
+    "hero_order_and_meta": "unchanged for all 128 heroes",
+    "art_crcs": "unchanged in head/selection/icon",
+    "panorama_layout_and_state_css": "unchanged",
+    "card_fingerprint": "7b76e559d8130c07 (same on 7026 and 7029)",
+    "template_bank": "546637b028adc577 (unchanged)",
+    "measured_by": "tools/client_assets.py --diff"
+  },
+  "tests": {
+    "test_cv006": "35/35 (provenance 8 / negative 10 / integrity 9 / order 5 / runtime 3)",
+    "test_r2": "46/46",
+    "test_cv002": "64/64",
+    "test_cv003": "40/40",
+    "test_cv004s1": "22/22 (unaffected)",
+    "test_cv005": "28/28 (unaffected)",
+    "total": 235,
+    "probe_cv006_mutations": "9/9 caught exactly as declared",
+    "probe_s1_regressions": "exit 0",
+    "worktree_dirty": false,
+    "report_commit": "ef58327"
+  },
+  "new_guards": [
+    "grid_integrity.structure: 8 checks, wired into grid_table (fallback_scan on failure)",
+    "grid_integrity.order_consistency: consensus + no-one-cell-shift, build/test time only",
+    "thresholds measured: scene agreement 98.67%-100% vs cut 95%; shift match 0/94..0/86 vs cut 10%"
+  ],
+  "not_changed": [
+    "poc/POC-CV-002..CV-005 代码未改；CV-001~CV-005 历史报告未改",
+    "识别阈值、状态语义、tentative/Disconnected、5v5 未改",
+    "严格版本策略未降级，未加任何绕行开关",
+    "A2 / B1 未纳入"
+  ],
+  "not_established": [
+    "真实游戏准确率：归档五帧都是既有开发集，无 7029 客户端截图",
+    "合成图与手改表只证明拒绝逻辑，不证明识别质量",
+    "表仍为 107/132 格（2 冲突 / 4 单帧），为既有边界"
+  ],
+  "files": [
+    {
+      "path": "POC-CV-006/REVIEW-NOTES.md",
+      "bytes": 6940,
+      "sha256": "fe730b7bd3bb1fefa941044ec1440acda9b45e8fe1ad8435bdd04e77cfc46be9"
+    },
+    {
+      "path": "POC-CV-006/changes.patch",
+      "bytes": 78969,
+      "sha256": "650aaa0691bcadbaf4b2961048ac58faf7a852a0ee7e409330579d1f62f02b7c"
+    },
+    {
+      "path": "POC-CV-006/changed-files/grid_integrity.py",
+      "bytes": 18367,
+      "sha256": "b0b667026b590bca1f25c79b27f0178c8cc5881e5a740ecb304b2189e03b9574"
+    },
+    {
+      "path": "POC-CV-006/changed-files/grid_table.py",
+      "bytes": 7358,
+      "sha256": "4f16d0551f696e377e88e7785c9829a7b6bbf25703962a25d7eee71d0f1c98a3"
+    },
+    {
+      "path": "POC-CV-006/changed-files/probe_cv006_mutations.py",
+      "bytes": 9031,
+      "sha256": "d707212422bbd77b77d531626081558bfc34c7547763616e91eb0bd79fb04d1a"
+    },
+    {
+      "path": "POC-CV-006/changed-files/test_cv006.py",
+      "bytes": 30508,
+      "sha256": "1d592485d15be5fae5f7e56baf877ce8cef32820e5bfbf58ef972b3b025d06a7"
+    },
+    {
+      "path": "POC-CV-006/changed-files/data/client_assets_index.json",
+      "bytes": 111429,
+      "sha256": "3db1e04f9234aa889a8f692ee926e7af5391592f0175395307e1399431190987"
+    },
+    {
+      "path": "POC-CV-006/changed-files/data/grid_order.json",
+      "bytes": 20452,
+      "sha256": "9e2ddb53893fcf25decf555362ab584a61d55f247d79c0a1721969c95aaabfd8"
+    },
+    {
+      "path": "POC-CV-006/changed-files/docs/17-POC-CV-006.md",
+      "bytes": 9057,
+      "sha256": "949773aa529f930ca034c3f21aa8f2757c0213aa5b57693a1831c2a50d88d752"
+    },
+    {
+      "path": "POC-CV-006/evidence/baseline-control.txt",
+      "bytes": 1058,
+      "sha256": "c8d715091a2a6ac0c043ea8bd9535daaa6f7e1d134dcf88d2ac953195706e11c"
+    },
+    {
+      "path": "POC-CV-006/evidence/client-diff-7026-vs-7029.json",
+      "bytes": 398,
+      "sha256": "8581de604d7302ab00e7c14f9f6298aab5fd4044c371761db2b7ca0f0d164832"
+    },
+    {
+      "path": "POC-CV-006/evidence/mutation-results.txt",
+      "bytes": 2031,
+      "sha256": "1cd83ba4c82472339b291c722659db06c7bdc1d7cf0c04fc1288cf3dfd60a0bd"
+    },
+    {
+      "path": "POC-CV-006/reports/cv002-report.json",
+      "bytes": 15140,
+      "sha256": "9a7d27f81dd597fee859712cbe139e29c9b78390430850f42f4fbce49ff81db2"
+    },
+    {
+      "path": "POC-CV-006/reports/cv003-report.json",
+      "bytes": 9525,
+      "sha256": "2527bbf2858b5143ec1da4c21456b35de646e839d9324a6b8d2f6b26dc443263"
+    },
+    {
+      "path": "POC-CV-006/reports/cv006-report.json",
+      "bytes": 19416,
+      "sha256": "6f8254ee4e0222d03419c10cd25875d8256d0cfb0f9cca036471d7ca215e8d82"
+    },
+    {
+      "path": "POC-CV-006/reports/r2-report.json",
+      "bytes": 12809,
+      "sha256": "2f348c96de86793b867350267841aba6acb2736e526dff53e9051bb74e74e34d"
+    }
+  ],
+  "disclaimer": "本目录只含评审材料；产品仓库仍为私有，未在此镜像。所有文件可逐字节用 sha256 核对。"
+}

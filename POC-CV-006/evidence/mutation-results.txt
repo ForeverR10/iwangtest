@@ -1,0 +1,41 @@
+baseline: 0 failure(s)
+
+[A duplicate-hero check removed]
+  expected red: an_incoherent_table_is_not_used_by_recognition, an_incoherent_table_is_refused_at_the_accessor, duplicate_hero_is_refused
+  actually red: an_incoherent_table_is_not_used_by_recognition, an_incoherent_table_is_refused_at_the_accessor, duplicate_hero_is_refused
+
+[B lattice bounds check removed]
+  expected red: a_cell_the_lattice_does_not_draw_is_refused
+  actually red: a_cell_the_lattice_does_not_draw_is_refused
+
+[C roster membership removed]
+  expected red: hero_outside_the_roster_is_refused
+  actually red: hero_outside_the_roster_is_refused
+
+[D attribute-agreement removed]
+  expected red: hero_in_the_wrong_attribute_group_is_refused
+  actually red: hero_in_the_wrong_attribute_group_is_refused
+
+[E shift-signature threshold neutralised]
+  expected red: a_grid_shifted_by_one_cell_is_caught
+  actually red: a_grid_shifted_by_one_cell_is_caught
+
+[F consensus check removed]
+  expected red: an_entry_that_no_scene_votes_for_is_caught
+  actually red: an_entry_that_no_scene_votes_for_is_caught
+
+[G build-version equality removed (grid guard)]
+  expected red: a_stale_table_never_reaches_the_accessor, the_7026_stamped_table_is_refused_on_the_7029_client, the_7026_table_cannot_be_rescued_by_policy
+  actually red: a_stale_table_never_reaches_the_accessor, the_7026_stamped_table_is_refused_on_the_7029_client, the_7026_table_cannot_be_rescued_by_policy
+
+[H build-version equality removed (index gate)]
+  expected red: the_7026_index_is_refused_and_recognition_uses_the_local_tables
+  actually red: the_7026_index_is_refused_and_recognition_uses_the_local_tables
+
+[I accessor ignores the integrity verdict]
+  expected red: an_incoherent_table_is_not_used_by_recognition, an_incoherent_table_is_refused_at_the_accessor
+  actually red: an_incoherent_table_is_not_used_by_recognition, an_incoherent_table_is_refused_at_the_accessor
+
+after restore: 0 failure(s)
+
+verdict: every mutation was caught exactly as declared

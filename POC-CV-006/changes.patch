@@ -1,0 +1,1673 @@
+diff --git a/.gitignore b/.gitignore
+index 71ba70f..fe94829 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -59,3 +59,8 @@ testdata/diag-out/*-boxes.png
+ # ---- DRAFT-001 状态模型测试产出 ----
+ # 报告由 tools/test_draft001.py 生成，纯值场景、无归档帧，JSON 不入库。
+ **/testdata/draft001-report.json
++
++# ---- CV-006 7029 重建测试产出 ----
++# 报告由 tools/test_cv006.py 生成；data/grid_order.json 与 client_assets_index.json
++# 相反，它们是交付物本身（带 7029 溯源戳），必须入库。
++**/testdata/cv006-report.json
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 6ea54dd..52f3d3f 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,41 @@
+ # CHANGELOG
+ 
++## 2026-12-12 — POC-CV-006：客户端 7029 兼容性重建
++
++客户端 2026-12-11 更新后，`test_r2` / `test_cv002` / `test_cv003` 成片变红。**这不是回归**：
++`data/grid_order.json` 的溯源仍是 7026，严格守卫按设计拒绝使用旧表。本任务让数据真正属于 7029，
++而不是让守卫闭嘴。
++
++- **先取证再动手。** `tools/client_assets.py --diff` 对比当前客户端与上一次索引：`build` 变了
++  （7026→7029、`11333096→11336523`、VPK 清单 `32d9f239…→150d2c7d…`），而 `heroes` / `art` /
++  `panorama` **三组全空**——128 位英雄的编号与 `hero_order`、三个美术族 CRC、拾取界面布局与状态
++  样式文件一处未变。卡片指纹 128 张 `7b76…`、模板库 143 个 `546637…` 与旧值逐字节相同。
++  决定"哪个槽位是哪个英雄"的数据没动，所以冻结的表对 7029 依然成立。
++- **重建是重新推导，不是覆盖戳记。** `build_grid_table.py --write` 从归档帧重新投票，产出与入库表
++  逐条一致（107/107、场景/排除帧/冲突全同）；`asset_check.py --stamp` 写入 7029 溯源；
++  `client_assets.py` 重导索引，结果除 `client` 段与 `generated_at` 外与旧索引逐字节相同。
++  `test_cv006` 的 `the_stored_table_is_what_the_votes_produce_today` 把投票重跑进临时目录逐条比对，
++  手改过的槽位会让它变红。
++- **新增第二道门 `tools/grid_integrity.py`。** `asset_check.py` 只看"这张表是不是当前客户端导出的"，
++  看不见表内部的问题：同一英雄占两格、英雄落在错误的属性分组、槽位落在布局不画的格子上
++  （`all` 组只有 4 列）、英雄不在名册里或没有拾取美术。结构层八项检查接进运行时守卫
++  `grid_table.py`，任一项失败即 `fallback_scan`（`status=table_integrity_failed`），不是警告。
++  顺序层（共识 + 无整格错位）需要归档帧，因此只在构建与测试期跑，不进运行时。
++  阈值来自实测：场景直接一致率 98.67%–100%、位移匹配 0/94…0/86；整组右移一格的对照组掉到
++  0.81–0.85 与 8–11/79–85。
++- **转绿来自数据，不是代码。** 同一台机器用 `6f2a019` 建临时工作树实跑：旧数据 35/46、63/64、
++  17/25（2 skip）；**旧代码 + 新数据** 46/46、64/64、40/40；新数据 + 新代码同样全绿。
++  旧数据的 11/1/8 个失败逐条都是版本失配的后果（表不可信→`table_decided==0`、版本检查先于卡片
++  检查而返回另一 status），没有一条是逻辑错误。新增代码的保证由 `probe_cv006_mutations.py`
++  9 项变异证明，每项声明必须变红的用例集，多红少红都算失败；探针第一版两项"未捕获"暴露的是
++  探针自身写错（D 漏打 `elif` 分支、E 把证据用例当守卫用例），已按事实更正。
++- 测试 `test_cv006` **35 项**（provenance 8 / negative 10 / integrity 9 / order 5 / runtime 3）。
++  全套 235 项：46 + 64 + 40 + 22 + 28 + 35，两个探针 exit 0。
++
++未修改 CV-001~CV-005 的历史基线与报告（`testdata/diag-out` 重跑后已还原）；未改识别阈值、
++状态语义、5v5/tentative 语义；A2 / B1 未纳入。真实游戏准确率仍未验收：归档五帧都是既有开发集，
++没有一帧来自 7029 客户端。
++
+ ## 2026-12-12 — POC-DRAFT-001-R1：补齐两条业务约束
+ 
+ 复审发现两个缺口，只修这两处，不扩大范围：
+diff --git a/poc/POC-CV-001/data/client_assets_index.json b/poc/POC-CV-001/data/client_assets_index.json
+index cfd0507..c06e60c 100644
+--- a/poc/POC-CV-001/data/client_assets_index.json
++++ b/poc/POC-CV-001/data/client_assets_index.json
+@@ -1,19 +1,19 @@
+ {
+  "schema": "client-assets/1",
+- "generated_at": "2026-12-11T21:47:19",
++ "generated_at": "2026-12-12T20:20:23",
+  "client": {
+   "dota_root": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\dota 2 beta",
+   "steam_inf": {
+-   "ClientVersion": 7026,
+-   "ServerVersion": 7026,
+-   "SourceRevision": 11333096
++   "ClientVersion": 7029,
++   "ServerVersion": 7029,
++   "SourceRevision": 11336523
+   },
+   "vpk": {
+    "dir_file": "game/dota/pak01_dir.vpk",
+    "format_version": 2,
+    "tree_bytes": 22018637,
+    "entries": 401145,
+-   "manifest_sha256": "32d9f239fd5ad440c2f5bb94a906c71f61d0b2192727be45abeec817995e1d7f",
++   "manifest_sha256": "150d2c7d28586fb23adf06029d233ce1632f1388aaf11987a49d8794939e9438",
+    "manifest_algorithm": "sha256 over '<dir>/<name>.<ext>:<crc32>' lines: a digest of the VPK directory manifest, not of the raw VPK file bytes"
+   },
+   "selection_fingerprint": {
+diff --git a/poc/POC-CV-001/data/grid_order.json b/poc/POC-CV-001/data/grid_order.json
+index ed279c8..0d926fa 100644
+--- a/poc/POC-CV-001/data/grid_order.json
++++ b/poc/POC-CV-001/data/grid_order.json
+@@ -776,16 +776,16 @@
+     "schema": "grid_order/2",
+     "note": "build provenance for the All-Pick grid; validated at start-up by tools/asset_check.py. Regenerate after any client patch that adds heroes.",
+     "client": {
+-      "ClientVersion": 7026,
+-      "ServerVersion": 7026,
++      "ClientVersion": 7029,
++      "ServerVersion": 7029,
+       "ProductName": "dota2_workshop",
+       "appID": "570",
+       "ServerAppID": "373310",
+       "CustomGameServerAppID": "471280",
+       "ToolsAppID": "316570",
+-      "SourceRevision": 11333096,
+-      "VersionDate": "Dec 10 2026",
+-      "VersionTime": "17:29:28"
++      "SourceRevision": 11336523,
++      "VersionDate": "Dec 11 2026",
++      "VersionTime": "15:57:10"
+     },
+     "selection_cards": {
+       "count": 128,
+diff --git a/poc/POC-CV-001/docs/17-POC-CV-006-客户端7029重建.md b/poc/POC-CV-001/docs/17-POC-CV-006-客户端7029重建.md
+new file mode 100644
+index 0000000..c68443d
+--- /dev/null
++++ b/poc/POC-CV-001/docs/17-POC-CV-006-客户端7029重建.md
+@@ -0,0 +1,155 @@
++# 17 — POC-CV-006：DOTA2 Client 7029 兼容性重建与验证
++
++基线 `accepted-poc-draft-001` / `6f2a019`。目标客户端：Client 7029
++（SourceRevision `11336523`）。
++
++## 1. 问题不是"代码坏了"，而是"数据指向另一个 build"
++
++CV-001 R2 起，`data/grid_order.json` 记录它由哪个客户端导出（`meta.client`
++的 `ClientVersion` / `SourceRevision`、卡片指纹、模板库指纹）。
++`tools/asset_check.py` 在每次识别启动时对比这四项，任一项不符即
++`fallback_scan`（不再用表，逐格模板匹配）。
++
++2026-12-11 客户端更新后，`test_r2` / `test_cv002` / `test_cv003` 成片变红。
++**这些红不是回归**：表仍写着 7026，客户端已到 7029，守卫按设计拒绝。
++本任务要做的是让数据真正属于 7029，而不是让守卫闭嘴。
++
++## 2. 实测：这个补丁到底改了什么
++
++用 `tools/client_assets.py --diff` 把"当前客户端"与"上一次索引快照"逐组比对
++（该命令由 CV-002 提供，本身不认识版本是否该放行）：
++
++| 组 | 结果 |
++|---|---|
++| build | `ClientVersion` 7026 → 7029、`SourceRevision` 11333096 → 11336523、VPK 目录清单 `32d9f239…` → `150d2c7d…` |
++| heroes | **空**：没有新增/移除英雄，128 位英雄的 `numeric_id`、`hero_order`、`role`、`cm_enabled`、`guide_name` 全未变 |
++| art | **空**：三个美术族（head / selection / icon）无一处 CRC 变化 |
++| panorama | **空**：拾取界面布局与状态样式文件的 CRC 全未变，`geometry_facts`、`slot_colours`、`state_classes` 全未变 |
++
++两个独立指纹同样未变：
++
++- 英雄卡片集：128 张，`7b76e559d8130c07…`（7026 与 7029 相同）
++- 模板库 `data/_vtex/sel_png`：143 个，`546637b028adc577…`（相同）
++
++结论：补丁只动了与网格身份无关的文件。**决定"哪个槽位是哪个英雄"的三样东西
++——英雄集合、英雄顺序字段、拾取界面布局——一件都没动**，因此冻结的槽位表对
++7029 依然成立。这是本任务"可以重建而不改内容"的依据，不是"反正指纹没变就放行"。
++
++为什么不能只看卡片指纹：`asset_check.py` 的注释已写明，版本跳跃可能来自
++panorama 布局或排序规则的改动，而这些改动不会碰任何一张卡。所以本次额外核对了
++`heroes` 与 `panorama` 两组，而不是拿"美术没变"当唯一证据。
++
++## 3. 重建做了什么
++
++三步，全部可复跑：
++
++```
++python tools/build_grid_table.py --write   # 从归档帧重新投票出 slots
++python tools/asset_check.py --stamp        # 写入 7029 的 client / 卡片 / 模板溯源
++python tools/client_assets.py              # 从当前客户端重导资源索引
++```
++
++结果：
++
++- `data/grid_order.json`：107 个槽位、4 个独立场景、2 个未决冲突、4 个单帧条目、
++  属性分组一致 107/107。溯源为 `ClientVersion 7029` / `SourceRevision 11336523`，
++  卡片 128 `7b76…`，模板 143 `546637…`。
++- `data/client_assets_index.json`：128 位英雄、6 个仅美术条目、13/13 panorama 文件。
++  与旧索引**除 `client` 段与 `generated_at` 外逐字节相同**。
++
++重建是**重新推导**，不是覆盖戳记：`test_cv006` 的
++`the_stored_table_is_what_the_votes_produce_today` 会把投票重跑进临时目录，
++与入库的 `slots` 逐条比对（107/107 相同），并比对 `scenes` / `excluded_frames` /
++`conflicts`。若某天有人手改了一个槽位，这条会红。
++
++## 4. 新增的第二道门：结构一致性
++
++`asset_check.py` 只回答"这张表是不是当前客户端导出的"。它看不见表**内部**的问题：
++
++- 同一英雄出现在两个槽位（合并残留、手改）；
++- 英雄落在错误的属性分组；
++- 槽位落在布局根本不画的格子上（`all` 组只有 4 列，`all:r:4` 永远不会被绘制，
++  这是错位而不是空位）；
++- 英雄在客户端名册里不存在，或没有拾取美术（识别要拿它当模板打分）。
++
++这些都带着正确的溯源戳。因此新增 `tools/grid_integrity.py`，分两层：
++
++| 层 | 输入 | 谁调用 |
++|---|---|---|
++| `structure()` | 表 + `data/heroes.json` + 客户端资源索引 | 运行时守卫 `tools/grid_table.py` |
++| `order_consistency()` | 另加归档帧 `testdata/diag-out` | 构建与测试，**不进运行时** |
++
++分开的原因很实际：运行时机器上没有测试归档，守卫不能依赖它。结构层八项检查：
++`slot_ids`、`slot_lattice`、`cells_unique`、`heroes_unique`、`entry_fields`、
++`roster`、`attr_consistency`、`client_art`。任一项失败，
++`GridTable` 直接把 `action` 降为 `fallback_scan`，`status` 为
++`table_integrity_failed`，不降级为警告。
++
++顺序层两项，都对着帧实测而非断言：
++
++- **共识**：每个槽位存的是各场景高置信识别的严格多数票；
++- **不错位**：每个场景与表在共同槽位上的直接一致率 ≥ 95%，且在 ±1 格位移下
++  的匹配率 < 10%。
++
++阈值来自测量，不是为了让跑通过：归档上直接一致率是 98.67%–100%，位移匹配是
++0/94、0/90、0/75、0/86；把整组右移一格做对照，直接一致率掉到 0.81–0.85、
++位移匹配升到 8–11/79–85。两个区间的间隔很宽，切线落在中间。
++
++> **关于"顺序一致性"的说明**：本任务把它落实为"槽位序列是帧证据的共识、且没有
++> 相对帧的整格错位"。之所以不是"与客户端某字段单调对应"：实测网格顺序**不是**
++> 按 `hero_order` 或 `numeric_id` 排序（`agi` 首行 order 依次为 46/68/29/126/48/5），
++> 它是客户端自带的固定编排，没有可用的外部排序真值。若负责人原意是别的口径，
++> 需要一条更明确的排序来源，本任务不擅自发明。
++
++这正好覆盖 `docs/07` 记下的历史故障：`bex` 进入 int 组后，其后每个槽位右移一格，
++旧表仍然"自信地"给出全错答案——而位移特征会同时打掉共识与直接一致率两项。
++
++## 5. 修复前 / 后对照（同一台机器实测）
++
++用 `6f2a019` 建临时工作树实跑，不凭记忆引用旧数字：
++
++| 套件 | 旧数据 + 旧代码 | 旧代码 + 新数据 | 新数据 + 新代码 |
++|---|---|---|---|
++| `test_r2` | 35/46 | **46/46** | 46/46 |
++| `test_cv002` | 63/64 | **64/64** | 64/64 |
++| `test_cv003` | 17/25（2 skip） | **40/40** | 40/40 |
++| `test_cv004s1` | 22/22（不受影响） | — | 22/22 |
++| `test_cv005` | 28/28（不受影响） | — | 28/28 |
++| `test_cv006` | —（本任务新增） | — | 35/35 |
++
++旧数据的 11 / 1 / 8 个失败，逐条看都是版本或清单失配的后果，不是逻辑错误：
++`normal_table_ok` 因为表被判 `version_mismatch`；`card_fingerprint_rejected`
++因为版本检查先于卡片检查而返回了另一个 status；`fallback_preserves_identities::*`
++因为表不可信、`table_decided == 0`。
++
++**中间列是关键**：把新数据丢给旧代码，三套就全绿。也就是说这三套的转绿来自
++**数据重建**，与本次新增的代码无关；新增代码提供的是新的拒绝保证，靠 9 项变异
++证明（每项声明"必须变红的用例集"，多红少红都算失败）：
++
++| 变异 | 必须变红的用例 |
++|---|---|
++| A 去掉重复英雄检查 | `duplicate_hero_is_refused`、accessor 与识别两处降级 |
++| B 去掉格子边界检查 | `a_cell_the_lattice_does_not_draw_is_refused` |
++| C 去掉名册成员检查 | `hero_outside_the_roster_is_refused` |
++| D 去掉属性一致检查（两条分支） | `hero_in_the_wrong_attribute_group_is_refused` |
++| E 位移阈值失效 | `a_grid_shifted_by_one_cell_is_caught` |
++| F 去掉共识检查 | `an_entry_that_no_scene_votes_for_is_caught` |
++| G 去掉 build 版本相等（网格门） | 三条旧表拒绝用例 |
++| H 去掉 build 版本相等（索引门） | `the_7026_index_is_refused_...` |
++| I 访问器忽略结构判定 | accessor 与识别两处降级 |
++
++探针第一版有两项"未被捕获"，暴露的都是**探针自己写错**而非代码缺陷：D 只打掉了
++`if` 分支，`elif` 仍在拦；E 把"实测量为 0"的证据用例算作阈值用例，而调高阈值
++不可能让测量变红。两处已按事实更正——证据用例不冒充守卫用例。
++
++## 6. 明确未建立的部分
++
++- **真实游戏准确率仍未验收。** 归档五帧全是既有开发集，没有一帧是在 7029 客户端
++  上截的。本任务证明的是数据一致与守卫有效，不是识别质量。
++- 合成图与手改表只能验证拒绝逻辑，不能作为准确率证据。
++- 表本身仍是 107/132 格（2 个冲突、4 个单帧条目未进表），这是既有边界，本任务
++  没有为了"补满"而降低投票门槛。
++- 下一个补丁若改动英雄集合、`hero_order` 或 panorama 布局，本表**必须重建**；
++  守卫会先拒绝，而不是静默答错。重建仍是上面三条命令。
++- A2（`runner_up_score` / `score_margin` 统一）、B1（网格 `Unavailable` 补标注）
++  未纳入，未发现本任务对其有硬依赖。
+diff --git a/poc/POC-CV-001/tools/grid_integrity.py b/poc/POC-CV-001/tools/grid_integrity.py
+new file mode 100644
+index 0000000..bb7b0c5
+--- /dev/null
++++ b/poc/POC-CV-001/tools/grid_integrity.py
+@@ -0,0 +1,409 @@
++"""Structural, uniqueness and cross-source integrity of the All-Pick grid table.
++
++`asset_check.py` answers one question: *was this table derived from the client
++that is installed right now?*  It compares the recorded build, the hero-card
++fingerprint and the template bank.  A table can answer "yes" to all three and
++still be wrong:
++
++* the same hero may appear in two cells (a merge artefact, a hand edit);
++* a hero may sit in the wrong attribute group, or in a column the layout does
++  not have (`all` draws four columns, the other groups six -- an entry at
++  `all:r:4` is outside the lattice and would never be drawn, so it is a
++  mis-mapping, not a spare slot);
++* a hero may be named that the client no longer ships, or that has no picker
++  art -- recognition would then score a tile against a template that cannot
++  correspond to it.
++
++None of those change the build stamp, so the version gate cannot see them.
++This module is the second half of the guard: it reads the table and the
++client-derived roster and refuses a table that is not internally coherent.
++
++Two layers, deliberately separated by what they need:
++
++    structure()          reads only the table + data/heroes.json + the client
++                         asset index.  No screenshots.  This is what the runtime
++                         guard (`tools/grid_table.py`) calls, so it must hold on
++                         a machine that has no test archive.
++    order_consistency()  needs the archived frames the table was voted from
++                         (`testdata/diag-out`).  It re-derives the vote and
++                         checks the table is that consensus, and that no frame
++                         is shifted by one cell relative to it.  Build/test
++                         evidence, never a runtime dependency.
++
++Scope note: the client index is used here as a *roster and art census*, not as a
++provenance claim.  Whether the index itself is current is `tools/asset_index.py`
++'s question; asking it twice would make one guard depend on the other's verdict
++for the wrong reason.
++"""
++import json
++import os
++import re
++
++ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++GRID = os.path.join(ROOT, "data", "grid_order.json")
++HEROES_JSON = os.path.join(ROOT, "data", "heroes.json")
++INDEX = os.path.join(ROOT, "data", "client_assets_index.json")
++DIAG_OUT = os.path.join(ROOT, "testdata", "diag-out")
++
++SLOT_RE = re.compile(r"(str|agi|int|all):(\d+):(\d+)")
++HERO_PREFIX = "npc_dota_hero_"
++
++# Rows per group.  `layout.slots()` enumerates `range(6)`; the reference layout
++# carries the column count per group but not the row count, so it is stated here
++# once and cross-checked against `layout.REF["cols"]` below.
++ROWS = 6
++
++# Thresholds for the order layer.  Both are set from measurement on the archive,
++# not chosen to make a run pass: the four scenes agree with the table on
++# 98.67%..100% of the slots they share, and no scene matches the table under a
++# +/-1 cell shift on a single slot (0/94, 0/90, 0/75, 0/86).  A table that is
++# really shifted produces the opposite pattern, so the gap between the two
++# regimes is wide and the cut is placed in the middle of it.
++MIN_SCENE_AGREEMENT = 0.95
++MAX_SHIFT_MATCH = 0.10
++
++
++def _check(name, ok, expected=None, actual=None, note=""):
++    return {"name": name, "ok": bool(ok), "expected": expected,
++            "actual": actual, "note": note}
++
++
++def _lattice():
++    """attr -> (rows, cols), from the reference layout rather than a copy."""
++    from layout import REF
++    return {a: (ROWS, n) for a, n in zip(REF["attrs"], REF["cols"])}
++
++
++def short(hero_id):
++    return (hero_id or "").replace(HERO_PREFIX, "")
++
++
++def parse_slot(slot_id):
++    """`<attr>:<row>:<col>` -> (attr, row, col), or None when it is not one."""
++    m = SLOT_RE.fullmatch(slot_id or "")
++    return (m.group(1), int(m.group(2)), int(m.group(3))) if m else None
++
++
++# --------------------------------------------------------------- structure ---
++def structure(path=GRID, heroes_json=HEROES_JSON, index_path=INDEX):
++    """Is the table internally coherent and consistent with the client roster?
++
++    Returns {ok, status, problems[], checks[]}.  `ok` is False when any check
++    fails; the caller must then treat the table as unusable (the runtime guard
++    turns that into `fallback_scan`, not into a warning).
++    """
++    checks = []
++    try:
++        with open(path, encoding="utf-8") as f:
++            data = json.load(f)
++    except FileNotFoundError:
++        return {"ok": False, "status": "table_missing",
++                "problems": ["integrity.table_readable"],
++                "checks": [_check("integrity.table_readable", False, path, None,
++                                  "grid table not found")]}
++
++    slots = data.get("slots")
++    if not isinstance(slots, dict) or not slots:
++        return {"ok": False, "status": "table_empty",
++                "problems": ["integrity.table_shape"],
++                "checks": [_check("integrity.table_shape", False,
++                                  "a non-empty slots object", type(slots).__name__,
++                                  "nothing to recognise against")]}
++
++    lat = _lattice()
++
++    # 1. Slot ids parse and lie inside the lattice the picker actually draws.
++    bad_ids, out_of_lattice = [], []
++    for sid in slots:
++        pos = parse_slot(sid)
++        if pos is None:
++            bad_ids.append(sid)
++            continue
++        attr, row, col = pos
++        rows, cols = lat.get(attr, (0, 0))
++        if row >= rows or col >= cols:
++            out_of_lattice.append(f"{sid} (lattice {rows}x{cols})")
++    checks.append(_check(
++        "integrity.slot_ids", not bad_ids, "every key is <attr>:<row>:<col>",
++        f"{len(bad_ids)} malformed", "e.g. " + ", ".join(bad_ids[:3])))
++    checks.append(_check(
++        "integrity.slot_lattice", not out_of_lattice,
++        "every slot inside the drawn lattice " + ", ".join(
++            f"{a}:{r}x{c}" for a, (r, c) in sorted(lat.items())),
++        f"{len(out_of_lattice)} outside", "e.g. " + ", ".join(out_of_lattice[:3])))
++
++    # 2. One cell, one entry.  Keys are unique by construction, so this is about
++    #    two spellings of one coordinate ("agi:0:1" vs "agi:00:1").
++    seen, dup_cells = {}, []
++    for sid in slots:
++        pos = parse_slot(sid)
++        if pos and pos in seen:
++            dup_cells.append(f"{seen[pos]} == {sid}")
++        seen.setdefault(pos, sid)
++    checks.append(_check("integrity.cells_unique", not dup_cells,
++                         "one entry per (attr,row,col)", f"{len(dup_cells)} pair(s)",
++                         ", ".join(dup_cells[:3])))
++
++    # 3. One hero, one cell.  A hero drawn twice means at least one of the two
++    #    identities is wrong, and the table cannot tell which.
++    per_hero = {}
++    for sid, e in slots.items():
++        per_hero.setdefault(e.get("hero_id"), []).append(sid)
++    dups = {h: v for h, v in per_hero.items() if len(v) > 1}
++    checks.append(_check(
++        "integrity.heroes_unique", not dups, "each hero in at most one cell",
++        f"{len(dups)} hero(es) repeated",
++        ", ".join(f"{short(h)}: {','.join(v)}" for h, v in list(dups.items())[:3])))
++
++    # 4. Entry shape.  Recognition reads support/confidences for ranking; a
++    #    malformed entry would be trusted as if it were measured.
++    shape = []
++    for sid, e in slots.items():
++        if not isinstance(e, dict):
++            shape.append(f"{sid}: not an object")
++            continue
++        if not (e.get("hero_id") or "").startswith(HERO_PREFIX):
++            shape.append(f"{sid}: hero_id={e.get('hero_id')!r}")
++        for k in ("best_conf", "mean_conf"):
++            v = e.get(k)
++            if not isinstance(v, (int, float)) or not 0.0 <= v <= 1.0:
++                shape.append(f"{sid}: {k}={v!r}")
++        if not isinstance(e.get("support"), int) or e.get("support", 0) < 1:
++            shape.append(f"{sid}: support={e.get('support')!r}")
++    checks.append(_check("integrity.entry_fields", not shape,
++                         "hero_id, support>=1, confidences in [0,1]",
++                         f"{len(shape)} malformed", "e.g. " + "; ".join(shape[:3])))
++
++    # 5. Roster membership and attribute agreement, against the local roster.
++    roster = {}
++    try:
++        with open(heroes_json, encoding="utf-8") as f:
++            roster = {h["hero_id"]: h for h in json.load(f)["heroes"]}
++        roster_err = ""
++    except (FileNotFoundError, json.JSONDecodeError, KeyError) as exc:
++        roster_err = f"{type(exc).__name__}: {exc}"[:120]
++    unknown = [f"{sid}:{e.get('hero_id')}" for sid, e in slots.items()
++               if e.get("hero_id") not in roster]
++    if roster_err:
++        roster_note = "roster unreadable, cannot check membership"
++    else:
++        roster_note = "" if not unknown else "e.g. " + ", ".join(unknown[:3])
++    checks.append(_check(
++        "integrity.roster", not roster_err and not unknown,
++        f"{len(roster)} roster heroes", roster_err or f"{len(unknown)} unknown",
++        roster_note))
++
++    attr_bad = []
++    for sid, e in slots.items():
++        pos = parse_slot(sid)
++        if not pos:
++            continue
++        attr = pos[0]
++        declared = e.get("primary_attr")
++        rostered = (roster.get(e.get("hero_id")) or {}).get("primary_attr")
++        if rostered is not None and not (attr == declared == rostered):
++            attr_bad.append(f"{sid}: slot={attr} entry={declared} roster={rostered}")
++        elif declared is not None and attr != declared:
++            attr_bad.append(f"{sid}: slot={attr} entry={declared}")
++    checks.append(_check(
++        "integrity.attr_consistency", not attr_bad,
++        "slot group == entry primary_attr == roster primary_attr",
++        f"{len(attr_bad)} mismatch(es)", "e.g. " + ", ".join(attr_bad[:3])))
++
++    # 6. Client paper trail: the hero must exist in the client's roster *with
++    #    picker art*, because that art is the template the recogniser scores.
++    no_art, idx_err = [], ""
++    try:
++        with open(index_path, encoding="utf-8") as f:
++            idx = json.load(f)
++        art = {h["hero_id"]: (h.get("art") or {}).get("selection")
++               for h in idx.get("heroes", [])}
++        no_art = [f"{sid}:{short(e.get('hero_id'))}" for sid, e in slots.items()
++                  if not art.get(e.get("hero_id"))]
++    except FileNotFoundError:
++        idx_err = "client asset index missing"
++    except (json.JSONDecodeError, KeyError, TypeError) as exc:
++        idx_err = f"{type(exc).__name__}: {exc}"[:120]
++    checks.append(_check(
++        "integrity.client_art", not idx_err and not no_art,
++        "every hero has selection art in the client index",
++        idx_err or f"{len(no_art)} without art",
++        "" if not idx_err else "cannot cross-check against client assets"))
++
++    problems = [c["name"] for c in checks if not c["ok"]]
++    return {"ok": not problems,
++            "status": "ok" if not problems else "table_integrity_failed",
++            "problems": problems, "checks": checks,
++            "slots": len(slots), "heroes": len(per_hero)}
++
++
++def validate_runtime(path=GRID, heroes_json=HEROES_JSON, index_path=INDEX):
++    """`structure()` in the vocabulary the grid guard routes on."""
++    res = structure(path, heroes_json, index_path)
++    res["action"] = "use_table" if res["ok"] else "fallback_scan"
++    return res
++
++
++# ------------------------------------------------------------------- order ---
++def _row_major(slots):
++    """Slot ids in the order the picker draws them: group, then row, then col."""
++    from layout import REF
++    rank = {a: i for i, a in enumerate(REF["attrs"])}
++
++    def key(sid):
++        attr, row, col = parse_slot(sid)
++        return (rank.get(attr, 99), row, col)
++    return sorted(slots, key=key)
++
++
++def _scenes(path=GRID, scenes_dir=DIAG_OUT, min_conf=None):
++    """{scene: {slot_id: hero_id}} for the frames the table was voted from."""
++    from build_grid_table import MIN_CONF          # one threshold, not a copy
++    cutoff = MIN_CONF if min_conf is None else min_conf
++    with open(path, encoding="utf-8") as f:
++        data = json.load(f)
++    out, missing = {}, []
++    for name in data.get("scenes") or []:
++        p = os.path.join(scenes_dir, f"{name}.json")
++        try:
++            with open(p, encoding="utf-8") as f:
++                run = json.load(f)["slots"]
++        except (FileNotFoundError, json.JSONDecodeError, KeyError):
++            missing.append(name)
++            continue
++        out[name] = {r["slot_id"]: r["hero_id"] for r in run
++                     if r.get("recognition_status") == "Recognized"
++                     and r.get("confidence", 0) >= cutoff}
++    return data, out, missing
++
++
++def order_consistency(path=GRID, scenes_dir=DIAG_OUT, min_conf=None):
++    """The table must *be* the consensus of its scenes, and not be shifted.
++
++    Two claims, both measured against the frames rather than asserted:
++
++    *evidence* every table entry is the strict plurality of the scenes that saw
++    that slot -- so the stored hero is a vote, not an edit;
++
++    *alignment* each scene agrees with the table on >= MIN_SCENE_AGREEMENT of the
++    slots they share, and matches it under a +/-1 cell shift on < MAX_SHIFT_MATCH
++    of them.  The second half is what catches the failure docs/07 recorded:
++    after `bex` landed in the int group, every later int slot moved one cell, and
++    a stale table reports a confident *and* entirely wrong grid.  A shifted
++    table scores high on adjacency and low on direct agreement -- the inverse of
++    a correct one, which is why both halves are checked together.
++    """
++    checks = []
++    data, scenes, missing = _scenes(path, scenes_dir, min_conf)
++    slots = data.get("slots") or {}
++    table = {sid: e.get("hero_id") for sid, e in slots.items()}
++    checks.append(_check(
++        "order.scenes_readable", not missing and bool(scenes),
++        f"{len(data.get('scenes') or [])} scene file(s)", f"{len(scenes)} read",
++        "" if not missing else "missing: " + ", ".join(missing[:4])))
++
++    # -- evidence: strict plurality per slot
++    votes = {}
++    for sid in table:
++        tally = {}
++        for seen in scenes.values():
++            if sid in seen:
++                tally[seen[sid]] = tally.get(seen[sid], 0) + 1
++        votes[sid] = tally
++    edited = []
++    for sid, hero in table.items():
++        tally = votes.get(sid) or {}
++        if not tally:
++            continue
++        best = max(tally.values())
++        winners = [h for h, n in tally.items() if n == best]
++        if hero not in winners:
++            edited.append(f"{sid}: table={short(hero)} votes={{{', '.join(f'{short(h)}:{n}' for h, n in tally.items())}}}")
++        elif len(winners) > 1:
++            edited.append(f"{sid}: tie among " + ", ".join(short(h) for h in winners))
++    checks.append(_check(
++        "order.table_is_the_consensus", not edited,
++        "every stored hero is the strict plurality of the scenes",
++        f"{len(edited)} entr(ies) not backed",
++        "e.g. " + "; ".join(edited[:3])))
++
++    # -- alignment: direct agreement high, shift agreement low
++    seq = _row_major(table)
++    pos = {sid: i for i, sid in enumerate(seq)}
++    per_scene, weak, shifted = [], [], []
++    for name, seen in sorted(scenes.items()):
++        shared = [sid for sid in seen if sid in table]
++        if not shared:
++            continue
++        direct = sum(1 for sid in shared if seen[sid] == table[sid])
++        ratio = direct / len(shared)
++        shift = {}
++        for delta in (-1, 1):
++            hit = tot = 0
++            for sid in shared:
++                j = pos[sid] + delta
++                if 0 <= j < len(seq):
++                    tot += 1
++                    if seen[sid] == table[seq[j]]:
++                        hit += 1
++            shift[delta] = (hit, tot, (hit / tot) if tot else 0.0)
++        per_scene.append({"scene": name, "shared": len(shared), "agree": direct,
++                          "ratio": round(ratio, 4),
++                          "shift": {f"{d:+d}": f"{h}/{t}" for d, (h, t, _)
++                                    in shift.items()}})
++        if ratio < MIN_SCENE_AGREEMENT:
++            weak.append(f"{name}: {ratio:.3f}")
++        for delta, (hit, tot, r) in shift.items():
++            if tot and r > MAX_SHIFT_MATCH:
++                shifted.append(f"{name}: {hit}/{tot} at {delta:+d}")
++    checks.append(_check(
++        "order.scene_agreement", not weak,
++        f"every scene agrees on >= {MIN_SCENE_AGREEMENT:.0%} of shared slots",
++        f"{len(weak)} scene(s) below",
++        ", ".join(weak[:3]) or "measured range on the archive is 98.67%..100%"))
++    checks.append(_check(
++        "order.no_shift_signature", not shifted,
++        f"no scene matches the table under a +/-1 cell shift on > "
++        f"{MAX_SHIFT_MATCH:.0%} of slots", f"{len(shifted)} scene(s) shifted",
++        ", ".join(shifted[:3]) or "a table shifted by one cell scores high here and "
++                                  "low on direct agreement; measured 0/94, 0/90, "
++                                  "0/75, 0/86 on the archive"))
++
++    problems = [c["name"] for c in checks if not c["ok"]]
++    return {"ok": not problems, "status": "ok" if not problems else "order_failed",
++            "problems": problems, "checks": checks, "per_scene": per_scene,
++            "scenes": sorted(scenes), "slots": len(table)}
++
++
++# --------------------------------------------------------------------- cli ---
++def _report(res, label):
++    print(f"{label}: {res['status']}")
++    for c in res["checks"]:
++        print(f"  [{'PASS' if c['ok'] else 'FAIL'}] {c['name']}")
++        if not c["ok"]:
++            print(f"         expected {c['expected']}")
++            print(f"         actual   {c['actual']}")
++            if c["note"]:
++                print(f"         {c['note']}")
++    return 0 if res["ok"] else 1
++
++
++def main():
++    import argparse
++    ap = argparse.ArgumentParser(
++        description="structural and order integrity of data/grid_order.json")
++    ap.add_argument("--mapping", default=GRID)
++    ap.add_argument("--json", default=None, help="write both layer reports here")
++    a = ap.parse_args()
++
++    st = structure(a.mapping)
++    rd = order_consistency(a.mapping)
++    if a.json:
++        json.dump({"structure": st, "order": rd}, open(a.json, "w", encoding="utf-8"),
++                  indent=2, ensure_ascii=False)
++    rc = _report(st, "structure") | _report(rd, "order")
++    return rc
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/poc/POC-CV-001/tools/grid_table.py b/poc/POC-CV-001/tools/grid_table.py
+index 26e863e..e726a56 100644
+--- a/poc/POC-CV-001/tools/grid_table.py
++++ b/poc/POC-CV-001/tools/grid_table.py
+@@ -27,6 +27,11 @@ Semantics:
+ The verdict is computed once per process (`acquire`) because it parses the VPK
+ directory (~0.7 s).  Tests build `GridTable` instances directly to exercise
+ other verdicts.
++
++A trusted table is then checked for *internal coherence* by
++`tools/grid_integrity.py`: the provenance checks above cannot see a hero stored
++twice, in the wrong attribute group, or outside the drawn lattice.  A table
++fails either gate -> `action == "fallback_scan"`.
+ """
+ import json
+ import os
+@@ -54,6 +59,30 @@ class GridTable:
+         self.action = self.result["action"]
+         self.trusted = self.action == "use_table"
+         self.failed = [c["name"] for c in self.result["checks"] if not c["ok"]]
++        self.integrity = None
++        # Provenance is only half the question.  A table stamped from the
++        # installed build can still hold a hero twice, in the wrong attribute
++        # group, or in a column the layout does not draw -- none of which the
++        # version/card/template checks can see (see tools/grid_integrity.py).
++        # It is checked here, on the accessor, because "no recognition code can
++        # bypass validation" is the property this module exists to provide.
++        if self.trusted:
++            try:
++                from grid_integrity import validate_runtime
++                self.integrity = validate_runtime(self.mapping)
++            except Exception as exc:                  # never take the caller down
++                self.integrity = {"ok": False, "status": "integrity_guard_error",
++                                  "problems": ["integrity.guard"],
++                                  "checks": [{"name": "integrity.guard",
++                                              "ok": False, "expected": "importable",
++                                              "actual": repr(exc)[:120],
++                                              "note": ""}],
++                                  "action": "fallback_scan"}
++            if not self.integrity["ok"]:
++                self.status = self.integrity["status"]
++                self.action = "fallback_scan"
++                self.trusted = False
++                self.failed = self.integrity["problems"]
+         self._slots = {}
+         if self.trusted:
+             with open(self.mapping, encoding="utf-8") as f:
+@@ -77,6 +106,7 @@ class GridTable:
+                 "trusted": self.trusted, "policy": self.policy,
+                 "policy_effective": self.result.get("policy_effective", "strict"),
+                 "entries": self.entries, "failed_checks": self.failed,
++                "integrity": (self.integrity or {}).get("status", "not_run"),
+                 "mapping": os.path.relpath(self.mapping, ROOT)}
+ 
+     def explain(self):
+@@ -100,6 +130,7 @@ class _Unavailable(GridTable):
+         self.action = "fallback_scan"
+         self.trusted = False
+         self.failed = ["guard_import"]
++        self.integrity = None
+         self._slots = {}
+         self.entries = 0
+         self.reason = reason
+diff --git a/poc/POC-CV-001/tools/probe_cv006_mutations.py b/poc/POC-CV-001/tools/probe_cv006_mutations.py
+new file mode 100644
+index 0000000..a682584
+--- /dev/null
++++ b/poc/POC-CV-001/tools/probe_cv006_mutations.py
+@@ -0,0 +1,219 @@
++"""Prove that test_cv006.py fails when the guards it freezes are removed.
++
++A green suite is a description until something shows it can go red.  For each
++guard added or relied on in this task, this probe edits the *source* so that one
++rule stops working, re-runs the suite in a separate process, and checks that a
++**named** set of cases failed -- and that the set is exactly that, not a
++superset.  A mutation that reddens more than declared means the expectation was
++wrong; one that reddens less means nothing guards that rule.
++
++Mutations are applied to a scratch copy of `tools/`, never to the repository,
++and each replacement must match exactly once ("the patch must bite").  The suite
++is run as a subprocess so module state cannot leak between mutations.
++
++Mutations (each names the case(s) it must redden):
++
++    A  grid_integrity: duplicate-hero detection removed
++    B  grid_integrity: lattice bounds check removed
++    C  grid_integrity: roster membership removed
++    D  grid_integrity: attribute-agreement removed
++    E  grid_integrity: shift-signature threshold neutralised
++    F  grid_integrity: consensus check removed
++    G  asset_check:    build-version equality removed
++    H  asset_index:    build-version equality removed
++    I  grid_table:     integrity verdict ignored by the accessor
++
++Run from poc/POC-CV-001:  python tools/probe_cv006_mutations.py
++Exit status: 0 = every mutation caught exactly as declared; 1 = see the report.
++"""
++import json
++import os
++import shutil
++import subprocess
++import sys
++import tempfile
++
++TOOLS = os.path.dirname(os.path.abspath(__file__))
++POC = os.environ.get("POC_CV001_DIR") or os.path.dirname(TOOLS)
++PY = sys.executable
++
++# (label, file, exact text to replace, replacement, cases that MUST go red)
++MUTATIONS = [
++    ("A duplicate-hero check removed",
++     "grid_integrity.py",
++     "    dups = {h: v for h, v in per_hero.items() if len(v) > 1}",
++     "    dups = {}",
++     {"duplicate_hero_is_refused",
++      "an_incoherent_table_is_refused_at_the_accessor",
++      "an_incoherent_table_is_not_used_by_recognition"}),
++
++    ("B lattice bounds check removed",
++     "grid_integrity.py",
++     "        if row >= rows or col >= cols:",
++     "        if False:",
++     {"a_cell_the_lattice_does_not_draw_is_refused"}),
++
++    ("C roster membership removed",
++     "grid_integrity.py",
++     "    unknown = [f\"{sid}:{e.get('hero_id')}\" for sid, e in slots.items()\n"
++     "               if e.get(\"hero_id\") not in roster]",
++     "    unknown = []",
++     {"hero_outside_the_roster_is_refused"}),
++
++    ("D attribute-agreement removed",
++     "grid_integrity.py",
++     "        if rostered is not None and not (attr == declared == rostered):\n"
++     "            attr_bad.append(f\"{sid}: slot={attr} entry={declared} roster={rostered}\")\n"
++     "        elif declared is not None and attr != declared:\n"
++     "            attr_bad.append(f\"{sid}: slot={attr} entry={declared}\")",
++     "        pass",
++     {"hero_in_the_wrong_attribute_group_is_refused"}),
++
++    ("E shift-signature threshold neutralised",
++     "grid_integrity.py",
++     "MAX_SHIFT_MATCH = 0.10",
++     "MAX_SHIFT_MATCH = 1.01",
++     # `no_scene_is_shifted...` asserts a *measurement* about the real data (0
++     # matches), so moving a threshold cannot redden it -- it is evidence, not a
++     # guard.  Only the refusal case belongs to this mutation.
++     {"a_grid_shifted_by_one_cell_is_caught"}),
++
++    ("F consensus check removed",
++     "grid_integrity.py",
++     "        if hero not in winners:",
++     "        if False:",
++     {"an_entry_that_no_scene_votes_for_is_caught"}),
++
++    ("G build-version equality removed (grid guard)",
++     "asset_check.py",
++     "        ok = want.get(key) == inf.get(key)",
++     "        ok = True",
++     {"the_7026_stamped_table_is_refused_on_the_7029_client",
++      "the_7026_table_cannot_be_rescued_by_policy",
++      "a_stale_table_never_reaches_the_accessor"}),
++
++    ("H build-version equality removed (index gate)",
++     "asset_index.py",
++     "            ok = want.get(key) == inf.get(key)",
++     "            ok = True",
++     {"the_7026_index_is_refused_and_recognition_uses_the_local_tables"}),
++
++    ("I accessor ignores the integrity verdict",
++     "grid_table.py",
++     "            if not self.integrity[\"ok\"]:",
++     "            if False:",
++     {"an_incoherent_table_is_refused_at_the_accessor",
++      "an_incoherent_table_is_not_used_by_recognition"}),
++]
++
++
++def run_suite(tools_dir, report_path):
++    env = dict(os.environ)
++    env.pop("PYTHONPATH", None)
++    env.pop("POC_CV001_DIR", None)          # the mirror *is* the POC
++    proc = subprocess.run(
++        [PY, os.path.join(tools_dir, "test_cv006.py"), "--json", report_path],
++        cwd=os.path.dirname(tools_dir), env=env, capture_output=True, text=True,
++        encoding="utf-8", errors="replace")
++    try:
++        with open(report_path, encoding="utf-8") as f:
++            report = json.load(f)
++    except (FileNotFoundError, json.JSONDecodeError):
++        return None, proc
++    failed = {c["name"] for group in report["results"].values()
++              for c in group if not c["ok"]}
++    return failed, proc
++
++
++def build_mirror(scratch):
++    """A self-contained copy of the POC the suite can run against.
++
++    The recogniser resolves its data by module location, so a bare copy of
++    `tools/` cannot work.  Mirror the inputs instead -- `data/` plus the frames
++    the suite reads -- and take only the JSON of `diag-out`, which is 45 MB of
++    annotated PNGs that no test opens.
++    """
++    tools = os.path.join(scratch, "tools")
++    shutil.copytree(TOOLS, tools,
++                    ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
++    shutil.copytree(os.path.join(POC, "data"), os.path.join(scratch, "data"))
++    for sub in ("raw", "raw-hires"):
++        shutil.copytree(os.path.join(POC, "testdata", sub),
++                        os.path.join(scratch, "testdata", sub))
++    diag = os.path.join(scratch, "testdata", "diag-out")
++    os.makedirs(diag, exist_ok=True)
++    src_diag = os.path.join(POC, "testdata", "diag-out")
++    for name in os.listdir(src_diag):
++        if name.endswith(".json"):
++            shutil.copy(os.path.join(src_diag, name), os.path.join(diag, name))
++    return tools
++
++
++def main():
++    problems = []
++    scratch = tempfile.mkdtemp(prefix="probe-cv006-")
++    tools = build_mirror(scratch)
++    report = os.path.join(scratch, "report.json")
++
++    def restore():
++        shutil.rmtree(tools, ignore_errors=True)
++        shutil.copytree(TOOLS, tools,
++                        ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
++
++    try:
++        failed, proc = run_suite(tools, report)
++        if failed is None:
++            print("baseline did not produce a report:\n" + proc.stdout[-2000:]
++                  + proc.stderr[-2000:])
++            return 1
++        print(f"baseline: {len(failed)} failure(s)"
++              + ("" if not failed else f" -- {sorted(failed)}"))
++        if failed:
++            problems.append("baseline is not green")
++
++        for label, filename, old, new, must_catch in MUTATIONS:
++            path = os.path.join(tools, filename)
++            with open(path, encoding="utf-8") as f:
++                src = f.read()
++            hits = src.count(old)
++            print(f"\n[{label}]")
++            if hits != 1:
++                print(f"  NOT APPLIED: pattern matched {hits} time(s) in {filename}")
++                problems.append(f"{label}: patch did not bite ({hits} matches)")
++                continue
++            with open(path, "w", encoding="utf-8", newline="\n") as f:
++                f.write(src.replace(old, new))
++            failed, proc = run_suite(tools, report)
++            restore()
++            if failed is None:
++                print("  suite produced no report; treating as not caught")
++                problems.append(f"{label}: suite crashed")
++                continue
++            missing = sorted(must_catch - failed)
++            extra = sorted(failed - must_catch)
++            print("  expected red: " + ", ".join(sorted(must_catch)))
++            print("  actually red: " + (", ".join(sorted(failed)) or "none"))
++            if missing:
++                print("  NOT CAUGHT: " + ", ".join(missing))
++                problems.append(f"{label}: {', '.join(missing)} stayed green")
++            if extra:
++                print("  UNEXPECTED RED: " + ", ".join(extra))
++                problems.append(f"{label}: reddened more than declared: "
++                                + ", ".join(extra))
++
++        failed, _ = run_suite(tools, report)
++        print(f"\nafter restore: {len(failed or [])} failure(s)")
++        if failed:
++            problems.append(f"clean tree is not green: {sorted(failed)}")
++    finally:
++        shutil.rmtree(scratch, ignore_errors=True)
++
++    print("\nverdict: " + ("every mutation was caught exactly as declared"
++                           if not problems else f"{len(problems)} problem(s)"))
++    for p in problems:
++        print("  - " + p)
++    return 0 if not problems else 1
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/poc/POC-CV-001/tools/test_cv006.py b/poc/POC-CV-001/tools/test_cv006.py
+new file mode 100644
+index 0000000..186061c
+--- /dev/null
++++ b/poc/POC-CV-001/tools/test_cv006.py
+@@ -0,0 +1,689 @@
++"""POC-CV-006: rebuild the version-pinned data for client 7029, and show the
++guards still refuse the wrong thing.
++
++The task is not "make the old numbers green".  Before this change the R2 / CV-002
++/ CV-003 suites were red because the data was stamped for client 7026 and the
++strict guard refused it -- correct behaviour, not a code bug.  What has to be
++shown instead is:
++
++1. the rebuilt data really belongs to 7029 (`provenance`);
++2. the data was *re-derived* from the client and the archive, not re-stamped and
++   hoped for (`provenance`: the vote is recomputed and compared, entry by entry);
++3. a stale table is still refused, under every policy (`negative`);
++4. a table that is stamped correctly but internally incoherent is refused too --
++   duplicate hero, wrong attribute group, a cell the lattice does not draw, a
++   hero the client does not ship with picker art (`integrity`);
++5. the table is the consensus of its scenes and is not shifted relative to them,
++   and a shifted table would be caught (`order`);
++6. the recogniser obeys the verdicts rather than just the validators
++   (`runtime`).
++
++Evidence labels:
++
++    provenance    a fact read off the installed client / the archived frames
++    integrity     structural refusal rules, on hand-mutated tables
++    order         consensus and alignment against the archived frames
++    negative      a stale or wrong table is refused
++    runtime       the recognition entry point acts on the verdict
++
++Scope, stated plainly: this suite proves the *data* is coherent for 7029 and
++that the guards fire.  It does not measure real-game accuracy -- the frames in
++`testdata/` are the same development set that was already accepted, and no frame
++captured on a 7029 client exists.  Synthetic and mutated tables prove refusal
++logic, never recognition quality.
++
++Run:  python tools/test_cv006.py [--json PATH]
++"""
++import argparse
++import collections
++import contextlib
++import copy
++import datetime
++import io
++import json
++import os
++import shutil
++import subprocess
++import sys
++import tempfile
++
++import cv2
++import numpy as np
++
++import asset_check as ac
++import client_assets as ca
++import grid_integrity as gi
++from asset_index import AssetIndex
++from extract_local_assets import DEFAULT_DOTA, Vpk
++from grid_table import GridTable
++from recognizer import recognize_frame
++
++ROOT = os.environ.get("POC_CV001_DIR") or os.path.dirname(
++    os.path.dirname(os.path.abspath(__file__)))
++DATA = os.path.join(ROOT, "data")
++GRID = os.path.join(DATA, "grid_order.json")
++INDEX = os.path.join(DATA, "client_assets_index.json")
++HEROES = os.path.join(DATA, "heroes.json")
++SEL_PNG = os.path.join(DATA, "_vtex", "sel_png")
++DIAG = os.path.join(ROOT, "testdata", "diag-out")
++RAW = os.path.join(ROOT, "testdata", "raw")
++RAW_HIRES = os.path.join(ROOT, "testdata", "raw-hires")
++OUT = os.path.join(ROOT, "testdata", "cv006-report.json")
++
++# The build this task rebuilds for, and the build the data was stamped for
++# before it.  Both are facts about the installed client, not preferences.
++TARGET = {"ClientVersion": 7029, "SourceRevision": 11336523}
++PREVIOUS = {"ClientVersion": 7026, "SourceRevision": 11333096}
++
++FRAMES = [
++    ("steam-ap-01.jpg", os.path.join(RAW, "steam-ap-01.jpg")),
++    ("steam-ap-02.jpg", os.path.join(RAW, "steam-ap-02.jpg")),
++    ("lobby-ap-picker-01.jpg", os.path.join(RAW, "lobby-ap-picker-01.jpg")),
++    ("lobby-ap-picker-02.jpg", os.path.join(RAW, "lobby-ap-picker-02.jpg")),
++    ("hires:native-1440p-01.png", os.path.join(RAW_HIRES, "native-1440p-01.png")),
++]
++
++
++def case(name, ok, evidence, **detail):
++    return {"name": name, "ok": bool(ok), "evidence": evidence, **detail}
++
++
++def load(path):
++    with open(path, encoding="utf-8") as f:
++        return json.load(f)
++
++
++def dump(obj, tag):
++    """Write a mutated fixture into a scratch dir; caller owns the dir."""
++    tmp = tempfile.mkdtemp(prefix=f"cv006-{tag}-")
++    path = os.path.join(tmp, f"{tag}.json")
++    with open(path, "w", encoding="utf-8") as f:
++        json.dump(obj, f)
++    return tmp, path
++
++
++def failed(res):
++    return [c["name"] for c in res["checks"] if not c["ok"]]
++
++
++# ---------------------------------------------------------------- provenance --
++def _rebuild_slots():
++    """Re-derive the slot table from the archive, exactly as the build does.
++
++    Reuse, not reimplementation: `build_grid_table.main()` is run with its ROOT
++    redirected into a scratch dir so the real `data/grid_order.json` is never
++    touched.  The returned dict is what the votes produce *today*.
++    """
++    import build_grid_table as b
++
++    tmp = tempfile.mkdtemp(prefix="cv006-rebuild-")
++    try:
++        os.makedirs(os.path.join(tmp, "data"))
++        shutil.copy(HEROES, os.path.join(tmp, "data", "heroes.json"))
++        old_root, old_out = b.ROOT, b.OUT
++        b.ROOT, b.OUT = tmp, DIAG
++        argv = sys.argv
++        try:
++            sys.argv = ["build_grid_table.py", "--write"]
++            with contextlib.redirect_stdout(io.StringIO()):
++                b.main()
++        finally:
++            b.ROOT, b.OUT, sys.argv = old_root, old_out, argv
++        return load(os.path.join(tmp, "data", "grid_order.json"))
++    finally:
++        shutil.rmtree(tmp, ignore_errors=True)
++
++
++def t1_provenance(vpk):
++    out = []
++    live = ac.read_steam_inf()
++    grid, idx = load(GRID), load(INDEX)
++    gm = grid["meta"]
++
++    out.append(case(
++        "grid_is_stamped_from_the_installed_client",
++        gm["client"]["ClientVersion"] == live["ClientVersion"]
++        and gm["client"]["SourceRevision"] == live["SourceRevision"]
++        and gm["client"]["ClientVersion"] == TARGET["ClientVersion"]
++        and gm["client"]["SourceRevision"] == TARGET["SourceRevision"],
++        "provenance",
++        stamp={k: gm["client"].get(k) for k in ("ClientVersion", "SourceRevision")},
++        live={k: live.get(k) for k in ("ClientVersion", "SourceRevision")},
++        note="the stamp is the live client's, and it is the build this task targets"))
++
++    out.append(case(
++        "asset_index_is_stamped_from_the_installed_client",
++        idx["client"]["steam_inf"]["ClientVersion"] == live["ClientVersion"]
++        and idx["client"]["steam_inf"]["SourceRevision"] == live["SourceRevision"]
++        and idx["client"]["steam_inf"]["ClientVersion"] == TARGET["ClientVersion"],
++        "provenance",
++        stamp=idx["client"]["steam_inf"],
++        manifest=idx["client"]["vpk"]["manifest_sha256"][:16]))
++
++    out.append(case(
++        "grid_and_index_describe_the_same_build",
++        gm["client"]["ClientVersion"] == idx["client"]["steam_inf"]["ClientVersion"]
++        and gm["client"]["SourceRevision"] == idx["client"]["steam_inf"]["SourceRevision"]
++        and gm["selection_cards"]["sha256"] == idx["client"]["selection_fingerprint"]["sha256"],
++        "provenance",
++        note="two provenance sources; the index gate also enforces this, here it is "
++             "asserted directly"))
++
++    fp = ac.selection_fingerprint(DEFAULT_DOTA, vpk=vpk)
++    out.append(case(
++        "hero_card_fingerprint_matches_the_installed_client",
++        fp.get("available") and fp["sha256"] == gm["selection_cards"]["sha256"]
++        and fp["count"] == gm["selection_cards"]["count"] == 128,
++        "provenance", live=fp.get("sha256"), stamped=gm["selection_cards"]["sha256"],
++        count=fp.get("count")))
++
++    tfp = ac.template_fingerprint(SEL_PNG)
++    out.append(case(
++        "template_bank_matches_the_one_the_table_was_voted_with",
++        tfp.get("available") and tfp["sha256"] == gm["templates"]["sha256"]
++        and tfp["count"] == gm["templates"]["count"] == 143,
++        "provenance", live=tfp.get("sha256"), stamped=gm["templates"]["sha256"],
++        count=tfp.get("count")))
++
++    # The client's own roster, not the local tables: every hero the index lists
++    # must still have a card in the installed VPK.
++    cards = {n for n, _ in ac.selection_cards(vpk)}
++    idx_short = {gi.short(h["hero_id"]) for h in idx["heroes"]}
++    out.append(case(
++        "every_indexed_hero_still_has_a_card_in_the_client",
++        idx_short <= cards and len(idx_short) == 128,
++        "provenance", indexed=len(idx_short), cards=len(cards),
++        missing=sorted(idx_short - cards)[:5]))
++
++    rebuilt = _rebuild_slots()
++    stored = grid["slots"]
++    diff = [k for k in set(stored) | set(rebuilt["slots"])
++            if stored.get(k) != rebuilt["slots"].get(k)]
++    out.append(case(
++        "the_stored_table_is_what_the_votes_produce_today",
++        not diff and set(stored) == set(rebuilt["slots"]),
++        "provenance", entries=len(stored), differing=len(diff),
++        example=diff[:3],
++        note="build_grid_table.main() is re-run into a scratch root; this is "
++             "re-derivation, not a re-stamp.  It reproduces because the template "
++             "bank and the archived frames are unchanged, both asserted above"))
++    out.append(case(
++        "rebuild_keeps_the_same_scenes_and_exclusions",
++        rebuilt["scenes"] == grid["scenes"]
++        and rebuilt["excluded_frames"] == grid["excluded_frames"]
++        and rebuilt["conflicts"] == grid["conflicts"],
++        "provenance", scenes=grid["scenes"], conflicts=len(grid["conflicts"]),
++        excluded=len(grid["excluded_frames"])))
++    return out
++
++
++# ------------------------------------------------------------------ negative --
++def t2_stale_is_refused(vpk):
++    out = []
++    grid = load(GRID)
++
++    stale = copy.deepcopy(grid)
++    stale["meta"]["client"].update(PREVIOUS)
++    tmp, path = dump(stale, "stale")
++    try:
++        res = ac.validate(path, DEFAULT_DOTA, SEL_PNG, "strict", vpk=vpk)
++        out.append(case(
++            "the_7026_stamped_table_is_refused_on_the_7029_client",
++            res["status"] == "version_mismatch" and res["action"] == "fallback_scan",
++            "negative", status=res["status"], action=res["action"],
++            version_check=[c for c in res["checks"]
++                           if c["name"] == "steam_inf.ClientVersion"],
++            note="exactly the state the repository shipped in before this task"))
++
++        res = ac.validate(path, DEFAULT_DOTA, SEL_PNG, "fingerprint", vpk=vpk)
++        out.append(case(
++            "the_7026_table_cannot_be_rescued_by_policy",
++            res["status"] == "version_mismatch"
++            and res["action"] == "fallback_scan"
++            and res["policy_effective"] == "strict",
++            "negative", status=res["status"],
++            policy_effective=res["policy_effective"]))
++
++        table = GridTable(path, DEFAULT_DOTA, SEL_PNG, "strict", vpk=vpk)
++        out.append(case(
++            "a_stale_table_never_reaches_the_accessor",
++            table.trusted is False and table.action == "fallback_scan"
++            and table.entries == 0 and table.hero_for("agi:0:0") is None,
++            "negative", status=table.status, entries=table.entries))
++
++        unversioned = copy.deepcopy(grid)
++        unversioned.pop("meta", None)
++        t2, p2 = dump(unversioned, "unversioned")
++        try:
++            res = ac.validate(p2, DEFAULT_DOTA, SEL_PNG, "strict", vpk=vpk)
++            out.append(case(
++                "an_unversioned_table_is_refused",
++                res["status"] == "mapping_unversioned"
++                and res["action"] == "fallback_scan",
++                "negative", status=res["status"]))
++        finally:
++            shutil.rmtree(t2, ignore_errors=True)
++
++        bad_cards = copy.deepcopy(grid)
++        bad_cards["meta"]["selection_cards"]["sha256"] = "0" * 64
++        t3, p3 = dump(bad_cards, "cards")
++        try:
++            res = ac.validate(p3, DEFAULT_DOTA, SEL_PNG, "strict", vpk=vpk)
++            out.append(case(
++                "a_changed_card_fingerprint_blocks_the_table",
++                res["status"] == "fingerprint_mismatch"
++                and res["action"] == "fallback_scan",
++                "negative", status=res["status"]))
++        finally:
++            shutil.rmtree(t3, ignore_errors=True)
++
++        res = ac.validate(GRID, DEFAULT_DOTA, os.path.join(tmp, "no-bank"),
++                          "strict", vpk=vpk)
++        out.append(case(
++            "a_missing_template_bank_blocks_the_table",
++            res["status"] == "templates_mismatch"
++            and res["action"] == "fallback_scan",
++            "negative", status=res["status"],
++            note="the table's identities were corroborated with this bank; without "
++                 "it the process cannot reproduce the evidence"))
++
++        res = ac.validate(GRID, os.path.join(tmp, "no-client"), SEL_PNG,
++                          "strict", vpk=vpk)
++        out.append(case(
++            "no_installed_client_blocks_the_table",
++            res["status"] == "client_missing" and res["action"] == "fallback_scan",
++            "negative", status=res["status"]))
++    finally:
++        shutil.rmtree(tmp, ignore_errors=True)
++
++    # The index has its own version gate; a stale index must degrade to the
++    # local tables rather than answer with hero ids it can no longer justify.
++    idx = load(INDEX)
++    stale_idx = copy.deepcopy(idx)
++    stale_idx["client"]["steam_inf"].update(PREVIOUS)
++    ti, pi = dump(stale_idx, "stale-index")
++    try:
++        gate = AssetIndex(path=pi, vpk=vpk, grid_path=GRID)
++        out.append(case(
++            "the_7026_index_is_refused_and_recognition_uses_the_local_tables",
++            gate.status == "version_mismatch"
++            and gate.action == "use_local_tables" and not gate.trusted,
++            "negative", status=gate.status, action=gate.action))
++    finally:
++        shutil.rmtree(ti, ignore_errors=True)
++
++    stale_grid = copy.deepcopy(grid)
++    stale_grid["meta"]["client"].update(PREVIOUS)
++    tg, pg = dump(stale_grid, "stale-grid")
++    try:
++        gate = AssetIndex(path=INDEX, vpk=vpk, grid_path=pg)
++        out.append(case(
++            "the_index_refuses_a_grid_table_from_another_build",
++            gate.status == "grid_meta_mismatch" and not gate.trusted,
++            "negative", status=gate.status))
++    finally:
++        shutil.rmtree(tg, ignore_errors=True)
++
++    gate = AssetIndex(path=INDEX, vpk=vpk, grid_path=GRID)
++    out.append(case(
++        "the_rebuilt_pair_passes_both_gates",
++        gate.trusted and gate.status == "ok"
++        and GridTable(GRID, DEFAULT_DOTA, SEL_PNG, "strict", vpk=vpk).trusted,
++        "negative", index_status=gate.status,
++        failed=gate.failed() or None))
++    return out
++
++
++# ----------------------------------------------------------------- integrity --
++def t3_integrity(vpk):
++    out = []
++    grid = load(GRID)
++    real = gi.structure(GRID)
++    out.append(case(
++        "the_rebuilt_table_passes_every_integrity_check",
++        real["ok"] and all(c["ok"] for c in real["checks"])
++        and len(real["checks"]) == 8,
++        "integrity", status=real["status"], checks=[c["name"] for c in real["checks"]],
++        slots=real["slots"], heroes=real["heroes"]))
++
++    cases = []
++
++    dup = copy.deepcopy(grid)
++    hero, slot = dup["slots"]["agi:0:0"]["hero_id"], "agi:1:0"
++    dup["slots"][slot] = copy.deepcopy(dup["slots"]["agi:0:0"])
++    cases.append(("duplicate_hero_is_refused", dup, {"integrity.heroes_unique"}))
++
++    ghost = copy.deepcopy(grid)
++    ghost["slots"]["agi:0:0"]["hero_id"] = "npc_dota_hero_does_not_exist"
++    # Two checks fire and both are right: a hero the roster does not know cannot
++    # have picker art either.  The expectation is written out rather than
++    # loosened to "roster failed somehow".
++    cases.append(("hero_outside_the_roster_is_refused", ghost,
++                  {"integrity.roster", "integrity.client_art"}))
++
++    wrong = copy.deepcopy(grid)
++    # `primary_attr` lives only in the local roster; the index deliberately
++    # does not carry it (asset_index.LOCAL_ONLY_FIELDS).
++    roster = load(HEROES)["heroes"]
++    in_table = {e["hero_id"] for e in wrong["slots"].values()}
++    other = next(h for h in roster
++                 if h["primary_attr"] == "str" and h["hero_id"] not in in_table)
++    wrong["slots"]["agi:0:0"] = {"hero_id": other["hero_id"],
++                                 "primary_attr": other["primary_attr"],
++                                 "support": 2, "best_conf": 0.9, "mean_conf": 0.88}
++    cases.append(("hero_in_the_wrong_attribute_group_is_refused", wrong,
++                  {"integrity.attr_consistency"}))
++
++    outside = copy.deepcopy(grid)
++    # A hero the table does not already place, and of the `all` group, so this
++    # fixture exercises exactly one rule instead of colliding with uniqueness or
++    # attribute agreement.
++    unused_all = next(h for h in roster
++                      if h["primary_attr"] == "all" and h["hero_id"] not in in_table)
++    outside["slots"]["all:0:4"] = {"hero_id": unused_all["hero_id"],
++                                   "primary_attr": "all",
++                                   "support": 2, "best_conf": 0.9, "mean_conf": 0.88}
++    cases.append(("a_cell_the_lattice_does_not_draw_is_refused", outside,
++                  {"integrity.slot_lattice"}))
++
++    malformed = copy.deepcopy(grid)
++    malformed["slots"]["agi:0"] = malformed["slots"].pop("agi:0:5")
++    cases.append(("a_malformed_slot_id_is_refused", malformed, {"integrity.slot_ids"}))
++
++    impossible = copy.deepcopy(grid)
++    impossible["slots"]["agi:0:0"]["best_conf"] = 1.75
++    cases.append(("an_impossible_confidence_is_refused", impossible,
++                  {"integrity.entry_fields"}))
++
++    for name, data, expect in cases:
++        tmp, path = dump(data, name)
++        try:
++            res = gi.structure(path)
++            out.append(case(name, set(res["problems"]) == set(expect),
++                            "integrity", problems=res["problems"],
++                            status=res["status"]))
++        finally:
++            shutil.rmtree(tmp, ignore_errors=True)
++
++    # A hero with no picker art: structurally fine, but nothing can score it.
++    idx = load(INDEX)
++    no_art = copy.deepcopy(idx)
++    victim = next(h for h in no_art["heroes"]
++                  if h["art"].get("selection"))
++    victim["art"]["selection"] = None
++    ti, pi = dump(no_art, "no-art")
++    try:
++        res = gi.structure(GRID, index_path=pi)
++        out.append(case(
++            "a_hero_with_no_picker_art_is_refused",
++            res["problems"] == ["integrity.client_art"], "integrity",
++            problems=res["problems"],
++            note=f"removed selection art for {gi.short(victim['hero_id'])}"))
++    finally:
++        shutil.rmtree(ti, ignore_errors=True)
++
++    # The accessor must obey the structural verdict, not just report it.
++    dup = copy.deepcopy(grid)
++    dup["slots"]["agi:1:0"] = copy.deepcopy(dup["slots"]["agi:0:0"])
++    tmp, path = dump(dup, "wiring")
++    try:
++        table = GridTable(path, DEFAULT_DOTA, SEL_PNG, "strict", vpk=vpk)
++        out.append(case(
++            "an_incoherent_table_is_refused_at_the_accessor",
++            table.trusted is False and table.status == "table_integrity_failed"
++            and table.action == "fallback_scan" and table.entries == 0,
++            "integrity", status=table.status, failed=table.failed))
++    finally:
++        shutil.rmtree(tmp, ignore_errors=True)
++    return out
++
++
++# --------------------------------------------------------------------- order --
++def t4_order():
++    out = []
++    real = gi.order_consistency(GRID)
++    out.append(case(
++        "the_table_is_the_strict_plurality_of_its_scenes",
++        real["ok"] or all(c["ok"] for c in real["checks"]
++                          if c["name"] == "order.table_is_the_consensus"),
++        "order", status=real["status"], scenes=real["scenes"],
++        per_scene=real["per_scene"]))
++    ratios = [s["ratio"] for s in real["per_scene"]]
++    out.append(case(
++        "every_scene_agrees_with_the_table_on_the_slots_they_share",
++        bool(ratios) and min(ratios) >= gi.MIN_SCENE_AGREEMENT,
++        "order", min_ratio=min(ratios) if ratios else None,
++        threshold=gi.MIN_SCENE_AGREEMENT))
++    shifted_hits = {s["scene"]: sum(int(v.split("/")[0]) for v in s["shift"].values())
++                    for s in real["per_scene"]}
++    out.append(case(
++        "no_scene_is_shifted_by_one_cell_relative_to_the_table",
++        all(v == 0 for v in shifted_hits.values()),
++        "order", shift_matches=shifted_hits,
++        note="a table shifted by one cell scores high on adjacency and low on "
++             "direct agreement; measured 0 on every scene here"))
++
++    grid = load(GRID)
++
++    edited = copy.deepcopy(grid)
++    # Replace one entry with a hero that has no votes for that slot at all.
++    used = {e["hero_id"] for e in edited["slots"].values()}
++    spare = next(h["hero_id"] for h in load(INDEX)["heroes"]
++                 if h["hero_id"] not in used)
++    edited["slots"]["agi:0:0"]["hero_id"] = spare
++    tmp, path = dump(edited, "edited")
++    try:
++        res = gi.order_consistency(path)
++        out.append(case(
++            "an_entry_that_no_scene_votes_for_is_caught",
++            "order.table_is_the_consensus" in res["problems"], "order",
++            problems=res["problems"]))
++    finally:
++        shutil.rmtree(tmp, ignore_errors=True)
++
++    shifted = copy.deepcopy(grid)
++    moved = {}
++    for sid, e in shifted["slots"].items():
++        attr, row, col = gi.parse_slot(sid)
++        if attr == "agi" and col < 5:
++            moved[f"{attr}:{row}:{col + 1}"] = e
++        else:
++            moved[sid] = e
++    shifted["slots"] = moved
++    tmp, path = dump(shifted, "shifted")
++    try:
++        res = gi.order_consistency(path)
++        out.append(case(
++            "a_grid_shifted_by_one_cell_is_caught",
++            "order.scene_agreement" in res["problems"]
++            and "order.no_shift_signature" in res["problems"],
++            "order", problems=res["problems"],
++            per_scene=res["per_scene"],
++            note="this is the failure docs/07 recorded when `bex` landed: every "
++                 "later int slot moved one cell and the old table answered "
++                 "confidently wrong"))
++    finally:
++        shutil.rmtree(tmp, ignore_errors=True)
++    return out
++
++
++# ------------------------------------------------------------------- runtime --
++def t5_runtime(vpk):
++    out = []
++    trusted = GridTable(GRID, DEFAULT_DOTA, SEL_PNG, "strict", vpk=vpk)
++    grid = load(GRID)
++    incoherent = copy.deepcopy(grid)
++    incoherent["slots"]["agi:1:0"] = copy.deepcopy(incoherent["slots"]["agi:0:0"])
++    tmp, path = dump(incoherent, "runtime")
++    try:
++        untrusted = GridTable(path, DEFAULT_DOTA, SEL_PNG, "strict", vpk=vpk)
++    finally:
++        shutil.rmtree(tmp, ignore_errors=True)
++
++    name, fpath = FRAMES[0]
++    img = cv2.imdecode(np.fromfile(fpath, dtype=np.uint8), cv2.IMREAD_COLOR)
++    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
++    rec_t, info_t = recognize_frame(gray, table=trusted)
++    rec_u, info_u = recognize_frame(gray, table=untrusted)
++
++    out.append(case(
++        "the_rebuilt_table_is_actually_used_by_recognition",
++        info_t["guard"]["action"] == "use_table"
++        and info_t["fallback_executed"] is False
++        and info_t["identity_source"].get("table", 0) > 0,
++        "runtime", guard=info_t["guard"], identity=info_t["identity_source"]))
++    out.append(case(
++        "an_incoherent_table_is_not_used_by_recognition",
++        info_u["guard"]["action"] == "fallback_scan"
++        and info_u["fallback_executed"] is True
++        and info_u["identity_source"].get("table", 0) == 0
++        and info_u["identity_source"].get("scan", 0) > 0,
++        "runtime", guard=info_u["guard"], identity=info_u["identity_source"]))
++
++    a = {r["slot_id"]: (r["hero_id"], r["state"]) for r in rec_t}
++    b = {r["slot_id"]: (r["hero_id"], r["state"]) for r in rec_u}
++    diffs = [f"{sid}: table={a.get(sid)} scan={b.get(sid)}"
++             for sid in sorted(set(a) | set(b)) if a.get(sid) != b.get(sid)]
++    out.append(case(
++        "dropping_the_table_changes_no_identity_on_this_frame",
++        not diffs, "runtime", frame=name, compared=len(a), mismatches=diffs[:5],
++        note="the scan path must reproduce the table path on a frame the table "
++             "itself was voted from"))
++    return out
++
++
++def _git(*args):
++    try:
++        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True,
++                              text=True, encoding="utf-8").stdout.strip()
++    except (OSError, subprocess.SubprocessError):
++        return ""
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--json", default=OUT)
++    a = ap.parse_args()
++
++    for _name, path in FRAMES:
++        if not os.path.exists(path):
++            raise SystemExit(f"missing archive frame: {path}")
++
++    vpk = Vpk(DEFAULT_DOTA)          # parsed once; ~0.7 s each time otherwise
++
++    results = collections.OrderedDict()
++    results["T1_provenance"] = t1_provenance(vpk)
++    results["T2_stale_is_refused"] = t2_stale_is_refused(vpk)
++    results["T3_integrity"] = t3_integrity(vpk)
++    results["T4_order"] = t4_order()
++    results["T5_runtime"] = t5_runtime(vpk)
++
++    flat = [c for group in results.values() for c in group]
++    bad = [c for c in flat if not c["ok"]]
++    by_evidence = collections.Counter(c["evidence"] for c in flat)
++    commit = _git("rev-parse", "--short", "HEAD") or "n/a"
++    dirty = _git("status", "--porcelain").splitlines()
++
++    grid, idx = load(GRID), load(INDEX)
++    structure = gi.structure(GRID)
++    order = gi.order_consistency(GRID)
++
++    report = {
++        "task": "POC-CV-006",
++        "generated_at": datetime.datetime.now().isoformat(timespec="seconds"),
++        "commit": commit,
++        "commit_subject": _git("log", "-1", "--pretty=%s"),
++        "worktree_dirty": bool(dirty),
++        "dirty_paths": dirty[:20],
++        "baseline": "accepted-poc-draft-001 / 6f2a019",
++        "target_client": TARGET,
++        "previous_stamp": PREVIOUS,
++        "rebuild": {
++            "generator": {
++                "grid_order": "tools/build_grid_table.py --write",
++                "provenance_stamp": "tools/asset_check.py --stamp",
++                "asset_index": "tools/client_assets.py",
++            },
++            "grid": {
++                "client": {k: grid["meta"]["client"].get(k)
++                           for k in ("ClientVersion", "SourceRevision")},
++                "selection_cards": grid["meta"]["selection_cards"],
++                "templates": grid["meta"]["templates"],
++                "entries": len(grid["slots"]),
++                "scenes": grid["scenes"],
++                "excluded_frames": grid["excluded_frames"],
++                "conflicts": grid["conflicts"],
++            },
++            "index": {
++                "client": {k: idx["client"]["steam_inf"].get(k)
++                           for k in ("ClientVersion", "SourceRevision")},
++                "manifest_sha256": idx["client"]["vpk"]["manifest_sha256"],
++                "heroes": len(idx["heroes"]),
++                "art_only_extras": len(idx["art_only_extras"]),
++            },
++            "what_changed_in_the_client": {
++                "build": {"ClientVersion": "7026 -> 7029",
++                          "SourceRevision": "11333096 -> 11336523",
++                          "manifest_sha256": "32d9f239fd5ad440 -> 150d2c7d28586fb2"},
++                "hero_set": "unchanged (128)",
++                "hero_order_role_cm_enabled": "unchanged for all 128 heroes",
++                "art_crcs": "unchanged in all three families",
++                "panorama_layout_and_state_css": "unchanged",
++                "measured_by": "tools/client_assets.py --diff on the previous index",
++                "conclusion": "the patch did not touch any file that decides grid "
++                              "identity; the version bump was the only blocking "
++                              "difference, which is why the frozen table still "
++                              "describes this client's grid",
++            },
++            "structure": {"status": structure["status"],
++                          "checks": [{"name": c["name"], "ok": c["ok"],
++                                      "actual": c["actual"]}
++                                     for c in structure["checks"]]},
++            "order": {"status": order["status"], "per_scene": order["per_scene"],
++                      "checks": [{"name": c["name"], "ok": c["ok"]}
++                                 for c in order["checks"]]},
++        },
++        "evidence_policy": {
++            "provenance": "a fact read off the installed client or the archived "
++                          "frames, comparable only on this machine",
++            "integrity": "refusal rules exercised on hand-mutated tables; proves "
++                         "the guard fires, not that recognition is accurate",
++            "order": "consensus and alignment measured against the archived frames",
++            "negative": "a stale, unversioned or mismatched table is refused",
++            "runtime": "the recognition entry point acts on the verdict",
++            "real_game_accuracy": "NOT in scope and NOT established: no frame was "
++                                  "captured on a 7029 client, and the five archived "
++                                  "captures are the same development set that was "
++                                  "already accepted",
++            "what_a_pass_means": "the 7029 data is coherent, re-derivable, and the "
++                                 "guards refuse stale or incoherent tables",
++            "what_a_pass_does_not_mean": "that recognition is accurate on 7029 "
++                                         "frames, or that the roster/grid cannot "
++                                         "change again next patch",
++        },
++        "summary": {"passed": len(flat) - len(bad), "failed": len(bad),
++                    "total": len(flat), "by_evidence": dict(by_evidence)},
++        "results": results,
++    }
++    os.makedirs(os.path.dirname(a.json), exist_ok=True)
++    json.dump(report, open(a.json, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
++
++    for group, cases in results.items():
++        print(f"\n== {group} ==")
++        for c in cases:
++            flag = "PASS" if c["ok"] else "FAIL"
++            extra = {k: v for k, v in c.items()
++                     if k not in ("name", "ok", "evidence")}
++            print(f"  [{flag}] {c['name']}"
++                  + (f"  {extra}" if extra and not c["ok"] else ""))
++    print(f"\n{len(flat) - len(bad)}/{len(flat)} passed -> {a.json}")
++    print(f"evidence: {dict(by_evidence)}")
++    print(f"commit={commit} worktree_dirty={bool(dirty)}")
++    if dirty:
++        print("[warn] report was generated from a dirty worktree; the commit above "
++              "does not describe this code -- commit, then re-run", file=sys.stderr)
++    return 0 if not bad else 1
++
++
++if __name__ == "__main__":
++    sys.exit(main())

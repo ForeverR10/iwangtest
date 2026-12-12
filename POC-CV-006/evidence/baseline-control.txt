@@ -1,0 +1,12 @@
+POC-CV-006 对照实验：同一台机器、同一个提交 6f2a019，只替换 data/ 下两个数据文件
+客户端：7029 11336523
+
+## A. 旧代码 + 旧数据（修复前状态）
+  35/46 passed -> C:\Users\Mr_da\WorkBuddy\选人插件\.workbuddy\tmp\cv006-baseline\poc\POC-CV-001\testdata\r2-report.json
+  63/64 passed, 0 skipped -> C:\Users\Mr_da\WorkBuddy\选人插件\.workbuddy\tmp\cv006-baseline\poc\POC-CV-001\testdata\cv002-report.json
+  17/25 passed, 2 skipped -> C:\Users\Mr_da\WorkBuddy\选人插件\.workbuddy\tmp\cv006-baseline\poc\POC-CV-001\testdata\cv003-report.json
+
+## B. 旧代码 + 新数据（只换数据，不改一行代码）
+  46/46 passed -> C:\Users\Mr_da\WorkBuddy\选人插件\.workbuddy\tmp\cv006-baseline\poc\POC-CV-001\testdata\r2-report.json
+  64/64 passed, 0 skipped -> C:\Users\Mr_da\WorkBuddy\选人插件\.workbuddy\tmp\cv006-baseline\poc\POC-CV-001\testdata\cv002-report.json
+  40/40 passed, 0 skipped -> C:\Users\Mr_da\WorkBuddy\选人插件\.workbuddy\tmp\cv006-baseline\poc\POC-CV-001\testdata\cv003-report.json

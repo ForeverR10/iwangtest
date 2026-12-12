@@ -1,0 +1,4046 @@
+{
+ "schema": "client-assets/1",
+ "generated_at": "2026-12-12T20:20:23",
+ "client": {
+  "dota_root": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\dota 2 beta",
+  "steam_inf": {
+   "ClientVersion": 7029,
+   "ServerVersion": 7029,
+   "SourceRevision": 11336523
+  },
+  "vpk": {
+   "dir_file": "game/dota/pak01_dir.vpk",
+   "format_version": 2,
+   "tree_bytes": 22018637,
+   "entries": 401145,
+   "manifest_sha256": "150d2c7d28586fb23adf06029d233ce1632f1388aaf11987a49d8794939e9438",
+   "manifest_algorithm": "sha256 over '<dir>/<name>.<ext>:<crc32>' lines: a digest of the VPK directory manifest, not of the raw VPK file bytes"
+  },
+  "selection_fingerprint": {
+   "count": 128,
+   "sha256": "7b76e559d8130c07b9b7833e6e5d8f1bd160b1bb898ac8d22035300f6dc89161"
+  }
+ },
+ "hero_images": [
+  {
+   "key": "head",
+   "dir": "panorama/images/heroes",
+   "pattern": "npc_dota_hero_<hero>_png.vtex_c",
+   "size_px": [
+    128,
+    72
+   ],
+   "role": "All-Pick top player slot draws a head crop of this art (y=8..62 of 72); the bank R2's player_slots.py matches against",
+   "decoded_dir": "data/_vtex/hero_icons",
+   "entries": 278,
+   "base_heroes": 134,
+   "variant_entries": 60,
+   "non_hero_entries": [
+    "npc_dota_beastmaster_boar_png.vtex_c",
+    "npc_dota_brewmaster_earth_png.vtex_c",
+    "npc_dota_brewmaster_fire_png.vtex_c",
+    "npc_dota_brewmaster_storm_png.vtex_c",
+    "npc_dota_brewmaster_void_png.vtex_c",
+    "npc_dota_broodmother_spiderling_png.vtex_c",
+    "npc_dota_creep_goodguys_flagbearer_png.vtex_c",
+    "npc_dota_creep_goodguys_melee_png.vtex_c",
+    "npc_dota_creep_goodguys_ranged_png.vtex_c",
+    "npc_dota_dark_troll_warlord_skeleton_warrior_png.vtex_c",
+    "npc_dota_eidolon_png.vtex_c",
+    "npc_dota_furion_treant_png.vtex_c",
+    "npc_dota_goodguys_siege_png.vtex_c",
+    "npc_dota_hero_allied_coach_psd.vtex_c",
+    "npc_dota_hero_default_png.vtex_c",
+    "npc_dota_hero_enemy_coach_psd.vtex_c",
+    "npc_dota_invoker_forged_spirit_png.vtex_c",
+    "npc_dota_lone_druid_bear_png.vtex_c",
+    "npc_dota_lycan_wolf_png.vtex_c",
+    "npc_dota_mount_frosttoad_png.vtex_c",
+    "npc_dota_mount_ogreseal_png.vtex_c",
+    "npc_dota_mount_penguin_png.vtex_c",
+    "npc_dota_mount_snowball_png.vtex_c",
+    "npc_dota_necronomicon_archer_png.vtex_c",
+    "npc_dota_necronomicon_warrior_png.vtex_c",
+    "npc_dota_neutral_alpha_wolf_png.vtex_c",
+    "npc_dota_neutral_ancient_frog_mage_png.vtex_c",
+    "npc_dota_neutral_ancient_frog_png.vtex_c",
+    "npc_dota_neutral_big_thunder_lizard_png.vtex_c",
+    "npc_dota_neutral_black_dragon_png.vtex_c",
+    "npc_dota_neutral_black_drake_png.vtex_c",
+    "npc_dota_neutral_centaur_khan_png.vtex_c",
+    "npc_dota_neutral_centaur_outrunner_png.vtex_c",
+    "npc_dota_neutral_dark_troll_png.vtex_c",
+    "npc_dota_neutral_dark_troll_warlord_png.vtex_c",
+    "npc_dota_neutral_eimermole_foreman_png.vtex_c",
+    "npc_dota_neutral_eimermole_png.vtex_c",
+    "npc_dota_neutral_enraged_wildkin_png.vtex_c",
+    "npc_dota_neutral_fel_beast_png.vtex_c",
+    "npc_dota_neutral_forest_troll_berserker_png.vtex_c",
+    "npc_dota_neutral_forest_troll_high_priest_png.vtex_c",
+    "npc_dota_neutral_froglet_mage_png.vtex_c",
+    "npc_dota_neutral_froglet_png.vtex_c",
+    "npc_dota_neutral_frostbitten_golem_png.vtex_c",
+    "npc_dota_neutral_ghost_png.vtex_c",
+    "npc_dota_neutral_giant_wolf_png.vtex_c",
+    "npc_dota_neutral_gnoll_assassin_png.vtex_c",
+    "npc_dota_neutral_granite_golem_png.vtex_c",
+    "npc_dota_neutral_grown_frog_mage_png.vtex_c",
+    "npc_dota_neutral_grown_frog_png.vtex_c",
+    "npc_dota_neutral_harpy_scout_png.vtex_c",
+    "npc_dota_neutral_harpy_storm_png.vtex_c",
+    "npc_dota_neutral_ice_shaman_png.vtex_c",
+    "npc_dota_neutral_kobold_png.vtex_c",
+    "npc_dota_neutral_kobold_taskmaster_png.vtex_c",
+    "npc_dota_neutral_kobold_tunneler_png.vtex_c",
+    "npc_dota_neutral_mud_golem_png.vtex_c",
+    "npc_dota_neutral_mud_golem_split_png.vtex_c",
+    "npc_dota_neutral_odobenus_footman_png.vtex_c",
+    "npc_dota_neutral_odobenus_frostmage_png.vtex_c",
+    "npc_dota_neutral_ogre_magi_png.vtex_c",
+    "npc_dota_neutral_ogre_mauler_png.vtex_c",
+    "npc_dota_neutral_ogre_seal_png.vtex_c",
+    "npc_dota_neutral_ogre_seal_pup_png.vtex_c",
+    "npc_dota_neutral_polar_furbolg_champion_png.vtex_c",
+    "npc_dota_neutral_polar_furbolg_ursa_warrior_png.vtex_c",
+    "npc_dota_neutral_prowler_acolyte_png.vtex_c",
+    "npc_dota_neutral_prowler_shaman_png.vtex_c",
+    "npc_dota_neutral_radigull_png.vtex_c",
+    "npc_dota_neutral_rock_golem_png.vtex_c",
+    "npc_dota_neutral_satyr_hellcaller_png.vtex_c",
+    "npc_dota_neutral_satyr_soulstealer_png.vtex_c",
+    "npc_dota_neutral_satyr_trickster_png.vtex_c",
+    "npc_dota_neutral_small_thunder_lizard_png.vtex_c",
+    "npc_dota_neutral_tadpole_png.vtex_c",
+    "npc_dota_neutral_warpine_raider_png.vtex_c",
+    "npc_dota_neutral_wildkin_png.vtex_c",
+    "npc_dota_shadow_shaman_ward_png.vtex_c",
+    "npc_dota_tormentor_dire_png.vtex_c",
+    "npc_dota_tormentor_radiant_png.vtex_c",
+    "npc_dota_unit_undying_zombie_png.vtex_c",
+    "npc_dota_venomancer_plague_ward_png.vtex_c",
+    "npc_dota_visage_familiar_png.vtex_c",
+    "npc_dota_warlock_golem_png.vtex_c"
+   ],
+   "heroes": {
+    "abaddon": {
+     "crc": 356494026,
+     "vtex_bytes": 11316
+    },
+    "abyssal_underlord": {
+     "crc": 4171855223,
+     "vtex_bytes": 11316
+    },
+    "alchemist": {
+     "crc": 2467162455,
+     "vtex_bytes": 11316
+    },
+    "ancient_apparition": {
+     "crc": 2164958169,
+     "vtex_bytes": 21402
+    },
+    "antimage": {
+     "crc": 4179784284,
+     "vtex_bytes": 19613
+    },
+    "arc_warden": {
+     "crc": 127881954,
+     "vtex_bytes": 38820
+    },
+    "axe": {
+     "crc": 4051249602,
+     "vtex_bytes": 20434
+    },
+    "bane": {
+     "crc": 2536929129,
+     "vtex_bytes": 11316
+    },
+    "batrider": {
+     "crc": 2706683586,
+     "vtex_bytes": 20687
+    },
+    "beastmaster": {
+     "crc": 1422411203,
+     "vtex_bytes": 11316
+    },
+    "bex": {
+     "crc": 3591271011,
+     "vtex_bytes": 11316
+    },
+    "bloodseeker": {
+     "crc": 942338210,
+     "vtex_bytes": 11316
+    },
+    "bounty_hunter": {
+     "crc": 2736179154,
+     "vtex_bytes": 11316
+    },
+    "brewmaster": {
+     "crc": 2920182375,
+     "vtex_bytes": 11316
+    },
+    "bristleback": {
+     "crc": 2089507186,
+     "vtex_bytes": 11316
+    },
+    "broodmother": {
+     "crc": 1397747801,
+     "vtex_bytes": 11316
+    },
+    "centaur": {
+     "crc": 2700838086,
+     "vtex_bytes": 11316
+    },
+    "chaos_knight": {
+     "crc": 1287632030,
+     "vtex_bytes": 19340
+    },
+    "chen": {
+     "crc": 112242648,
+     "vtex_bytes": 11316
+    },
+    "clinkz": {
+     "crc": 1339064711,
+     "vtex_bytes": 38804
+    },
+    "creep_dire": {
+     "crc": 3361745882,
+     "vtex_bytes": 18906
+    },
+    "creep_radiant": {
+     "crc": 5482452,
+     "vtex_bytes": 21612
+    },
+    "crystal_maiden": {
+     "crc": 4113545216,
+     "vtex_bytes": 11316
+    },
+    "dark_seer": {
+     "crc": 718945356,
+     "vtex_bytes": 38804
+    },
+    "dark_willow": {
+     "crc": 2323152399,
+     "vtex_bytes": 11316
+    },
+    "dawnbreaker": {
+     "crc": 3138745262,
+     "vtex_bytes": 11316
+    },
+    "dazzle": {
+     "crc": 3233668101,
+     "vtex_bytes": 11316
+    },
+    "death_prophet": {
+     "crc": 3878919796,
+     "vtex_bytes": 20128
+    },
+    "disruptor": {
+     "crc": 203221596,
+     "vtex_bytes": 11316
+    },
+    "doom_bringer": {
+     "crc": 2941843779,
+     "vtex_bytes": 19251
+    },
+    "dragon_knight": {
+     "crc": 1405200989,
+     "vtex_bytes": 11316
+    },
+    "drow_ranger": {
+     "crc": 2271036300,
+     "vtex_bytes": 11316
+    },
+    "earth_spirit": {
+     "crc": 12325265,
+     "vtex_bytes": 11316
+    },
+    "earthshaker": {
+     "crc": 4102510269,
+     "vtex_bytes": 11316
+    },
+    "elder_titan": {
+     "crc": 134873263,
+     "vtex_bytes": 11316
+    },
+    "ember_spirit": {
+     "crc": 1412081633,
+     "vtex_bytes": 11316
+    },
+    "enchantress": {
+     "crc": 131997978,
+     "vtex_bytes": 11316
+    },
+    "enigma": {
+     "crc": 2731090232,
+     "vtex_bytes": 21847
+    },
+    "faceless_void": {
+     "crc": 2799324026,
+     "vtex_bytes": 11316
+    },
+    "furion": {
+     "crc": 1826865507,
+     "vtex_bytes": 11316
+    },
+    "grimstroke": {
+     "crc": 3946435761,
+     "vtex_bytes": 11316
+    },
+    "gyrocopter": {
+     "crc": 33814928,
+     "vtex_bytes": 11316
+    },
+    "hoodwink": {
+     "crc": 1495621433,
+     "vtex_bytes": 11316
+    },
+    "huskar": {
+     "crc": 2632919879,
+     "vtex_bytes": 21079
+    },
+    "invoker": {
+     "crc": 2774539492,
+     "vtex_bytes": 11316
+    },
+    "jakiro": {
+     "crc": 2013883971,
+     "vtex_bytes": 38804
+    },
+    "juggernaut": {
+     "crc": 2786232040,
+     "vtex_bytes": 11316
+    },
+    "keeper_of_the_light": {
+     "crc": 2262940368,
+     "vtex_bytes": 19691
+    },
+    "kez": {
+     "crc": 284689098,
+     "vtex_bytes": 11316
+    },
+    "kunkka": {
+     "crc": 2554832343,
+     "vtex_bytes": 19723
+    },
+    "largo": {
+     "crc": 722032695,
+     "vtex_bytes": 11316
+    },
+    "legion_commander": {
+     "crc": 1186552647,
+     "vtex_bytes": 38836
+    },
+    "leshrac": {
+     "crc": 3348337080,
+     "vtex_bytes": 11316
+    },
+    "lich": {
+     "crc": 2907646246,
+     "vtex_bytes": 21220
+    },
+    "life_stealer": {
+     "crc": 1537345242,
+     "vtex_bytes": 11316
+    },
+    "lina": {
+     "crc": 3401462807,
+     "vtex_bytes": 19337
+    },
+    "lion": {
+     "crc": 1912894249,
+     "vtex_bytes": 11316
+    },
+    "lone_druid": {
+     "crc": 1519169833,
+     "vtex_bytes": 21678
+    },
+    "luna": {
+     "crc": 2192844705,
+     "vtex_bytes": 11316
+    },
+    "lycan": {
+     "crc": 3548309289,
+     "vtex_bytes": 11316
+    },
+    "magnataur": {
+     "crc": 1299290241,
+     "vtex_bytes": 20391
+    },
+    "marci": {
+     "crc": 386478015,
+     "vtex_bytes": 11316
+    },
+    "mars": {
+     "crc": 1514728646,
+     "vtex_bytes": 11316
+    },
+    "medusa": {
+     "crc": 2388280097,
+     "vtex_bytes": 11316
+    },
+    "meepo": {
+     "crc": 1226837599,
+     "vtex_bytes": 22330
+    },
+    "mirana": {
+     "crc": 1520752113,
+     "vtex_bytes": 11316
+    },
+    "monkey_king": {
+     "crc": 1525507325,
+     "vtex_bytes": 11316
+    },
+    "morphling": {
+     "crc": 3988462291,
+     "vtex_bytes": 20054
+    },
+    "muerta": {
+     "crc": 4050578901,
+     "vtex_bytes": 11316
+    },
+    "naga_siren": {
+     "crc": 576589968,
+     "vtex_bytes": 11316
+    },
+    "necrolyte": {
+     "crc": 4288296560,
+     "vtex_bytes": 38804
+    },
+    "nevermore": {
+     "crc": 4290579638,
+     "vtex_bytes": 18636
+    },
+    "night_stalker": {
+     "crc": 655599789,
+     "vtex_bytes": 11316
+    },
+    "nyx_assassin": {
+     "crc": 520766788,
+     "vtex_bytes": 11316
+    },
+    "obsidian_destroyer": {
+     "crc": 3995492236,
+     "vtex_bytes": 11316
+    },
+    "ogre_magi": {
+     "crc": 2429253292,
+     "vtex_bytes": 11316
+    },
+    "omniknight": {
+     "crc": 3017966495,
+     "vtex_bytes": 11316
+    },
+    "oracle": {
+     "crc": 1794396996,
+     "vtex_bytes": 11316
+    },
+    "pangolier": {
+     "crc": 775515527,
+     "vtex_bytes": 11316
+    },
+    "phantom_assassin": {
+     "crc": 3500203329,
+     "vtex_bytes": 11316
+    },
+    "phantom_lancer": {
+     "crc": 2356445859,
+     "vtex_bytes": 11316
+    },
+    "phoenix": {
+     "crc": 265456402,
+     "vtex_bytes": 11316
+    },
+    "primal_beast": {
+     "crc": 2660413172,
+     "vtex_bytes": 11316
+    },
+    "puck": {
+     "crc": 3858519165,
+     "vtex_bytes": 11316
+    },
+    "pudge": {
+     "crc": 1281511520,
+     "vtex_bytes": 11316
+    },
+    "pugna": {
+     "crc": 4219800026,
+     "vtex_bytes": 21954
+    },
+    "queenofpain": {
+     "crc": 3038857222,
+     "vtex_bytes": 19306
+    },
+    "rattletrap": {
+     "crc": 2703751656,
+     "vtex_bytes": 11316
+    },
+    "razor": {
+     "crc": 4291622328,
+     "vtex_bytes": 11316
+    },
+    "riki": {
+     "crc": 951937449,
+     "vtex_bytes": 11316
+    },
+    "ringmaster": {
+     "crc": 3816655255,
+     "vtex_bytes": 11316
+    },
+    "roshan": {
+     "crc": 1587636985,
+     "vtex_bytes": 11316
+    },
+    "rubick": {
+     "crc": 1944758015,
+     "vtex_bytes": 11316
+    },
+    "sand_king": {
+     "crc": 1509405315,
+     "vtex_bytes": 11316
+    },
+    "shadow_demon": {
+     "crc": 3337037440,
+     "vtex_bytes": 11316
+    },
+    "shadow_shaman": {
+     "crc": 1518238504,
+     "vtex_bytes": 11316
+    },
+    "shredder": {
+     "crc": 3084872529,
+     "vtex_bytes": 11316
+    },
+    "silencer": {
+     "crc": 3948988630,
+     "vtex_bytes": 11316
+    },
+    "skeleton_king": {
+     "crc": 778937861,
+     "vtex_bytes": 11316
+    },
+    "skywrath_mage": {
+     "crc": 2145324633,
+     "vtex_bytes": 11316
+    },
+    "slardar": {
+     "crc": 4267225167,
+     "vtex_bytes": 38804
+    },
+    "slark": {
+     "crc": 4188045862,
+     "vtex_bytes": 38788
+    },
+    "snapfire": {
+     "crc": 1116519346,
+     "vtex_bytes": 11316
+    },
+    "sniper": {
+     "crc": 1364963781,
+     "vtex_bytes": 11316
+    },
+    "spectre": {
+     "crc": 1044967768,
+     "vtex_bytes": 18368
+    },
+    "spirit_bear": {
+     "crc": 2030703534,
+     "vtex_bytes": 20600
+    },
+    "spirit_breaker": {
+     "crc": 3523819850,
+     "vtex_bytes": 19566
+    },
+    "storm_spirit": {
+     "crc": 4190338740,
+     "vtex_bytes": 11316
+    },
+    "sven": {
+     "crc": 2174202696,
+     "vtex_bytes": 11316
+    },
+    "techies": {
+     "crc": 4198564462,
+     "vtex_bytes": 11316
+    },
+    "templar_assassin": {
+     "crc": 3264588392,
+     "vtex_bytes": 11316
+    },
+    "terrorblade": {
+     "crc": 1164617659,
+     "vtex_bytes": 11316
+    },
+    "tidehunter": {
+     "crc": 1981068659,
+     "vtex_bytes": 11316
+    },
+    "tinker": {
+     "crc": 179212041,
+     "vtex_bytes": 21391
+    },
+    "tiny": {
+     "crc": 3837380173,
+     "vtex_bytes": 11316
+    },
+    "tower_dire": {
+     "crc": 3639668722,
+     "vtex_bytes": 11316
+    },
+    "tower_radiant": {
+     "crc": 132374228,
+     "vtex_bytes": 11316
+    },
+    "treant": {
+     "crc": 2736417373,
+     "vtex_bytes": 11316
+    },
+    "troll_warlord": {
+     "crc": 3767447875,
+     "vtex_bytes": 11316
+    },
+    "tusk": {
+     "crc": 702238469,
+     "vtex_bytes": 11316
+    },
+    "undying": {
+     "crc": 196445222,
+     "vtex_bytes": 11316
+    },
+    "ursa": {
+     "crc": 406905318,
+     "vtex_bytes": 11316
+    },
+    "vengefulspirit": {
+     "crc": 3169421713,
+     "vtex_bytes": 11316
+    },
+    "venomancer": {
+     "crc": 303274239,
+     "vtex_bytes": 11316
+    },
+    "viper": {
+     "crc": 3290430491,
+     "vtex_bytes": 11316
+    },
+    "visage": {
+     "crc": 2707346471,
+     "vtex_bytes": 11316
+    },
+    "void_spirit": {
+     "crc": 3866476951,
+     "vtex_bytes": 11316
+    },
+    "warlock": {
+     "crc": 3669910531,
+     "vtex_bytes": 19198
+    },
+    "weaver": {
+     "crc": 10303430,
+     "vtex_bytes": 11316
+    },
+    "windrunner": {
+     "crc": 1097441216,
+     "vtex_bytes": 11316
+    },
+    "winter_wyvern": {
+     "crc": 2854863861,
+     "vtex_bytes": 11316
+    },
+    "wisp": {
+     "crc": 2111776065,
+     "vtex_bytes": 11316
+    },
+    "witch_doctor": {
+     "crc": 2189108825,
+     "vtex_bytes": 11316
+    },
+    "zuus": {
+     "crc": 2243373036,
+     "vtex_bytes": 11316
+    }
+   }
+  },
+  {
+   "key": "selection",
+   "dir": "panorama/images/heroes/selection",
+   "pattern": "npc_dota_hero_<hero>_png.vtex_c",
+   "size_px": [
+    142,
+    188
+   ],
+   "role": "candidate-grid tile art; the template bank R2's recogniser uses",
+   "decoded_dir": "data/_vtex/sel_png",
+   "entries": 233,
+   "base_heroes": 128,
+   "variant_entries": 58,
+   "non_hero_entries": [
+    "npc_dota_ancient_black_dragon_png.vtex_c",
+    "npc_dota_ancient_croaker_png.vtex_c",
+    "npc_dota_ancient_ice_shaman_png.vtex_c",
+    "npc_dota_ancient_marshmage_png.vtex_c",
+    "npc_dota_ancient_prowler_shaman_png.vtex_c",
+    "npc_dota_ancient_thunderhide_png.vtex_c",
+    "npc_dota_hero_default_png.vtex_c",
+    "npc_dota_hero_summon_familiar_2_png.vtex_c",
+    "npc_dota_neutral_alpha_wolf_png.vtex_c",
+    "npc_dota_neutral_boglet_png.vtex_c",
+    "npc_dota_neutral_centaur_conqueror_png.vtex_c",
+    "npc_dota_neutral_croaker_png.vtex_c",
+    "npc_dota_neutral_dark_troll_summoner_png.vtex_c",
+    "npc_dota_neutral_eimermole_foreman_png.vtex_c",
+    "npc_dota_neutral_fell_spirit_png.vtex_c",
+    "npc_dota_neutral_ghost_png.vtex_c",
+    "npc_dota_neutral_giant_wolf_png.vtex_c",
+    "npc_dota_neutral_harpy_scout_png.vtex_c",
+    "npc_dota_neutral_harpy_stormcrafter_png.vtex_c",
+    "npc_dota_neutral_hellbear_smasher_png.vtex_c",
+    "npc_dota_neutral_hill_troll_png.vtex_c",
+    "npc_dota_neutral_hill_troll_priest_png.vtex_c",
+    "npc_dota_neutral_kobold_png.vtex_c",
+    "npc_dota_neutral_kobold_soldier_png.vtex_c",
+    "npc_dota_neutral_marshmage_apprentice_png.vtex_c",
+    "npc_dota_neutral_marshmage_png.vtex_c",
+    "npc_dota_neutral_mud_golem_png.vtex_c",
+    "npc_dota_neutral_odobenus_frostmage_png.vtex_c",
+    "npc_dota_neutral_ogre_bruiser_png.vtex_c",
+    "npc_dota_neutral_ogre_frostmage_png.vtex_c",
+    "npc_dota_neutral_ogre_seal_png.vtex_c",
+    "npc_dota_neutral_radigull_png.vtex_c",
+    "npc_dota_neutral_satyr_banisher_png.vtex_c",
+    "npc_dota_neutral_satyr_mindstealer_png.vtex_c",
+    "npc_dota_neutral_satyr_tormenter_png.vtex_c",
+    "npc_dota_neutral_skeleton_warrior_png.vtex_c",
+    "npc_dota_neutral_warpine_raider_png.vtex_c",
+    "npc_dota_neutral_wildwing_png.vtex_c",
+    "npc_dota_neutral_wildwing_ripper_png.vtex_c",
+    "npc_dota_summon_brewmaster_earth_png.vtex_c",
+    "npc_dota_summon_brewmaster_fire_png.vtex_c",
+    "npc_dota_summon_brewmaster_storm_png.vtex_c",
+    "npc_dota_summon_chen_zealot_png.vtex_c",
+    "npc_dota_summon_elder_titan_astral_spirit_png.vtex_c",
+    "npc_dota_summon_lycan_wolf_png.vtex_c",
+    "npc_dota_summon_spirit_bear_png.vtex_c",
+    "npc_dota_summon_templar_assassin_psionic_trap_png.vtex_c"
+   ],
+   "heroes": {
+    "abaddon": {
+     "crc": 1399092850,
+     "vtex_bytes": 16360
+    },
+    "abyssal_underlord": {
+     "crc": 1417679385,
+     "vtex_bytes": 17738
+    },
+    "alchemist": {
+     "crc": 1285369389,
+     "vtex_bytes": 16617
+    },
+    "ancient_apparition": {
+     "crc": 3346003050,
+     "vtex_bytes": 17663
+    },
+    "antimage": {
+     "crc": 444159748,
+     "vtex_bytes": 16490
+    },
+    "arc_warden": {
+     "crc": 991161846,
+     "vtex_bytes": 19588
+    },
+    "axe": {
+     "crc": 561030608,
+     "vtex_bytes": 15944
+    },
+    "bane": {
+     "crc": 3547332543,
+     "vtex_bytes": 17970
+    },
+    "batrider": {
+     "crc": 1353504183,
+     "vtex_bytes": 18909
+    },
+    "beastmaster": {
+     "crc": 1267615254,
+     "vtex_bytes": 18479
+    },
+    "bex": {
+     "crc": 2407099915,
+     "vtex_bytes": 54980
+    },
+    "bloodseeker": {
+     "crc": 3587393017,
+     "vtex_bytes": 18524
+    },
+    "bounty_hunter": {
+     "crc": 264749165,
+     "vtex_bytes": 17360
+    },
+    "brewmaster": {
+     "crc": 2244504194,
+     "vtex_bytes": 18236
+    },
+    "bristleback": {
+     "crc": 3061836024,
+     "vtex_bytes": 19739
+    },
+    "broodmother": {
+     "crc": 1953028167,
+     "vtex_bytes": 22558
+    },
+    "centaur": {
+     "crc": 2669370798,
+     "vtex_bytes": 16987
+    },
+    "chaos_knight": {
+     "crc": 2299704292,
+     "vtex_bytes": 16375
+    },
+    "chen": {
+     "crc": 651743511,
+     "vtex_bytes": 18407
+    },
+    "clinkz": {
+     "crc": 1266986975,
+     "vtex_bytes": 18203
+    },
+    "crystal_maiden": {
+     "crc": 1293632689,
+     "vtex_bytes": 17511
+    },
+    "dark_seer": {
+     "crc": 528159103,
+     "vtex_bytes": 17321
+    },
+    "dark_willow": {
+     "crc": 180640618,
+     "vtex_bytes": 17381
+    },
+    "dawnbreaker": {
+     "crc": 516004694,
+     "vtex_bytes": 9028
+    },
+    "dazzle": {
+     "crc": 2610549165,
+     "vtex_bytes": 19361
+    },
+    "death_prophet": {
+     "crc": 2828359624,
+     "vtex_bytes": 16217
+    },
+    "disruptor": {
+     "crc": 2980294513,
+     "vtex_bytes": 16534
+    },
+    "doom_bringer": {
+     "crc": 111721431,
+     "vtex_bytes": 19812
+    },
+    "dragon_knight": {
+     "crc": 1809363287,
+     "vtex_bytes": 15559
+    },
+    "drow_ranger": {
+     "crc": 3762344304,
+     "vtex_bytes": 19374
+    },
+    "earth_spirit": {
+     "crc": 1605062833,
+     "vtex_bytes": 15645
+    },
+    "earthshaker": {
+     "crc": 3265755805,
+     "vtex_bytes": 18917
+    },
+    "elder_titan": {
+     "crc": 2935589669,
+     "vtex_bytes": 17857
+    },
+    "ember_spirit": {
+     "crc": 65564707,
+     "vtex_bytes": 15787
+    },
+    "enchantress": {
+     "crc": 1352803412,
+     "vtex_bytes": 17524
+    },
+    "enigma": {
+     "crc": 2807378602,
+     "vtex_bytes": 16058
+    },
+    "faceless_void": {
+     "crc": 4163736537,
+     "vtex_bytes": 16252
+    },
+    "furion": {
+     "crc": 2372197239,
+     "vtex_bytes": 15255
+    },
+    "grimstroke": {
+     "crc": 915140886,
+     "vtex_bytes": 18434
+    },
+    "gyrocopter": {
+     "crc": 1937941591,
+     "vtex_bytes": 17883
+    },
+    "hoodwink": {
+     "crc": 836186912,
+     "vtex_bytes": 9012
+    },
+    "huskar": {
+     "crc": 3909142930,
+     "vtex_bytes": 18395
+    },
+    "invoker": {
+     "crc": 650058432,
+     "vtex_bytes": 16415
+    },
+    "jakiro": {
+     "crc": 4075455463,
+     "vtex_bytes": 17247
+    },
+    "juggernaut": {
+     "crc": 2521723128,
+     "vtex_bytes": 17898
+    },
+    "keeper_of_the_light": {
+     "crc": 281957576,
+     "vtex_bytes": 18877
+    },
+    "kez": {
+     "crc": 1765883932,
+     "vtex_bytes": 141603
+    },
+    "kunkka": {
+     "crc": 3556318749,
+     "vtex_bytes": 15305
+    },
+    "largo": {
+     "crc": 4149897470,
+     "vtex_bytes": 29172
+    },
+    "legion_commander": {
+     "crc": 3225351080,
+     "vtex_bytes": 18351
+    },
+    "leshrac": {
+     "crc": 4282477692,
+     "vtex_bytes": 16539
+    },
+    "lich": {
+     "crc": 3631029690,
+     "vtex_bytes": 17966
+    },
+    "life_stealer": {
+     "crc": 3082172759,
+     "vtex_bytes": 16635
+    },
+    "lina": {
+     "crc": 4156510896,
+     "vtex_bytes": 17391
+    },
+    "lion": {
+     "crc": 1855778772,
+     "vtex_bytes": 20207
+    },
+    "lone_druid": {
+     "crc": 3347208529,
+     "vtex_bytes": 19774
+    },
+    "luna": {
+     "crc": 2687068222,
+     "vtex_bytes": 18609
+    },
+    "lycan": {
+     "crc": 409829488,
+     "vtex_bytes": 16084
+    },
+    "magnataur": {
+     "crc": 3566720340,
+     "vtex_bytes": 18047
+    },
+    "marci": {
+     "crc": 2480349708,
+     "vtex_bytes": 9012
+    },
+    "mars": {
+     "crc": 2815989356,
+     "vtex_bytes": 16983
+    },
+    "medusa": {
+     "crc": 2828121159,
+     "vtex_bytes": 18794
+    },
+    "meepo": {
+     "crc": 2442019592,
+     "vtex_bytes": 17294
+    },
+    "mirana": {
+     "crc": 3799301026,
+     "vtex_bytes": 16411
+    },
+    "monkey_king": {
+     "crc": 2997124601,
+     "vtex_bytes": 17601
+    },
+    "morphling": {
+     "crc": 2492799033,
+     "vtex_bytes": 19031
+    },
+    "muerta": {
+     "crc": 3482428511,
+     "vtex_bytes": 9012
+    },
+    "naga_siren": {
+     "crc": 1084146344,
+     "vtex_bytes": 16650
+    },
+    "necrolyte": {
+     "crc": 382965216,
+     "vtex_bytes": 16862
+    },
+    "nevermore": {
+     "crc": 3559161963,
+     "vtex_bytes": 18070
+    },
+    "night_stalker": {
+     "crc": 3639568455,
+     "vtex_bytes": 17245
+    },
+    "nyx_assassin": {
+     "crc": 572475507,
+     "vtex_bytes": 16731
+    },
+    "obsidian_destroyer": {
+     "crc": 1879455757,
+     "vtex_bytes": 18713
+    },
+    "ogre_magi": {
+     "crc": 1051879642,
+     "vtex_bytes": 15483
+    },
+    "omniknight": {
+     "crc": 4137460880,
+     "vtex_bytes": 17355
+    },
+    "oracle": {
+     "crc": 3421974341,
+     "vtex_bytes": 20784
+    },
+    "pangolier": {
+     "crc": 2490431427,
+     "vtex_bytes": 17195
+    },
+    "phantom_assassin": {
+     "crc": 2089388748,
+     "vtex_bytes": 19665
+    },
+    "phantom_lancer": {
+     "crc": 2125278970,
+     "vtex_bytes": 17267
+    },
+    "phoenix": {
+     "crc": 755230597,
+     "vtex_bytes": 16715
+    },
+    "primal_beast": {
+     "crc": 3573657830,
+     "vtex_bytes": 9028
+    },
+    "puck": {
+     "crc": 3243920010,
+     "vtex_bytes": 17594
+    },
+    "pudge": {
+     "crc": 1869408600,
+     "vtex_bytes": 17727
+    },
+    "pugna": {
+     "crc": 1579336598,
+     "vtex_bytes": 20224
+    },
+    "queenofpain": {
+     "crc": 1538215093,
+     "vtex_bytes": 16935
+    },
+    "rattletrap": {
+     "crc": 3545870075,
+     "vtex_bytes": 16253
+    },
+    "razor": {
+     "crc": 1283250020,
+     "vtex_bytes": 16153
+    },
+    "riki": {
+     "crc": 2675433032,
+     "vtex_bytes": 17706
+    },
+    "ringmaster": {
+     "crc": 1752457768,
+     "vtex_bytes": 9012
+    },
+    "rubick": {
+     "crc": 3131023864,
+     "vtex_bytes": 17130
+    },
+    "sand_king": {
+     "crc": 2488286843,
+     "vtex_bytes": 18857
+    },
+    "shadow_demon": {
+     "crc": 1362877952,
+     "vtex_bytes": 17636
+    },
+    "shadow_shaman": {
+     "crc": 679714777,
+     "vtex_bytes": 14899
+    },
+    "shredder": {
+     "crc": 4065539014,
+     "vtex_bytes": 18217
+    },
+    "silencer": {
+     "crc": 161536799,
+     "vtex_bytes": 15030
+    },
+    "skeleton_king": {
+     "crc": 22266250,
+     "vtex_bytes": 18697
+    },
+    "skywrath_mage": {
+     "crc": 2105635182,
+     "vtex_bytes": 20160
+    },
+    "slardar": {
+     "crc": 369473592,
+     "vtex_bytes": 19472
+    },
+    "slark": {
+     "crc": 1600010295,
+     "vtex_bytes": 18672
+    },
+    "snapfire": {
+     "crc": 2742594807,
+     "vtex_bytes": 29172
+    },
+    "sniper": {
+     "crc": 980806548,
+     "vtex_bytes": 17726
+    },
+    "spectre": {
+     "crc": 581493939,
+     "vtex_bytes": 14348
+    },
+    "spirit_breaker": {
+     "crc": 828536334,
+     "vtex_bytes": 17676
+    },
+    "storm_spirit": {
+     "crc": 221905009,
+     "vtex_bytes": 17619
+    },
+    "sven": {
+     "crc": 929523980,
+     "vtex_bytes": 16149
+    },
+    "techies": {
+     "crc": 4199913818,
+     "vtex_bytes": 16346
+    },
+    "templar_assassin": {
+     "crc": 2779109484,
+     "vtex_bytes": 16853
+    },
+    "terrorblade": {
+     "crc": 3388256312,
+     "vtex_bytes": 17137
+    },
+    "tidehunter": {
+     "crc": 554718975,
+     "vtex_bytes": 14738
+    },
+    "tinker": {
+     "crc": 2033498799,
+     "vtex_bytes": 16990
+    },
+    "tiny": {
+     "crc": 2309839062,
+     "vtex_bytes": 20714
+    },
+    "treant": {
+     "crc": 1384999903,
+     "vtex_bytes": 20157
+    },
+    "troll_warlord": {
+     "crc": 386579817,
+     "vtex_bytes": 16287
+    },
+    "tusk": {
+     "crc": 4032392455,
+     "vtex_bytes": 17994
+    },
+    "undying": {
+     "crc": 1545083119,
+     "vtex_bytes": 16461
+    },
+    "ursa": {
+     "crc": 2064297564,
+     "vtex_bytes": 16831
+    },
+    "vengefulspirit": {
+     "crc": 381720428,
+     "vtex_bytes": 19669
+    },
+    "venomancer": {
+     "crc": 739734883,
+     "vtex_bytes": 16846
+    },
+    "viper": {
+     "crc": 1602016974,
+     "vtex_bytes": 17372
+    },
+    "visage": {
+     "crc": 3021454241,
+     "vtex_bytes": 18749
+    },
+    "void_spirit": {
+     "crc": 2638368104,
+     "vtex_bytes": 29188
+    },
+    "warlock": {
+     "crc": 673609859,
+     "vtex_bytes": 16275
+    },
+    "weaver": {
+     "crc": 2064214647,
+     "vtex_bytes": 17592
+    },
+    "windrunner": {
+     "crc": 4010645092,
+     "vtex_bytes": 17432
+    },
+    "winter_wyvern": {
+     "crc": 2632481388,
+     "vtex_bytes": 18496
+    },
+    "wisp": {
+     "crc": 300461552,
+     "vtex_bytes": 14586
+    },
+    "witch_doctor": {
+     "crc": 1869453017,
+     "vtex_bytes": 17528
+    },
+    "zuus": {
+     "crc": 796914324,
+     "vtex_bytes": 16988
+    }
+   }
+  },
+  {
+   "key": "icon",
+   "dir": "panorama/images/heroes/icons",
+   "pattern": "npc_dota_hero_<hero>_png.vtex_c",
+   "size_px": [
+    32,
+    32
+   ],
+   "role": "32x32 hero icon; NOT used by R2 (recorded so the next stage does not rediscover it)",
+   "decoded_dir": null,
+   "entries": 187,
+   "base_heroes": 128,
+   "variant_entries": 59,
+   "non_hero_entries": [],
+   "heroes": {
+    "abaddon": {
+     "crc": 175342639,
+     "vtex_bytes": 6052
+    },
+    "abyssal_underlord": {
+     "crc": 106886974,
+     "vtex_bytes": 6100
+    },
+    "alchemist": {
+     "crc": 3808650699,
+     "vtex_bytes": 6068
+    },
+    "ancient_apparition": {
+     "crc": 4010496611,
+     "vtex_bytes": 6100
+    },
+    "antimage": {
+     "crc": 3192200028,
+     "vtex_bytes": 6068
+    },
+    "arc_warden": {
+     "crc": 1136767874,
+     "vtex_bytes": 6068
+    },
+    "axe": {
+     "crc": 2997136307,
+     "vtex_bytes": 6196
+    },
+    "bane": {
+     "crc": 3763810692,
+     "vtex_bytes": 6052
+    },
+    "batrider": {
+     "crc": 212408044,
+     "vtex_bytes": 6068
+    },
+    "beastmaster": {
+     "crc": 899156018,
+     "vtex_bytes": 6068
+    },
+    "bex": {
+     "crc": 1010588684,
+     "vtex_bytes": 6196
+    },
+    "bloodseeker": {
+     "crc": 3773073206,
+     "vtex_bytes": 6068
+    },
+    "bounty_hunter": {
+     "crc": 2080564919,
+     "vtex_bytes": 6084
+    },
+    "brewmaster": {
+     "crc": 3950735313,
+     "vtex_bytes": 6068
+    },
+    "bristleback": {
+     "crc": 1776212299,
+     "vtex_bytes": 6068
+    },
+    "broodmother": {
+     "crc": 2648799995,
+     "vtex_bytes": 6068
+    },
+    "centaur": {
+     "crc": 1580154319,
+     "vtex_bytes": 6052
+    },
+    "chaos_knight": {
+     "crc": 2424191703,
+     "vtex_bytes": 6084
+    },
+    "chen": {
+     "crc": 3014962913,
+     "vtex_bytes": 6052
+    },
+    "clinkz": {
+     "crc": 3802015470,
+     "vtex_bytes": 6052
+    },
+    "crystal_maiden": {
+     "crc": 3174734370,
+     "vtex_bytes": 6084
+    },
+    "dark_seer": {
+     "crc": 3771775710,
+     "vtex_bytes": 6068
+    },
+    "dark_willow": {
+     "crc": 4033288034,
+     "vtex_bytes": 6068
+    },
+    "dawnbreaker": {
+     "crc": 3604491220,
+     "vtex_bytes": 6132
+    },
+    "dazzle": {
+     "crc": 3327383906,
+     "vtex_bytes": 6052
+    },
+    "death_prophet": {
+     "crc": 2855110310,
+     "vtex_bytes": 6084
+    },
+    "disruptor": {
+     "crc": 3918625280,
+     "vtex_bytes": 6068
+    },
+    "doom_bringer": {
+     "crc": 4141064566,
+     "vtex_bytes": 6084
+    },
+    "dragon_knight": {
+     "crc": 636514164,
+     "vtex_bytes": 6084
+    },
+    "drow_ranger": {
+     "crc": 3400867619,
+     "vtex_bytes": 6068
+    },
+    "earth_spirit": {
+     "crc": 441011583,
+     "vtex_bytes": 6084
+    },
+    "earthshaker": {
+     "crc": 538110737,
+     "vtex_bytes": 6068
+    },
+    "elder_titan": {
+     "crc": 568349206,
+     "vtex_bytes": 6068
+    },
+    "ember_spirit": {
+     "crc": 176404500,
+     "vtex_bytes": 6084
+    },
+    "enchantress": {
+     "crc": 518678649,
+     "vtex_bytes": 6068
+    },
+    "enigma": {
+     "crc": 2831938340,
+     "vtex_bytes": 6052
+    },
+    "faceless_void": {
+     "crc": 4236556062,
+     "vtex_bytes": 6084
+    },
+    "furion": {
+     "crc": 1698087291,
+     "vtex_bytes": 6052
+    },
+    "grimstroke": {
+     "crc": 3858000605,
+     "vtex_bytes": 6068
+    },
+    "gyrocopter": {
+     "crc": 193785443,
+     "vtex_bytes": 6068
+    },
+    "hoodwink": {
+     "crc": 619543330,
+     "vtex_bytes": 6132
+    },
+    "huskar": {
+     "crc": 2737876520,
+     "vtex_bytes": 6052
+    },
+    "invoker": {
+     "crc": 1804214017,
+     "vtex_bytes": 6052
+    },
+    "jakiro": {
+     "crc": 1776697894,
+     "vtex_bytes": 6052
+    },
+    "juggernaut": {
+     "crc": 1960715282,
+     "vtex_bytes": 6068
+    },
+    "keeper_of_the_light": {
+     "crc": 2703076973,
+     "vtex_bytes": 6100
+    },
+    "kez": {
+     "crc": 1470886143,
+     "vtex_bytes": 6164
+    },
+    "kunkka": {
+     "crc": 3485408842,
+     "vtex_bytes": 6052
+    },
+    "largo": {
+     "crc": 1023186226,
+     "vtex_bytes": 6228
+    },
+    "legion_commander": {
+     "crc": 1495026948,
+     "vtex_bytes": 6100
+    },
+    "leshrac": {
+     "crc": 666677654,
+     "vtex_bytes": 6052
+    },
+    "lich": {
+     "crc": 3235843049,
+     "vtex_bytes": 6052
+    },
+    "life_stealer": {
+     "crc": 3837648361,
+     "vtex_bytes": 6084
+    },
+    "lina": {
+     "crc": 1052424171,
+     "vtex_bytes": 6052
+    },
+    "lion": {
+     "crc": 1523617896,
+     "vtex_bytes": 6052
+    },
+    "lone_druid": {
+     "crc": 295227304,
+     "vtex_bytes": 6212
+    },
+    "luna": {
+     "crc": 3911148197,
+     "vtex_bytes": 6052
+    },
+    "lycan": {
+     "crc": 1680822897,
+     "vtex_bytes": 6052
+    },
+    "magnataur": {
+     "crc": 3644500935,
+     "vtex_bytes": 6068
+    },
+    "marci": {
+     "crc": 1048109685,
+     "vtex_bytes": 6100
+    },
+    "mars": {
+     "crc": 1293251849,
+     "vtex_bytes": 6052
+    },
+    "medusa": {
+     "crc": 3374936254,
+     "vtex_bytes": 6052
+    },
+    "meepo": {
+     "crc": 3594745078,
+     "vtex_bytes": 6052
+    },
+    "mirana": {
+     "crc": 251345547,
+     "vtex_bytes": 6052
+    },
+    "monkey_king": {
+     "crc": 2694611211,
+     "vtex_bytes": 6068
+    },
+    "morphling": {
+     "crc": 3389555774,
+     "vtex_bytes": 6068
+    },
+    "muerta": {
+     "crc": 692708404,
+     "vtex_bytes": 5988
+    },
+    "naga_siren": {
+     "crc": 226766130,
+     "vtex_bytes": 6068
+    },
+    "necrolyte": {
+     "crc": 1189653543,
+     "vtex_bytes": 6068
+    },
+    "nevermore": {
+     "crc": 653887550,
+     "vtex_bytes": 6068
+    },
+    "night_stalker": {
+     "crc": 4187816210,
+     "vtex_bytes": 6084
+    },
+    "nyx_assassin": {
+     "crc": 666158247,
+     "vtex_bytes": 6084
+    },
+    "obsidian_destroyer": {
+     "crc": 483522134,
+     "vtex_bytes": 6100
+    },
+    "ogre_magi": {
+     "crc": 2421761349,
+     "vtex_bytes": 6068
+    },
+    "omniknight": {
+     "crc": 834860547,
+     "vtex_bytes": 6068
+    },
+    "oracle": {
+     "crc": 823523753,
+     "vtex_bytes": 6052
+    },
+    "pangolier": {
+     "crc": 2990267138,
+     "vtex_bytes": 6068
+    },
+    "phantom_assassin": {
+     "crc": 4037812225,
+     "vtex_bytes": 6100
+    },
+    "phantom_lancer": {
+     "crc": 2978196503,
+     "vtex_bytes": 6084
+    },
+    "phoenix": {
+     "crc": 1297266159,
+     "vtex_bytes": 6052
+    },
+    "primal_beast": {
+     "crc": 3995389321,
+     "vtex_bytes": 6116
+    },
+    "puck": {
+     "crc": 25189661,
+     "vtex_bytes": 6052
+    },
+    "pudge": {
+     "crc": 1022703857,
+     "vtex_bytes": 6052
+    },
+    "pugna": {
+     "crc": 1928729501,
+     "vtex_bytes": 6052
+    },
+    "queenofpain": {
+     "crc": 2296070334,
+     "vtex_bytes": 6068
+    },
+    "rattletrap": {
+     "crc": 4082950270,
+     "vtex_bytes": 6068
+    },
+    "razor": {
+     "crc": 3848595422,
+     "vtex_bytes": 6052
+    },
+    "riki": {
+     "crc": 432195715,
+     "vtex_bytes": 6052
+    },
+    "ringmaster": {
+     "crc": 809354750,
+     "vtex_bytes": 6180
+    },
+    "rubick": {
+     "crc": 2051910597,
+     "vtex_bytes": 6052
+    },
+    "sand_king": {
+     "crc": 1212003784,
+     "vtex_bytes": 6068
+    },
+    "shadow_demon": {
+     "crc": 116270903,
+     "vtex_bytes": 6084
+    },
+    "shadow_shaman": {
+     "crc": 3211228571,
+     "vtex_bytes": 6084
+    },
+    "shredder": {
+     "crc": 3157594924,
+     "vtex_bytes": 6068
+    },
+    "silencer": {
+     "crc": 3017822370,
+     "vtex_bytes": 6068
+    },
+    "skeleton_king": {
+     "crc": 1962707035,
+     "vtex_bytes": 6084
+    },
+    "skywrath_mage": {
+     "crc": 954389224,
+     "vtex_bytes": 6084
+    },
+    "slardar": {
+     "crc": 1372542136,
+     "vtex_bytes": 6052
+    },
+    "slark": {
+     "crc": 3879939899,
+     "vtex_bytes": 6052
+    },
+    "snapfire": {
+     "crc": 815511795,
+     "vtex_bytes": 6068
+    },
+    "sniper": {
+     "crc": 3050302233,
+     "vtex_bytes": 6052
+    },
+    "spectre": {
+     "crc": 1377837649,
+     "vtex_bytes": 6052
+    },
+    "spirit_breaker": {
+     "crc": 4005378571,
+     "vtex_bytes": 6084
+    },
+    "storm_spirit": {
+     "crc": 2629118929,
+     "vtex_bytes": 6084
+    },
+    "sven": {
+     "crc": 1045928050,
+     "vtex_bytes": 6052
+    },
+    "techies": {
+     "crc": 1734079610,
+     "vtex_bytes": 6052
+    },
+    "templar_assassin": {
+     "crc": 1887445392,
+     "vtex_bytes": 6100
+    },
+    "terrorblade": {
+     "crc": 4110200810,
+     "vtex_bytes": 6068
+    },
+    "tidehunter": {
+     "crc": 3757239599,
+     "vtex_bytes": 6068
+    },
+    "tinker": {
+     "crc": 1582854397,
+     "vtex_bytes": 6052
+    },
+    "tiny": {
+     "crc": 1751201450,
+     "vtex_bytes": 6052
+    },
+    "treant": {
+     "crc": 314789315,
+     "vtex_bytes": 6052
+    },
+    "troll_warlord": {
+     "crc": 2097597399,
+     "vtex_bytes": 6084
+    },
+    "tusk": {
+     "crc": 2140055695,
+     "vtex_bytes": 6052
+    },
+    "undying": {
+     "crc": 3557011311,
+     "vtex_bytes": 6052
+    },
+    "ursa": {
+     "crc": 1629237807,
+     "vtex_bytes": 6052
+    },
+    "vengefulspirit": {
+     "crc": 725646992,
+     "vtex_bytes": 6084
+    },
+    "venomancer": {
+     "crc": 3322569556,
+     "vtex_bytes": 6068
+    },
+    "viper": {
+     "crc": 1004530798,
+     "vtex_bytes": 6052
+    },
+    "visage": {
+     "crc": 3554403042,
+     "vtex_bytes": 6052
+    },
+    "void_spirit": {
+     "crc": 4008769916,
+     "vtex_bytes": 6084
+    },
+    "warlock": {
+     "crc": 2683582503,
+     "vtex_bytes": 6052
+    },
+    "weaver": {
+     "crc": 4044274325,
+     "vtex_bytes": 6052
+    },
+    "windrunner": {
+     "crc": 4283220882,
+     "vtex_bytes": 6132
+    },
+    "winter_wyvern": {
+     "crc": 867994459,
+     "vtex_bytes": 6084
+    },
+    "wisp": {
+     "crc": 491841775,
+     "vtex_bytes": 6052
+    },
+    "witch_doctor": {
+     "crc": 1831766044,
+     "vtex_bytes": 6084
+    },
+    "zuus": {
+     "crc": 3957792701,
+     "vtex_bytes": 6052
+    }
+   }
+  }
+ ],
+ "heroes": [
+  {
+   "hero_id": "npc_dota_hero_antimage",
+   "numeric_id": 1,
+   "hero_order": 1,
+   "role": "Carry,Escape,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Anti-Mage",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_antimage_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_antimage_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_antimage_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_axe",
+   "numeric_id": 2,
+   "hero_order": 2,
+   "role": "Initiator,Durable,Disabler,Carry",
+   "cm_enabled": "1",
+   "guide_name": "Axe",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_axe_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_axe_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_axe_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_bane",
+   "numeric_id": 3,
+   "hero_order": 70,
+   "role": "Support,Disabler,Nuker,Durable",
+   "cm_enabled": "1",
+   "guide_name": "Bane",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_bane_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_bane_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_bane_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_bloodseeker",
+   "numeric_id": 4,
+   "hero_order": 47,
+   "role": "Carry,Disabler,Nuker,Initiator",
+   "cm_enabled": "1",
+   "guide_name": "Bloodseeker",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_bloodseeker_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_bloodseeker_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_bloodseeker_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_crystal_maiden",
+   "numeric_id": 5,
+   "hero_order": 3,
+   "role": "Support,Disabler,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Crystal Maiden",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_crystal_maiden_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_crystal_maiden_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_crystal_maiden_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_drow_ranger",
+   "numeric_id": 6,
+   "hero_order": 5,
+   "role": "Carry,Disabler,Pusher",
+   "cm_enabled": "1",
+   "guide_name": "Drow Ranger",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_drow_ranger_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_drow_ranger_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_drow_ranger_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_earthshaker",
+   "numeric_id": 7,
+   "hero_order": 6,
+   "role": "Support,Initiator,Disabler,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Earthshaker",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_earthshaker_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_earthshaker_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_earthshaker_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_juggernaut",
+   "numeric_id": 8,
+   "hero_order": 46,
+   "role": "Carry,Pusher,Escape",
+   "cm_enabled": "1",
+   "guide_name": "Juggernaut",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_juggernaut_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_juggernaut_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_juggernaut_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_mirana",
+   "numeric_id": 9,
+   "hero_order": 10,
+   "role": "Carry,Support,Escape,Nuker,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Mirana",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_mirana_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_mirana_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_mirana_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_morphling",
+   "numeric_id": 10,
+   "hero_order": 11,
+   "role": "Carry,Escape,Durable,Nuker,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Morphling",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_morphling_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_morphling_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_morphling_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_nevermore",
+   "numeric_id": 11,
+   "hero_order": 39,
+   "role": "Carry,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Shadow Fiend",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_nevermore_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_nevermore_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_nevermore_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_phantom_lancer",
+   "numeric_id": 12,
+   "hero_order": 75,
+   "role": "Carry,Escape,Pusher,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Phantom Lancer",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_phantom_lancer_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_phantom_lancer_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_phantom_lancer_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_puck",
+   "numeric_id": 13,
+   "hero_order": 13,
+   "role": "Initiator,Disabler,Escape,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Puck",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_puck_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_puck_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_puck_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_pudge",
+   "numeric_id": 14,
+   "hero_order": 14,
+   "role": "Disabler,Initiator,Durable,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Pudge",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_pudge_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_pudge_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_pudge_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_razor",
+   "numeric_id": 15,
+   "hero_order": 15,
+   "role": "Carry,Durable,Nuker,Pusher",
+   "cm_enabled": "1",
+   "guide_name": "Razor",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_razor_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_razor_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_razor_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_sand_king",
+   "numeric_id": 16,
+   "hero_order": 16,
+   "role": "Initiator,Disabler,Support,Nuker,Escape",
+   "cm_enabled": "1",
+   "guide_name": "Sand King",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_sand_king_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_sand_king_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_sand_king_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_storm_spirit",
+   "numeric_id": 17,
+   "hero_order": 18,
+   "role": "Carry,Escape,Nuker,Initiator,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Storm Spirit",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_storm_spirit_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_storm_spirit_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_storm_spirit_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_sven",
+   "numeric_id": 18,
+   "hero_order": 19,
+   "role": "Carry,Disabler,Initiator,Durable,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Sven",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_sven_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_sven_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_sven_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_tiny",
+   "numeric_id": 19,
+   "hero_order": 28,
+   "role": "Carry,Nuker,Pusher,Initiator,Durable,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Tiny",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_tiny_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_tiny_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_tiny_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_vengefulspirit",
+   "numeric_id": 20,
+   "hero_order": 21,
+   "role": "Support,Initiator,Disabler,Nuker,Escape",
+   "cm_enabled": "1",
+   "guide_name": "Vengeful Spirit",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_vengefulspirit_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_vengefulspirit_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_vengefulspirit_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_windrunner",
+   "numeric_id": 21,
+   "hero_order": 22,
+   "role": "Carry,Support,Disabler,Escape,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Windranger",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_windrunner_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_windrunner_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_windrunner_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_zuus",
+   "numeric_id": 22,
+   "hero_order": 24,
+   "role": "Nuker,Carry",
+   "cm_enabled": "1",
+   "guide_name": "Zeus",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_zuus_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_zuus_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_zuus_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_kunkka",
+   "numeric_id": 23,
+   "hero_order": 49,
+   "role": "Carry,Support,Disabler,Initiator,Durable,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Kunkka",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_kunkka_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_kunkka_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_kunkka_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_lina",
+   "numeric_id": 25,
+   "hero_order": 8,
+   "role": "Support,Carry,Nuker,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Lina",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_lina_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_lina_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_lina_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_lion",
+   "numeric_id": 26,
+   "hero_order": 9,
+   "role": "Support,Disabler,Nuker,Initiator",
+   "cm_enabled": "1",
+   "guide_name": "Lion",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_lion_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_lion_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_lion_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_shadow_shaman",
+   "numeric_id": 27,
+   "hero_order": 17,
+   "role": "Support,Pusher,Disabler,Nuker,Initiator",
+   "cm_enabled": "1",
+   "guide_name": "Shadow Shaman",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_shadow_shaman_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_shadow_shaman_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_shadow_shaman_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_slardar",
+   "numeric_id": 28,
+   "hero_order": 25,
+   "role": "Carry,Durable,Initiator,Disabler,Escape",
+   "cm_enabled": "1",
+   "guide_name": "Slardar",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_slardar_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_slardar_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_slardar_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_tidehunter",
+   "numeric_id": 29,
+   "hero_order": 20,
+   "role": "Initiator,Durable,Disabler,Nuker,Carry",
+   "cm_enabled": "1",
+   "guide_name": "Tidehunter",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_tidehunter_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_tidehunter_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_tidehunter_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_witch_doctor",
+   "numeric_id": 30,
+   "hero_order": 23,
+   "role": "Support,Nuker,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Witch Doctor",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_witch_doctor_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_witch_doctor_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_witch_doctor_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_lich",
+   "numeric_id": 31,
+   "hero_order": 7,
+   "role": "Support,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Lich",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_lich_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_lich_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_lich_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_riki",
+   "numeric_id": 32,
+   "hero_order": 48,
+   "role": "Carry,Escape,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Riki",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_riki_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_riki_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_riki_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_enigma",
+   "numeric_id": 33,
+   "hero_order": 26,
+   "role": "Disabler,Initiator,Pusher",
+   "cm_enabled": "1",
+   "guide_name": "Enigma",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_enigma_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_enigma_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_enigma_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_tinker",
+   "numeric_id": 34,
+   "hero_order": 40,
+   "role": "Carry,Nuker,Pusher",
+   "cm_enabled": "1",
+   "guide_name": "Tinker",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_tinker_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_tinker_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_tinker_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_sniper",
+   "numeric_id": 35,
+   "hero_order": 34,
+   "role": "Carry,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Sniper",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_sniper_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_sniper_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_sniper_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_necrolyte",
+   "numeric_id": 36,
+   "hero_order": 12,
+   "role": "Carry,Nuker,Durable,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Necrophos",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_necrolyte_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_necrolyte_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_necrolyte_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_warlock",
+   "numeric_id": 37,
+   "hero_order": 59,
+   "role": "Support,Initiator,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Warlock",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_warlock_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_warlock_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_warlock_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_beastmaster",
+   "numeric_id": 38,
+   "hero_order": 36,
+   "role": "Initiator,Disabler,Durable,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Beastmaster",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_beastmaster_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_beastmaster_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_beastmaster_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_queenofpain",
+   "numeric_id": 39,
+   "hero_order": 51,
+   "role": "Carry,Nuker,Escape",
+   "cm_enabled": "1",
+   "guide_name": "Queen of Pain",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_queenofpain_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_queenofpain_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_queenofpain_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_venomancer",
+   "numeric_id": 40,
+   "hero_order": 30,
+   "role": "Support,Nuker,Initiator,Pusher,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Venomancer",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_venomancer_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_venomancer_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_venomancer_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_faceless_void",
+   "numeric_id": 41,
+   "hero_order": 27,
+   "role": "Carry,Initiator,Disabler,Escape,Durable",
+   "cm_enabled": "1",
+   "guide_name": "Faceless Void",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_faceless_void_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_faceless_void_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_faceless_void_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_skeleton_king",
+   "numeric_id": 42,
+   "hero_order": 52,
+   "role": "Carry,Support,Durable,Disabler,Initiator",
+   "cm_enabled": "1",
+   "guide_name": "Wraith King",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_skeleton_king_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_skeleton_king_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_skeleton_king_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_death_prophet",
+   "numeric_id": 43,
+   "hero_order": 62,
+   "role": "Carry,Pusher,Nuker,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Death Prophet",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_death_prophet_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_death_prophet_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_death_prophet_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_phantom_assassin",
+   "numeric_id": 44,
+   "hero_order": 80,
+   "role": "Carry,Escape",
+   "cm_enabled": "1",
+   "guide_name": "Phantom Assassin",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_phantom_assassin_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_phantom_assassin_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_phantom_assassin_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_pugna",
+   "numeric_id": 45,
+   "hero_order": 35,
+   "role": "Nuker,Pusher",
+   "cm_enabled": "1",
+   "guide_name": "Pugna",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_pugna_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_pugna_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_pugna_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_templar_assassin",
+   "numeric_id": 46,
+   "hero_order": 86,
+   "role": "Carry,Escape",
+   "cm_enabled": "1",
+   "guide_name": "Templar Assassin",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_templar_assassin_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_templar_assassin_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_templar_assassin_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_viper",
+   "numeric_id": 47,
+   "hero_order": 29,
+   "role": "Carry,Durable,Initiator,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Viper",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_viper_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_viper_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_viper_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_luna",
+   "numeric_id": 48,
+   "hero_order": 82,
+   "role": "Carry,Nuker,Pusher",
+   "cm_enabled": "1",
+   "guide_name": "Luna",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_luna_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_luna_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_luna_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_dragon_knight",
+   "numeric_id": 49,
+   "hero_order": 58,
+   "role": "Carry,Pusher,Durable,Disabler,Initiator,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Dragon Knight",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_dragon_knight_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_dragon_knight_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_dragon_knight_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_dazzle",
+   "numeric_id": 50,
+   "hero_order": 4,
+   "role": "Support,Nuker,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Dazzle",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_dazzle_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_dazzle_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_dazzle_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_rattletrap",
+   "numeric_id": 51,
+   "hero_order": 31,
+   "role": "Initiator,Disabler,Durable,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Clockwerk",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_rattletrap_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_rattletrap_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_rattletrap_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_leshrac",
+   "numeric_id": 52,
+   "hero_order": 38,
+   "role": "Carry,Support,Nuker,Pusher,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Leshrac",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_leshrac_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_leshrac_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_leshrac_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_furion",
+   "numeric_id": 53,
+   "hero_order": 32,
+   "role": "Carry,Pusher,Escape,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Nature's Prophet",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_furion_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_furion_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_furion_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_life_stealer",
+   "numeric_id": 54,
+   "hero_order": 61,
+   "role": "Carry,Durable,Escape,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Lifestealer",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_life_stealer_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_life_stealer_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_life_stealer_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_dark_seer",
+   "numeric_id": 55,
+   "hero_order": 33,
+   "role": "Initiator,Escape,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Dark Seer",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_dark_seer_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_dark_seer_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_dark_seer_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_clinkz",
+   "numeric_id": 56,
+   "hero_order": 68,
+   "role": "Carry,Escape,Pusher",
+   "cm_enabled": "1",
+   "guide_name": "Clinkz",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_clinkz_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_clinkz_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_clinkz_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_omniknight",
+   "numeric_id": 57,
+   "hero_order": 57,
+   "role": "Support,Durable,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Omniknight",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_omniknight_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_omniknight_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_omniknight_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_enchantress",
+   "numeric_id": 58,
+   "hero_order": 37,
+   "role": "Support,Pusher,Durable,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Enchantress",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_enchantress_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_enchantress_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_enchantress_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_huskar",
+   "numeric_id": 59,
+   "hero_order": 54,
+   "role": "Carry,Durable,Initiator",
+   "cm_enabled": "1",
+   "guide_name": "Huskar",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_huskar_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_huskar_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_huskar_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_night_stalker",
+   "numeric_id": 60,
+   "hero_order": 42,
+   "role": "Carry,Initiator,Durable,Disabler,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Night Stalker",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_night_stalker_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_night_stalker_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_night_stalker_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_broodmother",
+   "numeric_id": 61,
+   "hero_order": 53,
+   "role": "Carry,Pusher,Escape,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Broodmother",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_broodmother_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_broodmother_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_broodmother_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_bounty_hunter",
+   "numeric_id": 62,
+   "hero_order": 64,
+   "role": "Escape,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Bounty Hunter",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_bounty_hunter_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_bounty_hunter_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_bounty_hunter_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_weaver",
+   "numeric_id": 63,
+   "hero_order": 41,
+   "role": "Carry,Escape",
+   "cm_enabled": "1",
+   "guide_name": "Weaver",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_weaver_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_weaver_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_weaver_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_jakiro",
+   "numeric_id": 64,
+   "hero_order": 55,
+   "role": "Support,Nuker,Pusher,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Jakiro",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_jakiro_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_jakiro_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_jakiro_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_batrider",
+   "numeric_id": 65,
+   "hero_order": 56,
+   "role": "Initiator,Disabler,Escape",
+   "cm_enabled": "1",
+   "guide_name": "Batrider",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_batrider_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_batrider_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_batrider_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_chen",
+   "numeric_id": 66,
+   "hero_order": 50,
+   "role": "Support,Pusher",
+   "cm_enabled": "1",
+   "guide_name": "Chen",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_chen_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_chen_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_chen_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_spectre",
+   "numeric_id": 67,
+   "hero_order": 44,
+   "role": "Carry,Durable,Escape",
+   "cm_enabled": "1",
+   "guide_name": "Spectre",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_spectre_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_spectre_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_spectre_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_ancient_apparition",
+   "numeric_id": 68,
+   "hero_order": 43,
+   "role": "Support,Disabler,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Ancient Apparition",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_ancient_apparition_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_ancient_apparition_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_ancient_apparition_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_doom_bringer",
+   "numeric_id": 69,
+   "hero_order": 45,
+   "role": "Carry,Disabler,Initiator,Durable,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Doom",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_doom_bringer_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_doom_bringer_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_doom_bringer_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_ursa",
+   "numeric_id": 70,
+   "hero_order": 63,
+   "role": "Carry,Durable,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Ursa",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_ursa_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_ursa_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_ursa_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_spirit_breaker",
+   "numeric_id": 71,
+   "hero_order": 66,
+   "role": "Carry,Initiator,Disabler,Durable,Escape",
+   "cm_enabled": "1",
+   "guide_name": "Spirit Breaker",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_spirit_breaker_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_spirit_breaker_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_spirit_breaker_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_gyrocopter",
+   "numeric_id": 72,
+   "hero_order": 78,
+   "role": "Carry,Nuker,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Gyrocopter",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_gyrocopter_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_gyrocopter_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_gyrocopter_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_alchemist",
+   "numeric_id": 73,
+   "hero_order": 60,
+   "role": "Carry,Support,Durable,Disabler,Initiator,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Alchemist",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_alchemist_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_alchemist_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_alchemist_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_invoker",
+   "numeric_id": 74,
+   "hero_order": 67,
+   "role": "Carry,Nuker,Disabler,Escape,Pusher",
+   "cm_enabled": "1",
+   "guide_name": "Invoker",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_invoker_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_invoker_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_invoker_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_silencer",
+   "numeric_id": 75,
+   "hero_order": 65,
+   "role": "Carry,Support,Disabler,Initiator,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Silencer",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_silencer_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_silencer_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_silencer_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_obsidian_destroyer",
+   "numeric_id": 76,
+   "hero_order": 69,
+   "role": "Carry,Nuker,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Outworld Devourer",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_obsidian_destroyer_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_obsidian_destroyer_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_obsidian_destroyer_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_lycan",
+   "numeric_id": 77,
+   "hero_order": 72,
+   "role": "Carry,Pusher,Durable,Escape",
+   "cm_enabled": "1",
+   "guide_name": "Lycan",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_lycan_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_lycan_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_lycan_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_brewmaster",
+   "numeric_id": 78,
+   "hero_order": 74,
+   "role": "Carry,Initiator,Durable,Disabler,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Brewmaster",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_brewmaster_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_brewmaster_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_brewmaster_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_shadow_demon",
+   "numeric_id": 79,
+   "hero_order": 71,
+   "role": "Support,Disabler,Initiator,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Shadow Demon",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_shadow_demon_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_shadow_demon_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_shadow_demon_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_lone_druid",
+   "numeric_id": 80,
+   "hero_order": 73,
+   "role": "Carry,Pusher,Durable",
+   "cm_enabled": "1",
+   "guide_name": "Lone Druid",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_lone_druid_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_lone_druid_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_lone_druid_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_chaos_knight",
+   "numeric_id": 81,
+   "hero_order": 79,
+   "role": "Carry,Disabler,Durable,Pusher,Initiator",
+   "cm_enabled": "1",
+   "guide_name": "Chaos Knight",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_chaos_knight_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_chaos_knight_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_chaos_knight_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_meepo",
+   "numeric_id": 82,
+   "hero_order": 91,
+   "role": "Carry,Escape,Nuker,Disabler,Initiator,Pusher",
+   "cm_enabled": "1",
+   "guide_name": "Meepo",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_meepo_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_meepo_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_meepo_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_treant",
+   "numeric_id": 83,
+   "hero_order": 76,
+   "role": "Support,Initiator,Durable,Disabler,Escape",
+   "cm_enabled": "1",
+   "guide_name": "Treant Protector",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_treant_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_treant_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_treant_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_ogre_magi",
+   "numeric_id": 84,
+   "hero_order": 77,
+   "role": "Support,Nuker,Disabler,Durable,Initiator",
+   "cm_enabled": "1",
+   "guide_name": "Ogre Magi",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_ogre_magi_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_ogre_magi_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_ogre_magi_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_undying",
+   "numeric_id": 85,
+   "hero_order": 84,
+   "role": "Support,Durable,Disabler,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Undying",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_undying_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_undying_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_undying_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_rubick",
+   "numeric_id": 86,
+   "hero_order": 81,
+   "role": "Support,Disabler,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Rubick",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_rubick_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_rubick_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_rubick_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_disruptor",
+   "numeric_id": 87,
+   "hero_order": 85,
+   "role": "Support,Disabler,Nuker,Initiator",
+   "cm_enabled": "1",
+   "guide_name": "Disruptor",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_disruptor_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_disruptor_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_disruptor_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_nyx_assassin",
+   "numeric_id": 88,
+   "hero_order": 88,
+   "role": "Disabler,Nuker,Initiator,Escape",
+   "cm_enabled": "1",
+   "guide_name": "Nyx Assassin",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_nyx_assassin_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_nyx_assassin_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_nyx_assassin_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_naga_siren",
+   "numeric_id": 89,
+   "hero_order": 87,
+   "role": "Carry,Support,Pusher,Disabler,Initiator,Escape",
+   "cm_enabled": "1",
+   "guide_name": "Naga Siren",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_naga_siren_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_naga_siren_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_naga_siren_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_keeper_of_the_light",
+   "numeric_id": 90,
+   "hero_order": 89,
+   "role": "Support,Nuker,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Keeper of the Light",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_keeper_of_the_light_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_keeper_of_the_light_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_keeper_of_the_light_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_wisp",
+   "numeric_id": 91,
+   "hero_order": 83,
+   "role": "Support,Escape,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Io",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_wisp_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_wisp_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_wisp_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_visage",
+   "numeric_id": 92,
+   "hero_order": 90,
+   "role": "Support,Nuker,Durable,Disabler,Pusher",
+   "cm_enabled": "1",
+   "guide_name": "Visage",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_visage_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_visage_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_visage_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_slark",
+   "numeric_id": 93,
+   "hero_order": 94,
+   "role": "Carry,Escape,Disabler,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Slark",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_slark_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_slark_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_slark_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_medusa",
+   "numeric_id": 94,
+   "hero_order": 96,
+   "role": "Carry,Disabler,Durable",
+   "cm_enabled": "1",
+   "guide_name": "Medusa",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_medusa_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_medusa_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_medusa_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_troll_warlord",
+   "numeric_id": 95,
+   "hero_order": 97,
+   "role": "Carry,Pusher,Disabler,Durable",
+   "cm_enabled": "1",
+   "guide_name": "Troll Warlord",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_troll_warlord_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_troll_warlord_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_troll_warlord_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_centaur",
+   "numeric_id": 96,
+   "hero_order": 93,
+   "role": "Durable,Initiator,Disabler,Nuker,Escape",
+   "cm_enabled": "1",
+   "guide_name": "Centaur Warrunner",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_centaur_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_centaur_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_centaur_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_magnataur",
+   "numeric_id": 97,
+   "hero_order": 92,
+   "role": "Initiator,Disabler,Nuker,Escape",
+   "cm_enabled": "1",
+   "guide_name": "Magnus",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_magnataur_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_magnataur_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_magnataur_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_shredder",
+   "numeric_id": 98,
+   "hero_order": 95,
+   "role": "Nuker,Durable,Escape",
+   "cm_enabled": "1",
+   "guide_name": "Timbersaw",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_shredder_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_shredder_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_shredder_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_bristleback",
+   "numeric_id": 99,
+   "hero_order": 99,
+   "role": "Carry,Durable,Initiator,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Bristleback",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_bristleback_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_bristleback_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_bristleback_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_tusk",
+   "numeric_id": 100,
+   "hero_order": 98,
+   "role": "Initiator,Disabler,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Tusk",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_tusk_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_tusk_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_tusk_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_skywrath_mage",
+   "numeric_id": 101,
+   "hero_order": 100,
+   "role": "Support,Nuker,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Skywrath Mage",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_skywrath_mage_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_skywrath_mage_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_skywrath_mage_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_abaddon",
+   "numeric_id": 102,
+   "hero_order": 102,
+   "role": "Support,Carry,Durable",
+   "cm_enabled": "1",
+   "guide_name": "Abaddon",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_abaddon_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_abaddon_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_abaddon_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_elder_titan",
+   "numeric_id": 103,
+   "hero_order": 101,
+   "role": "Initiator,Disabler,Nuker,Durable",
+   "cm_enabled": "1",
+   "guide_name": "Elder Titan",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_elder_titan_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_elder_titan_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_elder_titan_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_legion_commander",
+   "numeric_id": 104,
+   "hero_order": 105,
+   "role": "Carry,Disabler,Initiator,Durable,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Legion Commander",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_legion_commander_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_legion_commander_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_legion_commander_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_techies",
+   "numeric_id": 105,
+   "hero_order": 108,
+   "role": "Nuker,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Techies",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_techies_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_techies_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_techies_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_ember_spirit",
+   "numeric_id": 106,
+   "hero_order": 103,
+   "role": "Carry,Escape,Nuker,Disabler,Initiator",
+   "cm_enabled": "1",
+   "guide_name": "Ember Spirit",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_ember_spirit_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_ember_spirit_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_ember_spirit_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_earth_spirit",
+   "numeric_id": 107,
+   "hero_order": 104,
+   "role": "Nuker,Escape,Disabler,Initiator,Durable",
+   "cm_enabled": "1",
+   "guide_name": "Earth Spirit",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_earth_spirit_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_earth_spirit_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_earth_spirit_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_abyssal_underlord",
+   "numeric_id": 108,
+   "hero_order": 112,
+   "role": "Support,Nuker,Disabler,Durable,Escape",
+   "cm_enabled": "1",
+   "guide_name": "Underlord",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_abyssal_underlord_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_abyssal_underlord_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_abyssal_underlord_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_terrorblade",
+   "numeric_id": 109,
+   "hero_order": 107,
+   "role": "Carry,Pusher,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Terrorblade",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_terrorblade_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_terrorblade_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_terrorblade_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_phoenix",
+   "numeric_id": 110,
+   "hero_order": 106,
+   "role": "Support,Nuker,Initiator,Escape,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Phoenix",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_phoenix_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_phoenix_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_phoenix_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_oracle",
+   "numeric_id": 111,
+   "hero_order": 109,
+   "role": "Support,Nuker,Disabler,Escape",
+   "cm_enabled": "1",
+   "guide_name": "Oracle",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_oracle_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_oracle_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_oracle_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_winter_wyvern",
+   "numeric_id": 112,
+   "hero_order": 110,
+   "role": "Support,Disabler,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Winter Wyvern",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_winter_wyvern_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_winter_wyvern_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_winter_wyvern_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_arc_warden",
+   "numeric_id": 113,
+   "hero_order": 111,
+   "role": "Carry,Escape,Nuker",
+   "cm_enabled": "1",
+   "guide_name": "Arc Warden",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_arc_warden_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_arc_warden_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_arc_warden_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_monkey_king",
+   "numeric_id": 114,
+   "hero_order": 113,
+   "role": "Carry,Escape,Disabler,Initiator",
+   "cm_enabled": "1",
+   "guide_name": "Monkey King",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_monkey_king_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_monkey_king_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_monkey_king_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_dark_willow",
+   "numeric_id": 119,
+   "hero_order": 114,
+   "role": "Support,Nuker,Disabler,Escape",
+   "cm_enabled": "1",
+   "guide_name": "Dark Willow",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_dark_willow_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_dark_willow_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_dark_willow_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_pangolier",
+   "numeric_id": 120,
+   "hero_order": 115,
+   "role": "Carry,Nuker,Disabler,Durable,Escape,Initiator",
+   "cm_enabled": "1",
+   "guide_name": "Pangolier",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_pangolier_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_pangolier_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_pangolier_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_grimstroke",
+   "numeric_id": 121,
+   "hero_order": 116,
+   "role": "Support,Nuker,Disabler,Escape",
+   "cm_enabled": "1",
+   "guide_name": "Grimstroke",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_grimstroke_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_grimstroke_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_grimstroke_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_hoodwink",
+   "numeric_id": 123,
+   "hero_order": 120,
+   "role": "Support,Nuker,Escape,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Hoodwink",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_hoodwink_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_hoodwink_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_hoodwink_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_void_spirit",
+   "numeric_id": 126,
+   "hero_order": 119,
+   "role": "Carry,Escape,Nuker,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Void Spirit",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_void_spirit_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_void_spirit_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_void_spirit_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_snapfire",
+   "numeric_id": 128,
+   "hero_order": 118,
+   "role": "Support,Nuker,Disabler,Escape",
+   "cm_enabled": "1",
+   "guide_name": "Snapfire",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_snapfire_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_snapfire_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_snapfire_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_mars",
+   "numeric_id": 129,
+   "hero_order": 117,
+   "role": "Carry,Initiator,Disabler,Durable",
+   "cm_enabled": "1",
+   "guide_name": "Mars",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_mars_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_mars_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_mars_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_ringmaster",
+   "numeric_id": 131,
+   "hero_order": 125,
+   "role": "Support,Nuker,Escape,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Ring Master",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_ringmaster_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_ringmaster_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_ringmaster_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_dawnbreaker",
+   "numeric_id": 135,
+   "hero_order": 121,
+   "role": "Carry,Durable",
+   "cm_enabled": "1",
+   "guide_name": "Dawnbreaker",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_dawnbreaker_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_dawnbreaker_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_dawnbreaker_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_marci",
+   "numeric_id": 136,
+   "hero_order": 122,
+   "role": "Support,Carry,Initiator,Disabler,Escape",
+   "cm_enabled": "1",
+   "guide_name": "Marci",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_marci_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_marci_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_marci_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_primal_beast",
+   "numeric_id": 137,
+   "hero_order": 123,
+   "role": "Initiator,Durable,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Primal Beast",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_primal_beast_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_primal_beast_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_primal_beast_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_muerta",
+   "numeric_id": 138,
+   "hero_order": 124,
+   "role": "Carry,Nuker,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Muerta",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_muerta_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_muerta_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_muerta_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_kez",
+   "numeric_id": 145,
+   "hero_order": 126,
+   "role": "Carry,Escape,Disabler",
+   "cm_enabled": "1",
+   "guide_name": "Kez",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_kez_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_kez_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_kez_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_bex",
+   "numeric_id": 150,
+   "hero_order": 128,
+   "role": "Support,Disabler,Initiator,Pusher,Durable",
+   "cm_enabled": "0",
+   "guide_name": "Bex",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_bex_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_bex_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_bex_png.vtex_c"
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_largo",
+   "numeric_id": 155,
+   "hero_order": 127,
+   "role": "Durable,Disabler,Support",
+   "cm_enabled": "1",
+   "guide_name": "Largo",
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_largo_png.vtex_c",
+    "selection": "panorama/images/heroes/selection/npc_dota_hero_largo_png.vtex_c",
+    "icon": "panorama/images/heroes/icons/npc_dota_hero_largo_png.vtex_c"
+   }
+  }
+ ],
+ "art_only_extras": [
+  {
+   "hero_id": "npc_dota_hero_creep_dire",
+   "numeric_id": null,
+   "hero_order": null,
+   "role": null,
+   "cm_enabled": null,
+   "guide_name": null,
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_creep_dire_png.vtex_c",
+    "selection": null,
+    "icon": null
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_creep_radiant",
+   "numeric_id": null,
+   "hero_order": null,
+   "role": null,
+   "cm_enabled": null,
+   "guide_name": null,
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_creep_radiant_png.vtex_c",
+    "selection": null,
+    "icon": null
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_roshan",
+   "numeric_id": null,
+   "hero_order": null,
+   "role": null,
+   "cm_enabled": null,
+   "guide_name": null,
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_roshan_png.vtex_c",
+    "selection": null,
+    "icon": null
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_spirit_bear",
+   "numeric_id": null,
+   "hero_order": null,
+   "role": null,
+   "cm_enabled": null,
+   "guide_name": null,
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_spirit_bear_png.vtex_c",
+    "selection": null,
+    "icon": null
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_tower_dire",
+   "numeric_id": null,
+   "hero_order": null,
+   "role": null,
+   "cm_enabled": null,
+   "guide_name": null,
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_tower_dire_png.vtex_c",
+    "selection": null,
+    "icon": null
+   }
+  },
+  {
+   "hero_id": "npc_dota_hero_tower_radiant",
+   "numeric_id": null,
+   "hero_order": null,
+   "role": null,
+   "cm_enabled": null,
+   "guide_name": null,
+   "art": {
+    "head": "panorama/images/heroes/npc_dota_hero_tower_radiant_png.vtex_c",
+    "selection": null,
+    "icon": null
+   }
+  }
+ ],
+ "panorama": {
+  "files": [
+   {
+    "path": "panorama/layout/hud/dota_hud_pregame.vxml_c",
+    "role": "All-Pick/pregame root layout: Radiant/Dire team containers, clock, phase flags",
+    "present": true,
+    "crc": "4a31fdc8",
+    "stored_bytes": 13343,
+    "format": "vxml_c",
+    "note": ""
+   },
+   {
+    "path": "panorama/layout/hud/dota_hud_hero_picking_player.vxml_c",
+    "role": "one player slot: HeroImage / SlotColor / HeroBadge / EventLevelShield / HeroName",
+    "present": true,
+    "crc": "273c514a",
+    "stored_bytes": 2881,
+    "format": "vxml_c",
+    "note": ""
+   },
+   {
+    "path": "panorama/layout/hud/dota_hud_hero_picking_hero_icon.vxml_c",
+    "role": "hero icon snippet used in picking lists",
+    "present": true,
+    "crc": "b499fd25",
+    "stored_bytes": 1603,
+    "format": "vxml_c",
+    "note": ""
+   },
+   {
+    "path": "panorama/layout/hud/dota_hud_hero_picking_captains_mode.vxml_c",
+    "role": "Captain's Mode draft board -- OUT OF R2 SCOPE, recorded to distinguish it",
+    "present": true,
+    "crc": "d9dc7d8d",
+    "stored_bytes": 3350,
+    "format": "vxml_c",
+    "note": ""
+   },
+   {
+    "path": "panorama/layout/hud/dota_hud_hero_picking_team_composition.vxml_c",
+    "role": "team role composition panel (not slot geometry)",
+    "present": true,
+    "crc": "7cad8b2f",
+    "stored_bytes": 2005,
+    "format": "vxml_c",
+    "note": ""
+   },
+   {
+    "path": "panorama/layout/ui_hero_picker.vxml_c",
+    "role": "generic hero picker popup: HeroPickerCard list",
+    "present": true,
+    "crc": "4c8851a9",
+    "stored_bytes": 2169,
+    "format": "vxml_c",
+    "note": ""
+   },
+   {
+    "path": "panorama/layout/hero_grid_new.vxml_c",
+    "role": "hero grid page: DOTAHeroCardList + BannedOverlay/SuggestedBanOverlay",
+    "present": true,
+    "crc": "f24cdb77",
+    "stored_bytes": 8445,
+    "format": "vxml_c",
+    "note": ""
+   },
+   {
+    "path": "panorama/styles/hud/dota_hud_pregame.vcss_c",
+    "role": "team containers (.TeamPlayers flow) and slot transition styles",
+    "present": true,
+    "crc": "d9157e26",
+    "stored_bytes": 201157,
+    "format": "vcss_c",
+    "note": ""
+   },
+   {
+    "path": "panorama/styles/hud/dota_hud_hero_picking_player.vcss_c",
+    "role": "slot geometry (118x66.375 image, 128x76 border, bar at y=68) and states",
+    "present": true,
+    "crc": "a3d37e44",
+    "stored_bytes": 42007,
+    "format": "vcss_c",
+    "note": ""
+   },
+   {
+    "path": "panorama/styles/hud/dota_hud_hero_picking_hero_icon.vcss_c",
+    "role": "hero icon snippet styles",
+    "present": true,
+    "crc": "cbf75505",
+    "stored_bytes": 4819,
+    "format": "vcss_c",
+    "note": ""
+   },
+   {
+    "path": "panorama/styles/dotastyles.vcss_c",
+    "role": "global tokens: HeroSlot0Color..Slot9Color, rank/faction colours",
+    "present": true,
+    "crc": "5fce9b5a",
+    "stored_bytes": 386755,
+    "format": "vcss_c",
+    "note": ""
+   },
+   {
+    "path": "resource/localization/dota_english.txt",
+    "role": "English strings; checked for hero-name tokens (see unresolved)",
+    "present": true,
+    "crc": "cbc8650b",
+    "stored_bytes": 4073253,
+    "format": "txt",
+    "note": ""
+   },
+   {
+    "path": "resource/localization/dota_schinese.txt",
+    "role": "Chinese strings; checked for hero-name tokens (see unresolved)",
+    "present": true,
+    "crc": "b2baf0c3",
+    "stored_bytes": 3978113,
+    "format": "txt",
+    "note": ""
+   }
+  ],
+  "geometry_facts": [
+   {
+    "name": "slot_image_width",
+    "value": 118,
+    "unit": "px",
+    "source": "dota_hud_hero_picking_player.vcss #HeroImage width",
+    "check": "matches R2 slot_w=118 measured on archived frames"
+   },
+   {
+    "name": "slot_image_height_ratio",
+    "value": 0.5625,
+    "unit": "ratio",
+    "source": "#HeroImage height: width-percentage(56.25%) -> 66.375px",
+    "check": "16:9 head art; R2 crops y=8..62 so its visible 52px is a subset"
+   },
+   {
+    "name": "slot_border_width",
+    "value": 128,
+    "unit": "px",
+    "source": "dota_hud_hero_picking_player.vcss #HeroImageBorder width",
+    "check": "explains R2's puzzle that pitch(123.6) != image width(118): the border is the widest child, 128 - 4 (negative margins) = 124"
+   },
+   {
+    "name": "slot_border_height",
+    "value": 76,
+    "unit": "px",
+    "source": "#HeroImageBorder height",
+    "check": "outside the 12..64 body band"
+   },
+   {
+    "name": "colour_bar_y",
+    "value": 68,
+    "unit": "px",
+    "source": "measured: the fully saturated band spans y=65..72 on the 1080p reference frame",
+    "check": "R2 measured the same y=68.  The band's colour is the slot colour (#3375FF for slot 0, measured 255,117,57 in BGR), i.e. it is the HeroImageContainer background showing through its opacity-mask -- NOT #HeroImagePickBar, which also declares margin-top 68px but is collapsed by default and is #99f+blur"
+   },
+   {
+    "name": "colour_bar_height",
+    "value": 8,
+    "unit": "px",
+    "source": "measured: rows 65..72 are >=100% saturated, 73+ drops off",
+    "check": "#HeroImagePickBar declares height 14px, but that control is not what is visible here; the measured band is 8px"
+   },
+   {
+    "name": "slot_pitch",
+    "value": 123.6,
+    "unit": "px",
+    "source": "measured by tools/probe_slots.py: 8 bar-centre gaps (122.5..125.0) over 2 frame side(s): lobby-ap-picker-01.jpg radiant, lobby-ap-picker-02.jpg radiant",
+    "check": "R2 recorded 123.6; the direct measurement is 123.6, and the CSS derivation 128-4=124 falls inside the measured range. 7 frame side(s) excluded (partial/clipped block or no bar) -- see panorama.pitch.excluded"
+   },
+   {
+    "name": "radiant_slot0_x",
+    "value": 212,
+    "unit": "px",
+    "source": "measured, not in CSS (team container is a flow layout)",
+    "check": "bar centre 273 = 212 + 59 (half of 118); R2 agrees"
+   }
+  ],
+  "slot_colours": [
+   {
+    "slot": 0,
+    "hex": "#3375FF",
+    "best_dist": 12.2,
+    "measured_on": "lobby-ap-picker-02.jpg",
+    "observations": 3,
+    "samples": [
+     {
+      "frame": "lobby-ap-picker-01.jpg",
+      "dist": 13.3
+     },
+     {
+      "frame": "lobby-ap-picker-02.jpg",
+      "dist": 12.2
+     },
+     {
+      "frame": "steam-ap-01.jpg",
+      "dist": 22.2
+     }
+    ]
+   },
+   {
+    "slot": 1,
+    "hex": "#66FFBF",
+    "best_dist": 8.3,
+    "measured_on": "lobby-ap-picker-01.jpg",
+    "observations": 3,
+    "samples": [
+     {
+      "frame": "lobby-ap-picker-01.jpg",
+      "dist": 8.3
+     },
+     {
+      "frame": "lobby-ap-picker-02.jpg",
+      "dist": 10.5
+     },
+     {
+      "frame": "steam-ap-01.jpg",
+      "dist": 13.0
+     }
+    ]
+   },
+   {
+    "slot": 2,
+    "hex": "#BF00BF",
+    "best_dist": 7.1,
+    "measured_on": "lobby-ap-picker-01.jpg",
+    "observations": 4,
+    "samples": [
+     {
+      "frame": "lobby-ap-picker-01.jpg",
+      "dist": 7.1
+     },
+     {
+      "frame": "lobby-ap-picker-02.jpg",
+      "dist": 8.5
+     },
+     {
+      "frame": "steam-ap-01.jpg",
+      "dist": 18.1
+     },
+     {
+      "frame": "steam-ap-02.jpg",
+      "dist": 15.0
+     }
+    ]
+   },
+   {
+    "slot": 3,
+    "hex": "#F3F00B",
+    "best_dist": 9.2,
+    "measured_on": "lobby-ap-picker-02.jpg",
+    "observations": 3,
+    "samples": [
+     {
+      "frame": "lobby-ap-picker-01.jpg",
+      "dist": 10.6
+     },
+     {
+      "frame": "lobby-ap-picker-02.jpg",
+      "dist": 9.2
+     },
+     {
+      "frame": "steam-ap-01.jpg",
+      "dist": 24.1
+     }
+    ]
+   },
+   {
+    "slot": 4,
+    "hex": "#FF6B00",
+    "best_dist": 3.2,
+    "measured_on": "lobby-ap-picker-02.jpg",
+    "observations": 2,
+    "samples": [
+     {
+      "frame": "lobby-ap-picker-01.jpg",
+      "dist": 4.2
+     },
+     {
+      "frame": "lobby-ap-picker-02.jpg",
+      "dist": 3.2
+     }
+    ]
+   },
+   {
+    "slot": 5,
+    "hex": "#FE86C2",
+    "best_dist": null,
+    "measured_on": null,
+    "observations": 0,
+    "note": "no matched colour bar for this slot in any of the 5 archived frames; not measured. A missing match is not evidence that the slot was not drawn -- it may be covered by a portrait, occluded, or missed by this method, so whether it is drawn cannot be determined here"
+   },
+   {
+    "slot": 6,
+    "hex": "#A1B447",
+    "best_dist": 7.5,
+    "measured_on": "steam-ap-02.jpg",
+    "observations": 2,
+    "samples": [
+     {
+      "frame": "steam-ap-01.jpg",
+      "dist": 9.7
+     },
+     {
+      "frame": "steam-ap-02.jpg",
+      "dist": 7.5
+     }
+    ]
+   },
+   {
+    "slot": 7,
+    "hex": "#65D9F7",
+    "best_dist": 6.0,
+    "measured_on": "lobby-ap-picker-01.jpg",
+    "observations": 3,
+    "samples": [
+     {
+      "frame": "lobby-ap-picker-01.jpg",
+      "dist": 6.0
+     },
+     {
+      "frame": "lobby-ap-picker-02.jpg",
+      "dist": 11.9
+     },
+     {
+      "frame": "steam-ap-01.jpg",
+      "dist": 16.8
+     }
+    ]
+   },
+   {
+    "slot": 8,
+    "hex": "#008321",
+    "best_dist": 3.6,
+    "measured_on": "lobby-ap-picker-02.jpg",
+    "observations": 2,
+    "samples": [
+     {
+      "frame": "lobby-ap-picker-01.jpg",
+      "dist": 5.0
+     },
+     {
+      "frame": "lobby-ap-picker-02.jpg",
+      "dist": 3.6
+     }
+    ]
+   },
+   {
+    "slot": 9,
+    "hex": "#A46900",
+    "best_dist": 3.6,
+    "measured_on": "lobby-ap-picker-01.jpg",
+    "observations": 3,
+    "samples": [
+     {
+      "frame": "lobby-ap-picker-01.jpg",
+      "dist": 3.6
+     },
+     {
+      "frame": "lobby-ap-picker-02.jpg",
+      "dist": 4.5
+     },
+     {
+      "frame": "steam-ap-01.jpg",
+      "dist": 9.2
+     }
+    ]
+   }
+  ],
+  "pitch": {
+   "value": 123.6,
+   "unit": "px",
+   "gaps": [
+    123.5,
+    123.5,
+    125.0,
+    123.0,
+    122.5,
+    124.5,
+    123.0,
+    124.0
+   ],
+   "range": [
+    122.5,
+    125.0
+   ],
+   "count": 8,
+   "frames_used": [
+    {
+     "frame": "lobby-ap-picker-01.jpg",
+     "side": "radiant",
+     "gaps": [
+      123.5,
+      123.5,
+      125.0,
+      123.0
+     ]
+    },
+    {
+     "frame": "lobby-ap-picker-02.jpg",
+     "side": "radiant",
+     "gaps": [
+      122.5,
+      124.5,
+      123.0,
+      124.0
+     ]
+    }
+   ],
+   "excluded": [
+    {
+     "frame": "native-1440p-01.png",
+     "side": "both",
+     "reason": "no colour bar detected at y≈68 on this frame (the method's limit, not an omission)"
+    },
+    {
+     "frame": "lobby-ap-picker-01.jpg",
+     "side": "dire",
+     "reason": "3 bar(s), 0 unmatched; a partial block cannot distinguish one slot pitch from a gap widened by a truncated run"
+    },
+    {
+     "frame": "lobby-ap-picker-02.jpg",
+     "side": "dire",
+     "reason": "3 bar(s), 0 unmatched; a partial block cannot distinguish one slot pitch from a gap widened by a truncated run"
+    },
+    {
+     "frame": "steam-ap-01.jpg",
+     "side": "radiant",
+     "reason": "5 bar(s), 1 unmatched; a partial block cannot distinguish one slot pitch from a gap widened by a truncated run"
+    },
+    {
+     "frame": "steam-ap-01.jpg",
+     "side": "dire",
+     "reason": "3 bar(s), 0 unmatched; a partial block cannot distinguish one slot pitch from a gap widened by a truncated run"
+    },
+    {
+     "frame": "steam-ap-02.jpg",
+     "side": "radiant",
+     "reason": "2 bar(s), 1 unmatched; a partial block cannot distinguish one slot pitch from a gap widened by a truncated run"
+    },
+    {
+     "frame": "steam-ap-02.jpg",
+     "side": "dire",
+     "reason": "1 bar(s), 0 unmatched; a partial block cannot distinguish one slot pitch from a gap widened by a truncated run"
+    }
+   ],
+   "method": "centre-to-centre spacing between the five matched bars of a full side; frames/sides with a partial or clipped block are excluded and listed under `excluded`"
+  },
+  "state_classes": [
+   {
+    "class": "HeroPickNone",
+    "kind": "runtime-class",
+    "observed_in": "dota_hud_hero_picking_player.vcss",
+    "effect": "#HeroImage transition-duration 0s; EventLevelShield becomes visible under .HasBattlePass",
+    "meaning": "slot is drawn but no hero is chosen",
+    "usable_from_pixels": "indirect: R2 calls this Empty via saturation/edge"
+   },
+   {
+    "class": "HeroPickTentative",
+    "kind": "runtime-class",
+    "observed_in": "dota_hud_hero_picking_player.vcss",
+    "effect": "#HeroImage saturation 0.0, contrast 0.85, brightness .3, wash-color #ACBFDD",
+    "meaning": "hero tentatively picked, not yet locked in",
+    "usable_from_pixels": "yes, and it is the client's definition of what R2 calls 'dimmed'. R2 assumed dimmed meant banned; the client names it tentative"
+   },
+   {
+    "class": "PlayerInControl",
+    "kind": "runtime-class",
+    "observed_in": "dota_hud_hero_picking_player.vcss",
+    "effect": "18 rules (bar visible, border highlight, name plate colour)",
+    "meaning": "this player is the one currently choosing",
+    "usable_from_pixels": "partially: the pick bar is shown only here"
+   },
+   {
+    "class": "IsInBanPhase",
+    "kind": "runtime-class",
+    "observed_in": "dota_hud_hero_picking_player.vcss / dota_hud_pregame.vcss",
+    "effect": "#HeroImagePickBar opacity 0 and visibility collapse",
+    "meaning": "ban phase of Captain's Mode -- bar is removed while banning",
+    "usable_from_pixels": "yes, as a failure mode: a bar-based locator must not expect the bar during ban phase"
+   },
+   {
+    "class": "Disconnected",
+    "kind": "runtime-class",
+    "observed_in": "dota_hud_hero_picking_player.vcss",
+    "effect": "EventLevelShield saturation 0.0; slot desaturated",
+    "meaning": "player dropped during picking",
+    "usable_from_pixels": "weak: looks close to a dimmed slot"
+   },
+   {
+    "class": "PlayerConnecting/PlayerConnected/PlayerFailedToConnect",
+    "kind": "runtime-class",
+    "observed_in": "dota_hud_hero_picking_player.vcss",
+    "effect": "#HeroImageContainer background animates #ff8800/#00ff00/#ff2200",
+    "meaning": "lobby connection state, shown as a pulsing background",
+    "usable_from_pixels": "only in a lobby screenshot, not in a live game"
+   }
+  ],
+  "banned_overlay_caveat": "hero_grid_new.vxml declares BannedOverlay and SuggestedBanOverlay inside the HeroCard snippet, but the card is generated at runtime by DOTAHeroCardList, so the overlay's size and position are not in the layout file"
+ },
+ "unresolved": [
+  {
+   "topic": "hero display name in localisation",
+   "searched": [
+    "resource/localization/dota_english.txt (4.07 MB, full scan)",
+    "resource/localization/dota_schinese.txt (3.98 MB, full scan)",
+    "patterns: \"npc_dota_hero_<name>\" \"<short>\", \"DOTA_HeroName_<name>\", \"DOTA_hero_<name>\", \"hero_<name>\""
+   ],
+   "result": "no key maps a hero id to a short display string; the hits are _hype / _npedesc1 / _cosmetic_group_name prose entries",
+   "not_concluded": "display names are probably supplied by the dota_hero_name:{} UI formatter or embedded data; unverified, so the index does not carry them"
+  },
+  {
+   "topic": "All-Pick candidate grid layout file",
+   "searched": [
+    "panorama/layout (1908 vxml_c) for hero_grid / picker / selection / draft names"
+   ],
+   "result": "hero_grid_new.vxml is the hero-grid *page*, its cards come from DOTAHeroCardList at runtime; ui_hero_picker.vxml is a popup. Neither declares the All-Pick tile geometry",
+   "not_concluded": "the 132-tile grid geometry is still not in a layout file; R2's measured grid stays the only source"
+  },
+  {
+   "topic": "ban / unavailable static art",
+   "searched": [
+    "hero_grid_new.vxml overlays",
+    "pregame/player vcss states",
+    "panorama/images/heroes* for ban/disabled art"
+   ],
+   "result": "no standalone 'banned' image; the overlays are Panels styled by runtime classes, and dimming is HeroPickTentative",
+   "not_concluded": "ban rendering must be inferred from pixels; the client does not ship a ban sprite"
+  }
+ ]
+}

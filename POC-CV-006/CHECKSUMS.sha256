@@ -1,0 +1,17 @@
+a4e6164e6e4802105a456305f2bd5ce1f00a64bb814ada5c2ac92b1d3f858029  POC-CV-006/MANIFEST.json
+fe730b7bd3bb1fefa941044ec1440acda9b45e8fe1ad8435bdd04e77cfc46be9  POC-CV-006/REVIEW-NOTES.md
+650aaa0691bcadbaf4b2961048ac58faf7a852a0ee7e409330579d1f62f02b7c  POC-CV-006/changes.patch
+b0b667026b590bca1f25c79b27f0178c8cc5881e5a740ecb304b2189e03b9574  POC-CV-006/changed-files/grid_integrity.py
+4f16d0551f696e377e88e7785c9829a7b6bbf25703962a25d7eee71d0f1c98a3  POC-CV-006/changed-files/grid_table.py
+d707212422bbd77b77d531626081558bfc34c7547763616e91eb0bd79fb04d1a  POC-CV-006/changed-files/probe_cv006_mutations.py
+1d592485d15be5fae5f7e56baf877ce8cef32820e5bfbf58ef972b3b025d06a7  POC-CV-006/changed-files/test_cv006.py
+3db1e04f9234aa889a8f692ee926e7af5391592f0175395307e1399431190987  POC-CV-006/changed-files/data/client_assets_index.json
+9e2ddb53893fcf25decf555362ab584a61d55f247d79c0a1721969c95aaabfd8  POC-CV-006/changed-files/data/grid_order.json
+949773aa529f930ca034c3f21aa8f2757c0213aa5b57693a1831c2a50d88d752  POC-CV-006/changed-files/docs/17-POC-CV-006.md
+c8d715091a2a6ac0c043ea8bd9535daaa6f7e1d134dcf88d2ac953195706e11c  POC-CV-006/evidence/baseline-control.txt
+8581de604d7302ab00e7c14f9f6298aab5fd4044c371761db2b7ca0f0d164832  POC-CV-006/evidence/client-diff-7026-vs-7029.json
+1cd83ba4c82472339b291c722659db06c7bdc1d7cf0c04fc1288cf3dfd60a0bd  POC-CV-006/evidence/mutation-results.txt
+9a7d27f81dd597fee859712cbe139e29c9b78390430850f42f4fbce49ff81db2  POC-CV-006/reports/cv002-report.json
+2527bbf2858b5143ec1da4c21456b35de646e839d9324a6b8d2f6b26dc443263  POC-CV-006/reports/cv003-report.json
+6f8254ee4e0222d03419c10cd25875d8256d0cfb0f9cca036471d7ca215e8d82  POC-CV-006/reports/cv006-report.json
+2f348c96de86793b867350267841aba6acb2736e526dff53e9051bb74e74e34d  POC-CV-006/reports/r2-report.json

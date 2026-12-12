@@ -1,0 +1,799 @@
+{
+  "conflicts": [
+    {
+      "a": "npc_dota_hero_chen",
+      "b": "npc_dota_hero_dark_willow",
+      "slot_id": "int:5:0"
+    },
+    {
+      "a": "npc_dota_hero_enchantress",
+      "b": "npc_dota_hero_storm_spirit",
+      "slot_id": "int:5:2"
+    }
+  ],
+  "excluded_frames": [
+    "lobby-ap-picker-02.jpg"
+  ],
+  "note": "All-Pick candidate grid: slot -> hero. One entry needs >=2 independent high-confidence votes and a strict majority; a slot the frames tie on is left out, because the archive turned out to hold two client patches (the newer one has `bex`, which shifts every int slot after it by one cell). Same-scene duplicate files are counted once. Patch dependent: rebuild with tools/build_grid_table.py after a hero release.",
+  "scenes": [
+    "hires-native-1440p-01.png",
+    "lobby-ap-picker-01.jpg",
+    "steam-ap-01.jpg",
+    "steam-ap-02.jpg"
+  ],
+  "slots": {
+    "agi:0:0": {
+      "best_conf": 0.922,
+      "hero_id": "npc_dota_hero_juggernaut",
+      "mean_conf": 0.916,
+      "primary_attr": "agi",
+      "support": 3
+    },
+    "agi:0:1": {
+      "best_conf": 0.872,
+      "hero_id": "npc_dota_hero_clinkz",
+      "mean_conf": 0.863,
+      "primary_attr": "agi",
+      "support": 3
+    },
+    "agi:0:2": {
+      "best_conf": 0.824,
+      "hero_id": "npc_dota_hero_viper",
+      "mean_conf": 0.821,
+      "primary_attr": "agi",
+      "support": 2
+    },
+    "agi:0:3": {
+      "best_conf": 0.933,
+      "hero_id": "npc_dota_hero_kez",
+      "mean_conf": 0.912,
+      "primary_attr": "agi",
+      "support": 3
+    },
+    "agi:0:4": {
+      "best_conf": 0.855,
+      "hero_id": "npc_dota_hero_riki",
+      "mean_conf": 0.848,
+      "primary_attr": "agi",
+      "support": 4
+    },
+    "agi:0:5": {
+      "best_conf": 0.917,
+      "hero_id": "npc_dota_hero_drow_ranger",
+      "mean_conf": 0.909,
+      "primary_attr": "agi",
+      "support": 3
+    },
+    "agi:1:0": {
+      "best_conf": 0.904,
+      "hero_id": "npc_dota_hero_morphling",
+      "mean_conf": 0.894,
+      "primary_attr": "agi",
+      "support": 4
+    },
+    "agi:1:1": {
+      "best_conf": 0.885,
+      "hero_id": "npc_dota_hero_templar_assassin",
+      "mean_conf": 0.873,
+      "primary_attr": "agi",
+      "support": 3
+    },
+    "agi:1:2": {
+      "best_conf": 0.877,
+      "hero_id": "npc_dota_hero_vengefulspirit",
+      "mean_conf": 0.867,
+      "primary_attr": "agi",
+      "support": 4
+    },
+    "agi:1:3": {
+      "best_conf": 0.863,
+      "hero_id": "npc_dota_hero_naga_siren",
+      "mean_conf": 0.854,
+      "primary_attr": "agi",
+      "support": 4
+    },
+    "agi:1:4": {
+      "best_conf": 0.894,
+      "hero_id": "npc_dota_hero_troll_warlord",
+      "mean_conf": 0.891,
+      "primary_attr": "agi",
+      "support": 3
+    },
+    "agi:1:5": {
+      "best_conf": 0.831,
+      "hero_id": "npc_dota_hero_phantom_assassin",
+      "mean_conf": 0.828,
+      "primary_attr": "agi",
+      "support": 2
+    },
+    "agi:2:0": {
+      "best_conf": 0.903,
+      "hero_id": "npc_dota_hero_phantom_lancer",
+      "mean_conf": 0.889,
+      "primary_attr": "agi",
+      "support": 3
+    },
+    "agi:2:3": {
+      "best_conf": 0.868,
+      "hero_id": "npc_dota_hero_terrorblade",
+      "mean_conf": 0.863,
+      "primary_attr": "agi",
+      "support": 3
+    },
+    "agi:2:4": {
+      "best_conf": 0.859,
+      "hero_id": "npc_dota_hero_antimage",
+      "mean_conf": 0.84,
+      "primary_attr": "agi",
+      "support": 4
+    },
+    "agi:2:5": {
+      "best_conf": 0.907,
+      "hero_id": "npc_dota_hero_slark",
+      "mean_conf": 0.896,
+      "primary_attr": "agi",
+      "support": 3
+    },
+    "agi:3:0": {
+      "best_conf": 0.904,
+      "hero_id": "npc_dota_hero_hoodwink",
+      "mean_conf": 0.9,
+      "primary_attr": "agi",
+      "support": 4
+    },
+    "agi:3:1": {
+      "best_conf": 0.916,
+      "hero_id": "npc_dota_hero_ember_spirit",
+      "mean_conf": 0.906,
+      "primary_attr": "agi",
+      "support": 4
+    },
+    "agi:3:3": {
+      "best_conf": 0.933,
+      "hero_id": "npc_dota_hero_sniper",
+      "mean_conf": 0.929,
+      "primary_attr": "agi",
+      "support": 4
+    },
+    "agi:3:4": {
+      "best_conf": 0.855,
+      "hero_id": "npc_dota_hero_lone_druid",
+      "mean_conf": 0.851,
+      "primary_attr": "agi",
+      "support": 4
+    },
+    "agi:3:5": {
+      "best_conf": 0.877,
+      "hero_id": "npc_dota_hero_gyrocopter",
+      "mean_conf": 0.86,
+      "primary_attr": "agi",
+      "support": 4
+    },
+    "agi:4:0": {
+      "best_conf": 0.845,
+      "hero_id": "npc_dota_hero_mirana",
+      "mean_conf": 0.833,
+      "primary_attr": "agi",
+      "support": 3
+    },
+    "agi:4:1": {
+      "best_conf": 0.817,
+      "hero_id": "npc_dota_hero_weaver",
+      "mean_conf": 0.813,
+      "primary_attr": "agi",
+      "support": 2
+    },
+    "agi:4:2": {
+      "best_conf": 0.849,
+      "hero_id": "npc_dota_hero_medusa",
+      "mean_conf": 0.835,
+      "primary_attr": "agi",
+      "support": 4
+    },
+    "agi:4:4": {
+      "best_conf": 0.875,
+      "hero_id": "npc_dota_hero_faceless_void",
+      "mean_conf": 0.869,
+      "primary_attr": "agi",
+      "support": 4
+    },
+    "agi:5:0": {
+      "best_conf": 0.844,
+      "hero_id": "npc_dota_hero_bounty_hunter",
+      "mean_conf": 0.834,
+      "primary_attr": "agi",
+      "support": 4
+    },
+    "agi:5:1": {
+      "best_conf": 0.81,
+      "hero_id": "npc_dota_hero_razor",
+      "mean_conf": 0.808,
+      "primary_attr": "agi",
+      "support": 3
+    },
+    "agi:5:2": {
+      "best_conf": 0.809,
+      "hero_id": "npc_dota_hero_luna",
+      "mean_conf": 0.807,
+      "primary_attr": "agi",
+      "support": 3
+    },
+    "agi:5:3": {
+      "best_conf": 0.89,
+      "hero_id": "npc_dota_hero_monkey_king",
+      "mean_conf": 0.878,
+      "primary_attr": "agi",
+      "support": 3
+    },
+    "all:0:0": {
+      "best_conf": 0.843,
+      "hero_id": "npc_dota_hero_abaddon",
+      "mean_conf": 0.838,
+      "primary_attr": "all",
+      "support": 3
+    },
+    "all:0:1": {
+      "best_conf": 0.814,
+      "hero_id": "npc_dota_hero_beastmaster",
+      "mean_conf": 0.814,
+      "primary_attr": "all",
+      "support": 1
+    },
+    "all:0:2": {
+      "best_conf": 0.855,
+      "hero_id": "npc_dota_hero_venomancer",
+      "mean_conf": 0.841,
+      "primary_attr": "all",
+      "support": 4
+    },
+    "all:0:3": {
+      "best_conf": 0.892,
+      "hero_id": "npc_dota_hero_nyx_assassin",
+      "mean_conf": 0.891,
+      "primary_attr": "all",
+      "support": 2
+    },
+    "all:1:0": {
+      "best_conf": 0.929,
+      "hero_id": "npc_dota_hero_arc_warden",
+      "mean_conf": 0.901,
+      "primary_attr": "all",
+      "support": 4
+    },
+    "all:1:1": {
+      "best_conf": 0.915,
+      "hero_id": "npc_dota_hero_techies",
+      "mean_conf": 0.905,
+      "primary_attr": "all",
+      "support": 4
+    },
+    "all:1:2": {
+      "best_conf": 0.958,
+      "hero_id": "npc_dota_hero_dazzle",
+      "mean_conf": 0.923,
+      "primary_attr": "all",
+      "support": 4
+    },
+    "all:1:3": {
+      "best_conf": 0.875,
+      "hero_id": "npc_dota_hero_death_prophet",
+      "mean_conf": 0.85,
+      "primary_attr": "all",
+      "support": 4
+    },
+    "all:2:0": {
+      "best_conf": 0.857,
+      "hero_id": "npc_dota_hero_sand_king",
+      "mean_conf": 0.852,
+      "primary_attr": "all",
+      "support": 3
+    },
+    "all:2:1": {
+      "best_conf": 0.845,
+      "hero_id": "npc_dota_hero_marci",
+      "mean_conf": 0.841,
+      "primary_attr": "all",
+      "support": 3
+    },
+    "all:2:2": {
+      "best_conf": 0.874,
+      "hero_id": "npc_dota_hero_snapfire",
+      "mean_conf": 0.872,
+      "primary_attr": "all",
+      "support": 3
+    },
+    "all:2:3": {
+      "best_conf": 0.924,
+      "hero_id": "npc_dota_hero_pangolier",
+      "mean_conf": 0.912,
+      "primary_attr": "all",
+      "support": 4
+    },
+    "all:3:0": {
+      "best_conf": 0.854,
+      "hero_id": "npc_dota_hero_bane",
+      "mean_conf": 0.849,
+      "primary_attr": "all",
+      "support": 4
+    },
+    "all:3:1": {
+      "best_conf": 0.943,
+      "hero_id": "npc_dota_hero_meepo",
+      "mean_conf": 0.925,
+      "primary_attr": "all",
+      "support": 3
+    },
+    "all:3:2": {
+      "best_conf": 0.955,
+      "hero_id": "npc_dota_hero_visage",
+      "mean_conf": 0.939,
+      "primary_attr": "all",
+      "support": 3
+    },
+    "all:3:3": {
+      "best_conf": 0.859,
+      "hero_id": "npc_dota_hero_furion",
+      "mean_conf": 0.853,
+      "primary_attr": "all",
+      "support": 4
+    },
+    "all:4:0": {
+      "best_conf": 0.982,
+      "hero_id": "npc_dota_hero_wisp",
+      "mean_conf": 0.981,
+      "primary_attr": "all",
+      "support": 4
+    },
+    "all:4:1": {
+      "best_conf": 0.873,
+      "hero_id": "npc_dota_hero_void_spirit",
+      "mean_conf": 0.867,
+      "primary_attr": "all",
+      "support": 3
+    },
+    "all:4:3": {
+      "best_conf": 0.823,
+      "hero_id": "npc_dota_hero_enigma",
+      "mean_conf": 0.822,
+      "primary_attr": "all",
+      "support": 3
+    },
+    "all:5:0": {
+      "best_conf": 0.903,
+      "hero_id": "npc_dota_hero_brewmaster",
+      "mean_conf": 0.895,
+      "primary_attr": "all",
+      "support": 4
+    },
+    "all:5:1": {
+      "best_conf": 0.82,
+      "hero_id": "npc_dota_hero_windrunner",
+      "mean_conf": 0.819,
+      "primary_attr": "all",
+      "support": 3
+    },
+    "int:0:0": {
+      "best_conf": 0.913,
+      "hero_id": "npc_dota_hero_tinker",
+      "mean_conf": 0.908,
+      "primary_attr": "int",
+      "support": 4
+    },
+    "int:0:1": {
+      "best_conf": 0.909,
+      "hero_id": "npc_dota_hero_keeper_of_the_light",
+      "mean_conf": 0.89,
+      "primary_attr": "int",
+      "support": 4
+    },
+    "int:0:2": {
+      "best_conf": 0.865,
+      "hero_id": "npc_dota_hero_skywrath_mage",
+      "mean_conf": 0.836,
+      "primary_attr": "int",
+      "support": 4
+    },
+    "int:0:3": {
+      "best_conf": 0.871,
+      "hero_id": "npc_dota_hero_grimstroke",
+      "mean_conf": 0.855,
+      "primary_attr": "int",
+      "support": 4
+    },
+    "int:0:4": {
+      "best_conf": 0.893,
+      "hero_id": "npc_dota_hero_zuus",
+      "mean_conf": 0.876,
+      "primary_attr": "int",
+      "support": 3
+    },
+    "int:0:5": {
+      "best_conf": 0.913,
+      "hero_id": "npc_dota_hero_winter_wyvern",
+      "mean_conf": 0.891,
+      "primary_attr": "int",
+      "support": 4
+    },
+    "int:1:0": {
+      "best_conf": 0.827,
+      "hero_id": "npc_dota_hero_witch_doctor",
+      "mean_conf": 0.821,
+      "primary_attr": "int",
+      "support": 4
+    },
+    "int:1:1": {
+      "best_conf": 0.87,
+      "hero_id": "npc_dota_hero_lich",
+      "mean_conf": 0.853,
+      "primary_attr": "int",
+      "support": 4
+    },
+    "int:1:2": {
+      "best_conf": 0.893,
+      "hero_id": "npc_dota_hero_puck",
+      "mean_conf": 0.889,
+      "primary_attr": "int",
+      "support": 4
+    },
+    "int:1:3": {
+      "best_conf": 0.939,
+      "hero_id": "npc_dota_hero_pugna",
+      "mean_conf": 0.935,
+      "primary_attr": "int",
+      "support": 4
+    },
+    "int:1:4": {
+      "best_conf": 0.871,
+      "hero_id": "npc_dota_hero_disruptor",
+      "mean_conf": 0.867,
+      "primary_attr": "int",
+      "support": 3
+    },
+    "int:1:5": {
+      "best_conf": 0.836,
+      "hero_id": "npc_dota_hero_leshrac",
+      "mean_conf": 0.827,
+      "primary_attr": "int",
+      "support": 3
+    },
+    "int:2:0": {
+      "best_conf": 0.89,
+      "hero_id": "npc_dota_hero_rubick",
+      "mean_conf": 0.88,
+      "primary_attr": "int",
+      "support": 3
+    },
+    "int:2:2": {
+      "best_conf": 0.816,
+      "hero_id": "npc_dota_hero_shadow_shaman",
+      "mean_conf": 0.811,
+      "primary_attr": "int",
+      "support": 2
+    },
+    "int:2:5": {
+      "best_conf": 0.824,
+      "hero_id": "npc_dota_hero_obsidian_destroyer",
+      "mean_conf": 0.809,
+      "primary_attr": "int",
+      "support": 3
+    },
+    "int:3:0": {
+      "best_conf": 0.856,
+      "hero_id": "npc_dota_hero_crystal_maiden",
+      "mean_conf": 0.84,
+      "primary_attr": "int",
+      "support": 3
+    },
+    "int:3:1": {
+      "best_conf": 0.917,
+      "hero_id": "npc_dota_hero_silencer",
+      "mean_conf": 0.904,
+      "primary_attr": "int",
+      "support": 3
+    },
+    "int:3:2": {
+      "best_conf": 0.902,
+      "hero_id": "npc_dota_hero_muerta",
+      "mean_conf": 0.902,
+      "primary_attr": "int",
+      "support": 3
+    },
+    "int:3:3": {
+      "best_conf": 0.875,
+      "hero_id": "npc_dota_hero_queenofpain",
+      "mean_conf": 0.874,
+      "primary_attr": "int",
+      "support": 4
+    },
+    "int:3:4": {
+      "best_conf": 0.92,
+      "hero_id": "npc_dota_hero_necrolyte",
+      "mean_conf": 0.916,
+      "primary_attr": "int",
+      "support": 4
+    },
+    "int:3:5": {
+      "best_conf": 0.899,
+      "hero_id": "npc_dota_hero_ringmaster",
+      "mean_conf": 0.896,
+      "primary_attr": "int",
+      "support": 4
+    },
+    "int:4:0": {
+      "best_conf": 0.844,
+      "hero_id": "npc_dota_hero_invoker",
+      "mean_conf": 0.837,
+      "primary_attr": "int",
+      "support": 4
+    },
+    "int:4:1": {
+      "best_conf": 0.838,
+      "hero_id": "npc_dota_hero_oracle",
+      "mean_conf": 0.832,
+      "primary_attr": "int",
+      "support": 4
+    },
+    "int:4:2": {
+      "best_conf": 0.921,
+      "hero_id": "npc_dota_hero_lina",
+      "mean_conf": 0.917,
+      "primary_attr": "int",
+      "support": 4
+    },
+    "int:4:3": {
+      "best_conf": 0.818,
+      "hero_id": "npc_dota_hero_lion",
+      "mean_conf": 0.813,
+      "primary_attr": "int",
+      "support": 2
+    },
+    "int:4:4": {
+      "best_conf": 0.891,
+      "hero_id": "npc_dota_hero_bex",
+      "mean_conf": 0.877,
+      "primary_attr": "int",
+      "support": 2
+    },
+    "int:4:5": {
+      "best_conf": 0.872,
+      "hero_id": "npc_dota_hero_dark_willow",
+      "mean_conf": 0.865,
+      "primary_attr": "int",
+      "support": 2
+    },
+    "int:5:1": {
+      "best_conf": 0.897,
+      "hero_id": "npc_dota_hero_chen",
+      "mean_conf": 0.895,
+      "primary_attr": "int",
+      "support": 2
+    },
+    "int:5:3": {
+      "best_conf": 0.871,
+      "hero_id": "npc_dota_hero_enchantress",
+      "mean_conf": 0.871,
+      "primary_attr": "int",
+      "support": 1
+    },
+    "str:0:0": {
+      "best_conf": 0.841,
+      "hero_id": "npc_dota_hero_elder_titan",
+      "mean_conf": 0.835,
+      "primary_attr": "str",
+      "support": 3
+    },
+    "str:0:2": {
+      "best_conf": 0.858,
+      "hero_id": "npc_dota_hero_shredder",
+      "mean_conf": 0.851,
+      "primary_attr": "str",
+      "support": 3
+    },
+    "str:0:3": {
+      "best_conf": 0.842,
+      "hero_id": "npc_dota_hero_omniknight",
+      "mean_conf": 0.841,
+      "primary_attr": "str",
+      "support": 3
+    },
+    "str:0:4": {
+      "best_conf": 0.907,
+      "hero_id": "npc_dota_hero_legion_commander",
+      "mean_conf": 0.888,
+      "primary_attr": "str",
+      "support": 4
+    },
+    "str:0:5": {
+      "best_conf": 0.821,
+      "hero_id": "npc_dota_hero_skeleton_king",
+      "mean_conf": 0.816,
+      "primary_attr": "str",
+      "support": 3
+    },
+    "str:1:0": {
+      "best_conf": 0.901,
+      "hero_id": "npc_dota_hero_phoenix",
+      "mean_conf": 0.877,
+      "primary_attr": "str",
+      "support": 3
+    },
+    "str:1:2": {
+      "best_conf": 0.938,
+      "hero_id": "npc_dota_hero_rattletrap",
+      "mean_conf": 0.916,
+      "primary_attr": "str",
+      "support": 4
+    },
+    "str:1:3": {
+      "best_conf": 0.915,
+      "hero_id": "npc_dota_hero_huskar",
+      "mean_conf": 0.897,
+      "primary_attr": "str",
+      "support": 3
+    },
+    "str:1:4": {
+      "best_conf": 0.888,
+      "hero_id": "npc_dota_hero_life_stealer",
+      "mean_conf": 0.846,
+      "primary_attr": "str",
+      "support": 2
+    },
+    "str:1:5": {
+      "best_conf": 0.91,
+      "hero_id": "npc_dota_hero_earth_spirit",
+      "mean_conf": 0.893,
+      "primary_attr": "str",
+      "support": 3
+    },
+    "str:2:0": {
+      "best_conf": 0.892,
+      "hero_id": "npc_dota_hero_abyssal_underlord",
+      "mean_conf": 0.876,
+      "primary_attr": "str",
+      "support": 4
+    },
+    "str:2:2": {
+      "best_conf": 0.902,
+      "hero_id": "npc_dota_hero_tusk",
+      "mean_conf": 0.885,
+      "primary_attr": "str",
+      "support": 4
+    },
+    "str:2:3": {
+      "best_conf": 0.874,
+      "hero_id": "npc_dota_hero_pudge",
+      "mean_conf": 0.869,
+      "primary_attr": "str",
+      "support": 3
+    },
+    "str:2:4": {
+      "best_conf": 0.867,
+      "hero_id": "npc_dota_hero_earthshaker",
+      "mean_conf": 0.866,
+      "primary_attr": "str",
+      "support": 3
+    },
+    "str:2:5": {
+      "best_conf": 0.852,
+      "hero_id": "npc_dota_hero_axe",
+      "mean_conf": 0.837,
+      "primary_attr": "str",
+      "support": 3
+    },
+    "str:3:2": {
+      "best_conf": 0.911,
+      "hero_id": "npc_dota_hero_kunkka",
+      "mean_conf": 0.891,
+      "primary_attr": "str",
+      "support": 4
+    },
+    "str:3:3": {
+      "best_conf": 0.896,
+      "hero_id": "npc_dota_hero_night_stalker",
+      "mean_conf": 0.878,
+      "primary_attr": "str",
+      "support": 3
+    },
+    "str:3:4": {
+      "best_conf": 0.951,
+      "hero_id": "npc_dota_hero_largo",
+      "mean_conf": 0.922,
+      "primary_attr": "str",
+      "support": 2
+    },
+    "str:3:5": {
+      "best_conf": 0.807,
+      "hero_id": "npc_dota_hero_doom_bringer",
+      "mean_conf": 0.807,
+      "primary_attr": "str",
+      "support": 1
+    },
+    "str:4:0": {
+      "best_conf": 0.866,
+      "hero_id": "npc_dota_hero_treant",
+      "mean_conf": 0.851,
+      "primary_attr": "str",
+      "support": 3
+    },
+    "str:4:2": {
+      "best_conf": 0.831,
+      "hero_id": "npc_dota_hero_tidehunter",
+      "mean_conf": 0.821,
+      "primary_attr": "str",
+      "support": 2
+    },
+    "str:4:3": {
+      "best_conf": 0.862,
+      "hero_id": "npc_dota_hero_alchemist",
+      "mean_conf": 0.843,
+      "primary_attr": "str",
+      "support": 3
+    },
+    "str:4:5": {
+      "best_conf": 0.871,
+      "hero_id": "npc_dota_hero_primal_beast",
+      "mean_conf": 0.868,
+      "primary_attr": "str",
+      "support": 3
+    },
+    "str:5:1": {
+      "best_conf": 0.849,
+      "hero_id": "npc_dota_hero_dawnbreaker",
+      "mean_conf": 0.834,
+      "primary_attr": "str",
+      "support": 3
+    },
+    "str:5:2": {
+      "best_conf": 0.883,
+      "hero_id": "npc_dota_hero_spirit_breaker",
+      "mean_conf": 0.833,
+      "primary_attr": "str",
+      "support": 4
+    },
+    "str:5:3": {
+      "best_conf": 0.804,
+      "hero_id": "npc_dota_hero_bristleback",
+      "mean_conf": 0.802,
+      "primary_attr": "str",
+      "support": 3
+    },
+    "str:5:4": {
+      "best_conf": 0.806,
+      "hero_id": "npc_dota_hero_ogre_magi",
+      "mean_conf": 0.806,
+      "primary_attr": "str",
+      "support": 1
+    },
+    "str:5:5": {
+      "best_conf": 0.846,
+      "hero_id": "npc_dota_hero_dragon_knight",
+      "mean_conf": 0.836,
+      "primary_attr": "str",
+      "support": 4
+    }
+  },
+  "meta": {
+    "schema": "grid_order/2",
+    "note": "build provenance for the All-Pick grid; validated at start-up by tools/asset_check.py. Regenerate after any client patch that adds heroes.",
+    "client": {
+      "ClientVersion": 7029,
+      "ServerVersion": 7029,
+      "ProductName": "dota2_workshop",
+      "appID": "570",
+      "ServerAppID": "373310",
+      "CustomGameServerAppID": "471280",
+      "ToolsAppID": "316570",
+      "SourceRevision": 11336523,
+      "VersionDate": "Dec 11 2026",
+      "VersionTime": "15:57:10"
+    },
+    "selection_cards": {
+      "count": 128,
+      "sha256": "7b76e559d8130c07b9b7833e6e5d8f1bd160b1bb898ac8d22035300f6dc89161"
+    },
+    "templates": {
+      "count": 143,
+      "sha256": "546637b028adc577b0be9b01e9e9c52a3ba442cd94526012a7489295cc18071c"
+    }
+  }
+}
