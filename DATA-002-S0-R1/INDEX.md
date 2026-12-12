@@ -4,7 +4,7 @@
 **Verdict**: **PARTIAL GO**.
 **Not an acceptance**: product `main` is untouched, no accepted tag exists for DATA-002.
 
-Product repo: `iwang/DotaBpAssistant`, branch `task/DATA-002-S0` = `c4bf3a6`
+Product repo: `iwang/DotaBpAssistant`, branch `task/DATA-002-S0` = `0cf85f1`
 (this round's parent is S0 at `7e36166`, `main` = `c659a9b`).
 
 ## What this round changes
@@ -31,11 +31,11 @@ questions and answers them separately:
 | `evidence/questions.txt` | the five required answers, verbatim |
 | `evidence/mutation-probes.txt` | 7 probes showing the assertions bite, and only where intended |
 | `evidence/claims-and-limits.txt` | every section's proves / does-not-prove, limitations verbatim |
-| `reports/report.json` | machine report, `schema_version=1`, bound to `c4bf3a6` |
+| `reports/report.json` | machine report, `schema_version=1`, bound to `0cf85f1` |
 | `reports/tests.json` | 81 offline assertions, same commit, `worktree_dirty=false` |
 | `reports/probe-matrix.json` | the mutation results in machine form |
 | `samples/` | 108 raw responses: the 99 S0 ones (unchanged) plus 9 new R1 ones |
-| `changes-source.patch` | `7e36166..c4bf3a6`: the six files that actually changed |
+| `changes-source.patch` | `7e36166..0cf85f1`: the six files that actually changed |
 | `samples-blob-shas.txt` | blob id of every sample, so integrity ties to the commit |
 
 ## Pinned paths
@@ -69,6 +69,14 @@ python tools/test_r1.py               # 81 assertions, offline
 python tools/probe_r1_mutations.py    # 7 mutations against the report, then restores it
 python tools/test_s0.py               # S0's 61 must still pass
 ```
+
+If this bundle is all you have, the same commands work from `DATA-002-S0-R1/` once you have run
+`tools/s0_report.py` first -- but read the last section of `README.md` before you do. Two
+assertions read git state and **cannot** pass outside the product repo, so the bundle gives
+78 and 59/61 rather than 81 and 61/61. That is a path artefact, not a regression,
+and no assertion was relaxed to make the bundle look green. The evidence that the authoring
+checkout was clean is the shipped `reports/report.json`: its `commit` and `worktree_dirty` fields,
+protected by `CHECKSUMS.sha256`.
 
 ## Numbers a reader should be able to quote back
 

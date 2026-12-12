@@ -1,8 +1,8 @@
 diff --git a/poc/POC-DATA-002-S0/README.md b/poc/POC-DATA-002-S0/README.md
-index c0aea6f..8d4b7f8 100644
+index c0aea6f..4be9359 100644
 --- a/poc/POC-DATA-002-S0/README.md
 +++ b/poc/POC-DATA-002-S0/README.md
-@@ -1,41 +1,45 @@
+@@ -1,41 +1,77 @@
 -# POC-DATA-002-S0：免费逐场数据可行性验证
 +# POC-DATA-002-S0：免费逐场数据可行性验证（含 R1 统计边界修正）
  
@@ -64,10 +64,42 @@ index c0aea6f..8d4b7f8 100644
 +`*_report.py` 只读 `samples/`，同一批样本除 `commit` 与 `generated_at`
 +外必须产出完全相同的文档；测试里有多处**从样本重算**再与报告对账的用例，
 +不是只信报告自己的数字。
++
++### 在审查包里复跑时，数字会比仓库内少两条
++
++审查包（GitHub `ForeverR10/iwangtest` 里的 `DATA-002-S0-R1/`）把 POC 目录放在仓库根上，
++而 `test_s0.py` / `test_r1.py` 用 `dirname(dirname(ROOT))` 推仓库根：在产品仓库里
++（`poc/POC-DATA-002-S0`）成立，在包里会**多退一级**，指到仓库外面去。
++受影响的是两条读 git 的用例，它们问的是"报告记录的 `commit` 是否等于当前 `HEAD`"：
++
++| 位置 | 套件 | 结果 | 未通过项 |
++|---|---|---|---|
++| 产品仓库（交付提交） | `test_s0.py` | **61/61** | — |
++| 产品仓库（交付提交） | `test_r1.py` | **81/81** | — |
++| 审查包内 | `test_s0.py` | **59/61** | `the_report_is_bound_to_the_current_commit`、`the_worktree_was_clean_when_the_report_was_generated` |
++| 审查包内 | `test_r1.py` | **78/81** | 同上两条，外加连带失败的 `the_s0_suite_still_passes`（它要求 S0 那套全绿） |
++
++包里这 3 条**必然红**，不是回归：包里 `HEAD` 是审查包自己的提交，样本重算出的报告
++没有 `commit` 值，断言无从比较。它们只在产品仓库里才是有意义的断言，所以**没有为了
++迁就包布局去放宽判定**。
++
++作者侧的 61/61 与 81/81 不靠这份自述，而靠包里冻结的 `reports/report.json`：它的
++`commit` 等于交付提交的全哈希、`worktree_dirty` 为 `false`，且该文件本身在
++`CHECKSUMS.sha256` 里。要独立核这件事，验 `reports/report.json` 的校验和并读这两个字段，
++比在包内重跑更直接。
++
++包内复跑按这个顺序（`test_r1.py` 会连带重跑 S0 那套，所以 `s0_report.py` 必须先跑）：
++
++```bash
++cd DATA-002-S0-R1
++python tools/s0_report.py      # 离线，写出 S0 报告
++python tools/r1_report.py      # 离线，写出 R1 报告
++python tools/test_r1.py        # 预期 78/81，未通过项见上表
++```
  
  ## Token
  
-@@ -44,7 +48,7 @@ token 放在**仓库之外**，二选一：
+@@ -44,7 +80,7 @@ token 放在**仓库之外**，二选一：
  - 环境变量 `STRATZ_API_KEY`
  - `~/.workbuddy/secrets/stratz_token.txt`
  
@@ -76,7 +108,7 @@ index c0aea6f..8d4b7f8 100644
  确认 token 字符串不出现。**密钥、账号、私有配置一律不入库。**
  
  ## 样本命名
-@@ -53,7 +57,7 @@ token 放在**仓库之外**，二选一：
+@@ -53,7 +89,7 @@ token 放在**仓库之外**，二选一：
  |---|---|
  | `limits_smoke` | 一次调用，限速头即证据 |
  | `schema_*` / `enum_*` | 依赖的类型与枚举 |
@@ -85,7 +117,7 @@ index c0aea6f..8d4b7f8 100644
  | `volume_all_positions` / `volume_position_N` | 每周 Immortal 出场量 |
  | `seed_leaderboard_<division>` | 各赛区 Immortal 榜（人口 + 种子） |
  | `privacy_<steamid>` | 该种子历史是否可读（空列表 = 隐私） |
-@@ -63,28 +67,38 @@ token 放在**仓库之外**，二选一：
+@@ -63,28 +99,38 @@ token 放在**仓库之外**，二选一：
  | `stratz_match_<id>` / `opendota_match_<id>` | 同一场比赛的双源字段对照 |
  | `denied_matches_by_ids` | 批量按 ID 取数被拒的证据 |
  | `burst` / `burst_concurrent` | 顺序 14 次、并发 12 次的限速观测 |
@@ -317,7 +349,7 @@ index 0000000..f914d02
 +token 从 `STRATZ_API_KEY` 或 `~/.workbuddy/secrets/stratz_token.txt` 读，不进仓库、不进样本。
 diff --git a/poc/POC-DATA-002-S0/tools/probe_r1_mutations.py b/poc/POC-DATA-002-S0/tools/probe_r1_mutations.py
 new file mode 100644
-index 0000000..6468fbd
+index 0000000..f511357
 --- /dev/null
 +++ b/poc/POC-DATA-002-S0/tools/probe_r1_mutations.py
 @@ -0,0 +1,156 @@
@@ -479,7 +511,7 @@ index 0000000..6468fbd
 +    sys.exit(main())
 diff --git a/poc/POC-DATA-002-S0/tools/r1_probe.py b/poc/POC-DATA-002-S0/tools/r1_probe.py
 new file mode 100644
-index 0000000..4bbc7b5
+index 0000000..06e86fd
 --- /dev/null
 +++ b/poc/POC-DATA-002-S0/tools/r1_probe.py
 @@ -0,0 +1,109 @@
@@ -594,7 +626,7 @@ index 0000000..4bbc7b5
 +    sys.exit(main())
 diff --git a/poc/POC-DATA-002-S0/tools/r1_report.py b/poc/POC-DATA-002-S0/tools/r1_report.py
 new file mode 100644
-index 0000000..5a8b860
+index 0000000..8b7b738
 --- /dev/null
 +++ b/poc/POC-DATA-002-S0/tools/r1_report.py
 @@ -0,0 +1,678 @@
@@ -1278,7 +1310,7 @@ index 0000000..5a8b860
 +    sys.exit(main())
 diff --git a/poc/POC-DATA-002-S0/tools/test_r1.py b/poc/POC-DATA-002-S0/tools/test_r1.py
 new file mode 100644
-index 0000000..99f293c
+index 0000000..bea766b
 --- /dev/null
 +++ b/poc/POC-DATA-002-S0/tools/test_r1.py
 @@ -0,0 +1,473 @@

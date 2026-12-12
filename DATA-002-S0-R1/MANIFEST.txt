@@ -74,18 +74,18 @@ entries: 134
       3430  DATA-002-S0-R1/evidence/mutation-probes.txt
       3456  DATA-002-S0-R1/REVIEW-NOTES.md
       3568  DATA-002-S0-R1/samples/schema_DotaQuery.json
-      4431  DATA-002-S0-R1/tools/r1_probe.py
+      4322  DATA-002-S0-R1/tools/r1_probe.py
       4764  DATA-002-S0-R1/reports/tests-run.txt
       5033  DATA-002-S0-R1/evidence/claims-and-limits.txt
-      5600  DATA-002-S0-R1/README.md
       6121  DATA-002-S0-R1/samples/schema_PlayerType.json
       6414  DATA-002-S0-R1/samples/schema_PlayerMatchesRequestType.json
-      6777  DATA-002-S0-R1/tools/probe_r1_mutations.py
+      6621  DATA-002-S0-R1/tools/probe_r1_mutations.py
       6805  DATA-002-S0-R1/samples/burst_concurrent.json
       7364  DATA-002-S0-R1/samples-blob-shas.txt
+      7500  DATA-002-S0-R1/README.md
       7637  DATA-002-S0-R1/samples/burst.json
-      8558  DATA-002-S0-R1/INDEX.md
       9060  DATA-002-S0-R1/samples/schema_MatchPlayerType.json
+      9143  DATA-002-S0-R1/INDEX.md
       9155  DATA-002-S0-R1/samples/catalog_heroes.json
      10111  DATA-002-S0-R1/samples/schema_MatchType.json
      11746  DATA-002-S0-R1/docs/DATA-002-S0-R1-boundaries.md
@@ -93,12 +93,12 @@ entries: 134
      16709  DATA-002-S0-R1/samples/versions_constants.json
      19552  DATA-002-S0-R1/tools/test_s0.py
      20806  DATA-002-S0-R1/tools/s0_probe.py
-     24456  DATA-002-S0-R1/tools/test_r1.py
+     23983  DATA-002-S0-R1/tools/test_r1.py
      26015  DATA-002-S0-R1/samples/r1_schema_herostats.json
      28567  DATA-002-S0-R1/samples/_meta.json
      31725  DATA-002-S0-R1/reports/report.json
      32788  DATA-002-S0-R1/tools/s0_report.py
-     40624  DATA-002-S0-R1/tools/r1_report.py
+     39946  DATA-002-S0-R1/tools/r1_report.py
      58290  DATA-002-S0-R1/samples/harvest_850854679.json
      68174  DATA-002-S0-R1/samples/versions_winstats_immortal.json
      68432  DATA-002-S0-R1/samples/bfs_126186207.json
@@ -107,7 +107,7 @@ entries: 134
      73077  DATA-002-S0-R1/samples/opendota_match_9134117303.json
      76196  DATA-002-S0-R1/samples/bfs_157609647.json
      79527  DATA-002-S0-R1/samples/harvest_393758238.json
-     98670  DATA-002-S0-R1/changes-source.patch
+     99186  DATA-002-S0-R1/changes-source.patch
     154407  DATA-002-S0-R1/samples/harvest_150982730.json
     158188  DATA-002-S0-R1/samples/harvest_370295873.json
     177329  DATA-002-S0-R1/samples/harvest_100594231.json

@@ -2,9 +2,9 @@
  "schema_version": 1,
  "task": "DATA-002-S0-R1",
  "supersedes": "DATA-002-S0",
- "commit": "c4bf3a69e19b5f89c9fc4e02582fe2dfce9fc680",
+ "commit": "0cf85f116e1dc9e0b5ed3f0896b1408ee6044006",
  "worktree_dirty": false,
- "generated_at": "2026-12-12T17:57:55Z",
+ "generated_at": "2026-12-12T18:10:27Z",
  "sources": {
   "primary": "STRATZ GraphQL (free Default Token)",
   "auxiliary": "OpenDota (keyless), field-semantics cross-checks only",

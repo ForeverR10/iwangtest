@@ -41,6 +41,38 @@ python tools/test_r1.py                  # 含一条：重跑 S0 全套，必须
 外必须产出完全相同的文档；测试里有多处**从样本重算**再与报告对账的用例，
 不是只信报告自己的数字。
 
+### 在审查包里复跑时，数字会比仓库内少两条
+
+审查包（GitHub `ForeverR10/iwangtest` 里的 `DATA-002-S0-R1/`）把 POC 目录放在仓库根上，
+而 `test_s0.py` / `test_r1.py` 用 `dirname(dirname(ROOT))` 推仓库根：在产品仓库里
+（`poc/POC-DATA-002-S0`）成立，在包里会**多退一级**，指到仓库外面去。
+受影响的是两条读 git 的用例，它们问的是"报告记录的 `commit` 是否等于当前 `HEAD`"：
+
+| 位置 | 套件 | 结果 | 未通过项 |
+|---|---|---|---|
+| 产品仓库（交付提交） | `test_s0.py` | **61/61** | — |
+| 产品仓库（交付提交） | `test_r1.py` | **81/81** | — |
+| 审查包内 | `test_s0.py` | **59/61** | `the_report_is_bound_to_the_current_commit`、`the_worktree_was_clean_when_the_report_was_generated` |
+| 审查包内 | `test_r1.py` | **78/81** | 同上两条，外加连带失败的 `the_s0_suite_still_passes`（它要求 S0 那套全绿） |
+
+包里这 3 条**必然红**，不是回归：包里 `HEAD` 是审查包自己的提交，样本重算出的报告
+没有 `commit` 值，断言无从比较。它们只在产品仓库里才是有意义的断言，所以**没有为了
+迁就包布局去放宽判定**。
+
+作者侧的 61/61 与 81/81 不靠这份自述，而靠包里冻结的 `reports/report.json`：它的
+`commit` 等于交付提交的全哈希、`worktree_dirty` 为 `false`，且该文件本身在
+`CHECKSUMS.sha256` 里。要独立核这件事，验 `reports/report.json` 的校验和并读这两个字段，
+比在包内重跑更直接。
+
+包内复跑按这个顺序（`test_r1.py` 会连带重跑 S0 那套，所以 `s0_report.py` 必须先跑）：
+
+```bash
+cd DATA-002-S0-R1
+python tools/s0_report.py      # 离线，写出 S0 报告
+python tools/r1_report.py      # 离线，写出 R1 报告
+python tools/test_r1.py        # 预期 78/81，未通过项见上表
+```
+
 ## Token
 
 token 放在**仓库之外**，二选一：

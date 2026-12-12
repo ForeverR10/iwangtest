@@ -1,4 +1,4 @@
-# git blob ids of every sample file at c4bf3a6
+# git blob ids of every sample file at 0cf85f1
 # the 99 non-r1_ entries are byte-identical to the DATA-002-S0 bundle: compare the lists
 # verify with: git cat-file blob <sha> | sha256sum
 04a59084614468d3315466f0ce8fbb7c0a8c9d81  opendota_match_9136252130.json
