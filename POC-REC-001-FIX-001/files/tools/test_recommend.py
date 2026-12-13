@@ -1,0 +1,492 @@
+"""POC-REC-001 tests: the score's provenance, the ranking being visible, and the contract.
+
+Run: python tools/test_recommend.py [--json out.json]
+
+The groups defend different claims:
+  statistics  the shrunk rate is the same object DATA-003 already publishes, not a second
+              definition; the 0.5 baseline is a construction, not an assumption
+  universe    which heroes exist, which have no cell, and that none is silently dropped
+  ranking     the printed order is the stated key's order, at both keys
+  exclusion   removing a hero removes exactly that hero -- no pair term can move the rest
+  evidence    a thin sample is reported, never ranked, and never pads the list to five
+  contract    reproducible files, parseable JSON, and errors on impossible arguments
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import recommend as R                                      # noqa: E402
+
+CASES = []
+
+
+def check(group, name):
+    def wrap(fn):
+        try:
+            detail = fn()
+            CASES.append({"group": group, "name": name, "ok": True, "detail": detail})
+        except Exception as exc:                           # noqa: BLE001 - report the message
+            CASES.append({"group": group, "name": name, "ok": False,
+                          "detail": "%s: %s" % (type(exc).__name__, exc)})
+        return fn
+    return wrap
+
+
+def close(a, b, tol=1e-9):
+    return abs(float(a) - float(b)) <= tol
+
+
+# --------------------------------------------------------------------------- statistics
+@check("statistics", "the shrunk rate equals DATA-003's hero_win_rates, cell for cell")
+def _():
+    pop = R.population()
+    rates = R.M.hero_win_rates(pop)
+    pairs = 0
+    for pos in R.POSITIONS:
+        for row in R.cell_rows(pos):
+            want = rates[(pos, row["hero"])]
+            got = row["shrunk"]
+            assert (want is None) == (got is None), (pos, row["hero"], want, got)
+            if want is not None:
+                assert close(want, got), (pos, row["hero"], want, got)
+                pairs += 1
+    return {"cells_compared": pairs}
+
+
+@check("statistics", "a 5-of-5 cell shrinks to 51.2% and is refused, not ranked")
+def _():
+    post = R.M.posterior(5, 5, R.M.WIN_PRIOR * 0.5, R.M.WIN_PRIOR * 0.5)
+    assert post["raw"] == 1.0
+    assert close(post["shrunk"], 105.0 / 205.0, 1e-12), post["shrunk"]
+    tier, reason = R.M.tier(5, post["ci_lo"], post["ci_hi"], 30)
+    assert tier == "insufficient", (tier, reason)
+    return {"shrunk": round(post["shrunk"], 4), "tier": tier}
+
+
+@check("statistics", "the raw pick-weighted mean is 0.5 by construction (up to record completeness)")
+def _():
+    # The construction is exact: every recorded player-slot in a finished match is a win
+    # or a loss, so the pick-weighted mean of the raw rate is 0.5. What is left over is
+    # record completeness, not the estimator, which is why the tolerance is 2e-3 -- wide
+    # enough for the observed 2e-4 residual, and 25x tighter than treating this as "0.5 to
+    # within a percentage point".
+    out = {}
+    for pos in R.POSITIONS:
+        ctx = R.position_context(pos)
+        raw = ctx["pick_weighted_raw"]
+        assert raw is not None, pos
+        assert abs(raw - 0.5) <= 2e-3, (pos, raw)
+        out[pos] = round(raw, 6)
+    return out
+
+
+@check("statistics", "the shrunk pick-weighted mean is a statistic, not an identity")
+def _():
+    # Shrinkage is per-row and non-linear: a 91-game row and a 5,319-game row move by
+    # different amounts, so the weighted mean of the shrunk rate has no reason to land on
+    # 0.5 and must not be asserted at 0.5 (the earlier version of this test did exactly
+    # that, with a 0.01 tolerance that hid the difference). What can be said is that the
+    # move is small and bounded, and that it is not the construction the raw mean is.
+    out = {}
+    for pos in R.POSITIONS:
+        ctx = R.position_context(pos)
+        raw, shr = ctx["pick_weighted_raw"], ctx["pick_weighted_shrunk"]
+        assert abs(shr - raw) <= 0.005, (pos, raw, shr)
+        out[pos] = {"raw": round(raw, 6), "shrunk": round(shr, 6),
+                    "drift_pp": round((shr - raw) * 100.0, 4)}
+    return out
+
+
+# ----------------------------------------------------------------------------- universe
+@check("universe", "128 heroes, max id 155, every id present in constants.heroes")
+def _():
+    names = R.hero_names()
+    assert len(R.M.HERO_IDS) == len(names) == 128, (len(R.M.HERO_IDS), len(names))
+    assert max(R.M.HERO_IDS) == 155, max(R.M.HERO_IDS)
+    missing = [h for h in R.M.HERO_IDS if h not in names]
+    assert not missing, missing
+    return {"heroes": 128, "max_id": 155, "gaps": 155 - 128}
+
+
+@check("universe", "hero 150 (bex) has no cell anywhere and is reported, not dropped")
+def _():
+    seen = []
+    for pos in R.POSITIONS:
+        rows = [r for r in R.cell_rows(pos) if r["hero"] == 150]
+        assert len(rows) == 1, (pos, len(rows))
+        assert rows[0]["n"] == 0 and rows[0]["tier"] == "no_cell", rows[0]
+        assert rows[0]["shrunk"] is None
+        seen.append(pos)
+    return {"positions_without_a_cell": seen}
+
+
+@check("universe", "every position returns the full universe, not just the heroes seen")
+def _():
+    sizes = {pos: len(R.cell_rows(pos)) for pos in R.POSITIONS}
+    assert set(sizes.values()) == {128}, sizes
+    return sizes
+
+
+# ------------------------------------------------------------------------------ ranking
+@check("ranking", "the returned order is the stated key's order (both keys)")
+def _():
+    out = {}
+    for key, field in (("ci_lo", "ci_lo"), ("shrunk", "shrunk")):
+        res = R.recommend("POSITION_2", top=10, rank_by=key)
+        vals = [p[field] for p in res["picks"]]
+        assert vals == sorted(vals, reverse=True), (key, vals)
+        out[key] = [round(v, 4) for v in vals]
+    return out
+
+
+@check("ranking", "the ranking key is the number the row prints")
+def _():
+    res = R.recommend("POSITION_3", top=5, rank_by="ci_lo")
+    for p in res["picks"]:
+        assert close(p["ci_lo"], min(p["ci_lo"], p["ci_hi"]))
+        assert p["half_width"] > 0
+        assert close(p["half_width"], (p["ci_hi"] - p["ci_lo"]) / 2.0)
+    # a row whose point estimate is higher can still rank lower: that is the point of
+    # ranking on the lower bound, and it only reads correctly if ci_lo is printed
+    inversions = [(p["rank"], p["name"], round(p["shrunk"], 4), round(p["ci_lo"], 4))
+                  for i, p in enumerate(res["picks"][1:], start=2)
+                  if p["shrunk"] > res["picks"][i - 2]["shrunk"]]
+    return {"point_estimate_inversions": inversions}
+
+
+@check("ranking", "min_tier=strong returns only strong rows, and strong implies n>=300")
+def _():
+    res = R.recommend("POSITION_2", top=8, min_tier="strong")
+    assert res["picks"], "no strong rows at POSITION_2: the fixture changed"
+    for p in res["picks"]:
+        assert p["tier"] == "strong", p["name"]
+        assert p["n"] >= 300, (p["name"], p["n"])
+    return {"rows": len(res["picks"]), "min_n_seen": min(p["n"] for p in res["picks"])}
+
+
+@check("ranking", "the band split is labelled a display device and rebuilds from its own gaps")
+def _():
+    res = R.recommend("POSITION_2", top=5, rank_by="ci_lo")
+    sep = res["separation"]
+    gaps, thr = sep["adjacent_gaps_pp"], sep["display_threshold_pp"]
+    assert sep["key"] == "ci_lo"
+    assert sep["is_statistical_test"] is False, sep["is_statistical_test"]
+    assert all(g >= -1e-9 for g in gaps), gaps[:5]          # descending key
+    # A band ends where a gap reaches the threshold. Rebuilding the sizes from the gaps
+    # printed beside them is the only way to know the two describe the same thing.
+    want, cur = [], 1
+    for g in gaps:
+        if g >= thr:
+            want.append(cur)
+            cur = 1
+        else:
+            cur += 1
+    want.append(cur)
+    assert sep["bands"] == want, (sep["bands"][:8], want[:8])
+    assert sep["leading_band_size"] == want[0]
+    assert sum(sep["bands"]) == res["counts"]["eligible"], (sum(sep["bands"]), res["counts"]["eligible"])
+    assert sep["adjacent_ci_overlaps"] <= sep["adjacent_pairs"], sep
+    assert "display" in sep["note"], sep["note"]
+    return {"bands": sep["bands"][:6], "leading": sep["leading_band_size"],
+            "overlaps": "%d/%d" % (sep["adjacent_ci_overlaps"], sep["adjacent_pairs"])}
+
+
+@check("ranking", "a position whose rows all sit inside one band says so, instead of implying an order")
+def _():
+    # POSITION_2: every moderate+ row is inside a single 1pp band, so the TOP5 cut is a
+    # presentation choice made inside a tie, and the output has to say that rather than
+    # let five rows imply five distinguishable ranks.
+    res = R.recommend("POSITION_2", top=5, rank_by="ci_lo")
+    sep = res["separation"]
+    assert len(sep["bands"]) == 1, sep["bands"]
+    assert sep["leading_band_size"] == res["counts"]["eligible"], (
+        sep["leading_band_size"], res["counts"]["eligible"])
+    assert "one display band" in sep["note"], sep["note"]
+    return {"eligible": res["counts"]["eligible"], "note": sep["note"][:70]}
+
+
+@check("ranking", "the cut between #top and #top+1 is reported, and ties are called ties")
+def _():
+    res = R.recommend("POSITION_2", top=5, rank_by="ci_lo")
+    cut = res["cut"]
+    assert cut is not None, "no row was left out, so the cut cannot be checked here"
+    last, nxt = res["picks"][-1], res["not_recommended"][0]
+    assert close(cut["margin_pp"], (last["ci_lo"] - nxt["ci_lo"]) * 100.0, 1e-9)
+    assert cut["tied"] == (abs(cut["margin_pp"]) < 0.5)
+    return {"margin_pp": round(cut["margin_pp"], 4), "tied": cut["tied"]}
+
+
+# ---------------------------------------------------------------------------- exclusion
+@check("exclusion", "excluding the top hero removes exactly that hero")
+def _():
+    base = R.recommend("POSITION_2", top=5)
+    victim = base["picks"][0]["hero"]
+    after = R.recommend("POSITION_2", top=5, exclude=[victim])
+    assert victim not in [p["hero"] for p in after["picks"]]
+    assert [e["hero"] for e in after["excluded"]] == [victim]
+    assert after["excluded"][0]["why"] == "excluded"
+    return {"excluded": after["excluded"][0]["name"]}
+
+
+@check("exclusion", "excluding a hero moves no other hero's score (there is no pair term)")
+def _():
+    base = {p["hero"]: p["shrunk"] for p in R.recommend("POSITION_2", top=128)["picks"]}
+    victim = sorted(base)[0]
+    after = R.recommend("POSITION_2", top=128, exclude=[victim])
+    after_map = {p["hero"]: p["shrunk"] for p in after["picks"]}
+    assert victim not in after_map
+    for hero, val in after_map.items():
+        assert close(val, base[hero]), (hero, val, base[hero])
+    assert len(after_map) == len(base) - 1, (len(after_map), len(base))
+    return {"unchanged": len(after_map)}
+
+
+@check("exclusion", "exclusion preserves the relative order of the survivors")
+def _():
+    base = [p["hero"] for p in R.recommend("POSITION_2", top=20)["picks"]]
+    after = [p["hero"] for p in R.recommend("POSITION_2", top=20, exclude=[base[0]])["picks"]]
+    # top=20 still asks for 20 rows, so the survivor list is refilled from row 21 onwards;
+    # the claim is that the first 19 keep their order, not that the list stays short
+    assert after[:len(base) - 1] == [h for h in base if h != base[0]], (base[:6], after[:6])
+    return {"checked": len(base) - 1, "refilled_tail": after[-1]}
+
+
+@check("exclusion", "unknown hero references are refused with a readable message")
+def _():
+    msgs = []
+    for bad in ("not_a_hero", "99999", ""):
+        try:
+            R.resolve_token(bad)
+        except ValueError as exc:
+            msgs.append(str(exc))
+        else:
+            raise AssertionError("%r was accepted" % bad)
+    return {"messages": msgs}
+
+
+# ----------------------------------------------------------------------------- evidence
+@check("evidence", "an impossible floor returns zero rows and says why, instead of padding")
+def _():
+    res = R.recommend("POSITION_2", top=5, min_n=10 ** 7)
+    assert res["picks"] == [], [p["name"] for p in res["picks"]]
+    assert res["shortfall"], "an empty list must carry the reason"
+    assert res["counts"]["returned"] == 0
+    assert res["counts"]["withheld_total"] == 128, res["counts"]
+    return {"shortfall": res["shortfall"][0][:80], "withheld": res["counts"]["withheld_total"]}
+
+
+@check("evidence", "every withheld row carries a machine and a human reason")
+def _():
+    res = R.recommend("POSITION_1", top=5)
+    assert res["withheld"], "POSITION_1 has thin rows; the fixture changed"
+    whys = set()
+    for w in res["withheld"]:
+        assert w["why"] in ("no_cell", "below_floor", "below_tier"), w["why"]
+        assert w["detail"] and len(w["detail"]) > 10, w["detail"]
+        whys.add(w["why"])
+    bex = [w for w in res["withheld"] if w["hero"] == 150]
+    return {"whys": sorted(whys), "bex_listed": bool(bex)}
+
+
+@check("evidence", "no hero is lost: eligible + not returned + withheld + excluded == 128")
+def _():
+    checked = {}
+    for pos in R.POSITIONS:
+        res = R.recommend(pos, top=5)
+        c = res["counts"]
+        # below_cut is the part of eligible that was not returned, so it is counted once,
+        # inside eligible. Adding it again would double-count 60 rows at POSITION_1.
+        total = c["eligible"] + c["withheld_total"] + c["excluded"]
+        assert total == c["universe_total"] == 128, (pos, c, total)
+        assert c["returned"] == len(res["picks"])
+        assert c["below_cut"] == c["eligible"] - c["returned"]
+        checked[pos] = total
+    return checked
+
+
+@check("evidence", "withheld follows the same key and direction as the ranked list")
+def _():
+    # A floor above every cell makes the whole universe withheld, so both keys can be
+    # inspected over the same 128 rows. Ordering withheld by `shrunk` while the main list
+    # is ordered by `ci_lo` used to be the bug: the two lists answered different questions
+    # under the same heading.
+    out = {}
+    orders = {}
+    for key, field in (("ci_lo", "ci_lo"), ("shrunk", "shrunk")):
+        res = R.recommend("POSITION_1", top=5, min_n=10 ** 7, rank_by=key)
+        wh = res["withheld"]
+        vals = [w[field] for w in wh if w[field] is not None]
+        assert vals == sorted(vals, reverse=True), (key, vals[:8])
+        none_at = [i for i, w in enumerate(wh) if w[field] is None]
+        assert not none_at or none_at == list(range(none_at[0], len(wh))), (key, none_at)
+        orders[key] = [w["hero"] for w in wh]
+        out[key] = {"rows": len(wh), "head": [w["name"] for w in wh[:3]],
+                    "no_value_rows": len(none_at)}
+    assert orders["ci_lo"] != orders["shrunk"], \
+        "both keys produced the same withheld order, so this test cannot tell them apart"
+    out["orders_differ"] = True
+    return out
+
+
+@check("evidence", "the output states that no pair term was used")
+def _():
+    res = R.recommend("POSITION_5", top=5)
+    assert res["uses_counter_or_synergy"] is False
+    assert res["win_prior_calibrated"] is False
+    return {"win_prior": res["win_prior"], "calibrated": res["win_prior_calibrated"]}
+
+
+# ----------------------------------------------------------------------------- contract
+@check("contract", "the same arguments produce the same bytes twice")
+def _():
+    a = json.dumps(R.recommend("POSITION_4", top=5), sort_keys=True)
+    b = json.dumps(R.recommend("POSITION_4", top=5), sort_keys=True)
+    assert a == b
+    return {"bytes": len(a)}
+
+
+@check("contract", "the CLI writes a JSON file identical to its --json stdout")
+def _():
+    with tempfile.TemporaryDirectory() as tmp:
+        cmd = [sys.executable, os.path.join(HERE, "recommend_cli.py"),
+               "--position", "2", "--picked", "8,2", "--banned", "14",
+               "--top", "3", "--out", tmp, "--json"]
+        p = subprocess.run(cmd, capture_output=True, text=True)
+        assert p.returncode == 0, p.stderr[-400:]
+        stdout_obj = json.loads(p.stdout)
+        path = os.path.join(tmp, "recommend-position_2.json")
+        assert os.path.exists(path), os.listdir(tmp)
+        file_obj = json.load(open(path, encoding="utf-8"))
+        assert stdout_obj == file_obj
+        assert len(file_obj["picks"]) <= 3
+        assert {e["hero"] for e in file_obj["excluded"]} == {8, 2, 14}
+        assert os.path.exists(os.path.join(tmp, "recommend-position_2.txt"))
+    return {"picks": [p["name"] for p in file_obj["picks"]]}
+
+
+@check("contract", "impossible arguments exit non-zero with a named reason, not a traceback")
+def _():
+    cases = (
+        ["--position", "6"],
+        ["--position", "mid"],
+        ["--position", "2", "--top", "0"],
+        ["--position", "2", "--picked", "not_a_hero"],
+        ["--position", "2", "--min-tier", "insufficient"],
+        ["--position", "2", "--min-n", "0"],
+        ["--position", "2", "--min-n", "-30"],
+        ["--position", "2", "--strength", "0"],
+        ["--position", "2", "--strength", "-1"],
+        ["--position", "2", "--strength", "nan"],
+        ["--position", "2", "--strength", "inf"],
+    )
+    seen = {}
+    for args in cases:
+        p = subprocess.run([sys.executable, os.path.join(HERE, "recommend_cli.py")] + args,
+                           capture_output=True, text=True)
+        assert p.returncode != 0, (args, p.stdout[-200:])
+        lines = [x for x in (p.stderr or "").strip().splitlines() if x.strip()]
+        assert lines, ("nothing on stderr", args)
+        last = lines[-1]
+        assert "Traceback" not in last, (args, last)
+        assert any(s in last for s in ("invalid argument", "position must be",
+                                       "invalid choice", "no hero named")), (args, last)
+        seen[" ".join(args)] = last[:110]
+    return seen
+
+
+@check("contract", "the range checks live on the computation entry, not only on the CLI")
+def _():
+    # `recommend()` is imported directly by build_out.py and by this file, so a check that
+    # only lives in argparse protects nobody. NaN is the case that matters: it passes
+    # float(), compares false against every tier boundary, and silently empties the list.
+    nan, inf = float("nan"), float("inf")
+    cases = (
+        ("recommend min_n=0", lambda: R.recommend("POSITION_2", min_n=0), "min_n"),
+        ("recommend min_n=-5", lambda: R.recommend("POSITION_2", min_n=-5), "min_n"),
+        ("recommend min_n=30.0", lambda: R.recommend("POSITION_2", min_n=30.0), "min_n"),
+        ("recommend min_n=True", lambda: R.recommend("POSITION_2", min_n=True), "min_n"),
+        ("recommend strength=0", lambda: R.recommend("POSITION_2", strength=0), "strength"),
+        ("recommend strength=-1", lambda: R.recommend("POSITION_2", strength=-1), "strength"),
+        ("recommend strength=nan", lambda: R.recommend("POSITION_2", strength=nan), "strength"),
+        ("recommend strength=inf", lambda: R.recommend("POSITION_2", strength=inf), "strength"),
+        ("recommend strength=-inf", lambda: R.recommend("POSITION_2", strength=-inf), "strength"),
+        ("recommend strength='abc'", lambda: R.recommend("POSITION_2", strength="abc"), "strength"),
+        ("recommend top=0", lambda: R.recommend("POSITION_2", top=0), "top"),
+        ("recommend top=2.5", lambda: R.recommend("POSITION_2", top=2.5), "top"),
+        ("recommend rank_by='nope'", lambda: R.recommend("POSITION_2", rank_by="nope"), "rank_by"),
+        ("cell_rows min_n=0", lambda: R.cell_rows("POSITION_2", min_n=0), "min_n"),
+        ("cell_rows strength=nan", lambda: R.cell_rows("POSITION_2", strength=nan), "strength"),
+        ("position_context strength=nan",
+         lambda: R.position_context("POSITION_2", strength=nan), "strength"),
+        ("sweep min_n=0", lambda: R.sweep("POSITION_2", min_n=0), "min_n"),
+    )
+    seen = []
+    for name, fn, word in cases:
+        try:
+            fn()
+        except (TypeError, ValueError) as exc:
+            assert word in str(exc), (name, str(exc))
+            seen.append(name)
+        else:
+            raise AssertionError("%s was accepted" % name)
+    # and the legal values must still work, or the guard would be a wall
+    ok = R.recommend("POSITION_2", top=3, min_n=30, strength=50.0)
+    assert len(ok["picks"]) <= 3
+    return {"refused": len(seen), "legal_strength_50_ok": True}
+
+
+@check("contract", "the terminal output says credible interval, never confidence interval")
+def _():
+    p = subprocess.run([sys.executable, os.path.join(HERE, "recommend_cli.py"),
+                        "--position", "2", "--top", "3"],
+                       capture_output=True, text=True)
+    assert p.returncode == 0, p.stderr[-300:]
+    txt = p.stdout
+    assert "credible interval" in txt, txt[:400]
+    assert "95% CI" not in txt, [l for l in txt.splitlines() if "95% CI" in l]
+    assert "confidence interval" not in txt, [l for l in txt.splitlines()
+                                              if "confidence" in l]
+    # the JSON reason string carries the same wording as the terminal
+    assert "95% CrI" in txt or "credible interval" in txt
+    return {"credible_mentions": txt.count("credible interval")}
+
+
+@check("contract", "position may be written as 2 or POSITION_2, and both agree")
+def _():
+    a = R.recommend("POSITION_2", top=5)
+    sys.path.insert(0, HERE)
+    import recommend_cli as C
+    assert C.normalise_position("2") == C.normalise_position("POSITION_2") == "POSITION_2"
+    assert C.normalise_position("5") == "POSITION_5"
+    assert a["position"] == "POSITION_2"
+    return {"normalised": [C.normalise_position("1"), C.normalise_position("POSITION_3")]}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--json")
+    a = ap.parse_args()
+    failed = [c for c in CASES if not c["ok"]]
+    for c in CASES:
+        print("%-4s %-11s %s" % ("ok" if c["ok"] else "FAIL", c["group"], c["name"]))
+        if not c["ok"]:
+            print("        detail: %s" % str(c["detail"])[:400])
+    print("\n%d/%d passed" % (len(CASES) - len(failed), len(CASES)))
+    if a.json:
+        with open(a.json, "w", encoding="utf-8") as f:
+            json.dump({"task": "POC-REC-001",
+                       "summary": {"passed": len(CASES) - len(failed), "total": len(CASES)},
+                       "results": CASES}, f, ensure_ascii=False, indent=1)
+        print("wrote %s" % a.json)
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

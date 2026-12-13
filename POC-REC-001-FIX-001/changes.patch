@@ -1,0 +1,2579 @@
+diff --git a/poc/POC-REC-001/README.md b/poc/POC-REC-001/README.md
+index 29de057..2572543 100644
+--- a/poc/POC-REC-001/README.md
++++ b/poc/POC-REC-001/README.md
+@@ -1,6 +1,6 @@
+ # POC-REC-001 — 位置级英雄推荐原型（边际胜率）
+ 
+-**它做什么**：给定一个位置，按「该英雄在该位置的近期队伍胜率」给出候选名单，并把样本量、95% 区间、证据等级、以及与 50% 基线的差距逐行印出来。
++**它做什么**：给定一个位置，按「该英雄在该位置的近期队伍胜率」给出候选名单，并把样本量、95% 可信区间、证据等级、以及与 50% 基线的差距逐行印出来。
+ 
+ **它不做什么**：不用 Counter，不用 Synergy。DATA-003 实测 7,341 个英雄对子里 **0 个**达到 n≥30，任何成对项都只能是先验冒充测量。所以排除一个已选英雄只是把它从池子里拿掉，**不改变其余任何英雄的分数**——因为没有成对项可以改变。
+ 
+@@ -12,15 +12,17 @@
+ 
+ 三个位置能给出有统计意义的短名单，两个位置（1、5）连第 1 名和第 2 名都分不开。
+ 
+-| 位置 | 有数据英雄 | 中位样本 | moderate+ 候选 | **能区分的名次** | TOP5 与第 6 名分差 |
++| 位置 | 有数据英雄 | 中位样本 | moderate+ 候选 | **首档行数** | TOP5 与第 6 名分差 |
+ |---|---|---|---|---|---|
+-| 1 | 127 | 99 | 65 | **1** | 0.02pp |
+-| 2 | 127 | 390 | 104 | **1** | 0.33pp |
+-| 3 | 127 | 268 | 82 | **2** | 0.06pp |
+-| 4 | 127 | 463 | 88 | **2** | 0.34pp |
+-| 5 | 127 | 243 | 75 | **1** | 0.33pp |
++| 1 | 127 | 99 | 65 | **63** | 0.02pp |
++| 2 | 127 | 390 | 104 | **104** | 0.33pp |
++| 3 | 127 | 268 | 82 | **1** | 0.06pp |
++| 4 | 127 | 463 | 88 | **1** | 0.34pp |
++| 5 | 127 | 243 | 75 | **73** | 0.33pp |
+ 
+-「能区分的名次」= 从第 1 名起、相邻两行在排序键上连续相差 ≥1pp 的个数。**五个位置全部 ≤2，而 TOP5 的出口与第 6 名全部相差不到 0.35pp。**
++**首档行数** = 从第 1 名起，相邻两行在排序键上的差距连续小于 1pp 的行数。它是一个**展示分档**指标，不是统计结论：五个位置合计 409 个相邻对，其中 408 对的 95% 可信区间互相重叠。1pp 只决定表格该在哪里断开，不决定谁更强。字段名因此叫 `bands` / `leading_band_size`，输出里显式写着 `is_statistical_test: false`。
++
++这张表读出来是：位置 2 的 **104 个合格候选全在一档之内**（表里根本没有断点），位置 1 的前 63 名、位置 5 的前 73 名同理；只有位置 3、4 的第 1 名与第 2 名之间有一个 ≥1pp 的断点，其余仍连成一片。**五个位置的 TOP5 出口与第 6 名全部相差不到 0.35pp。**
+ 
+ 这意味着：
+ 
+@@ -28,7 +30,7 @@
+ - **不能回答**：「第 1 名比第 3 名好在哪」——差 0.5pp 上下，落在区间里。
+ - **TOP5 的真实语义是一组候选，不是一个次序。** 第 5 名和第 6 名在统计上没有分别，把它们排成前后只是为了让输出有个截断。
+ 
+-程序自己会说这件事：`[reading]` 一行给出可区分名次，`note` 一行在出口并列时报「cut is arbitrary」。
++程序自己会说这件事：`[reading]` 一行给出首档行数与相邻区间重叠数，`note` 一行在出口并列时报「cut is arbitrary」。
+ 
+ ## 二、五个位置的名单（结算周 1795651200）
+ 
+@@ -75,11 +77,14 @@
+ | 项 | 做法 | 位置 |
+ |---|---|---|
+ | 胜率 | `(w + 0.5s) / (n + s)`，s=`WIN_PRIOR`=200 伪观测 | `pairs_model.hero_win_rates` |
+-| 区间 | Beta 后验分位，`α=β=s/2`，自实现不完全 Beta | `pairs_model.posterior` |
++| 区间 | Beta 后验的 2.5% / 97.5% 分位，`α=β=s/2`，自实现不完全 Beta。**这是 95% 可信区间（CrI），不是频率学派意义上的区间**：先验是声明的、未校准的，没有重复抽样保证 | `pairs_model.posterior` |
+ | 证据等级 | insufficient(<30) / weak(<90 或半宽>0.20) / moderate(<300 或半宽>0.05) / strong | `pairs_model.tier`（DATA-003 原样复用，未改阈值） |
+-| 基线 | 0.5，**构造事实**：每场每位置必有胜负，按选人加权的位置均值恒为 0.5 | 实测 0.5007–0.5015 |
+-| 排序 | 默认 `ci_lo`（下界），可选 `shrunk` | `recommend.recommend` |
++| 基线（构造） | 0.5：每个已记录的玩家槽位非胜即负，**原始**胜率按选人次加权应等于 0.5 | 实测 0.499945–0.500198，偏差 ≤2e-4，来自记录完整性 |
++| 基线（非构造） | **收缩**胜率的加权均值是另一个统计量，**不要求等于 0.5**（收缩逐行非线性，样本不同的行移动量不同） | 实测 0.500655–0.501506 |
++| 分档 | 相邻差距 ≥1pp 处断开，只决定表格在哪里分段；输出带 `is_statistical_test: false` | `recommend.recommend` 的 `separation` |
++| 排序 | 默认 `ci_lo`（下界），可选 `shrunk`；`withheld` 用同一个键、同一个方向 | `recommend.recommend` |
+ | 排除 | 只从池子里去掉，不参与任何重算 | 有测试逐英雄比对排除前后分数 |
++| 参数校验 | `strength` 必须是有限正数，`min_n` / `top` 必须是正整数；NaN、Inf、0、负数在**计算入口**就被拒绝，不只在命令行 | `recommend.check_strength` / `check_min_n` / `check_top` |
+ | 英雄宇宙 | `constants.heroes`，128 个，含 5 个位置全空的 1 个 | `recommend.hero_names` |
+ 
+ **没有的东西**：Counter 权重、Synergy 权重、熟练度、对手阵容、己方阵容、ban 概率、选人顺序。一个都没有。
+@@ -108,21 +113,23 @@ python tools/recommend_cli.py --position 2 --json --out out/     # 写 JSON + TX
+ `--picked` / `--banned` / `--exclude` 接受 id 或内部名（`8` 或 `juggernaut`），逗号分隔。位置可写 `2` 或 `POSITION_2`。
+ 
+ ```
+-python tools/test_recommend.py     # 24/24
++python tools/test_recommend.py     # 28/28
+ python tools/build_out.py          # 重建 out/，README 的全部数字来自它
+-python tools/recheck.py            # 48/48：README 引用的数字与 out/ 逐项比对
++python tools/recheck.py            # 81/81：README 引用的数字与 out/ 逐项比对
+ ```
+ 
++后两行的数字由脚本自己核对：`recheck.py` 会读回本页写的 `N/N`，与本次实际检查数比对，对不上就 FAIL；测试项数则由 `recheck.py` 直接数 `test_recommend.py` 源码里的 `@check(` 个数，不看运行输出。手写数字漂移不再可能悄悄通过。
++
+ ## 八、文件
+ 
+ ```
+ POC-REC-001/
+ ├── tools/
+-│   ├── recommend.py        # 候选、证据、排序、排除、可区分名次
++│   ├── recommend.py        # 候选、证据、排序、排除、展示分档、参数校验
+ │   ├── recommend_cli.py    # 命令行与终端渲染
+-│   ├── test_recommend.py   # 24 项
++│   ├── test_recommend.py   # 28 项
+ │   ├── build_out.py        # 生成 out/ 与 summary.json
+-│   └── recheck.py          # README 数字回查
++│   └── recheck.py          # README 数字回查（含本页数字自检）
+ ├── out/
+ │   ├── summary.json        # 五个位置 + 对照 + 限制
+ │   ├── recommend-position_{1..5}.json
+@@ -133,6 +140,19 @@ POC-REC-001/
+ ## 九、下一步（不在本轮范围）
+ 
+ 1. **校准 `WIN_PRIOR`**：用历史周做留一周回测（第 t 周估、第 t+1 周验），而不是继续拍。
+-2. **把「可区分名次」做成推荐的一部分**：既然头部不可分，输出应该给「一组」而不是「五名」，或者用分层（同一层的英雄给出同一档）。
++2. **把分档接进输出**：既然头部同档，输出应给「一组」而不是「五名」，同档英雄标同一档号。
+ 3. **实时接入**：当前读本地样本，不接 API、不启动游戏。接入是独立任务。
+ 4. **成对数据**：不阻塞主线。等它的成本与收益有明确测算再决定。
++
++## 十、本轮修正记录（REC-001-FIX-001）
++
++只改语义、边界和一致性，不改算法：
++
++| 修正 | 之前 | 现在 |
++|---|---|---|
++| 分档指标 | `distinguishable_prefix`，被读成「可区分名次」 | `bands` / `leading_band_size`，显式 `is_statistical_test: false`，并输出相邻区间重叠数 |
++| 区间术语 | 「95% 区间」 | 「95% 可信区间」/ `95% CrI`（先验未校准，无重复抽样保证） |
++| 基线测试 | 用**收缩**均值断言 0.5（±0.01） | 原始均值对 0.5（±2e-3，构造）；收缩均值单列为统计量，只断言漂移 ≤0.5pp |
++| 参数边界 | 只在命令行校验 | 计算入口拒绝 NaN / Inf / 0 / 负数 / 非整数；命令行只负责把消息印成一行 |
++| `withheld` 排序 | 恒按 `shrunk` | 跟随 `rank_by` 的键与方向，无值行沉底 |
++| 回查数字 | README 写 `48/48`，实测 `55/55` | 全部由实测派生，且脚本回读本页数字自检 |
+diff --git a/poc/POC-REC-001/out/example-draft.json b/poc/POC-REC-001/out/example-draft.json
+index 45e12f9..a1e89ec 100644
+--- a/poc/POC-REC-001/out/example-draft.json
++++ b/poc/POC-REC-001/out/example-draft.json
+@@ -1,7 +1,9 @@
+ {
+  "context": {
+   "baseline": {
+-   "basis": "each match has one winner per position, so the pick-weighted mean win rate of a position is 0.5 by construction; 0.5 is the no-information baseline, not the average hero",
++   "basis": "each recorded player-slot in a finished match is a win or a loss, so the pick-weighted mean of the raw rate is 0.5 by construction; 0.5 is the no-information baseline, not the average hero",
++   "raw_is_the_construction": "the pick-weighted mean of the raw rate is 0.5 up to record completeness; the observed deviation is <=2e-4 and comes from player-slots whose outcome is not carried in the aggregate, not from the model",
++   "shrunk_is_not": "the pick-weighted mean of the shrunk rate is a separate statistic, not an identity: shrinkage is per-row and non-linear, so it moves rows with different n by different amounts and does not need to land on 0.5",
+    "value": 0.5
+   },
+   "cells_by_tier": {
+@@ -22,6 +24,7 @@
+    "min_n": 30,
+    "why": "below this many games no estimate is offered at all, and the row is reported as insufficient instead of ranked"
+   },
++  "pick_weighted_raw": 0.4999556337329777,
+   "pick_weighted_shrunk": 0.5006805326452622,
+   "position": "POSITION_2",
+   "position_total_picks": 191587
+@@ -145,7 +148,7 @@
+    "pick_share_of_position": 7.210881658945876e-06,
+    "rank": 1,
+    "raw": 0.554642166344294,
+-   "reason": "n=2,068, 55.0% shrunk (raw 55.5%); 95% CI 52.9%-57.0% (half-width 0.020); strong evidence: n=2068 and half-width 0.020; +5.0pp vs 0.5 baseline, +5.1pp vs position median 49.9%; occupies 1.08% of this position's slots",
++   "reason": "n=2,068, 55.0% shrunk (raw 55.5%); 95% CrI 52.9%-57.0% (half-width 0.020); strong evidence: n=2068 and half-width 0.020; +5.0pp vs 0.5 baseline, +5.1pp vs position median 49.9%; occupies 1.08% of this position's slots",
+    "shrunk": 0.5498236331569665,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -163,7 +166,7 @@
+    "pick_share_of_position": 4.9867856964573724e-06,
+    "rank": 2,
+    "raw": 0.5566433566433566,
+-   "reason": "n=1,430, 55.0% shrunk (raw 55.7%); 95% CI 52.5%-57.4% (half-width 0.024); strong evidence: n=1430 and half-width 0.024; +5.0pp vs 0.5 baseline, +5.1pp vs position median 49.9%; occupies 0.75% of this position's slots",
++   "reason": "n=1,430, 55.0% shrunk (raw 55.7%); 95% CrI 52.5%-57.4% (half-width 0.024); strong evidence: n=1430 and half-width 0.024; +5.0pp vs 0.5 baseline, +5.1pp vs position median 49.9%; occupies 0.75% of this position's slots",
+    "shrunk": 0.5496932515337424,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -181,7 +184,7 @@
+    "pick_share_of_position": 1.8544010144917855e-05,
+    "rank": 3,
+    "raw": 0.536755029140816,
+-   "reason": "n=5,319, 53.5% shrunk (raw 53.7%); 95% CI 52.2%-54.9% (half-width 0.013); strong evidence: n=5319 and half-width 0.013; +3.5pp vs 0.5 baseline, +3.7pp vs position median 49.9%; occupies 2.78% of this position's slots",
++   "reason": "n=5,319, 53.5% shrunk (raw 53.7%); 95% CrI 52.2%-54.9% (half-width 0.013); strong evidence: n=5319 and half-width 0.013; +3.5pp vs 0.5 baseline, +3.7pp vs position median 49.9%; occupies 2.78% of this position's slots",
+    "shrunk": 0.5354230838920094,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -199,7 +202,7 @@
+    "pick_share_of_position": 1.4758166547327707e-05,
+    "rank": 4,
+    "raw": 0.5353177415544531,
+-   "reason": "n=4,233, 53.4% shrunk (raw 53.5%); 95% CI 51.9%-54.8% (half-width 0.015); strong evidence: n=4233 and half-width 0.015; +3.4pp vs 0.5 baseline, +3.5pp vs position median 49.9%; occupies 2.21% of this position's slots",
++   "reason": "n=4,233, 53.4% shrunk (raw 53.5%); 95% CrI 51.9%-54.8% (half-width 0.015); strong evidence: n=4233 and half-width 0.015; +3.4pp vs 0.5 baseline, +3.5pp vs position median 49.9%; occupies 2.21% of this position's slots",
+    "shrunk": 0.533724340175953,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -217,7 +220,7 @@
+    "pick_share_of_position": 4.604192386295753e-05,
+    "rank": 5,
+    "raw": 0.5245703036268645,
+-   "reason": "n=13,207, 52.4% shrunk (raw 52.5%); 95% CI 51.6%-53.3% (half-width 0.008); strong evidence: n=13207 and half-width 0.008; +2.4pp vs 0.5 baseline, +2.5pp vs position median 49.9%; occupies 6.89% of this position's slots",
++   "reason": "n=13,207, 52.4% shrunk (raw 52.5%); 95% CrI 51.6%-53.3% (half-width 0.008); strong evidence: n=13207 and half-width 0.008; +2.4pp vs 0.5 baseline, +2.5pp vs position median 49.9%; occupies 6.89% of this position's slots",
+    "shrunk": 0.5242037741478333,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -229,6 +232,7 @@
+  "rank_by": "ci_lo",
+  "requested_top": 5,
+  "separation": {
++  "adjacent_ci_overlaps": 100,
+   "adjacent_gaps_pp": [
+    0.382,
+    0.324,
+@@ -331,10 +335,17 @@
+    0.455,
+    0.804
+   ],
+-  "distinguishable_prefix": 1,
++  "adjacent_pairs": 100,
++  "bands": [
++   101
++  ],
++  "bands_meaning": "row counts of consecutive groups whose adjacent gaps stay below display_threshold_pp; a presentation device, not a test",
++  "basis": "adjacent point gaps on the ranking key, cut at a round 1pp; a presentation device for where to break a table, not a test of whether any two rows differ",
++  "display_threshold_pp": 1.0,
++  "is_statistical_test": false,
+   "key": "ci_lo",
+-  "note": "no two adjacent rows are 1pp apart, so the whole list is one tier: read it as a shortlist, not as a ranking",
+-  "threshold_pp": 1.0
++  "leading_band_size": 101,
++  "note": "the top 101 rows sit within 1pp of one another on ci_lo: one display band, not an order. 100 of 100 adjacent pairs in the eligible list have overlapping 95% credible intervals, so a band marks where the table breaks, not where the data does"
+  },
+  "settled_week_epoch": 1795651200,
+  "shortfall": [],
+@@ -342,22 +353,10 @@
+  "win_prior": 200.0,
+  "win_prior_calibrated": false,
+  "withheld": [
+-  {
+-   "ci_hi": 0.5741127612709533,
+-   "ci_lo": 0.44359333169995807,
+-   "detail": "n=24 is below the 30-game floor",
+-   "hero": 31,
+-   "n": 24,
+-   "name": "lich",
+-   "raw": 0.5833333333333334,
+-   "shrunk": 0.5089285714285714,
+-   "tier": "insufficient",
+-   "why": "below_floor"
+-  },
+   {
+    "ci_hi": 0.5706789125397336,
+    "ci_lo": 0.4455872300604824,
+-   "detail": "n=44 clears the floor but the interval is too wide (n=44 is below 3x the floor (90))",
++   "detail": "n=44 clears the floor but the credible interval is too wide (n=44 is below 3x the floor (90))",
+    "hero": 87,
+    "n": 44,
+    "name": "disruptor",
+@@ -367,21 +366,21 @@
+    "why": "below_tier"
+   },
+   {
+-   "ci_hi": 0.570700970798498,
+-   "ci_lo": 0.43839360112906434,
+-   "detail": "n=18 is below the 30-game floor",
+-   "hero": 83,
+-   "n": 18,
+-   "name": "treant",
+-   "raw": 0.5555555555555556,
+-   "shrunk": 0.5045871559633027,
++   "ci_hi": 0.5741127612709533,
++   "ci_lo": 0.44359333169995807,
++   "detail": "n=24 is below the 30-game floor",
++   "hero": 31,
++   "n": 24,
++   "name": "lich",
++   "raw": 0.5833333333333334,
++   "shrunk": 0.5089285714285714,
+    "tier": "insufficient",
+    "why": "below_floor"
+   },
+   {
+    "ci_hi": 0.5582100760948379,
+    "ci_lo": 0.44178992390516214,
+-   "detail": "n=82 clears the floor but the interval is too wide (n=82 is below 3x the floor (90))",
++   "detail": "n=82 clears the floor but the credible interval is too wide (n=82 is below 3x the floor (90))",
+    "hero": 48,
+    "n": 82,
+    "name": "luna",
+@@ -393,7 +392,7 @@
+   {
+    "ci_hi": 0.5588361622940283,
+    "ci_lo": 0.4411638377059717,
+-   "detail": "n=76 clears the floor but the interval is too wide (n=76 is below 3x the floor (90))",
++   "detail": "n=76 clears the floor but the credible interval is too wide (n=76 is below 3x the floor (90))",
+    "hero": 62,
+    "n": 76,
+    "name": "bounty_hunter",
+@@ -403,62 +402,74 @@
+    "why": "below_tier"
+   },
+   {
+-   "ci_hi": 0.5646986867359374,
+-   "ci_lo": 0.43530131326406263,
+-   "detail": "n=28 is below the 30-game floor",
+-   "hero": 67,
+-   "n": 28,
+-   "name": "spectre",
+-   "raw": 0.5,
+-   "shrunk": 0.5,
+-   "tier": "insufficient",
+-   "why": "below_floor"
++   "ci_hi": 0.5565453046292532,
++   "ci_lo": 0.4399199716572184,
++   "detail": "n=81 clears the floor but the credible interval is too wide (n=81 is below 3x the floor (90))",
++   "hero": 103,
++   "n": 81,
++   "name": "elder_titan",
++   "raw": 0.49382716049382713,
++   "shrunk": 0.498220640569395,
++   "tier": "weak",
++   "why": "below_tier"
+   },
+   {
+-   "ci_hi": 0.5667678201862145,
+-   "ci_lo": 0.4332321798137855,
+-   "detail": "n=14 is below the 30-game floor",
+-   "hero": 131,
+-   "n": 14,
+-   "name": "ringmaster",
+-   "raw": 0.5,
+-   "shrunk": 0.5,
++   "ci_hi": 0.570700970798498,
++   "ci_lo": 0.43839360112906434,
++   "detail": "n=18 is below the 30-game floor",
++   "hero": 83,
++   "n": 18,
++   "name": "treant",
++   "raw": 0.5555555555555556,
++   "shrunk": 0.5045871559633027,
+    "tier": "insufficient",
+    "why": "below_floor"
+   },
+   {
+-   "ci_hi": 0.5677174650190864,
+-   "ci_lo": 0.4322825349809136,
+-   "detail": "n=8 is below the 30-game floor",
+-   "hero": 109,
+-   "n": 8,
+-   "name": "terrorblade",
+-   "raw": 0.5,
+-   "shrunk": 0.5,
+-   "tier": "insufficient",
+-   "why": "below_floor"
++   "ci_hi": 0.5552362976886798,
++   "ci_lo": 0.4375670705048833,
++   "detail": "n=76 clears the floor but the credible interval is too wide (n=76 is below 3x the floor (90))",
++   "hero": 95,
++   "n": 76,
++   "name": "troll_warlord",
++   "raw": 0.4868421052631579,
++   "shrunk": 0.4963768115942029,
++   "tier": "weak",
++   "why": "below_tier"
+   },
+   {
+-   "ci_hi": 0.5565453046292532,
+-   "ci_lo": 0.4399199716572184,
+-   "detail": "n=81 clears the floor but the interval is too wide (n=81 is below 3x the floor (90))",
+-   "hero": 103,
+-   "n": 81,
+-   "name": "elder_titan",
+-   "raw": 0.49382716049382713,
+-   "shrunk": 0.498220640569395,
++   "ci_hi": 0.5535220057645347,
++   "ci_lo": 0.43564406453515403,
++   "detail": "n=75 clears the floor but the credible interval is too wide (n=75 is below 3x the floor (90))",
++   "hero": 8,
++   "n": 75,
++   "name": "juggernaut",
++   "raw": 0.48,
++   "shrunk": 0.49454545454545457,
+    "tier": "weak",
+    "why": "below_tier"
+   },
+   {
+-   "ci_hi": 0.5660996670194436,
+-   "ci_lo": 0.4290202051925007,
+-   "detail": "n=3 is below the 30-game floor",
+-   "hero": 66,
+-   "n": 3,
+-   "name": "chen",
+-   "raw": 0.3333333333333333,
+-   "shrunk": 0.4975369458128079,
++   "ci_hi": 0.5536969238601159,
++   "ci_lo": 0.4353903317532968,
++   "detail": "n=73 clears the floor but the credible interval is too wide (n=73 is below 3x the floor (90))",
++   "hero": 108,
++   "n": 73,
++   "name": "abyssal_underlord",
++   "raw": 0.4794520547945205,
++   "shrunk": 0.4945054945054945,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.5646986867359374,
++   "ci_lo": 0.43530131326406263,
++   "detail": "n=28 is below the 30-game floor",
++   "hero": 67,
++   "n": 28,
++   "name": "spectre",
++   "raw": 0.5,
++   "shrunk": 0.5,
+    "tier": "insufficient",
+    "why": "below_floor"
+   }
+diff --git a/poc/POC-REC-001/out/recommend-position_1.json b/poc/POC-REC-001/out/recommend-position_1.json
+index 46fec04..9851ba8 100644
+--- a/poc/POC-REC-001/out/recommend-position_1.json
++++ b/poc/POC-REC-001/out/recommend-position_1.json
+@@ -1,7 +1,9 @@
+ {
+  "context": {
+   "baseline": {
+-   "basis": "each match has one winner per position, so the pick-weighted mean win rate of a position is 0.5 by construction; 0.5 is the no-information baseline, not the average hero",
++   "basis": "each recorded player-slot in a finished match is a win or a loss, so the pick-weighted mean of the raw rate is 0.5 by construction; 0.5 is the no-information baseline, not the average hero",
++   "raw_is_the_construction": "the pick-weighted mean of the raw rate is 0.5 up to record completeness; the observed deviation is <=2e-4 and comes from player-slots whose outcome is not carried in the aggregate, not from the model",
++   "shrunk_is_not": "the pick-weighted mean of the shrunk rate is a separate statistic, not an identity: shrinkage is per-row and non-linear, so it moves rows with different n by different amounts and does not need to land on 0.5",
+    "value": 0.5
+   },
+   "cells_by_tier": {
+@@ -22,6 +24,7 @@
+    "min_n": 30,
+    "why": "below this many games no estimate is offered at all, and the row is reported as insufficient instead of ranked"
+   },
++  "pick_weighted_raw": 0.5000234654874824,
+   "pick_weighted_shrunk": 0.5006545699389666,
+   "position": "POSITION_1",
+   "position_total_picks": 191771
+@@ -117,7 +120,7 @@
+    "pick_share_of_position": 1.214470115737902e-05,
+    "rank": 1,
+    "raw": 0.5375358166189111,
+-   "reason": "n=3,490, 53.6% shrunk (raw 53.8%); 95% CI 51.9%-55.2% (half-width 0.016); strong evidence: n=3490 and half-width 0.016; +3.6pp vs 0.5 baseline, +3.9pp vs position median 49.7%; occupies 1.82% of this position's slots",
++   "reason": "n=3,490, 53.6% shrunk (raw 53.8%); 95% CrI 51.9%-55.2% (half-width 0.016); strong evidence: n=3490 and half-width 0.016; +3.6pp vs 0.5 baseline, +3.9pp vs position median 49.7%; occupies 1.82% of this position's slots",
+    "shrunk": 0.5355013550135501,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -135,7 +138,7 @@
+    "pick_share_of_position": 2.367703520296927e-06,
+    "rank": 2,
+    "raw": 0.5647058823529412,
+-   "reason": "n=680, 55.0% shrunk (raw 56.5%); 95% CI 51.7%-58.3% (half-width 0.033); strong evidence: n=680 and half-width 0.033; +5.0pp vs 0.5 baseline, +5.3pp vs position median 49.7%; occupies 0.35% of this position's slots",
++   "reason": "n=680, 55.0% shrunk (raw 56.5%); 95% CrI 51.7%-58.3% (half-width 0.033); strong evidence: n=680 and half-width 0.033; +5.0pp vs 0.5 baseline, +5.3pp vs position median 49.7%; occupies 0.35% of this position's slots",
+    "shrunk": 0.55,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -153,7 +156,7 @@
+    "pick_share_of_position": 5.37926234761949e-05,
+    "rank": 3,
+    "raw": 0.5249676584734799,
+-   "reason": "n=15,460, 52.5% shrunk (raw 52.5%); 95% CI 51.7%-53.2% (half-width 0.008); strong evidence: n=15460 and half-width 0.008; +2.5pp vs 0.5 baseline, +2.8pp vs position median 49.7%; occupies 8.06% of this position's slots",
++   "reason": "n=15,460, 52.5% shrunk (raw 52.5%); 95% CrI 51.7%-53.2% (half-width 0.008); strong evidence: n=15460 and half-width 0.008; +2.5pp vs 0.5 baseline, +2.8pp vs position median 49.7%; occupies 8.06% of this position's slots",
+    "shrunk": 0.5246487867177523,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -171,7 +174,7 @@
+    "pick_share_of_position": 9.006319709461565e-06,
+    "rank": 4,
+    "raw": 0.5374806800618238,
+-   "reason": "n=2,588, 53.5% shrunk (raw 53.7%); 95% CI 51.6%-55.3% (half-width 0.019); strong evidence: n=2588 and half-width 0.019; +3.5pp vs 0.5 baseline, +3.8pp vs position median 49.7%; occupies 1.35% of this position's slots",
++   "reason": "n=2,588, 53.5% shrunk (raw 53.7%); 95% CrI 51.6%-55.3% (half-width 0.019); strong evidence: n=2588 and half-width 0.019; +3.5pp vs 0.5 baseline, +3.8pp vs position median 49.7%; occupies 1.35% of this position's slots",
+    "shrunk": 0.5347919655667145,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -189,7 +192,7 @@
+    "pick_share_of_position": 2.014722591370956e-05,
+    "rank": 5,
+    "raw": 0.5293609671848014,
+-   "reason": "n=5,790, 52.8% shrunk (raw 52.9%); 95% CI 51.6%-54.1% (half-width 0.013); strong evidence: n=5790 and half-width 0.013; +2.8pp vs 0.5 baseline, +3.2pp vs position median 49.7%; occupies 3.02% of this position's slots",
++   "reason": "n=5,790, 52.8% shrunk (raw 52.9%); 95% CrI 51.6%-54.1% (half-width 0.013); strong evidence: n=5790 and half-width 0.013; +2.8pp vs 0.5 baseline, +3.2pp vs position median 49.7%; occupies 3.02% of this position's slots",
+    "shrunk": 0.5283806343906511,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -201,6 +204,7 @@
+  "rank_by": "ci_lo",
+  "requested_top": 5,
+  "separation": {
++  "adjacent_ci_overlaps": 63,
+   "adjacent_gaps_pp": [
+    0.234,
+    0.022,
+@@ -267,10 +271,19 @@
+    1.015,
+    5.016
+   ],
+-  "distinguishable_prefix": 1,
++  "adjacent_pairs": 64,
++  "bands": [
++   63,
++   1,
++   1
++  ],
++  "bands_meaning": "row counts of consecutive groups whose adjacent gaps stay below display_threshold_pp; a presentation device, not a test",
++  "basis": "adjacent point gaps on the ranking key, cut at a round 1pp; a presentation device for where to break a table, not a test of whether any two rows differ",
++  "display_threshold_pp": 1.0,
++  "is_statistical_test": false,
+   "key": "ci_lo",
+-  "note": "no two adjacent rows are 1pp apart, so the whole list is one tier: read it as a shortlist, not as a ranking",
+-  "threshold_pp": 1.0
++  "leading_band_size": 63,
++  "note": "the top 63 rows sit within 1pp of one another on ci_lo: one display band, not an order. 63 of 64 adjacent pairs in the eligible list have overlapping 95% credible intervals, so a band marks where the table breaks, not where the data does"
+  },
+  "settled_week_epoch": 1795651200,
+  "shortfall": [],
+@@ -281,7 +294,7 @@
+   {
+    "ci_hi": 0.580006086936919,
+    "ci_lo": 0.4628651907260064,
+-   "detail": "n=78 clears the floor but the interval is too wide (n=78 is below 3x the floor (90))",
++   "detail": "n=78 clears the floor but the credible interval is too wide (n=78 is below 3x the floor (90))",
+    "hero": 60,
+    "n": 78,
+    "name": "night_stalker",
+@@ -290,6 +303,30 @@
+    "tier": "weak",
+    "why": "below_tier"
+   },
++  {
++   "ci_hi": 0.5736945935932454,
++   "ci_lo": 0.4501235129137058,
++   "detail": "n=50 clears the floor but the credible interval is too wide (n=50 is below 3x the floor (90))",
++   "hero": 85,
++   "n": 50,
++   "name": "undying",
++   "raw": 0.56,
++   "shrunk": 0.512,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.5699921446212102,
++   "ci_lo": 0.4490258742298465,
++   "detail": "n=61 clears the floor but the credible interval is too wide (n=61 is below 3x the floor (90))",
++   "hero": 129,
++   "n": 61,
++   "name": "mars",
++   "raw": 0.5409836065573771,
++   "shrunk": 0.5095785440613027,
++   "tier": "weak",
++   "why": "below_tier"
++  },
+   {
+    "ci_hi": 0.5819808790984098,
+    "ci_lo": 0.4466024971625302,
+@@ -303,26 +340,14 @@
+    "why": "below_floor"
+   },
+   {
+-   "ci_hi": 0.580269781377865,
+-   "ci_lo": 0.4438950242183637,
+-   "detail": "n=5 is below the 30-game floor",
+-   "hero": 33,
+-   "n": 5,
+-   "name": "enigma",
+-   "raw": 1.0,
+-   "shrunk": 0.5121951219512195,
+-   "tier": "insufficient",
+-   "why": "below_floor"
+-  },
+-  {
+-   "ci_hi": 0.5736945935932454,
+-   "ci_lo": 0.4501235129137058,
+-   "detail": "n=50 clears the floor but the interval is too wide (n=50 is below 3x the floor (90))",
+-   "hero": 85,
+-   "n": 50,
+-   "name": "undying",
+-   "raw": 0.56,
+-   "shrunk": 0.512,
++   "ci_hi": 0.564355935464846,
++   "ci_lo": 0.4464779942354653,
++   "detail": "n=75 clears the floor but the credible interval is too wide (n=75 is below 3x the floor (90))",
++   "hero": 103,
++   "n": 75,
++   "name": "elder_titan",
++   "raw": 0.52,
++   "shrunk": 0.5054545454545455,
+    "tier": "weak",
+    "why": "below_tier"
+   },
+@@ -339,26 +364,26 @@
+    "why": "below_floor"
+   },
+   {
+-   "ci_hi": 0.5699921446212102,
+-   "ci_lo": 0.4490258742298465,
+-   "detail": "n=61 clears the floor but the interval is too wide (n=61 is below 3x the floor (90))",
+-   "hero": 129,
+-   "n": 61,
+-   "name": "mars",
+-   "raw": 0.5409836065573771,
+-   "shrunk": 0.5095785440613027,
++   "ci_hi": 0.5726826915924903,
++   "ci_lo": 0.44441787656978704,
++   "detail": "n=32 clears the floor but the credible interval is too wide (n=32 is below 3x the floor (90))",
++   "hero": 137,
++   "n": 32,
++   "name": "primal_beast",
++   "raw": 0.5625,
++   "shrunk": 0.5086206896551724,
+    "tier": "weak",
+    "why": "below_tier"
+   },
+   {
+-   "ci_hi": 0.5764175795775373,
+-   "ci_lo": 0.4422817089653108,
+-   "detail": "n=12 is below the 30-game floor",
+-   "hero": 83,
+-   "n": 12,
+-   "name": "treant",
+-   "raw": 0.6666666666666666,
+-   "shrunk": 0.5094339622641509,
++   "ci_hi": 0.580269781377865,
++   "ci_lo": 0.4438950242183637,
++   "detail": "n=5 is below the 30-game floor",
++   "hero": 33,
++   "n": 5,
++   "name": "enigma",
++   "raw": 1.0,
++   "shrunk": 0.5121951219512195,
+    "tier": "insufficient",
+    "why": "below_floor"
+   },
+@@ -375,28 +400,16 @@
+    "why": "below_floor"
+   },
+   {
+-   "ci_hi": 0.5726826915924903,
+-   "ci_lo": 0.44441787656978704,
+-   "detail": "n=32 clears the floor but the interval is too wide (n=32 is below 3x the floor (90))",
+-   "hero": 137,
+-   "n": 32,
+-   "name": "primal_beast",
+-   "raw": 0.5625,
+-   "shrunk": 0.5086206896551724,
+-   "tier": "weak",
+-   "why": "below_tier"
+-  },
+-  {
+-   "ci_hi": 0.564355935464846,
+-   "ci_lo": 0.4464779942354653,
+-   "detail": "n=75 clears the floor but the interval is too wide (n=75 is below 3x the floor (90))",
+-   "hero": 103,
+-   "n": 75,
+-   "name": "elder_titan",
+-   "raw": 0.52,
+-   "shrunk": 0.5054545454545455,
+-   "tier": "weak",
+-   "why": "below_tier"
++   "ci_hi": 0.5764175795775373,
++   "ci_lo": 0.4422817089653108,
++   "detail": "n=12 is below the 30-game floor",
++   "hero": 83,
++   "n": 12,
++   "name": "treant",
++   "raw": 0.6666666666666666,
++   "shrunk": 0.5094339622641509,
++   "tier": "insufficient",
++   "why": "below_floor"
+   }
+  ]
+ }
+diff --git a/poc/POC-REC-001/out/recommend-position_2.json b/poc/POC-REC-001/out/recommend-position_2.json
+index 69027bb..8d3b2cd 100644
+--- a/poc/POC-REC-001/out/recommend-position_2.json
++++ b/poc/POC-REC-001/out/recommend-position_2.json
+@@ -1,7 +1,9 @@
+ {
+  "context": {
+   "baseline": {
+-   "basis": "each match has one winner per position, so the pick-weighted mean win rate of a position is 0.5 by construction; 0.5 is the no-information baseline, not the average hero",
++   "basis": "each recorded player-slot in a finished match is a win or a loss, so the pick-weighted mean of the raw rate is 0.5 by construction; 0.5 is the no-information baseline, not the average hero",
++   "raw_is_the_construction": "the pick-weighted mean of the raw rate is 0.5 up to record completeness; the observed deviation is <=2e-4 and comes from player-slots whose outcome is not carried in the aggregate, not from the model",
++   "shrunk_is_not": "the pick-weighted mean of the shrunk rate is a separate statistic, not an identity: shrinkage is per-row and non-linear, so it moves rows with different n by different amounts and does not need to land on 0.5",
+    "value": 0.5
+   },
+   "cells_by_tier": {
+@@ -22,6 +24,7 @@
+    "min_n": 30,
+    "why": "below this many games no estimate is offered at all, and the row is reported as insufficient instead of ranked"
+   },
++  "pick_weighted_raw": 0.4999556337329777,
+   "pick_weighted_shrunk": 0.5006805326452622,
+   "position": "POSITION_2",
+   "position_total_picks": 191587
+@@ -117,7 +120,7 @@
+    "pick_share_of_position": 3.05900345937878e-06,
+    "rank": 1,
+    "raw": 0.5838084378563284,
+-   "reason": "n=877, 56.8% shrunk (raw 58.4%); 95% CI 53.9%-59.8% (half-width 0.030); strong evidence: n=877 and half-width 0.030; +6.8pp vs 0.5 baseline, +6.9pp vs position median 49.9%; occupies 0.46% of this position's slots",
++   "reason": "n=877, 56.8% shrunk (raw 58.4%); 95% CrI 53.9%-59.8% (half-width 0.030); strong evidence: n=877 and half-width 0.030; +6.8pp vs 0.5 baseline, +6.9pp vs position median 49.9%; occupies 0.46% of this position's slots",
+    "shrunk": 0.5682451253481894,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -135,7 +138,7 @@
+    "pick_share_of_position": 7.210881658945876e-06,
+    "rank": 2,
+    "raw": 0.554642166344294,
+-   "reason": "n=2,068, 55.0% shrunk (raw 55.5%); 95% CI 52.9%-57.0% (half-width 0.020); strong evidence: n=2068 and half-width 0.020; +5.0pp vs 0.5 baseline, +5.1pp vs position median 49.9%; occupies 1.08% of this position's slots",
++   "reason": "n=2,068, 55.0% shrunk (raw 55.5%); 95% CrI 52.9%-57.0% (half-width 0.020); strong evidence: n=2068 and half-width 0.020; +5.0pp vs 0.5 baseline, +5.1pp vs position median 49.9%; occupies 1.08% of this position's slots",
+    "shrunk": 0.5498236331569665,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -153,7 +156,7 @@
+    "pick_share_of_position": 4.9867856964573724e-06,
+    "rank": 3,
+    "raw": 0.5566433566433566,
+-   "reason": "n=1,430, 55.0% shrunk (raw 55.7%); 95% CI 52.5%-57.4% (half-width 0.024); strong evidence: n=1430 and half-width 0.024; +5.0pp vs 0.5 baseline, +5.1pp vs position median 49.9%; occupies 0.75% of this position's slots",
++   "reason": "n=1,430, 55.0% shrunk (raw 55.7%); 95% CrI 52.5%-57.4% (half-width 0.024); strong evidence: n=1430 and half-width 0.024; +5.0pp vs 0.5 baseline, +5.1pp vs position median 49.9%; occupies 0.75% of this position's slots",
+    "shrunk": 0.5496932515337424,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -171,7 +174,7 @@
+    "pick_share_of_position": 1.8544010144917855e-05,
+    "rank": 4,
+    "raw": 0.536755029140816,
+-   "reason": "n=5,319, 53.5% shrunk (raw 53.7%); 95% CI 52.2%-54.9% (half-width 0.013); strong evidence: n=5319 and half-width 0.013; +3.5pp vs 0.5 baseline, +3.7pp vs position median 49.9%; occupies 2.78% of this position's slots",
++   "reason": "n=5,319, 53.5% shrunk (raw 53.7%); 95% CrI 52.2%-54.9% (half-width 0.013); strong evidence: n=5319 and half-width 0.013; +3.5pp vs 0.5 baseline, +3.7pp vs position median 49.9%; occupies 2.78% of this position's slots",
+    "shrunk": 0.5354230838920094,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -189,7 +192,7 @@
+    "pick_share_of_position": 1.4758166547327707e-05,
+    "rank": 5,
+    "raw": 0.5353177415544531,
+-   "reason": "n=4,233, 53.4% shrunk (raw 53.5%); 95% CI 51.9%-54.8% (half-width 0.015); strong evidence: n=4233 and half-width 0.015; +3.4pp vs 0.5 baseline, +3.5pp vs position median 49.9%; occupies 2.21% of this position's slots",
++   "reason": "n=4,233, 53.4% shrunk (raw 53.5%); 95% CrI 51.9%-54.8% (half-width 0.015); strong evidence: n=4233 and half-width 0.015; +3.4pp vs 0.5 baseline, +3.5pp vs position median 49.9%; occupies 2.21% of this position's slots",
+    "shrunk": 0.533724340175953,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -201,6 +204,7 @@
+  "rank_by": "ci_lo",
+  "requested_top": 5,
+  "separation": {
++  "adjacent_ci_overlaps": 103,
+   "adjacent_gaps_pp": [
+    0.925,
+    0.382,
+@@ -306,10 +310,17 @@
+    0.455,
+    0.804
+   ],
+-  "distinguishable_prefix": 1,
++  "adjacent_pairs": 103,
++  "bands": [
++   104
++  ],
++  "bands_meaning": "row counts of consecutive groups whose adjacent gaps stay below display_threshold_pp; a presentation device, not a test",
++  "basis": "adjacent point gaps on the ranking key, cut at a round 1pp; a presentation device for where to break a table, not a test of whether any two rows differ",
++  "display_threshold_pp": 1.0,
++  "is_statistical_test": false,
+   "key": "ci_lo",
+-  "note": "no two adjacent rows are 1pp apart, so the whole list is one tier: read it as a shortlist, not as a ranking",
+-  "threshold_pp": 1.0
++  "leading_band_size": 104,
++  "note": "the top 104 rows sit within 1pp of one another on ci_lo: one display band, not an order. 103 of 103 adjacent pairs in the eligible list have overlapping 95% credible intervals, so a band marks where the table breaks, not where the data does"
+  },
+  "settled_week_epoch": 1795651200,
+  "shortfall": [],
+@@ -317,22 +328,10 @@
+  "win_prior": 200.0,
+  "win_prior_calibrated": false,
+  "withheld": [
+-  {
+-   "ci_hi": 0.5741127612709533,
+-   "ci_lo": 0.44359333169995807,
+-   "detail": "n=24 is below the 30-game floor",
+-   "hero": 31,
+-   "n": 24,
+-   "name": "lich",
+-   "raw": 0.5833333333333334,
+-   "shrunk": 0.5089285714285714,
+-   "tier": "insufficient",
+-   "why": "below_floor"
+-  },
+   {
+    "ci_hi": 0.5706789125397336,
+    "ci_lo": 0.4455872300604824,
+-   "detail": "n=44 clears the floor but the interval is too wide (n=44 is below 3x the floor (90))",
++   "detail": "n=44 clears the floor but the credible interval is too wide (n=44 is below 3x the floor (90))",
+    "hero": 87,
+    "n": 44,
+    "name": "disruptor",
+@@ -342,21 +341,21 @@
+    "why": "below_tier"
+   },
+   {
+-   "ci_hi": 0.570700970798498,
+-   "ci_lo": 0.43839360112906434,
+-   "detail": "n=18 is below the 30-game floor",
+-   "hero": 83,
+-   "n": 18,
+-   "name": "treant",
+-   "raw": 0.5555555555555556,
+-   "shrunk": 0.5045871559633027,
++   "ci_hi": 0.5741127612709533,
++   "ci_lo": 0.44359333169995807,
++   "detail": "n=24 is below the 30-game floor",
++   "hero": 31,
++   "n": 24,
++   "name": "lich",
++   "raw": 0.5833333333333334,
++   "shrunk": 0.5089285714285714,
+    "tier": "insufficient",
+    "why": "below_floor"
+   },
+   {
+    "ci_hi": 0.5582100760948379,
+    "ci_lo": 0.44178992390516214,
+-   "detail": "n=82 clears the floor but the interval is too wide (n=82 is below 3x the floor (90))",
++   "detail": "n=82 clears the floor but the credible interval is too wide (n=82 is below 3x the floor (90))",
+    "hero": 48,
+    "n": 82,
+    "name": "luna",
+@@ -368,7 +367,7 @@
+   {
+    "ci_hi": 0.5588361622940283,
+    "ci_lo": 0.4411638377059717,
+-   "detail": "n=76 clears the floor but the interval is too wide (n=76 is below 3x the floor (90))",
++   "detail": "n=76 clears the floor but the credible interval is too wide (n=76 is below 3x the floor (90))",
+    "hero": 62,
+    "n": 76,
+    "name": "bounty_hunter",
+@@ -378,62 +377,74 @@
+    "why": "below_tier"
+   },
+   {
+-   "ci_hi": 0.5646986867359374,
+-   "ci_lo": 0.43530131326406263,
+-   "detail": "n=28 is below the 30-game floor",
+-   "hero": 67,
+-   "n": 28,
+-   "name": "spectre",
+-   "raw": 0.5,
+-   "shrunk": 0.5,
+-   "tier": "insufficient",
+-   "why": "below_floor"
++   "ci_hi": 0.5565453046292532,
++   "ci_lo": 0.4399199716572184,
++   "detail": "n=81 clears the floor but the credible interval is too wide (n=81 is below 3x the floor (90))",
++   "hero": 103,
++   "n": 81,
++   "name": "elder_titan",
++   "raw": 0.49382716049382713,
++   "shrunk": 0.498220640569395,
++   "tier": "weak",
++   "why": "below_tier"
+   },
+   {
+-   "ci_hi": 0.5667678201862145,
+-   "ci_lo": 0.4332321798137855,
+-   "detail": "n=14 is below the 30-game floor",
+-   "hero": 131,
+-   "n": 14,
+-   "name": "ringmaster",
+-   "raw": 0.5,
+-   "shrunk": 0.5,
++   "ci_hi": 0.570700970798498,
++   "ci_lo": 0.43839360112906434,
++   "detail": "n=18 is below the 30-game floor",
++   "hero": 83,
++   "n": 18,
++   "name": "treant",
++   "raw": 0.5555555555555556,
++   "shrunk": 0.5045871559633027,
+    "tier": "insufficient",
+    "why": "below_floor"
+   },
+   {
+-   "ci_hi": 0.5677174650190864,
+-   "ci_lo": 0.4322825349809136,
+-   "detail": "n=8 is below the 30-game floor",
+-   "hero": 109,
+-   "n": 8,
+-   "name": "terrorblade",
+-   "raw": 0.5,
+-   "shrunk": 0.5,
+-   "tier": "insufficient",
+-   "why": "below_floor"
++   "ci_hi": 0.5552362976886798,
++   "ci_lo": 0.4375670705048833,
++   "detail": "n=76 clears the floor but the credible interval is too wide (n=76 is below 3x the floor (90))",
++   "hero": 95,
++   "n": 76,
++   "name": "troll_warlord",
++   "raw": 0.4868421052631579,
++   "shrunk": 0.4963768115942029,
++   "tier": "weak",
++   "why": "below_tier"
+   },
+   {
+-   "ci_hi": 0.5565453046292532,
+-   "ci_lo": 0.4399199716572184,
+-   "detail": "n=81 clears the floor but the interval is too wide (n=81 is below 3x the floor (90))",
+-   "hero": 103,
+-   "n": 81,
+-   "name": "elder_titan",
+-   "raw": 0.49382716049382713,
+-   "shrunk": 0.498220640569395,
++   "ci_hi": 0.5535220057645347,
++   "ci_lo": 0.43564406453515403,
++   "detail": "n=75 clears the floor but the credible interval is too wide (n=75 is below 3x the floor (90))",
++   "hero": 8,
++   "n": 75,
++   "name": "juggernaut",
++   "raw": 0.48,
++   "shrunk": 0.49454545454545457,
+    "tier": "weak",
+    "why": "below_tier"
+   },
+   {
+-   "ci_hi": 0.5660996670194436,
+-   "ci_lo": 0.4290202051925007,
+-   "detail": "n=3 is below the 30-game floor",
+-   "hero": 66,
+-   "n": 3,
+-   "name": "chen",
+-   "raw": 0.3333333333333333,
+-   "shrunk": 0.4975369458128079,
++   "ci_hi": 0.5536969238601159,
++   "ci_lo": 0.4353903317532968,
++   "detail": "n=73 clears the floor but the credible interval is too wide (n=73 is below 3x the floor (90))",
++   "hero": 108,
++   "n": 73,
++   "name": "abyssal_underlord",
++   "raw": 0.4794520547945205,
++   "shrunk": 0.4945054945054945,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.5646986867359374,
++   "ci_lo": 0.43530131326406263,
++   "detail": "n=28 is below the 30-game floor",
++   "hero": 67,
++   "n": 28,
++   "name": "spectre",
++   "raw": 0.5,
++   "shrunk": 0.5,
+    "tier": "insufficient",
+    "why": "below_floor"
+   }
+diff --git a/poc/POC-REC-001/out/recommend-position_3.json b/poc/POC-REC-001/out/recommend-position_3.json
+index 36ae42a..ada2476 100644
+--- a/poc/POC-REC-001/out/recommend-position_3.json
++++ b/poc/POC-REC-001/out/recommend-position_3.json
+@@ -1,7 +1,9 @@
+ {
+  "context": {
+   "baseline": {
+-   "basis": "each match has one winner per position, so the pick-weighted mean win rate of a position is 0.5 by construction; 0.5 is the no-information baseline, not the average hero",
++   "basis": "each recorded player-slot in a finished match is a win or a loss, so the pick-weighted mean of the raw rate is 0.5 by construction; 0.5 is the no-information baseline, not the average hero",
++   "raw_is_the_construction": "the pick-weighted mean of the raw rate is 0.5 up to record completeness; the observed deviation is <=2e-4 and comes from player-slots whose outcome is not carried in the aggregate, not from the model",
++   "shrunk_is_not": "the pick-weighted mean of the shrunk rate is a separate statistic, not an identity: shrinkage is per-row and non-linear, so it moves rows with different n by different amounts and does not need to land on 0.5",
+    "value": 0.5
+   },
+   "cells_by_tier": {
+@@ -22,6 +24,7 @@
+    "min_n": 30,
+    "why": "below this many games no estimate is offered at all, and the row is reported as insufficient instead of ranked"
+   },
++  "pick_weighted_raw": 0.5000469351356426,
+   "pick_weighted_shrunk": 0.5009917056838651,
+   "position": "POSITION_3",
+   "position_total_picks": 191754
+@@ -117,7 +120,7 @@
+    "pick_share_of_position": 3.116840003715948e-05,
+    "rank": 1,
+    "raw": 0.5514738722644037,
+-   "reason": "n=8,956, 55.0% shrunk (raw 55.1%); 95% CI 54.0%-56.1% (half-width 0.010); strong evidence: n=8956 and half-width 0.010; +5.0pp vs 0.5 baseline, +5.7pp vs position median 49.4%; occupies 4.67% of this position's slots",
++   "reason": "n=8,956, 55.0% shrunk (raw 55.1%); 95% CrI 54.0%-56.1% (half-width 0.010); strong evidence: n=8956 and half-width 0.010; +5.0pp vs 0.5 baseline, +5.7pp vs position median 49.4%; occupies 4.67% of this position's slots",
+    "shrunk": 0.550349497597204,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -135,7 +138,7 @@
+    "pick_share_of_position": 3.384276116355451e-06,
+    "rank": 2,
+    "raw": 0.5699588477366255,
+-   "reason": "n=972, 55.8% shrunk (raw 57.0%); 95% CI 53.0%-58.6% (half-width 0.028); strong evidence: n=972 and half-width 0.028; +5.8pp vs 0.5 baseline, +6.4pp vs position median 49.4%; occupies 0.51% of this position's slots",
++   "reason": "n=972, 55.8% shrunk (raw 57.0%); 95% CrI 53.0%-58.6% (half-width 0.028); strong evidence: n=972 and half-width 0.028; +5.8pp vs 0.5 baseline, +6.4pp vs position median 49.4%; occupies 0.51% of this position's slots",
+    "shrunk": 0.5580204778156996,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -153,7 +156,7 @@
+    "pick_share_of_position": 4.756604431506888e-05,
+    "rank": 3,
+    "raw": 0.5351185250219491,
+-   "reason": "n=13,668, 53.5% shrunk (raw 53.5%); 95% CI 52.6%-54.3% (half-width 0.008); strong evidence: n=13668 and half-width 0.008; +3.5pp vs 0.5 baseline, +4.1pp vs position median 49.4%; occupies 7.13% of this position's slots",
++   "reason": "n=13,668, 53.5% shrunk (raw 53.5%); 95% CrI 52.6%-54.3% (half-width 0.008); strong evidence: n=13668 and half-width 0.008; +3.5pp vs 0.5 baseline, +4.1pp vs position median 49.4%; occupies 7.13% of this position's slots",
+    "shrunk": 0.5346120565330257,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -171,7 +174,7 @@
+    "pick_share_of_position": 2.5294201492781077e-05,
+    "rank": 4,
+    "raw": 0.5382498624105668,
+-   "reason": "n=7,268, 53.7% shrunk (raw 53.8%); 95% CI 52.6%-54.9% (half-width 0.011); strong evidence: n=7268 and half-width 0.011; +3.7pp vs 0.5 baseline, +4.3pp vs position median 49.4%; occupies 3.79% of this position's slots",
++   "reason": "n=7,268, 53.7% shrunk (raw 53.8%); 95% CrI 52.6%-54.9% (half-width 0.011); strong evidence: n=7268 and half-width 0.011; +3.7pp vs 0.5 baseline, +4.3pp vs position median 49.4%; occupies 3.79% of this position's slots",
+    "shrunk": 0.5372254954472415,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -189,7 +192,7 @@
+    "pick_share_of_position": 1.1292520305988112e-06,
+    "rank": 5,
+    "raw": 0.6018518518518519,
+-   "reason": "n=324, 56.3% shrunk (raw 60.2%); 95% CI 52.0%-60.5% (half-width 0.042); strong evidence: n=324 and half-width 0.042; +6.3pp vs 0.5 baseline, +6.9pp vs position median 49.4%; occupies 0.17% of this position's slots",
++   "reason": "n=324, 56.3% shrunk (raw 60.2%); 95% CrI 52.0%-60.5% (half-width 0.042); strong evidence: n=324 and half-width 0.042; +6.3pp vs 0.5 baseline, +6.9pp vs position median 49.4%; occupies 0.17% of this position's slots",
+    "shrunk": 0.5629770992366412,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -201,6 +204,7 @@
+  "rank_by": "ci_lo",
+  "requested_top": 5,
+  "separation": {
++  "adjacent_ci_overlaps": 81,
+   "adjacent_gaps_pp": [
+    1.064,
+    0.321,
+@@ -284,10 +288,18 @@
+    0.18,
+    0.241
+   ],
+-  "distinguishable_prefix": 2,
++  "adjacent_pairs": 81,
++  "bands": [
++   1,
++   81
++  ],
++  "bands_meaning": "row counts of consecutive groups whose adjacent gaps stay below display_threshold_pp; a presentation device, not a test",
++  "basis": "adjacent point gaps on the ranking key, cut at a round 1pp; a presentation device for where to break a table, not a test of whether any two rows differ",
++  "display_threshold_pp": 1.0,
++  "is_statistical_test": false,
+   "key": "ci_lo",
+-  "note": "the first 2 rows are each at least 1pp apart from the next; beyond that the gap is inside the intervals, so those rows are one tier rather than an order",
+-  "threshold_pp": 1.0
++  "leading_band_size": 1,
++  "note": "row 1 sits at least 1pp clear of row 2 on ci_lo, and the next 81 rows form one display band; 81 of 81 adjacent pairs still have overlapping 95% credible intervals"
+  },
+  "settled_week_epoch": 1795651200,
+  "shortfall": [],
+@@ -298,7 +310,7 @@
+   {
+    "ci_hi": 0.5837863117048983,
+    "ci_lo": 0.46005424016038887,
+-   "detail": "n=49 clears the floor but the interval is too wide (n=49 is below 3x the floor (90))",
++   "detail": "n=49 clears the floor but the credible interval is too wide (n=49 is below 3x the floor (90))",
+    "hero": 119,
+    "n": 49,
+    "name": "dark_willow",
+@@ -310,7 +322,7 @@
+   {
+    "ci_hi": 0.5810130934987683,
+    "ci_lo": 0.45573515628348105,
+-   "detail": "n=43 clears the floor but the interval is too wide (n=43 is below 3x the floor (90))",
++   "detail": "n=43 clears the floor but the credible interval is too wide (n=43 is below 3x the floor (90))",
+    "hero": 105,
+    "n": 43,
+    "name": "techies",
+@@ -322,7 +334,7 @@
+   {
+    "ci_hi": 0.5799702293879818,
+    "ci_lo": 0.4533756159071345,
+-   "detail": "n=38 clears the floor but the interval is too wide (n=38 is below 3x the floor (90))",
++   "detail": "n=38 clears the floor but the credible interval is too wide (n=38 is below 3x the floor (90))",
+    "hero": 56,
+    "n": 38,
+    "name": "clinkz",
+@@ -331,6 +343,18 @@
+    "tier": "weak",
+    "why": "below_tier"
+   },
++  {
++   "ci_hi": 0.5685307062522043,
++   "ci_lo": 0.4468593116325792,
++   "detail": "n=58 clears the floor but the credible interval is too wide (n=58 is below 3x the floor (90))",
++   "hero": 90,
++   "n": 58,
++   "name": "keeper_of_the_light",
++   "raw": 0.5344827586206896,
++   "shrunk": 0.5077519379844961,
++   "tier": "weak",
++   "why": "below_tier"
++  },
+   {
+    "ci_hi": 0.5765144144243095,
+    "ci_lo": 0.4457166006031912,
+@@ -344,33 +368,33 @@
+    "why": "below_floor"
+   },
+   {
+-   "ci_hi": 0.5685307062522043,
+-   "ci_lo": 0.4468593116325792,
+-   "detail": "n=58 clears the floor but the interval is too wide (n=58 is below 3x the floor (90))",
+-   "hero": 90,
+-   "n": 58,
+-   "name": "keeper_of_the_light",
+-   "raw": 0.5344827586206896,
+-   "shrunk": 0.5077519379844961,
++   "ci_hi": 0.5603001751878764,
++   "ci_lo": 0.44325971373473294,
++   "detail": "n=79 clears the floor but the credible interval is too wide (n=79 is below 3x the floor (90))",
++   "hero": 67,
++   "n": 79,
++   "name": "spectre",
++   "raw": 0.5063291139240507,
++   "shrunk": 0.5017921146953405,
+    "tier": "weak",
+    "why": "below_tier"
+   },
+   {
+-   "ci_hi": 0.5742759601271246,
+-   "ci_lo": 0.4398143705620896,
+-   "detail": "n=11 is below the 30-game floor",
+-   "hero": 87,
+-   "n": 11,
+-   "name": "disruptor",
+-   "raw": 0.6363636363636364,
+-   "shrunk": 0.5071090047393365,
+-   "tier": "insufficient",
+-   "why": "below_floor"
++   "ci_hi": 0.5619113166176248,
++   "ci_lo": 0.4418352878128644,
++   "detail": "n=65 clears the floor but the credible interval is too wide (n=65 is below 3x the floor (90))",
++   "hero": 138,
++   "n": 65,
++   "name": "muerta",
++   "raw": 0.5076923076923077,
++   "shrunk": 0.5018867924528302,
++   "tier": "weak",
++   "why": "below_tier"
+   },
+   {
+    "ci_hi": 0.568728089943761,
+    "ci_lo": 0.43989592671277933,
+-   "detail": "n=30 clears the floor but the interval is too wide (n=30 is below 3x the floor (90))",
++   "detail": "n=30 clears the floor but the credible interval is too wide (n=30 is below 3x the floor (90))",
+    "hero": 25,
+    "n": 30,
+    "name": "lina",
+@@ -380,38 +404,26 @@
+    "why": "below_tier"
+   },
+   {
+-   "ci_hi": 0.5692491180670913,
+-   "ci_lo": 0.4354039535683114,
+-   "detail": "n=13 is below the 30-game floor",
+-   "hero": 113,
+-   "n": 13,
+-   "name": "arc_warden",
+-   "raw": 0.5384615384615384,
+-   "shrunk": 0.5023474178403756,
+-   "tier": "insufficient",
+-   "why": "below_floor"
+-  },
+-  {
+-   "ci_hi": 0.5689177603053395,
+-   "ci_lo": 0.4356924119347241,
+-   "detail": "n=15 is below the 30-game floor",
+-   "hero": 3,
+-   "n": 15,
+-   "name": "bane",
+-   "raw": 0.5333333333333333,
+-   "shrunk": 0.5023255813953489,
++   "ci_hi": 0.5742759601271246,
++   "ci_lo": 0.4398143705620896,
++   "detail": "n=11 is below the 30-game floor",
++   "hero": 87,
++   "n": 11,
++   "name": "disruptor",
++   "raw": 0.6363636363636364,
++   "shrunk": 0.5071090047393365,
+    "tier": "insufficient",
+    "why": "below_floor"
+   },
+   {
+-   "ci_hi": 0.5619113166176248,
+-   "ci_lo": 0.4418352878128644,
+-   "detail": "n=65 clears the floor but the interval is too wide (n=65 is below 3x the floor (90))",
+-   "hero": 138,
+-   "n": 65,
+-   "name": "muerta",
+-   "raw": 0.5076923076923077,
+-   "shrunk": 0.5018867924528302,
++   "ci_hi": 0.562050672742771,
++   "ci_lo": 0.437949327257229,
++   "detail": "n=48 clears the floor but the credible interval is too wide (n=48 is below 3x the floor (90))",
++   "hero": 89,
++   "n": 48,
++   "name": "naga_siren",
++   "raw": 0.5,
++   "shrunk": 0.5,
+    "tier": "weak",
+    "why": "below_tier"
+   }
+diff --git a/poc/POC-REC-001/out/recommend-position_4.json b/poc/POC-REC-001/out/recommend-position_4.json
+index f870f9d..b833952 100644
+--- a/poc/POC-REC-001/out/recommend-position_4.json
++++ b/poc/POC-REC-001/out/recommend-position_4.json
+@@ -1,7 +1,9 @@
+ {
+  "context": {
+   "baseline": {
+-   "basis": "each match has one winner per position, so the pick-weighted mean win rate of a position is 0.5 by construction; 0.5 is the no-information baseline, not the average hero",
++   "basis": "each recorded player-slot in a finished match is a win or a loss, so the pick-weighted mean of the raw rate is 0.5 by construction; 0.5 is the no-information baseline, not the average hero",
++   "raw_is_the_construction": "the pick-weighted mean of the raw rate is 0.5 up to record completeness; the observed deviation is <=2e-4 and comes from player-slots whose outcome is not carried in the aggregate, not from the model",
++   "shrunk_is_not": "the pick-weighted mean of the shrunk rate is a separate statistic, not an identity: shrinkage is per-row and non-linear, so it moves rows with different n by different amounts and does not need to land on 0.5",
+    "value": 0.5
+   },
+   "cells_by_tier": {
+@@ -22,6 +24,7 @@
+    "min_n": 30,
+    "why": "below this many games no estimate is offered at all, and the row is reported as insufficient instead of ranked"
+   },
++  "pick_weighted_raw": 0.5001976778059845,
+   "pick_weighted_shrunk": 0.5015058450641023,
+   "position": "POSITION_4",
+   "position_total_picks": 192232
+@@ -117,7 +120,7 @@
+    "pick_share_of_position": 3.2474869723650216e-05,
+    "rank": 1,
+    "raw": 0.5522499466837278,
+-   "reason": "n=9,378, 55.1% shrunk (raw 55.2%); 95% CI 54.1%-56.1% (half-width 0.010); strong evidence: n=9378 and half-width 0.010; +5.1pp vs 0.5 baseline, +6.1pp vs position median 49.1%; occupies 4.88% of this position's slots",
++   "reason": "n=9,378, 55.1% shrunk (raw 55.2%); 95% CrI 54.1%-56.1% (half-width 0.010); strong evidence: n=9378 and half-width 0.010; +5.1pp vs 0.5 baseline, +6.1pp vs position median 49.1%; occupies 4.88% of this position's slots",
+    "shrunk": 0.5511589058258509,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -135,7 +138,7 @@
+    "pick_share_of_position": 2.290398526279089e-05,
+    "rank": 2,
+    "raw": 0.5393105533716359,
+-   "reason": "n=6,614, 53.8% shrunk (raw 53.9%); 95% CI 52.6%-55.0% (half-width 0.012); strong evidence: n=6614 and half-width 0.012; +3.8pp vs 0.5 baseline, +4.8pp vs position median 49.1%; occupies 3.44% of this position's slots",
++   "reason": "n=6,614, 53.8% shrunk (raw 53.9%); 95% CrI 52.6%-55.0% (half-width 0.012); strong evidence: n=6614 and half-width 0.012; +3.8pp vs 0.5 baseline, +4.8pp vs position median 49.1%; occupies 3.44% of this position's slots",
+    "shrunk": 0.538156736131494,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -153,7 +156,7 @@
+    "pick_share_of_position": 1.632140517592635e-05,
+    "rank": 3,
+    "raw": 0.5368130702312752,
+-   "reason": "n=4,713, 53.5% shrunk (raw 53.7%); 95% CI 52.1%-54.9% (half-width 0.014); strong evidence: n=4713 and half-width 0.014; +3.5pp vs 0.5 baseline, +4.5pp vs position median 49.1%; occupies 2.45% of this position's slots",
++   "reason": "n=4,713, 53.5% shrunk (raw 53.7%); 95% CrI 52.1%-54.9% (half-width 0.014); strong evidence: n=4713 and half-width 0.014; +3.5pp vs 0.5 baseline, +4.5pp vs position median 49.1%; occupies 2.45% of this position's slots",
+    "shrunk": 0.535314471809485,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -171,7 +174,7 @@
+    "pick_share_of_position": 8.038642646846935e-06,
+    "rank": 4,
+    "raw": 0.5346833261525205,
+-   "reason": "n=2,321, 53.2% shrunk (raw 53.5%); 95% CI 51.2%-55.1% (half-width 0.019); strong evidence: n=2321 and half-width 0.019; +3.2pp vs 0.5 baseline, +4.1pp vs position median 49.1%; occupies 1.21% of this position's slots",
++   "reason": "n=2,321, 53.2% shrunk (raw 53.5%); 95% CrI 51.2%-55.1% (half-width 0.019); strong evidence: n=2321 and half-width 0.019; +3.2pp vs 0.5 baseline, +4.1pp vs position median 49.1%; occupies 1.21% of this position's slots",
+    "shrunk": 0.5319317731059103,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -189,7 +192,7 @@
+    "pick_share_of_position": 2.715617271501059e-05,
+    "rank": 5,
+    "raw": 0.523335883703137,
+-   "reason": "n=7,842, 52.3% shrunk (raw 52.3%); 95% CI 51.2%-53.4% (half-width 0.011); strong evidence: n=7842 and half-width 0.011; +2.3pp vs 0.5 baseline, +3.2pp vs position median 49.1%; occupies 4.08% of this position's slots",
++   "reason": "n=7,842, 52.3% shrunk (raw 52.3%); 95% CrI 51.2%-53.4% (half-width 0.011); strong evidence: n=7842 and half-width 0.011; +2.3pp vs 0.5 baseline, +3.2pp vs position median 49.1%; occupies 4.08% of this position's slots",
+    "shrunk": 0.5227555334493907,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -201,6 +204,7 @@
+  "rank_by": "ci_lo",
+  "requested_top": 5,
+  "separation": {
++  "adjacent_ci_overlaps": 87,
+   "adjacent_gaps_pp": [
+    1.488,
+    0.495,
+@@ -290,10 +294,19 @@
+    0.252,
+    0.112
+   ],
+-  "distinguishable_prefix": 2,
++  "adjacent_pairs": 87,
++  "bands": [
++   1,
++   84,
++   3
++  ],
++  "bands_meaning": "row counts of consecutive groups whose adjacent gaps stay below display_threshold_pp; a presentation device, not a test",
++  "basis": "adjacent point gaps on the ranking key, cut at a round 1pp; a presentation device for where to break a table, not a test of whether any two rows differ",
++  "display_threshold_pp": 1.0,
++  "is_statistical_test": false,
+   "key": "ci_lo",
+-  "note": "the first 2 rows are each at least 1pp apart from the next; beyond that the gap is inside the intervals, so those rows are one tier rather than an order",
+-  "threshold_pp": 1.0
++  "leading_band_size": 1,
++  "note": "row 1 sits at least 1pp clear of row 2 on ci_lo, and the next 84 rows form one display band; 87 of 87 adjacent pairs still have overlapping 95% credible intervals"
+  },
+  "settled_week_epoch": 1795651200,
+  "shortfall": [],
+@@ -304,7 +317,7 @@
+   {
+    "ci_hi": 0.5843188957951497,
+    "ci_lo": 0.46438696296536364,
+-   "detail": "n=65 clears the floor but the interval is too wide (n=65 is below 3x the floor (90))",
++   "detail": "n=65 clears the floor but the credible interval is too wide (n=65 is below 3x the floor (90))",
+    "hero": 49,
+    "n": 65,
+    "name": "dragon_knight",
+@@ -328,7 +341,7 @@
+   {
+    "ci_hi": 0.566050100751454,
+    "ci_lo": 0.4419528022117447,
+-   "detail": "n=48 clears the floor but the interval is too wide (n=48 is below 3x the floor (90))",
++   "detail": "n=48 clears the floor but the credible interval is too wide (n=48 is below 3x the floor (90))",
+    "hero": 108,
+    "n": 48,
+    "name": "abyssal_underlord",
+@@ -338,21 +351,21 @@
+    "why": "below_tier"
+   },
+   {
+-   "ci_hi": 0.5692491180670913,
+-   "ci_lo": 0.4354039535683114,
+-   "detail": "n=13 is below the 30-game floor",
+-   "hero": 95,
+-   "n": 13,
+-   "name": "troll_warlord",
+-   "raw": 0.5384615384615384,
+-   "shrunk": 0.5023474178403756,
+-   "tier": "insufficient",
+-   "why": "below_floor"
++   "ci_hi": 0.5577467134280596,
++   "ci_lo": 0.4385619984532241,
++   "detail": "n=69 clears the floor but the credible interval is too wide (n=69 is below 3x the floor (90))",
++   "hero": 76,
++   "n": 69,
++   "name": "obsidian_destroyer",
++   "raw": 0.4927536231884058,
++   "shrunk": 0.49814126394052044,
++   "tier": "weak",
++   "why": "below_tier"
+   },
+   {
+    "ci_hi": 0.5635993819159921,
+    "ci_lo": 0.4364006180840079,
+-   "detail": "n=36 clears the floor but the interval is too wide (n=36 is below 3x the floor (90))",
++   "detail": "n=36 clears the floor but the credible interval is too wide (n=36 is below 3x the floor (90))",
+    "hero": 44,
+    "n": 36,
+    "name": "phantom_assassin",
+@@ -361,22 +374,10 @@
+    "tier": "weak",
+    "why": "below_tier"
+   },
+-  {
+-   "ci_hi": 0.5577467134280596,
+-   "ci_lo": 0.4385619984532241,
+-   "detail": "n=69 clears the floor but the interval is too wide (n=69 is below 3x the floor (90))",
+-   "hero": 76,
+-   "n": 69,
+-   "name": "obsidian_destroyer",
+-   "raw": 0.4927536231884058,
+-   "shrunk": 0.49814126394052044,
+-   "tier": "weak",
+-   "why": "below_tier"
+-  },
+   {
+    "ci_hi": 0.5563890080957208,
+    "ci_lo": 0.43608960483106785,
+-   "detail": "n=64 clears the floor but the interval is too wide (n=64 is below 3x the floor (90))",
++   "detail": "n=64 clears the floor but the credible interval is too wide (n=64 is below 3x the floor (90))",
+    "hero": 99,
+    "n": 64,
+    "name": "bristleback",
+@@ -385,10 +386,34 @@
+    "tier": "weak",
+    "why": "below_tier"
+   },
++  {
++   "ci_hi": 0.5692491180670913,
++   "ci_lo": 0.4354039535683114,
++   "detail": "n=13 is below the 30-game floor",
++   "hero": 95,
++   "n": 13,
++   "name": "troll_warlord",
++   "raw": 0.5384615384615384,
++   "shrunk": 0.5023474178403756,
++   "tier": "insufficient",
++   "why": "below_floor"
++  },
++  {
++   "ci_hi": 0.5551629208785016,
++   "ci_lo": 0.43324998681782745,
++   "detail": "n=57 clears the floor but the credible interval is too wide (n=57 is below 3x the floor (90))",
++   "hero": 104,
++   "n": 57,
++   "name": "legion_commander",
++   "raw": 0.47368421052631576,
++   "shrunk": 0.49416342412451364,
++   "tier": "weak",
++   "why": "below_tier"
++  },
+   {
+    "ci_hi": 0.5587086832092609,
+    "ci_lo": 0.4330915605823975,
+-   "detail": "n=42 clears the floor but the interval is too wide (n=42 is below 3x the floor (90))",
++   "detail": "n=42 clears the floor but the credible interval is too wide (n=42 is below 3x the floor (90))",
+    "hero": 96,
+    "n": 42,
+    "name": "centaur",
+@@ -408,18 +433,6 @@
+    "shrunk": 0.4954545454545455,
+    "tier": "insufficient",
+    "why": "below_floor"
+-  },
+-  {
+-   "ci_hi": 0.562133372091921,
+-   "ci_lo": 0.4286035826371517,
+-   "detail": "n=14 is below the 30-game floor",
+-   "hero": 82,
+-   "n": 14,
+-   "name": "meepo",
+-   "raw": 0.42857142857142855,
+-   "shrunk": 0.4953271028037383,
+-   "tier": "insufficient",
+-   "why": "below_floor"
+   }
+  ]
+ }
+diff --git a/poc/POC-REC-001/out/recommend-position_5.json b/poc/POC-REC-001/out/recommend-position_5.json
+index c7d7651..2c1363a 100644
+--- a/poc/POC-REC-001/out/recommend-position_5.json
++++ b/poc/POC-REC-001/out/recommend-position_5.json
+@@ -1,7 +1,9 @@
+ {
+  "context": {
+   "baseline": {
+-   "basis": "each match has one winner per position, so the pick-weighted mean win rate of a position is 0.5 by construction; 0.5 is the no-information baseline, not the average hero",
++   "basis": "each recorded player-slot in a finished match is a win or a loss, so the pick-weighted mean of the raw rate is 0.5 by construction; 0.5 is the no-information baseline, not the average hero",
++   "raw_is_the_construction": "the pick-weighted mean of the raw rate is 0.5 up to record completeness; the observed deviation is <=2e-4 and comes from player-slots whose outcome is not carried in the aggregate, not from the model",
++   "shrunk_is_not": "the pick-weighted mean of the shrunk rate is a separate statistic, not an identity: shrinkage is per-row and non-linear, so it moves rows with different n by different amounts and does not need to land on 0.5",
+    "value": 0.5
+   },
+   "cells_by_tier": {
+@@ -22,6 +24,7 @@
+    "min_n": 30,
+    "why": "below this many games no estimate is offered at all, and the row is reported as insufficient instead of ranked"
+   },
++  "pick_weighted_raw": 0.49994515567952114,
+   "pick_weighted_shrunk": 0.5012885230286986,
+   "position": "POSITION_5",
+   "position_total_picks": 191451
+@@ -117,7 +120,7 @@
+    "pick_share_of_position": 4.066488418217044e-05,
+    "rank": 1,
+    "raw": 0.5400068681318682,
+-   "reason": "n=11,648, 53.9% shrunk (raw 54.0%); 95% CI 53.0%-54.8% (half-width 0.009); strong evidence: n=11648 and half-width 0.009; +3.9pp vs 0.5 baseline, +4.9pp vs position median 49.0%; occupies 6.08% of this position's slots",
++   "reason": "n=11,648, 53.9% shrunk (raw 54.0%); 95% CrI 53.0%-54.8% (half-width 0.009); strong evidence: n=11648 and half-width 0.009; +3.9pp vs 0.5 baseline, +4.9pp vs position median 49.0%; occupies 6.08% of this position's slots",
+    "shrunk": 0.5393315327481432,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -135,7 +138,7 @@
+    "pick_share_of_position": 2.6082987695161304e-05,
+    "rank": 2,
+    "raw": 0.5332619461919422,
+-   "reason": "n=7,471, 53.2% shrunk (raw 53.3%); 95% CI 52.1%-54.4% (half-width 0.011); strong evidence: n=7471 and half-width 0.011; +3.2pp vs 0.5 baseline, +4.2pp vs position median 49.0%; occupies 3.90% of this position's slots",
++   "reason": "n=7,471, 53.2% shrunk (raw 53.3%); 95% CrI 52.1%-54.4% (half-width 0.011); strong evidence: n=7471 and half-width 0.011; +3.2pp vs 0.5 baseline, +4.2pp vs position median 49.0%; occupies 3.90% of this position's slots",
+    "shrunk": 0.53239473341155,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -153,7 +156,7 @@
+    "pick_share_of_position": 1.0781945726628614e-05,
+    "rank": 3,
+    "raw": 0.5375647668393783,
+-   "reason": "n=3,088, 53.5% shrunk (raw 53.8%); 95% CI 51.8%-55.2% (half-width 0.017); strong evidence: n=3088 and half-width 0.017; +3.5pp vs 0.5 baseline, +4.5pp vs position median 49.0%; occupies 1.61% of this position's slots",
++   "reason": "n=3,088, 53.5% shrunk (raw 53.8%); 95% CrI 51.8%-55.2% (half-width 0.017); strong evidence: n=3088 and half-width 0.017; +3.5pp vs 0.5 baseline, +4.5pp vs position median 49.0%; occupies 1.61% of this position's slots",
+    "shrunk": 0.5352798053527981,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -171,7 +174,7 @@
+    "pick_share_of_position": 1.5728689160215388e-05,
+    "rank": 4,
+    "raw": 0.532741398446171,
+-   "reason": "n=4,505, 53.1% shrunk (raw 53.3%); 95% CI 51.7%-54.6% (half-width 0.014); strong evidence: n=4505 and half-width 0.014; +3.1pp vs 0.5 baseline, +4.1pp vs position median 49.0%; occupies 2.35% of this position's slots",
++   "reason": "n=4,505, 53.1% shrunk (raw 53.3%); 95% CrI 51.7%-54.6% (half-width 0.014); strong evidence: n=4505 and half-width 0.014; +3.1pp vs 0.5 baseline, +4.1pp vs position median 49.0%; occupies 2.35% of this position's slots",
+    "shrunk": 0.5313496280552603,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -189,7 +192,7 @@
+    "pick_share_of_position": 5.060200851788304e-06,
+    "rank": 5,
+    "raw": 0.5431331953071084,
+-   "reason": "n=1,449, 53.8% shrunk (raw 54.3%); 95% CI 51.4%-56.2% (half-width 0.024); strong evidence: n=1449 and half-width 0.024; +3.8pp vs 0.5 baseline, +4.8pp vs position median 49.0%; occupies 0.76% of this position's slots",
++   "reason": "n=1,449, 53.8% shrunk (raw 54.3%); 95% CrI 51.4%-56.2% (half-width 0.024); strong evidence: n=1449 and half-width 0.024; +3.8pp vs 0.5 baseline, +4.8pp vs position median 49.0%; occupies 0.76% of this position's slots",
+    "shrunk": 0.537901758641601,
+    "tier": "strong",
+    "tier_rank": 3,
+@@ -201,6 +204,7 @@
+  "rank_by": "ci_lo",
+  "requested_top": 5,
+  "separation": {
++  "adjacent_ci_overlaps": 74,
+   "adjacent_gaps_pp": [
+    0.913,
+    0.301,
+@@ -277,10 +281,18 @@
+    1.513,
+    0.037
+   ],
+-  "distinguishable_prefix": 1,
++  "adjacent_pairs": 74,
++  "bands": [
++   73,
++   2
++  ],
++  "bands_meaning": "row counts of consecutive groups whose adjacent gaps stay below display_threshold_pp; a presentation device, not a test",
++  "basis": "adjacent point gaps on the ranking key, cut at a round 1pp; a presentation device for where to break a table, not a test of whether any two rows differ",
++  "display_threshold_pp": 1.0,
++  "is_statistical_test": false,
+   "key": "ci_lo",
+-  "note": "no two adjacent rows are 1pp apart, so the whole list is one tier: read it as a shortlist, not as a ranking",
+-  "threshold_pp": 1.0
++  "leading_band_size": 73,
++  "note": "the top 73 rows sit within 1pp of one another on ci_lo: one display band, not an order. 74 of 74 adjacent pairs in the eligible list have overlapping 95% credible intervals, so a band marks where the table breaks, not where the data does"
+  },
+  "settled_week_epoch": 1795651200,
+  "shortfall": [],
+@@ -291,7 +303,7 @@
+   {
+    "ci_hi": 0.5696171705203597,
+    "ci_lo": 0.4519727249571588,
+-   "detail": "n=76 clears the floor but the interval is too wide (n=76 is below 3x the floor (90))",
++   "detail": "n=76 clears the floor but the credible interval is too wide (n=76 is below 3x the floor (90))",
+    "hero": 129,
+    "n": 76,
+    "name": "mars",
+@@ -303,7 +315,7 @@
+   {
+    "ci_hi": 0.5749984365247656,
+    "ci_lo": 0.4464690438180696,
+-   "detail": "n=31 clears the floor but the interval is too wide (n=31 is below 3x the floor (90))",
++   "detail": "n=31 clears the floor but the credible interval is too wide (n=31 is below 3x the floor (90))",
+    "hero": 60,
+    "n": 31,
+    "name": "night_stalker",
+@@ -312,58 +324,10 @@
+    "tier": "weak",
+    "why": "below_tier"
+   },
+-  {
+-   "ci_hi": 0.5746613580558915,
+-   "ci_lo": 0.43956257452373393,
+-   "detail": "n=9 is below the 30-game floor",
+-   "hero": 61,
+-   "n": 9,
+-   "name": "broodmother",
+-   "raw": 0.6666666666666666,
+-   "shrunk": 0.507177033492823,
+-   "tier": "insufficient",
+-   "why": "below_floor"
+-  },
+-  {
+-   "ci_hi": 0.5713964173628483,
+-   "ci_lo": 0.43786662790807895,
+-   "detail": "n=14 is below the 30-game floor",
+-   "hero": 120,
+-   "n": 14,
+-   "name": "pangolier",
+-   "raw": 0.5714285714285714,
+-   "shrunk": 0.5046728971962616,
+-   "tier": "insufficient",
+-   "why": "below_floor"
+-  },
+-  {
+-   "ci_hi": 0.5696940680209082,
+-   "ci_lo": 0.4391589784354437,
+-   "detail": "n=24 is below the 30-game floor",
+-   "hero": 49,
+-   "n": 24,
+-   "name": "dragon_knight",
+-   "raw": 0.5416666666666666,
+-   "shrunk": 0.5044642857142857,
+-   "tier": "insufficient",
+-   "why": "below_floor"
+-  },
+-  {
+-   "ci_hi": 0.568728089943761,
+-   "ci_lo": 0.43989592671277933,
+-   "detail": "n=30 clears the floor but the interval is too wide (n=30 is below 3x the floor (90))",
+-   "hero": 104,
+-   "n": 30,
+-   "name": "legion_commander",
+-   "raw": 0.5333333333333333,
+-   "shrunk": 0.5043478260869565,
+-   "tier": "weak",
+-   "why": "below_tier"
+-  },
+   {
+    "ci_hi": 0.564166765921982,
+    "ci_lo": 0.4434116179763805,
+-   "detail": "n=62 clears the floor but the interval is too wide (n=62 is below 3x the floor (90))",
++   "detail": "n=62 clears the floor but the credible interval is too wide (n=62 is below 3x the floor (90))",
+    "hero": 70,
+    "n": 62,
+    "name": "ursa",
+@@ -375,7 +339,7 @@
+   {
+    "ci_hi": 0.5614380015467759,
+    "ci_lo": 0.4422532865719404,
+-   "detail": "n=69 clears the floor but the interval is too wide (n=69 is below 3x the floor (90))",
++   "detail": "n=69 clears the floor but the credible interval is too wide (n=69 is below 3x the floor (90))",
+    "hero": 6,
+    "n": 69,
+    "name": "drow_ranger",
+@@ -387,7 +351,7 @@
+   {
+    "ci_hi": 0.559703257487854,
+    "ci_lo": 0.440296742512146,
+-   "detail": "n=68 clears the floor but the interval is too wide (n=68 is below 3x the floor (90))",
++   "detail": "n=68 clears the floor but the credible interval is too wide (n=68 is below 3x the floor (90))",
+    "hero": 23,
+    "n": 68,
+    "name": "kunkka",
+@@ -397,16 +361,64 @@
+    "why": "below_tier"
+   },
+   {
+-   "ci_hi": 0.5646986867359374,
+-   "ci_lo": 0.43530131326406263,
+-   "detail": "n=28 is below the 30-game floor",
+-   "hero": 67,
+-   "n": 28,
+-   "name": "spectre",
+-   "raw": 0.5,
+-   "shrunk": 0.5,
++   "ci_hi": 0.568728089943761,
++   "ci_lo": 0.43989592671277933,
++   "detail": "n=30 clears the floor but the credible interval is too wide (n=30 is below 3x the floor (90))",
++   "hero": 104,
++   "n": 30,
++   "name": "legion_commander",
++   "raw": 0.5333333333333333,
++   "shrunk": 0.5043478260869565,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.5746613580558915,
++   "ci_lo": 0.43956257452373393,
++   "detail": "n=9 is below the 30-game floor",
++   "hero": 61,
++   "n": 9,
++   "name": "broodmother",
++   "raw": 0.6666666666666666,
++   "shrunk": 0.507177033492823,
++   "tier": "insufficient",
++   "why": "below_floor"
++  },
++  {
++   "ci_hi": 0.5696940680209082,
++   "ci_lo": 0.4391589784354437,
++   "detail": "n=24 is below the 30-game floor",
++   "hero": 49,
++   "n": 24,
++   "name": "dragon_knight",
++   "raw": 0.5416666666666666,
++   "shrunk": 0.5044642857142857,
++   "tier": "insufficient",
++   "why": "below_floor"
++  },
++  {
++   "ci_hi": 0.5713964173628483,
++   "ci_lo": 0.43786662790807895,
++   "detail": "n=14 is below the 30-game floor",
++   "hero": 120,
++   "n": 14,
++   "name": "pangolier",
++   "raw": 0.5714285714285714,
++   "shrunk": 0.5046728971962616,
+    "tier": "insufficient",
+    "why": "below_floor"
++  },
++  {
++   "ci_hi": 0.5530076194845606,
++   "ci_lo": 0.43638820937485434,
++   "detail": "n=81 clears the floor but the credible interval is too wide (n=81 is below 3x the floor (90))",
++   "hero": 15,
++   "n": 81,
++   "name": "razor",
++   "raw": 0.48148148148148145,
++   "shrunk": 0.49466192170818507,
++   "tier": "weak",
++   "why": "below_tier"
+   }
+  ]
+ }
+diff --git a/poc/POC-REC-001/out/summary.json b/poc/POC-REC-001/out/summary.json
+index 9950300..5966725 100644
+--- a/poc/POC-REC-001/out/summary.json
++++ b/poc/POC-REC-001/out/summary.json
+@@ -1,6 +1,7 @@
+ {
+  "contrasts": {
+   "POSITION_1": {
++   "adjacent_ci_overlaps": 63,
+    "adjacent_gaps_pp": [
+     0.234,
+     0.022,
+@@ -67,6 +68,12 @@
+     1.015,
+     5.016
+    ],
++   "adjacent_pairs": 64,
++   "bands": [
++    63,
++    1,
++    1
++   ],
+    "by_ci_lo": [
+     "skeleton_king",
+     "broodmother",
+@@ -84,10 +91,13 @@
+    "cut_margin_pp": 0.01537470961920917,
+    "cut_tied": true,
+    "differs": true,
+-   "distinguishable_prefix": 1,
+-   "separation_note": "no two adjacent rows are 1pp apart, so the whole list is one tier: read it as a shortlist, not as a ranking"
++   "display_threshold_pp": 1.0,
++   "is_statistical_test": false,
++   "leading_band_size": 63,
++   "separation_note": "the top 63 rows sit within 1pp of one another on ci_lo: one display band, not an order. 63 of 64 adjacent pairs in the eligible list have overlapping 95% credible intervals, so a band marks where the table breaks, not where the data does"
+   },
+   "POSITION_2": {
++   "adjacent_ci_overlaps": 103,
+    "adjacent_gaps_pp": [
+     0.925,
+     0.382,
+@@ -193,6 +203,10 @@
+     0.455,
+     0.804
+    ],
++   "adjacent_pairs": 103,
++   "bands": [
++    104
++   ],
+    "by_ci_lo": [
+     "visage",
+     "marci",
+@@ -210,10 +224,13 @@
+    "cut_margin_pp": 0.32799330656416714,
+    "cut_tied": true,
+    "differs": true,
+-   "distinguishable_prefix": 1,
+-   "separation_note": "no two adjacent rows are 1pp apart, so the whole list is one tier: read it as a shortlist, not as a ranking"
++   "display_threshold_pp": 1.0,
++   "is_statistical_test": false,
++   "leading_band_size": 104,
++   "separation_note": "the top 104 rows sit within 1pp of one another on ci_lo: one display band, not an order. 103 of 103 adjacent pairs in the eligible list have overlapping 95% credible intervals, so a band marks where the table breaks, not where the data does"
+   },
+   "POSITION_3": {
++   "adjacent_ci_overlaps": 81,
+    "adjacent_gaps_pp": [
+     1.064,
+     0.321,
+@@ -297,6 +314,11 @@
+     0.18,
+     0.241
+    ],
++   "adjacent_pairs": 81,
++   "bands": [
++    1,
++    81
++   ],
+    "by_ci_lo": [
+     "omniknight",
+     "marci",
+@@ -314,10 +336,13 @@
+    "cut_margin_pp": 0.062068121042102575,
+    "cut_tied": true,
+    "differs": true,
+-   "distinguishable_prefix": 2,
+-   "separation_note": "the first 2 rows are each at least 1pp apart from the next; beyond that the gap is inside the intervals, so those rows are one tier rather than an order"
++   "display_threshold_pp": 1.0,
++   "is_statistical_test": false,
++   "leading_band_size": 1,
++   "separation_note": "row 1 sits at least 1pp clear of row 2 on ci_lo, and the next 81 rows form one display band; 81 of 81 adjacent pairs still have overlapping 95% credible intervals"
+   },
+   "POSITION_4": {
++   "adjacent_ci_overlaps": 87,
+    "adjacent_gaps_pp": [
+     1.488,
+     0.495,
+@@ -407,6 +432,12 @@
+     0.252,
+     0.112
+    ],
++   "adjacent_pairs": 87,
++   "bands": [
++    1,
++    84,
++    3
++   ],
+    "by_ci_lo": [
+     "nyx_assassin",
+     "grimstroke",
+@@ -424,10 +455,13 @@
+    "cut_margin_pp": 0.3390852769371122,
+    "cut_tied": true,
+    "differs": true,
+-   "distinguishable_prefix": 2,
+-   "separation_note": "the first 2 rows are each at least 1pp apart from the next; beyond that the gap is inside the intervals, so those rows are one tier rather than an order"
++   "display_threshold_pp": 1.0,
++   "is_statistical_test": false,
++   "leading_band_size": 1,
++   "separation_note": "row 1 sits at least 1pp clear of row 2 on ci_lo, and the next 84 rows form one display band; 87 of 87 adjacent pairs still have overlapping 95% credible intervals"
+   },
+   "POSITION_5": {
++   "adjacent_ci_overlaps": 74,
+    "adjacent_gaps_pp": [
+     0.913,
+     0.301,
+@@ -504,6 +538,11 @@
+     1.513,
+     0.037
+    ],
++   "adjacent_pairs": 74,
++   "bands": [
++    73,
++    2
++   ],
+    "by_ci_lo": [
+     "dazzle",
+     "grimstroke",
+@@ -521,8 +560,10 @@
+    "cut_margin_pp": 0.3325961413793266,
+    "cut_tied": true,
+    "differs": true,
+-   "distinguishable_prefix": 1,
+-   "separation_note": "no two adjacent rows are 1pp apart, so the whole list is one tier: read it as a shortlist, not as a ranking"
++   "display_threshold_pp": 1.0,
++   "is_statistical_test": false,
++   "leading_band_size": 73,
++   "separation_note": "the top 73 rows sit within 1pp of one another on ci_lo: one display band, not an order. 74 of 74 adjacent pairs in the eligible list have overlapping 95% credible intervals, so a band marks where the table breaks, not where the data does"
+   }
+  },
+  "example_draft": {
+@@ -646,6 +687,7 @@
+    "heroes_with_a_cell": 127,
+    "median_cell_n": 99,
+    "median_shrunk": 0.4966641957005189,
++   "pick_weighted_raw": 0.5000234654874824,
+    "pick_weighted_shrunk": 0.5006545699389666,
+    "position_total_picks": 191771,
+    "shortfall": [],
+@@ -742,6 +784,7 @@
+    "heroes_with_a_cell": 127,
+    "median_cell_n": 390,
+    "median_shrunk": 0.49877750611246946,
++   "pick_weighted_raw": 0.4999556337329777,
+    "pick_weighted_shrunk": 0.5006805326452622,
+    "position_total_picks": 191587,
+    "shortfall": [],
+@@ -838,6 +881,7 @@
+    "heroes_with_a_cell": 127,
+    "median_cell_n": 268,
+    "median_shrunk": 0.4937685459940653,
++   "pick_weighted_raw": 0.5000469351356426,
+    "pick_weighted_shrunk": 0.5009917056838651,
+    "position_total_picks": 191754,
+    "shortfall": [],
+@@ -934,6 +978,7 @@
+    "heroes_with_a_cell": 127,
+    "median_cell_n": 463,
+    "median_shrunk": 0.49061032863849763,
++   "pick_weighted_raw": 0.5001976778059845,
+    "pick_weighted_shrunk": 0.5015058450641023,
+    "position_total_picks": 192232,
+    "shortfall": [],
+@@ -1030,6 +1075,7 @@
+    "heroes_with_a_cell": 127,
+    "median_cell_n": 243,
+    "median_shrunk": 0.4899072558647027,
++   "pick_weighted_raw": 0.49994515567952114,
+    "pick_weighted_shrunk": 0.5012885230286986,
+    "position_total_picks": 191451,
+    "shortfall": [],
+diff --git a/poc/POC-REC-001/tools/build_out.py b/poc/POC-REC-001/tools/build_out.py
+index 0f948d8..9754e97 100644
+--- a/poc/POC-REC-001/tools/build_out.py
++++ b/poc/POC-REC-001/tools/build_out.py
+@@ -73,6 +73,7 @@ def main():
+             "heroes_with_a_cell": ctx["heroes_with_a_cell"],
+             "median_cell_n": ctx["median_cell_n"],
+             "median_shrunk": ctx["median_shrunk"],
++            "pick_weighted_raw": ctx["pick_weighted_raw"],
+             "pick_weighted_shrunk": ctx["pick_weighted_shrunk"],
+             "cells_by_tier": ctx["cells_by_tier"],
+             "counts": res["counts"],
+@@ -95,7 +96,12 @@ def main():
+             "cut_margin_pp": res["cut"]["margin_pp"] if res["cut"] else None,
+             "cut_tied": res["cut"]["tied"] if res["cut"] else None,
+             "adjacent_gaps_pp": res["separation"]["adjacent_gaps_pp"],
+-            "distinguishable_prefix": res["separation"]["distinguishable_prefix"],
++            "leading_band_size": res["separation"]["leading_band_size"],
++            "bands": res["separation"]["bands"],
++            "display_threshold_pp": res["separation"]["display_threshold_pp"],
++            "is_statistical_test": res["separation"]["is_statistical_test"],
++            "adjacent_ci_overlaps": res["separation"]["adjacent_ci_overlaps"],
++            "adjacent_pairs": res["separation"]["adjacent_pairs"],
+             "separation_note": res["separation"]["note"],
+         }
+ 
+diff --git a/poc/POC-REC-001/tools/recheck.py b/poc/POC-REC-001/tools/recheck.py
+index 43bd63a..646a43b 100644
+--- a/poc/POC-REC-001/tools/recheck.py
++++ b/poc/POC-REC-001/tools/recheck.py
+@@ -13,6 +13,7 @@ Run: python tools/recheck.py [--json out.json]
+ from __future__ import annotations
+ 
+ import argparse
++import ast
+ import io
+ import json
+ import os
+@@ -55,15 +56,47 @@ def main():
+     s = json.load(io.open(SUMMARY, encoding="utf-8"))
+     txt = io.open(README, encoding="utf-8").read()
+ 
+-    # --- table 1: coverage, median sample, eligible count, separable ranks, cut margin
++    # --- table 1: coverage, median sample, eligible count, leading band, cut margin
+     for i, pos in enumerate(R.POSITIONS, start=1):
+         d = s["positions"][pos]
+         ct = s["contrasts"][pos]
+         line = "| %d | %d | %d | %d | **%d** | %.2fpp |" % (
+             i, d["heroes_with_a_cell"], d["median_cell_n"], d["counts"]["eligible"],
+-            ct["distinguishable_prefix"], abs(ct["cut_margin_pp"]))
++            ct["leading_band_size"], abs(ct["cut_margin_pp"]))
+         ck_in("table 1 row, position %d" % i, line)
+ 
++    # --- the band split has to be internally consistent: sizes rebuilt from the gaps must
++    #     equal the bands, and the bands must cover the eligible list exactly
++    for pos in R.POSITIONS:
++        ct = s["contrasts"][pos]
++        thr, gaps, bands = ct["display_threshold_pp"], ct["adjacent_gaps_pp"], ct["bands"]
++        want, cur = [], 1
++        for g in gaps:
++            if g >= thr:
++                want.append(cur)
++                cur = 1
++            else:
++                cur += 1
++        want.append(cur)
++        ck("position %s: bands rebuild from adjacent_gaps_pp" % pos, want, bands)
++        ck("position %s: bands cover the eligible list" % pos,
++           s["positions"][pos]["counts"]["eligible"], sum(bands))
++
++    # --- the prose in section 1 quotes these three derived facts by name; a band count
++    #     typed into a sentence is exactly the kind of figure that goes stale unnoticed
++    tot_pairs = sum(s["contrasts"][p]["adjacent_pairs"] for p in R.POSITIONS)
++    tot_ov = sum(s["contrasts"][p]["adjacent_ci_overlaps"] for p in R.POSITIONS)
++    ck_in("the adjacent-pair overlap sentence is quoted",
++          "%d 个相邻对，其中 %d 对" % (tot_pairs, tot_ov))
++    ck_in("position 1 leading band is quoted", "位置 1 的前 %d 名"
++          % s["contrasts"]["POSITION_1"]["leading_band_size"])
++    ck_in("position 5 leading band is quoted", "位置 5 的前 %d 名"
++          % s["contrasts"]["POSITION_5"]["leading_band_size"])
++    e2 = s["positions"]["POSITION_2"]["counts"]["eligible"]
++    ck("position 2 is a single band", [e2], s["contrasts"]["POSITION_2"]["bands"])
++    ck_in("position 2 one-band sentence is quoted",
++          "位置 2 的 **%d 个合格候选全在一档之内**" % e2)
++
+     # --- table 2: the five names per position, with shrunk / lo / n
+     for i, pos in enumerate(R.POSITIONS, start=1):
+         d = s["positions"][pos]
+@@ -113,11 +146,18 @@ def main():
+     by_lo = [p["name"] for p in R.recommend("POSITION_2", top=5, rank_by="ci_lo")["picks"]]
+     ck("default key drops dark_seer from the top 5", False, "dark_seer" in by_lo)
+ 
+-    # --- baseline: a construction, so it must sit at 0.5 to 3 decimals
++    # --- baseline: the raw mean is the construction, the shrunk mean is a statistic.
++    #     Two different claims, so two different checks -- the single 0.5+-0.01 check this
++    #     replaced was testing the shrunk mean against an identity it need not satisfy.
++    raws = [s["positions"][p]["pick_weighted_raw"] for p in R.POSITIONS]
++    shrs = [s["positions"][p]["pick_weighted_shrunk"] for p in R.POSITIONS]
+     for i, pos in enumerate(R.POSITIONS, start=1):
+-        w = s["positions"][pos]["pick_weighted_shrunk"]
+-        ck("position %d pick-weighted mean sits on 0.5" % i, True, abs(w - 0.5) <= 0.01)
+-    ck_in("the baseline range is quoted", "0.5007–0.5015")
++        w = s["positions"][pos]["pick_weighted_raw"]
++        ck("position %d raw pick-weighted mean is 0.5 to 2e-3" % i, True, abs(w - 0.5) <= 2e-3)
++        ck("position %d shrunk mean drifts from raw by <=0.005" % i, True,
++           abs(s["positions"][pos]["pick_weighted_shrunk"] - w) <= 0.005)
++    ck_in("the raw baseline range is quoted", "%.6f–%.6f" % (min(raws), max(raws)))
++    ck_in("the shrunk mean range is quoted", "%.6f–%.6f" % (min(shrs), max(shrs)))
+ 
+     # --- the universe
+     ck("128 heroes", 128, len(R.M.HERO_IDS))
+@@ -153,10 +193,31 @@ def main():
+     for i, pos in enumerate(R.POSITIONS, start=1):
+         ck("position %d lists 5 names" % i, 5, len(s["positions"][pos]["top"]))
+ 
+-    # --- the README must not still claim a CI column that the table no longer prints
+-    ck("no stale '95% CI' column header", False, "95% CI          evidence" in txt)
++    # --- terminology: a Beta posterior percentile is a credible interval. Calling it a
++    #     confidence interval would claim a repeated-sampling guarantee this never had.
++    ck("README never says '95% CI'", False, "95% CI" in txt)
++    ck("README never says 'confidence interval'", False, "confidence interval" in txt.lower())
++    ck("README never says 置信区间", False, "置信区间" in txt)
++    ck_in("README says 95% 可信区间", "95% 可信区间")
+     ck_in("the lo column is explained", "排序键 = 区间下界 `lo`（保守）")
+ 
++    # --- the test-case count is counted from the source, not from a run: the number in
++    #     the README is a claim about the file, so it is checked against the file.
++    src = io.open(os.path.join(HERE, "test_recommend.py"), encoding="utf-8").read()
++    n_cases = sum(1 for node in ast.walk(ast.parse(src))
++                  if isinstance(node, ast.Call) and getattr(node.func, "id", "") == "check")
++    m2 = re.search(r"python tools/test_recommend\.py\s+#\s+(\d+)/(\d+)", txt)
++    ck("README states the test-case count the source defines",
++       [n_cases, n_cases], [int(x) for x in m2.groups()] if m2 else None)
++
++    # --- and this script's own count, checked last so that it is the final row and the
++    #     total it compares against is the total the run prints. "48/48" survived a whole
++    #     review round because nothing read it back; this row is the read-back.
++    total = len(RESULTS) + 1
++    m = re.search(r"python tools/recheck\.py\s+#\s+(\d+)/(\d+)", txt)
++    ck("README states this run's recheck count",
++       "%d/%d" % (total, total), "%s/%s" % m.groups() if m else None)
++
+     bad = [r for r in RESULTS if not r["ok"]]
+     for r in RESULTS:
+         if not r["ok"]:
+diff --git a/poc/POC-REC-001/tools/recommend.py b/poc/POC-REC-001/tools/recommend.py
+index 4ff380c..15778ad 100644
+--- a/poc/POC-REC-001/tools/recommend.py
++++ b/poc/POC-REC-001/tools/recommend.py
+@@ -1,9 +1,13 @@
+ """Rank one position's heroes by their own win rate, and say how strong the evidence is.
+ 
+ What this is: for one position, the hero-by-position win rate of the settled week,
+-shrunk toward 0.5 by WIN_PRIOR pseudo-observations, with a 95% Beta interval and the
+-evidence tier DATA-003 already defines. Every number here comes from
+-`(position, hero, picks, wins)` -- nothing else.
++shrunk toward 0.5 by WIN_PRIOR pseudo-observations, with a 95% credible interval from
++the Beta posterior and the evidence tier DATA-003 already defines. Every number here
++comes from `(position, hero, picks, wins)` -- nothing else.
++
++The interval is a credible interval: it is the 2.5th-97.5th percentile of the posterior
++under the stated Beta prior. It is not a confidence interval, and it carries no
++repeated-sampling guarantee -- the prior is declared rather than calibrated.
+ 
+ What this is not: a counter or synergy model. DATA-003 measured 0 of 7,341 hero pairs
+ reaching n>=30, so a pair term in a score would be a prior presented as a measurement.
+@@ -15,6 +19,7 @@ this hero in this position. Hero strength, player skill, pick order and the rest
+ draft are all inside that single number; picking the hero does not transfer it.
+ """
+ import functools
++import math
+ import os
+ import statistics
+ import sys
+@@ -50,6 +55,53 @@ TIER_WORD = {"no_cell": "no cell", "insufficient": "insufficient",
+              "weak": "weak", "moderate": "moderate", "strong": "strong"}
+ 
+ 
++def check_min_n(min_n):
++    """`min_n` is a game count: a positive integer, not 30.0 and not True.
++
++    Guarded at the computation entry, not only at the CLI, because `recommend()` is
++    imported directly by tests, by build_out.py and by anything that reads this module.
++    A floor of 0 silently turns every thin cell into a ranked row, so it fails here.
++    """
++    if isinstance(min_n, bool) or not isinstance(min_n, int):
++        raise TypeError("min_n must be a positive integer, got %r (%s)"
++                        % (min_n, type(min_n).__name__))
++    if min_n < 1:
++        raise ValueError("min_n must be a positive integer, got %d" % min_n)
++    return min_n
++
++
++def check_strength(strength):
++    """`None` means the declared default; anything else must be a finite number > 0.
++
++    NaN and Infinity pass `float()` and then poison every row downstream: NaN compares
++    false against every tier boundary, so the whole position silently returns nothing
++    rather than an error. They are refused here.
++    """
++    if strength is None:
++        return float(M.WIN_PRIOR)
++    if isinstance(strength, bool):
++        raise ValueError("strength must be a finite positive number, got %r" % (strength,))
++    try:
++        s = float(strength)
++    except (TypeError, ValueError):
++        raise ValueError("strength must be a finite positive number, got %r" % (strength,))
++    if math.isnan(s) or math.isinf(s):
++        raise ValueError("strength must be finite, got %r" % (strength,))
++    if s <= 0:
++        raise ValueError("strength must be > 0, got %r" % (strength,))
++    return s
++
++
++def check_top(top):
++    """A row count: a positive integer. Slicing with 2.5 raises two frames later."""
++    if isinstance(top, bool) or not isinstance(top, int):
++        raise TypeError("top must be a positive integer, got %r (%s)"
++                        % (top, type(top).__name__))
++    if top < 1:
++        raise ValueError("top must be a positive integer, got %d" % top)
++    return top
++
++
+ @functools.lru_cache(maxsize=1)
+ def hero_names():
+     """{id: 'antimage'} from constants.heroes -- the same catalogue R1 draws HERO_IDS from.
+@@ -96,7 +148,8 @@ def cell_rows(pos, strength=None, min_n=M.DEFAULT_MIN_N, epoch=None):
+     position look like it had fewer candidates than it has, and the count of such
+     heroes is itself a data-coverage fact worth printing.
+     """
+-    s = M.WIN_PRIOR if strength is None else float(strength)
++    s = check_strength(strength)
++    min_n = check_min_n(min_n)
+     pop = population(epoch)
+     d = pop[pos]
+     total = float(d["total"])
+@@ -147,6 +200,7 @@ def position_context(pos, strength=None, min_n=M.DEFAULT_MIN_N, epoch=None):
+         "median_cell_n": statistics.median([r["n"] for r in seen]) if seen else 0,
+         "max_cell_n": max((r["n"] for r in seen), default=0),
+         "median_shrunk": statistics.median(shr) if shr else None,
++        "pick_weighted_raw": (sum(r["raw"] * r["n"] for r in seen) / weight) if weight else None,
+         "pick_weighted_shrunk": (sum(r["shrunk"] * r["n"] for r in seen) / weight) if weight else None,
+         "cells_by_tier": tiers,
+         "observed_floor": {
+@@ -156,9 +210,17 @@ def position_context(pos, strength=None, min_n=M.DEFAULT_MIN_N, epoch=None):
+         },
+         "baseline": {
+             "value": 0.5,
+-            "basis": "each match has one winner per position, so the pick-weighted mean "
+-                     "win rate of a position is 0.5 by construction; 0.5 is the "
+-                     "no-information baseline, not the average hero",
++            "basis": "each recorded player-slot in a finished match is a win or a loss, so "
++                     "the pick-weighted mean of the raw rate is 0.5 by construction; 0.5 is "
++                     "the no-information baseline, not the average hero",
++            "raw_is_the_construction": "the pick-weighted mean of the raw rate is 0.5 up to "
++                                       "record completeness; the observed deviation is "
++                                       "<=2e-4 and comes from player-slots whose outcome is "
++                                       "not carried in the aggregate, not from the model",
++            "shrunk_is_not": "the pick-weighted mean of the shrunk rate is a separate "
++                             "statistic, not an identity: shrinkage is per-row and "
++                             "non-linear, so it moves rows with different n by different "
++                             "amounts and does not need to land on 0.5",
+         },
+     }
+ 
+@@ -171,14 +233,31 @@ def _sort_key(row, rank_by):
+     raise ValueError("rank_by must be 'shrunk' or 'ci_lo', not %r" % (rank_by,))
+ 
+ 
++def _withheld_key(row, rank_by):
++    """The same key and direction as the ranked list, with no-cell rows kept last.
++
++    `withheld` is meant to show which thin rows would have contested the top had the
++    evidence been there, so it has to move with `rank_by`. Ordering it by `shrunk` while
++    the main list is ordered by the lower bound would answer a different question under
++    the same heading. A `no_cell` row has no value on either key, so it sorts last
++    instead of being treated as a zero.
++    """
++    primary = row["ci_lo"] if rank_by == "ci_lo" else row["shrunk"]
++    # The key sorts ascending on -value, so "no value at all" has to be the largest key,
++    # not the smallest: a no-cell row printed above a measured row would read as the best
++    # of the weak.
++    value = 1.0e9 if primary is None else -primary
++    return (value, -(row["n"] or 0), row["hero"])
++
++
+ def _reason(row, ctx):
+     med = ctx["median_shrunk"]
+     vs_base = (row["shrunk"] - 0.5) * 100.0
+     parts = [
+         "n=%s, %s shrunk (raw %s)" % (format(row["n"], ","),
+                                       pct(row["shrunk"]), pct(row["raw"])),
+-        "95%% CI %s-%s (half-width %.3f)" % (pct(row["ci_lo"]), pct(row["ci_hi"]),
+-                                             row["half_width"]),
++        "95%% CrI %s-%s (half-width %.3f)" % (pct(row["ci_lo"]), pct(row["ci_hi"]),
++                                              row["half_width"]),
+         "%s evidence: %s" % (TIER_WORD[row["tier"]], row["tier_reason"]),
+     ]
+     if med is not None:
+@@ -206,7 +285,7 @@ def recommend(pos, exclude=(), top=5, min_n=M.DEFAULT_MIN_N, min_tier="moderate"
+     recommendation, it is a placeholder. Set it to 'weak' to see those rows labelled
+     instead of dropped, or 'strong' to see how few survive.
+ 
+-    `rank_by` defaults to ci_lo, the lower end of the interval, and that is a deliberate
++    `rank_by` defaults to ci_lo, the lower end of the credible interval, and that is a deliberate
+     choice rather than a taste: on POSITION_2 a 91-game row (dark_seer, raw 63.7%) ranks
+     fourth by point estimate ahead of a 5,319-game row, because 200 pseudo-observations
+     only pulls 63.7% down to 54.3%. Ranking on the lower bound demotes it without needing
+@@ -214,8 +293,11 @@ def recommend(pos, exclude=(), top=5, min_n=M.DEFAULT_MIN_N, min_tier="moderate"
+     """
+     if min_tier not in TIER_ORDER or min_tier in ("no_cell", "insufficient"):
+         raise ValueError("min_tier must be one of weak/moderate/strong")
+-    if top < 1:
+-        raise ValueError("top must be >= 1")
++    if rank_by not in ("ci_lo", "shrunk"):
++        raise ValueError("rank_by must be 'shrunk' or 'ci_lo', not %r" % (rank_by,))
++    top = check_top(top)
++    min_n = check_min_n(min_n)
++    strength = check_strength(strength)
+ 
+     rows = cell_rows(pos, strength, min_n, epoch)
+     ctx = position_context(pos, strength, min_n, epoch)
+@@ -265,16 +347,16 @@ def recommend(pos, exclude=(), top=5, min_n=M.DEFAULT_MIN_N, min_tier="moderate"
+             detail = "n=%d is below the %d-game floor" % (r["n"], min_n)
+         else:
+             why = "below_tier"
+-            detail = "n=%d clears the floor but the interval is too wide (%s)" % (
++            detail = "n=%d clears the floor but the credible interval is too wide (%s)" % (
+                 r["n"], r["tier_reason"])
+         withheld.append({"hero": r["hero"], "name": r["name"], "why": why,
+                          "detail": detail, "n": r["n"], "shrunk": r["shrunk"],
+                          "raw": r["raw"], "ci_lo": r["ci_lo"], "ci_hi": r["ci_hi"],
+                          "tier": r["tier"]})
+-    # Sorted by the same key as the ranking, so the list reads as "the ones that would
+-    # have contested the top 5 if the evidence had been there" rather than as a dump.
+-    withheld.sort(key=lambda r: (-(r["shrunk"] if r["shrunk"] is not None else -1.0),
+-                                 -(r["n"] or 0), r["hero"]))
++    # Sorted by the same key and direction as the ranked list, so this reads as "the rows
++    # that would have contested the top had the evidence been there" rather than as a
++    # dump -- and so the two lists cannot disagree about what "better" means.
++    withheld.sort(key=lambda r: _withheld_key(r, rank_by))
+ 
+     shortfall = []
+     if len(picks) < top:
+@@ -299,29 +381,68 @@ def recommend(pos, exclude=(), top=5, min_n=M.DEFAULT_MIN_N, min_tier="moderate"
+                     "ranking key" % abs(margin) if abs(margin) < 0.5 else None,
+         }
+ 
+-    # How many ranks this position can tell apart. The intervals of the top rows overlap,
+-    # so "which of the first three is best" is not a question this data answers; "is this
+-    # row better than the middle of the pool" is. Recording the run of >=1pp gaps from the
+-    # top keeps that distinction in the output instead of in a sentence nobody reads.
++    # A display banding device, and nothing more. Rows are grouped by whether the
++    # adjacent gap on the ranking key reaches a round 1pp; that is where a table should
++    # break, not a claim about which hero is better. No interval or posterior comparison
++    # is performed here, and on this data that matters: nearly every adjacent pair has
++    # overlapping credible intervals -- including some that clear 1pp by a wide margin --
++    # so a band marks where the table breaks, not where the data does. The counts are
++    # emitted (adjacent_pairs / adjacent_ci_overlaps) rather than asserted in prose.
++    # Hence the field names say "band", the note says "display", and
++    # `is_statistical_test` is False: a reader must not be able to lift a number out of
++    # this block and cite it as a significance result.
+     key = "ci_lo" if rank_by == "ci_lo" else "shrunk"
+     gaps_all = [(eligible[i][key] - eligible[i + 1][key]) * 100.0
+                 for i in range(len(eligible) - 1)]
+-    prefix = 1 if gaps_all else 0
++    threshold = 1.0
++    bands = []
++    current = 1 if eligible else 0
+     for g in gaps_all:
+-        if g >= 1.0:
+-            prefix += 1
++        if g >= threshold:
++            bands.append(current)
++            current = 1
+         else:
+-            break
++            current += 1
++    if eligible:
++        bands.append(current)
++
++    pairs = sum(1 for i in range(len(eligible) - 1)
++                if eligible[i]["ci_lo"] is not None and eligible[i + 1]["ci_hi"] is not None)
++    overlaps = sum(1 for i in range(len(eligible) - 1)
++                   if eligible[i]["ci_lo"] is not None and eligible[i + 1]["ci_hi"] is not None
++                   and eligible[i]["ci_lo"] <= eligible[i + 1]["ci_hi"])
++
++    if not eligible:
++        note = "no candidate clears the evidence bar at this position, so there is nothing to band"
++    elif len(eligible) == 1:
++        note = ("only one row clears the evidence bar at this position: a single candidate, "
++                "not a ranking")
++    elif bands[0] >= 2:
++        note = ("the top %d rows sit within %gpp of one another on %s: one display band, not "
++                "an order. %d of %d adjacent pairs in the eligible list have overlapping 95%% "
++                "credible intervals, so a band marks where the table breaks, not where the "
++                "data does" % (bands[0], threshold, key, overlaps, pairs))
++    else:
++        note = ("row 1 sits at least %gpp clear of row 2 on %s, and the next %d rows form one "
++                "display band; %d of %d adjacent pairs still have overlapping 95%% credible "
++                "intervals"
++                % (threshold, key, bands[1] if len(bands) > 1 else 0, overlaps, pairs))
++
+     separation = {
+         "key": key,
+         "adjacent_gaps_pp": [round(g, 3) for g in gaps_all],
+-        "distinguishable_prefix": prefix,
+-        "threshold_pp": 1.0,
+-        "note": ("the first %d rows are each at least 1pp apart from the next; beyond "
+-                 "that the gap is inside the intervals, so those rows are one tier rather "
+-                 "than an order" % prefix) if prefix >= 2 else
+-                ("no two adjacent rows are 1pp apart, so the whole list is one tier: read "
+-                 "it as a shortlist, not as a ranking"),
++        "display_threshold_pp": threshold,
++        "leading_band_size": bands[0] if bands else 0,
++        "bands": bands,
++        "bands_meaning": "row counts of consecutive groups whose adjacent gaps stay below "
++                         "display_threshold_pp; a presentation device, not a test",
++        "adjacent_pairs": pairs,
++        "adjacent_ci_overlaps": overlaps,
++        "is_statistical_test": False,
++        "basis": "adjacent point gaps on the ranking key, cut at a round %gpp; a "
++                 "presentation device for where to break a table, not a test of whether "
++                 "any two rows differ" % threshold,
++        "note": note,
+     }
+ 
+     return {
+@@ -330,7 +451,7 @@ def recommend(pos, exclude=(), top=5, min_n=M.DEFAULT_MIN_N, min_tier="moderate"
+         "rank_by": rank_by,
+         "min_tier": min_tier,
+         "min_n": min_n,
+-        "win_prior": (M.WIN_PRIOR if strength is None else float(strength)),
++        "win_prior": strength,
+         "win_prior_calibrated": False,
+         "settled_week_epoch": int(M.settled_epoch() if epoch is None else epoch),
+         "context": ctx,
+diff --git a/poc/POC-REC-001/tools/recommend_cli.py b/poc/POC-REC-001/tools/recommend_cli.py
+index 174d7d0..9a0c812 100644
+--- a/poc/POC-REC-001/tools/recommend_cli.py
++++ b/poc/POC-REC-001/tools/recommend_cli.py
+@@ -76,9 +76,9 @@ def render(res):
+                          % (p["rank"], p["name"], 100 * p["shrunk"], 100 * p["ci_lo"],
+                             format(p["n"], ","), p["tier"],
+                             100 * (p["shrunk"] - 0.5)))
+-        lines.append("  (lo = lower end of the 95%% interval %s; full intervals are in the "
+-                     "JSON)" % ("- the ranking key" if res["rank_by"] == "ci_lo"
+-                                else "- not the ranking key here"))
++        lines.append("  (lo = lower end of the 95%% credible interval %s; full intervals "
++                     "are in the JSON)" % ("- the ranking key" if res["rank_by"] == "ci_lo"
++                                           else "- not the ranking key here"))
+     else:
+         lines.append("  (no candidate clears the '%s' bar at this position)"
+                      % res["min_tier"])
+@@ -159,8 +159,14 @@ def main(argv=None):
+ 
+     pos = normalise_position(a.position)
+     exclude = parse_heroes(a.picked + a.banned + a.exclude, "--picked/--banned/--exclude")
+-    res = R.recommend(pos, exclude=exclude, top=a.top, min_n=a.min_n,
+-                      min_tier=a.min_tier, rank_by=a.rank_by, strength=a.strength)
++    # The range checks live on the computation entry, not here: `--strength nan` parses as a
++    # float and only fails once it reaches the posterior. This catches whatever that entry
++    # refuses and prints it as a one-line message instead of a traceback.
++    try:
++        res = R.recommend(pos, exclude=exclude, top=a.top, min_n=a.min_n,
++                          min_tier=a.min_tier, rank_by=a.rank_by, strength=a.strength)
++    except (TypeError, ValueError) as exc:
++        raise SystemExit("invalid argument: %s" % exc)
+ 
+     if a.out:
+         j, t = write_outputs(a.out, res)
+diff --git a/poc/POC-REC-001/tools/test_recommend.py b/poc/POC-REC-001/tools/test_recommend.py
+index 2b50f54..c1e8729 100644
+--- a/poc/POC-REC-001/tools/test_recommend.py
++++ b/poc/POC-REC-001/tools/test_recommend.py
+@@ -70,13 +70,37 @@ def _():
+     return {"shrunk": round(post["shrunk"], 4), "tier": tier}
+ 
+ 
+-@check("statistics", "the 0.5 baseline is a construction: pick-weighted mean is 0.5")
++@check("statistics", "the raw pick-weighted mean is 0.5 by construction (up to record completeness)")
+ def _():
++    # The construction is exact: every recorded player-slot in a finished match is a win
++    # or a loss, so the pick-weighted mean of the raw rate is 0.5. What is left over is
++    # record completeness, not the estimator, which is why the tolerance is 2e-3 -- wide
++    # enough for the observed 2e-4 residual, and 25x tighter than treating this as "0.5 to
++    # within a percentage point".
+     out = {}
+     for pos in R.POSITIONS:
+         ctx = R.position_context(pos)
+-        assert close(ctx["pick_weighted_shrunk"], 0.5, 0.01), (pos, ctx["pick_weighted_shrunk"])
+-        out[pos] = round(ctx["pick_weighted_shrunk"], 4)
++        raw = ctx["pick_weighted_raw"]
++        assert raw is not None, pos
++        assert abs(raw - 0.5) <= 2e-3, (pos, raw)
++        out[pos] = round(raw, 6)
++    return out
++
++
++@check("statistics", "the shrunk pick-weighted mean is a statistic, not an identity")
++def _():
++    # Shrinkage is per-row and non-linear: a 91-game row and a 5,319-game row move by
++    # different amounts, so the weighted mean of the shrunk rate has no reason to land on
++    # 0.5 and must not be asserted at 0.5 (the earlier version of this test did exactly
++    # that, with a 0.01 tolerance that hid the difference). What can be said is that the
++    # move is small and bounded, and that it is not the construction the raw mean is.
++    out = {}
++    for pos in R.POSITIONS:
++        ctx = R.position_context(pos)
++        raw, shr = ctx["pick_weighted_raw"], ctx["pick_weighted_shrunk"]
++        assert abs(shr - raw) <= 0.005, (pos, raw, shr)
++        out[pos] = {"raw": round(raw, 6), "shrunk": round(shr, 6),
++                    "drift_pp": round((shr - raw) * 100.0, 4)}
+     return out
+ 
+ 
+@@ -147,32 +171,45 @@ def _():
+     return {"rows": len(res["picks"]), "min_n_seen": min(p["n"] for p in res["picks"])}
+ 
+ 
+-@check("ranking", "separation reports the run of >=1pp gaps, and it matches the gaps")
++@check("ranking", "the band split is labelled a display device and rebuilds from its own gaps")
+ def _():
+     res = R.recommend("POSITION_2", top=5, rank_by="ci_lo")
+     sep = res["separation"]
+-    gaps = sep["adjacent_gaps_pp"]
++    gaps, thr = sep["adjacent_gaps_pp"], sep["display_threshold_pp"]
+     assert sep["key"] == "ci_lo"
++    assert sep["is_statistical_test"] is False, sep["is_statistical_test"]
+     assert all(g >= -1e-9 for g in gaps), gaps[:5]          # descending key
+-    run = 1
++    # A band ends where a gap reaches the threshold. Rebuilding the sizes from the gaps
++    # printed beside them is the only way to know the two describe the same thing.
++    want, cur = [], 1
+     for g in gaps:
+-        if g >= sep["threshold_pp"]:
+-            run += 1
++        if g >= thr:
++            want.append(cur)
++            cur = 1
+         else:
+-            break
+-    assert sep["distinguishable_prefix"] == run, (sep["distinguishable_prefix"], run)
+-    assert res["picks"][0]["ci_lo"] >= res["picks"][-1]["ci_lo"]
+-    return {"prefix": sep["distinguishable_prefix"], "first_gaps": gaps[:4]}
+-
+-
+-@check("ranking", "a flat position is reported as a shortlist, not as an order")
++            cur += 1
++    want.append(cur)
++    assert sep["bands"] == want, (sep["bands"][:8], want[:8])
++    assert sep["leading_band_size"] == want[0]
++    assert sum(sep["bands"]) == res["counts"]["eligible"], (sum(sep["bands"]), res["counts"]["eligible"])
++    assert sep["adjacent_ci_overlaps"] <= sep["adjacent_pairs"], sep
++    assert "display" in sep["note"], sep["note"]
++    return {"bands": sep["bands"][:6], "leading": sep["leading_band_size"],
++            "overlaps": "%d/%d" % (sep["adjacent_ci_overlaps"], sep["adjacent_pairs"])}
++
++
++@check("ranking", "a position whose rows all sit inside one band says so, instead of implying an order")
+ def _():
+-    # POSITION_1 is the flat one: no two adjacent rows are 1pp apart on the lower bound
+-    res = R.recommend("POSITION_1", top=5, rank_by="ci_lo")
++    # POSITION_2: every moderate+ row is inside a single 1pp band, so the TOP5 cut is a
++    # presentation choice made inside a tie, and the output has to say that rather than
++    # let five rows imply five distinguishable ranks.
++    res = R.recommend("POSITION_2", top=5, rank_by="ci_lo")
+     sep = res["separation"]
+-    assert sep["distinguishable_prefix"] == 1, sep
+-    assert "shortlist" in sep["note"], sep["note"]
+-    return {"prefix": sep["distinguishable_prefix"], "note": sep["note"][:60]}
++    assert len(sep["bands"]) == 1, sep["bands"]
++    assert sep["leading_band_size"] == res["counts"]["eligible"], (
++        sep["leading_band_size"], res["counts"]["eligible"])
++    assert "one display band" in sep["note"], sep["note"]
++    return {"eligible": res["counts"]["eligible"], "note": sep["note"][:70]}
+ 
+ 
+ @check("ranking", "the cut between #top and #top+1 is reported, and ties are called ties")
+@@ -274,6 +311,30 @@ def _():
+     return checked
+ 
+ 
++@check("evidence", "withheld follows the same key and direction as the ranked list")
++def _():
++    # A floor above every cell makes the whole universe withheld, so both keys can be
++    # inspected over the same 128 rows. Ordering withheld by `shrunk` while the main list
++    # is ordered by `ci_lo` used to be the bug: the two lists answered different questions
++    # under the same heading.
++    out = {}
++    orders = {}
++    for key, field in (("ci_lo", "ci_lo"), ("shrunk", "shrunk")):
++        res = R.recommend("POSITION_1", top=5, min_n=10 ** 7, rank_by=key)
++        wh = res["withheld"]
++        vals = [w[field] for w in wh if w[field] is not None]
++        assert vals == sorted(vals, reverse=True), (key, vals[:8])
++        none_at = [i for i, w in enumerate(wh) if w[field] is None]
++        assert not none_at or none_at == list(range(none_at[0], len(wh))), (key, none_at)
++        orders[key] = [w["hero"] for w in wh]
++        out[key] = {"rows": len(wh), "head": [w["name"] for w in wh[:3]],
++                    "no_value_rows": len(none_at)}
++    assert orders["ci_lo"] != orders["shrunk"], \
++        "both keys produced the same withheld order, so this test cannot tell them apart"
++    out["orders_differ"] = True
++    return out
++
++
+ @check("evidence", "the output states that no pair term was used")
+ def _():
+     res = R.recommend("POSITION_5", top=5)
+@@ -310,17 +371,91 @@ def _():
+     return {"picks": [p["name"] for p in file_obj["picks"]]}
+ 
+ 
+-@check("contract", "impossible arguments exit non-zero instead of guessing")
++@check("contract", "impossible arguments exit non-zero with a named reason, not a traceback")
+ def _():
+-    rc = {}
+-    for args in (["--position", "6"], ["--position", "mid"], ["--top", "0"],
+-                 ["--position", "2", "--picked", "not_a_hero"],
+-                 ["--position", "2", "--min-tier", "insufficient"]):
++    cases = (
++        ["--position", "6"],
++        ["--position", "mid"],
++        ["--position", "2", "--top", "0"],
++        ["--position", "2", "--picked", "not_a_hero"],
++        ["--position", "2", "--min-tier", "insufficient"],
++        ["--position", "2", "--min-n", "0"],
++        ["--position", "2", "--min-n", "-30"],
++        ["--position", "2", "--strength", "0"],
++        ["--position", "2", "--strength", "-1"],
++        ["--position", "2", "--strength", "nan"],
++        ["--position", "2", "--strength", "inf"],
++    )
++    seen = {}
++    for args in cases:
+         p = subprocess.run([sys.executable, os.path.join(HERE, "recommend_cli.py")] + args,
+                            capture_output=True, text=True)
+         assert p.returncode != 0, (args, p.stdout[-200:])
+-        rc[" ".join(args)] = p.returncode
+-    return rc
++        lines = [x for x in (p.stderr or "").strip().splitlines() if x.strip()]
++        assert lines, ("nothing on stderr", args)
++        last = lines[-1]
++        assert "Traceback" not in last, (args, last)
++        assert any(s in last for s in ("invalid argument", "position must be",
++                                       "invalid choice", "no hero named")), (args, last)
++        seen[" ".join(args)] = last[:110]
++    return seen
++
++
++@check("contract", "the range checks live on the computation entry, not only on the CLI")
++def _():
++    # `recommend()` is imported directly by build_out.py and by this file, so a check that
++    # only lives in argparse protects nobody. NaN is the case that matters: it passes
++    # float(), compares false against every tier boundary, and silently empties the list.
++    nan, inf = float("nan"), float("inf")
++    cases = (
++        ("recommend min_n=0", lambda: R.recommend("POSITION_2", min_n=0), "min_n"),
++        ("recommend min_n=-5", lambda: R.recommend("POSITION_2", min_n=-5), "min_n"),
++        ("recommend min_n=30.0", lambda: R.recommend("POSITION_2", min_n=30.0), "min_n"),
++        ("recommend min_n=True", lambda: R.recommend("POSITION_2", min_n=True), "min_n"),
++        ("recommend strength=0", lambda: R.recommend("POSITION_2", strength=0), "strength"),
++        ("recommend strength=-1", lambda: R.recommend("POSITION_2", strength=-1), "strength"),
++        ("recommend strength=nan", lambda: R.recommend("POSITION_2", strength=nan), "strength"),
++        ("recommend strength=inf", lambda: R.recommend("POSITION_2", strength=inf), "strength"),
++        ("recommend strength=-inf", lambda: R.recommend("POSITION_2", strength=-inf), "strength"),
++        ("recommend strength='abc'", lambda: R.recommend("POSITION_2", strength="abc"), "strength"),
++        ("recommend top=0", lambda: R.recommend("POSITION_2", top=0), "top"),
++        ("recommend top=2.5", lambda: R.recommend("POSITION_2", top=2.5), "top"),
++        ("recommend rank_by='nope'", lambda: R.recommend("POSITION_2", rank_by="nope"), "rank_by"),
++        ("cell_rows min_n=0", lambda: R.cell_rows("POSITION_2", min_n=0), "min_n"),
++        ("cell_rows strength=nan", lambda: R.cell_rows("POSITION_2", strength=nan), "strength"),
++        ("position_context strength=nan",
++         lambda: R.position_context("POSITION_2", strength=nan), "strength"),
++        ("sweep min_n=0", lambda: R.sweep("POSITION_2", min_n=0), "min_n"),
++    )
++    seen = []
++    for name, fn, word in cases:
++        try:
++            fn()
++        except (TypeError, ValueError) as exc:
++            assert word in str(exc), (name, str(exc))
++            seen.append(name)
++        else:
++            raise AssertionError("%s was accepted" % name)
++    # and the legal values must still work, or the guard would be a wall
++    ok = R.recommend("POSITION_2", top=3, min_n=30, strength=50.0)
++    assert len(ok["picks"]) <= 3
++    return {"refused": len(seen), "legal_strength_50_ok": True}
++
++
++@check("contract", "the terminal output says credible interval, never confidence interval")
++def _():
++    p = subprocess.run([sys.executable, os.path.join(HERE, "recommend_cli.py"),
++                        "--position", "2", "--top", "3"],
++                       capture_output=True, text=True)
++    assert p.returncode == 0, p.stderr[-300:]
++    txt = p.stdout
++    assert "credible interval" in txt, txt[:400]
++    assert "95% CI" not in txt, [l for l in txt.splitlines() if "95% CI" in l]
++    assert "confidence interval" not in txt, [l for l in txt.splitlines()
++                                              if "confidence" in l]
++    # the JSON reason string carries the same wording as the terminal
++    assert "95% CrI" in txt or "credible interval" in txt
++    return {"credible_mentions": txt.count("credible interval")}
+ 
+ 
+ @check("contract", "position may be written as 2 or POSITION_2, and both agree")

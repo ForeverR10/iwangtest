@@ -1,0 +1,37 @@
+=== git rev-parse HEAD (product repo) ===
+b178482b25a6c262cbba795aa44fe9f55a9b505f
+
+=== python tools/test_recommend.py ===
+ok   statistics  the shrunk rate equals DATA-003's hero_win_rates, cell for cell
+ok   statistics  a 5-of-5 cell shrinks to 51.2% and is refused, not ranked
+ok   statistics  the raw pick-weighted mean is 0.5 by construction (up to record completeness)
+ok   statistics  the shrunk pick-weighted mean is a statistic, not an identity
+ok   universe    128 heroes, max id 155, every id present in constants.heroes
+ok   universe    hero 150 (bex) has no cell anywhere and is reported, not dropped
+ok   universe    every position returns the full universe, not just the heroes seen
+ok   ranking     the returned order is the stated key's order (both keys)
+ok   ranking     the ranking key is the number the row prints
+ok   ranking     min_tier=strong returns only strong rows, and strong implies n>=300
+ok   ranking     the band split is labelled a display device and rebuilds from its own gaps
+ok   ranking     a position whose rows all sit inside one band says so, instead of implying an order
+ok   ranking     the cut between #top and #top+1 is reported, and ties are called ties
+ok   exclusion   excluding the top hero removes exactly that hero
+ok   exclusion   excluding a hero moves no other hero's score (there is no pair term)
+ok   exclusion   exclusion preserves the relative order of the survivors
+ok   exclusion   unknown hero references are refused with a readable message
+ok   evidence    an impossible floor returns zero rows and says why, instead of padding
+ok   evidence    every withheld row carries a machine and a human reason
+ok   evidence    no hero is lost: eligible + not returned + withheld + excluded == 128
+ok   evidence    withheld follows the same key and direction as the ranked list
+ok   evidence    the output states that no pair term was used
+ok   contract    the same arguments produce the same bytes twice
+ok   contract    the CLI writes a JSON file identical to its --json stdout
+ok   contract    impossible arguments exit non-zero with a named reason, not a traceback
+ok   contract    the range checks live on the computation entry, not only on the CLI
+ok   contract    the terminal output says credible interval, never confidence interval
+ok   contract    position may be written as 2 or POSITION_2, and both agree
+
+28/28 passed
+
+=== python tools/recheck.py ===
+81/81 figures recomputed from out/

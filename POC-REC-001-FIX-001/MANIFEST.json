@@ -1,0 +1,175 @@
+{
+  "package": "POC-REC-001-FIX-001",
+  "task": "REC-001-FIX-001",
+  "what": "Review-mirror copy of an existing product commit. This is not a product commit, not a merge, and not an acceptance. It exists so the head revision of the fix can be read over HTTPS without access to the private product repository.",
+  "generated_utc": "2026-12-13T14:52:18Z",
+  "product_repo": {
+    "forgejo": "ssh://git@106.54.204.9:2222/iwang/DotaBpAssistant.git",
+    "base": {
+      "branch": "task/REC-001",
+      "commit": "5ce2eae70200555a27224b84f06b186bfeb7719c",
+      "subtree": "0dd457413b011caf8d3db9bdf720aeeaf41233f4"
+    },
+    "head": {
+      "branch": "task/REC-001-FIX-001",
+      "commit": "b178482b25a6c262cbba795aa44fe9f55a9b505f",
+      "subtree": "1a30211739fd21645a2559fa5c884d7b8ef71f9b"
+    },
+    "main_untouched": "c659a9bcf767c9ee9f2b3334ecbbd1998c02222d",
+    "path_in_repo": "poc/POC-REC-001"
+  },
+  "diff": {
+    "path": "changes.patch",
+    "base": "5ce2eae",
+    "head": "b178482",
+    "files": 13,
+    "insertions": 966,
+    "deletions": 499,
+    "bytes": 117515,
+    "cr_bytes": 0,
+    "sha256": "930a67220d1d0a1684baac04f6171573aed5d5e4a15833632c97db915088224e"
+  },
+  "files": [
+    {
+      "path": "poc/POC-REC-001/README.md",
+      "mirror_path": "files/README.md",
+      "status": "modified",
+      "bytes": 11807,
+      "cr_bytes": 0,
+      "sha256_base": "9f43f36432a9b91744b940db4cc36ab29edbb4ba5a349f546d77c8aec1967ca9",
+      "sha256_head": "c38b99380c103c765ab16ac5df395d3b7e261520b1915512c8997e80d4d468d8",
+      "git_blob_sha1_head": "2572543ee5a464dea13b887984c7131d47529ce0"
+    },
+    {
+      "path": "poc/POC-REC-001/out/example-draft.json",
+      "mirror_path": "files/out/example-draft.json",
+      "status": "modified",
+      "bytes": 12373,
+      "cr_bytes": 0,
+      "sha256_base": "e9437f42c12c5cc39aa93beb4803ad642f61991ba4c33f110bd80261603de9ae",
+      "sha256_head": "d0d9811979467dcb7636ff5d798018ccefea6ef8712745115954f7a08cd45f51",
+      "git_blob_sha1_head": "a1e89ec6d1fdbf129e143dd4ee7457adba29eae3"
+    },
+    {
+      "path": "poc/POC-REC-001/out/recommend-position_1.json",
+      "mirror_path": "files/out/recommend-position_1.json",
+      "status": "modified",
+      "bytes": 11386,
+      "cr_bytes": 0,
+      "sha256_base": "28f8350df2a9d666bd35a758f84c18d2808d80e95000974389da857e7cf7a9e2",
+      "sha256_head": "c42d608f0696310a7b5e72c836d1458d6108c1d9bf7fb3347ed2152f1c08c631",
+      "git_blob_sha1_head": "9851ba862104265c38314f853c405908ca7bf84d"
+    },
+    {
+      "path": "poc/POC-REC-001/out/recommend-position_2.json",
+      "mirror_path": "files/out/recommend-position_2.json",
+      "status": "modified",
+      "bytes": 11873,
+      "cr_bytes": 0,
+      "sha256_base": "62bc2553f312ca43b34e4d98058230c62a77e5041a089d82b6c0b3c29b14769d",
+      "sha256_head": "75338add88ab4bca2e1fe02e624060328f0ff1a07c90537b497069798f7cf03f",
+      "git_blob_sha1_head": "8d3b2cd75e01d4e79acb5422c2548f6f0f8a1b65"
+    },
+    {
+      "path": "poc/POC-REC-001/out/recommend-position_3.json",
+      "mirror_path": "files/out/recommend-position_3.json",
+      "status": "modified",
+      "bytes": 11698,
+      "cr_bytes": 0,
+      "sha256_base": "10e8c1a86a565fead8a7c80d50241e52e740c155a09e926d61f196e6fc30e699",
+      "sha256_head": "3f953ab2125f475c1866b6e012c11d40e56086b5f334037666471947edef64f8",
+      "git_blob_sha1_head": "ada24762ddc21580816aeab7373867cf857a7b24"
+    },
+    {
+      "path": "poc/POC-REC-001/out/recommend-position_4.json",
+      "mirror_path": "files/out/recommend-position_4.json",
+      "status": "modified",
+      "bytes": 11740,
+      "cr_bytes": 0,
+      "sha256_base": "f18572b87a8bf9c527afb73204117b26db46c4ea04835e2a01c0fa3ef1f141e1",
+      "sha256_head": "4eb4b0cc2d19c8b0fe4cf34b8621c30e6eaf0e5c2663202909cefde9a821f9a9",
+      "git_blob_sha1_head": "b833952a10fa8470a27cdb23b4b81be8102275bd"
+    },
+    {
+      "path": "poc/POC-REC-001/out/recommend-position_5.json",
+      "mirror_path": "files/out/recommend-position_5.json",
+      "status": "modified",
+      "bytes": 11645,
+      "cr_bytes": 0,
+      "sha256_base": "9112723e1dbb8fe495adda4e865fa91ddefb7801d7f3d18f634431307b243c0c",
+      "sha256_head": "6189e399dfae0f0d9ac374c5143a60a6c23c2d49a4f25cf8a98e0114b73d05e9",
+      "git_blob_sha1_head": "2c1363a692a86a4baf457789f9d458537e7e5eb0"
+    },
+    {
+      "path": "poc/POC-REC-001/out/summary.json",
+      "mirror_path": "files/out/summary.json",
+      "status": "modified",
+      "bytes": 23583,
+      "cr_bytes": 0,
+      "sha256_base": "d746a01df4bcd5ec26bb0502ed12b5ceb505cc2e36cc3acdaf7aff3e8834dbde",
+      "sha256_head": "a160dfcc315f1613eafa6b2263f281e7bcdabd275f1c1a0a2be7165ba84354f1",
+      "git_blob_sha1_head": "59667255be1a31308e84055ef3fb8ca56155aac8"
+    },
+    {
+      "path": "poc/POC-REC-001/tools/build_out.py",
+      "mirror_path": "files/tools/build_out.py",
+      "status": "modified",
+      "bytes": 6338,
+      "cr_bytes": 0,
+      "sha256_base": "9af9dc2babdf4a9c0d280f49802ce06be8844b8ef60cb6eb54815ea91fe236d6",
+      "sha256_head": "3ba06dc3d47c8e10804d869aad509fb25a8f0f414a15ee9f6aaddccb398a960c",
+      "git_blob_sha1_head": "9754e972bf74ec896151d148a492d43709cb485a"
+    },
+    {
+      "path": "poc/POC-REC-001/tools/recheck.py",
+      "mirror_path": "files/tools/recheck.py",
+      "status": "modified",
+      "bytes": 11461,
+      "cr_bytes": 0,
+      "sha256_base": "eb53038fe640296176791bf3c12f30b8e92ee4594546900fe552b0f1172e96af",
+      "sha256_head": "11446c8aae4bfcdfcbbf930b2f2e1f4f9860d0586c43b305fe72258b1adbd650",
+      "git_blob_sha1_head": "646a43b126667abdee459596b9c0118394a89585"
+    },
+    {
+      "path": "poc/POC-REC-001/tools/recommend.py",
+      "mirror_path": "files/tools/recommend.py",
+      "status": "modified",
+      "bytes": 22345,
+      "cr_bytes": 0,
+      "sha256_base": "045679b58d3cba1f2cdcc6d2d714e5829b305ea76c48fb7c2eecaa7980ea8756",
+      "sha256_head": "510a2b9a8c104c879fd181c5cb639e1758b4aa5828ccc6697f7d4717581d5364",
+      "git_blob_sha1_head": "15778add54cdc92410036880a95b4deb140aff8e"
+    },
+    {
+      "path": "poc/POC-REC-001/tools/recommend_cli.py",
+      "mirror_path": "files/tools/recommend_cli.py",
+      "status": "modified",
+      "bytes": 8466,
+      "cr_bytes": 0,
+      "sha256_base": "3f0ebb03a9af1715ef27de21341d65a4fbcc42998c11c26c965d2b721a970b79",
+      "sha256_head": "3978a2ff3ce731ac45da2874f418b30fb3c8e5bb311bddf67f1f9aae81daa95f",
+      "git_blob_sha1_head": "9a0c8122bfbc6a862c57a957e8b0977e548b04dd"
+    },
+    {
+      "path": "poc/POC-REC-001/tools/test_recommend.py",
+      "mirror_path": "files/tools/test_recommend.py",
+      "status": "modified",
+      "bytes": 22478,
+      "cr_bytes": 0,
+      "sha256_base": "0d78324543ac12d311f9134eefd5390bfba65dbce88ab5a798f58008e613088d",
+      "sha256_head": "5ebe9fb13d87af034dfaefc74f40cbec76911af0b0dd344ca0a01b579f23484d",
+      "git_blob_sha1_head": "c1e87294bc770a1fbbda5c0a02041f305448e5ea"
+    }
+  ],
+  "tree_identity": {
+    "claim": "base tree + changes.patch reproduces the head tree, byte for byte",
+    "how": "export poc/POC-REC-001 at the base commit, git add, read the subtree hash (0dd4574...), apply changes.patch with -p2, git add, read it again (1a30211...). The head subtree hash was also read back from the Forgejo remote ref for b178482, so the two sides agree on the object, not just on the text.",
+    "evidence": "verify-output.txt"
+  },
+  "not_included": {
+    "s0/": "vendored reference tools and samples; unchanged by this commit, and already present in POC-REC-001/",
+    "product history": "only the 13 files this commit touches are copied; the rest of the product tree is out of scope",
+    "secrets": "none; this mirror is public"
+  },
+  "checksums": "CHECKSUMS.sha256 lists every file here except itself, with root-relative paths"
+}

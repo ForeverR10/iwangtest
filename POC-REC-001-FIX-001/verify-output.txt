@@ -1,0 +1,46 @@
+=== what this transcript proves ===
+mirror base copy (POC-REC-001/)  +  changes.patch  ==  files/  (byte for byte)
+and, in the product repo, base tree + changes.patch == head tree (git object level)
+
+=== 1. patch applies cleanly onto the mirror base copy (read-only) ===
+$ git apply --check -p2 POC-REC-001-FIX-001/changes.patch
+exit=0, no fuzz, no reject
+
+=== 2. apply onto a disposable copy, compare all 13 files with files/ ===
+$ git apply -p2 <package>/changes.patch
+applied
+
+$ per-file sha256: patched copy | files/ | MANIFEST.sha256_head
+  OK   README.md                          c38b99380c103c76
+  OK   out/example-draft.json             d0d9811979467dcb
+  OK   out/recommend-position_1.json      c42d608f0696310a
+  OK   out/recommend-position_2.json      75338add88ab4bca
+  OK   out/recommend-position_3.json      3f953ab2125f475c
+  OK   out/recommend-position_4.json      4eb4b0cc2d19c8b0
+  OK   out/recommend-position_5.json      6189e399dfae0f0d
+  OK   out/summary.json                   a160dfcc315f1613
+  OK   tools/build_out.py                 3ba06dc3d47c8e10
+  OK   tools/recheck.py                   11446c8aae4bfcdf
+  OK   tools/recommend.py                 510a2b9a8c104c87
+  OK   tools/recommend_cli.py             3978a2ff3ce731ac
+  OK   tools/test_recommend.py            5ebe9fb13d87af03
+  ---- 13 ok / 0 mismatch
+
+=== 3. the same patch, applied in the product repo, reproduces the head tree ===
+$ git rev-parse 5ce2eae:poc/POC-REC-001
+0dd457413b011caf8d3db9bdf720aeeaf41233f4
+$ git rev-parse b178482:poc/POC-REC-001
+1a30211739fd21645a2559fa5c884d7b8ef71f9b
+$ export base -> add -> subtree   (here the export root holds poc/, so -p1)
+base subtree                 : 0dd457413b011caf8d3db9bdf720aeeaf41233f4
+base + changes.patch subtree : 1a30211739fd21645a2559fa5c884d7b8ef71f9b
+
+conclusion: 0dd4574... -> 1a30211..., the patch reproduces the head tree exactly,
+and 1a30211... is the tree that was read back from the Forgejo remote ref for b178482.
+
+=== 4. why the mirror directory as a whole does not hash to those trees ===
+POC-REC-001/ carries three review-only items that are not in the product tree:
+  s0/  (vendored reference tools and samples)
+  cli-output.txt, test-output.txt
+The product tree under poc/POC-REC-001/ is exactly the 13 files in files/.
+Hash those 13. A directory-wide hash mixes in the three extras and cannot match.

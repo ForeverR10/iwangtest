@@ -1,0 +1,48 @@
+=== product repo HEAD ===
+b178482b25a6c262cbba795aa44fe9f55a9b505f
+
+=== python tools/recommend_cli.py --position 2 ===
+[position] POSITION_2  settled week 1795651200  191,587 picks  128 heroes (127 with a cell)
+[evidence] floor n=30 | strong 68, moderate 36, weak 15, insufficient 8, no cell 1 | median n=390 | median shrunk 49.9%
+[scoring]  hero-by-position win rate, shrunk with WIN_PRIOR=200 (uncalibrated), ranked by ci_lo (the lo column) | no counter or synergy term
+
+  #    hero                   shrunk      lo        n evidence      vs 0.5
+  1    visage                  56.8%   53.9%      877 strong         +6.8pp
+  2    marci                   55.0%   52.9%    2,068 strong         +5.0pp
+  3    omniknight              55.0%   52.5%    1,430 strong         +5.0pp
+  4    primal_beast            53.5%   52.2%    5,319 strong         +3.5pp
+  5    magnataur               53.4%   51.9%    4,233 strong         +3.4pp
+  (lo = lower end of the 95% credible interval - the ranking key; full intervals are in the JSON)
+
+  note: #5 magnataur and #6 earthshaker differ by 0.3pp on the ranking key; the cut between them is arbitrary
+
+[reading]  the top 104 rows sit within 1pp of one another on ci_lo: one display band, not an order. 103 of 103 adjacent pairs in the eligible list have overlapping 95% credible intervals, so a band marks where the table breaks, not where the data does
+
+[next in line, not returned]
+  earthshaker          strong     52.4%  n=13,207
+  sand_king            strong     51.8%  n=12,542
+  meepo                strong     53.1%  n=1,737
+  beastmaster          strong     53.6%  n=1,049
+  monkey_king          strong     52.3%  n=3,588
+
+[withheld: not enough evidence to rank] showing 10 of 24
+  disruptor            raw 54.5%   n=44      below_tier   n=44 clears the floor but the credible interval is too wide (n=44 is below 3x the floor (90))
+  lich                 raw 58.3%   n=24      below_floor  n=24 is below the 30-game floor
+  luna                 raw 50.0%   n=82      below_tier   n=82 clears the floor but the credible interval is too wide (n=82 is below 3x the floor (90))
+  bounty_hunter        raw 50.0%   n=76      below_tier   n=76 clears the floor but the credible interval is too wide (n=76 is below 3x the floor (90))
+  elder_titan          raw 49.4%   n=81      below_tier   n=81 clears the floor but the credible interval is too wide (n=81 is below 3x the floor (90))
+  treant               raw 55.6%   n=18      below_floor  n=18 is below the 30-game floor
+  troll_warlord        raw 48.7%   n=76      below_tier   n=76 clears the floor but the credible interval is too wide (n=76 is below 3x the floor (90))
+  juggernaut           raw 48.0%   n=75      below_tier   n=75 clears the floor but the credible interval is too wide (n=75 is below 3x the floor (90))
+  abyssal_underlord    raw 47.9%   n=73      below_tier   n=73 clears the floor but the credible interval is too wide (n=73 is below 3x the floor (90))
+  spectre              raw 50.0%   n=28      below_floor  n=28 is below the 30-game floor
+
+=== refused input (the four guards, one line each, exit codes) ===
+--strength nan   -> invalid argument: strength must be finite, got nan
+                 exit=1
+--strength inf   -> invalid argument: strength must be finite, got inf
+                 exit=1
+--min-n 0        -> invalid argument: min_n must be a positive integer, got 0
+                 exit=1
+--top 0          -> invalid argument: top must be a positive integer, got 0
+                 exit=1
