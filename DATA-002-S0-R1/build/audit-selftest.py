@@ -9,7 +9,11 @@ one to fail -- and to fail for the reason it was built to fail for, not merely t
 Two of the corruptions exist because an earlier cut of the audit did not read what it
 counted: a Where cell that names the wrong evidence file (the column was parsed and then
 dropped), and a span that only looks like a name (the path rule accepted any run of word
-characters, dots and slashes, so a digit could ride inside one).
+characters, dots and slashes, so a digit could ride inside one). Three more exist because
+the cut after that still trusted two things it should not have: a hex string was taken for
+a git object without checking that any such object exists, and the check for stray digits
+skipped the whole "Numbers a reader" section instead of only its table, so a figure added
+to the paragraphs underneath it was never read.
 
 Run from the bundle root, or from build/:
 
@@ -151,7 +155,7 @@ def mutations(index):
     def number_in_backticks(t):
         # Inline code is where a number could hide: the span is no longer a name, so its
         # digits have to be attributed and there is nothing to attribute them to.
-        return _replace_once(t, "= `0cf85f1`\n", "= `19.2`\n")
+        return t.rstrip("\n") + "\n\nA number in inline code: `19.2`.\n"
 
     def disguised_file(t):
         # File-shaped: real directory, allowed extension, plausible stem -- and no such
@@ -181,6 +185,28 @@ def mutations(index):
         return _replace_once(t, "aggregates carry no rows for patch 192",
                              "aggregates have no rows for patch 192")
 
+    last_row = ("| the Laplace prior's own implied figure | 545 weeks | "
+                "`evidence/s0-correction.txt` |")
+
+    def prose_after_table(t):
+        # Inside the section, below the table. The previous cut excluded every line from
+        # the heading to the next heading, so this paragraph was audited by nothing --
+        # a figure could sit here permanently and the check that exists for stray digits
+        # would never look at it.
+        return _replace_once(t, last_row + "\n",
+                             last_row + "\n\nAn unannounced figure under the table: 19.2.\n")
+
+    def fake_commit(t):
+        # Eleven hex characters and no object. The rule this replaces accepted any hex
+        # run as a commit id, so the digits left the ledger inside a "name".
+        return t.rstrip("\n") + "\n\nA commit-shaped span: `deadbeef192`.\n"
+
+    def commit_repeated(t):
+        # A declared id printed a second time. Existence is not the only thing an id
+        # needs: like every other name here it has a pinned count, so a new claim about
+        # where the branch is gets noticed.
+        return t.rstrip("\n") + "\n\nAgain `c659a9b`.\n"
+
     return [
         ("cell value scaled twice", cell_scaled, "B cells", "1918.0% of pairs"),
         ("Where pointer swapped", where_swapped, "B cells", "evidence/version.txt"),
@@ -199,8 +225,12 @@ def mutations(index):
          "not a name this audit knows"),
         ("number disguised as identifier", disguised_identifier, "C no source",
          "not a name this audit knows"),
+        ("digit under the table", prose_after_table, "C no source", "have no rule"),
+        ("hex string that is not a commit", fake_commit, "C no source",
+         "shape of a git object id"),
         ("constant repeated", constant_repeated, "C constant count", "'2' appears 4"),
         ("declared name repeated", declared_repeated, "C name count", "appears 2 time(s)"),
+        ("commit id repeated", commit_repeated, "C name count", "declared 1"),
         ("rule orphaned", rule_orphaned, "C no source", "matches no line"),
     ]
 

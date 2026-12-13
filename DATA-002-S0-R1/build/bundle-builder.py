@@ -32,8 +32,8 @@ SSH_KEY = os.environ.get("DOTA_BP_GIT_SSH_KEY", "").strip()
 POC_REL = "poc/POC-DATA-002-S0"
 POC = os.path.join(PRODUCT or ".", POC_REL)
 DELIV = "DATA-002-S0-R1"
-TAG = "data-002-s0-r1-fix-007"
-PREV_TAG = ("data-002-s0-r1-fix-006", "fe96028")
+TAG = "data-002-s0-r1-fix-008"
+PREV_TAG = ("data-002-s0-r1-fix-007", "70d8d1f")
 S0_COMMIT = "7e36166"
 REMOTE = os.environ.get("DOTA_BP_REMOTE", "ssh://git@github.com/ForeverR10/iwangtest.git")
 ENV = dict(os.environ, GIT_SSH_COMMAND=(
@@ -50,6 +50,36 @@ def _git(*args):
 _HAS_PRODUCT = bool(PRODUCT) and os.path.isdir(os.path.join(POC, "tools"))
 COMMIT = _git("rev-parse", "HEAD") if _HAS_PRODUCT else "0" * 40
 BASE = _git("rev-parse", "main") if _HAS_PRODUCT else "0" * 40
+
+
+# The git ids the INDEX prints, each with the object it names and the number of times it
+# appears. Being hexadecimal is not evidence of being a commit -- `deadbeef192` is eleven
+# hex characters and no object at all, and a shape test would have classified it as one
+# and let its digits leave the audit inside a "name". So the ids are declared, and
+# `check_declared_commits` resolves every one of them through `git rev-parse --verify`
+# when a product checkout is present: a declared id is an object that exists, not a
+# string that looks like one.
+COMMIT_ALLOW = {
+    "0cf85f1": ("commit id (branch head)", 2),
+    "7e36166": ("commit id (S0 parent)", 1),
+    "7e36166..0cf85f1": ("commit id (patch range)", 1),
+    "c659a9b": ("commit id (main, unmoved)", 1),
+}
+
+
+def check_declared_commits():
+    """Every declared id resolves, and it resolves to the commit it claims to be."""
+    if not _HAS_PRODUCT:
+        return
+    for spec in COMMIT_ALLOW:
+        for part in spec.split(".."):
+            subprocess.check_output(
+                ["git", "rev-parse", "--verify", part.rstrip("^") + "^{commit}"],
+                cwd=PRODUCT, stderr=subprocess.STDOUT)
+    for short, live in (("0cf85f1", COMMIT), ("c659a9b", BASE), ("7e36166", S0_COMMIT)):
+        assert live.startswith(short), (
+            "the INDEX declares %s but the repository says %s: a snapshot that names the "
+            "wrong object is a document its reader cannot reproduce" % (short, live[:12]))
 
 
 def jload(path):
@@ -106,15 +136,15 @@ FILE_RE = re.compile(r"\b(?=[\w.-]*[A-Za-z])[\w.-]*\.(?:%s)\b" % FILE_EXT)
 # Inline code holds paths, commit ids, tag names and field names. Their digits belong
 # to a name, so they are ignored -- but only when the span is a name *by construction*,
 # and every span ignored is printed in the audit so a reviewer sees what was waved
-# through. Two shapes are typed: a git object id, and a path whose extension is one the
-# bundle uses *and* which resolves to a file this bundle ships. Everything else has to
-# be declared in SPAN_ALLOW with an exact string and an occurrence count.
+# through. Three shapes are typed: a declared git object id (COMMIT_ALLOW -- hex shape
+# alone is not enough, see above), a path whose extension is one the bundle uses *and*
+# which resolves to a file this bundle ships, or an exact string from SPAN_ALLOW.
 #
 # The earlier rule here was `^(?=[\w./-]*[A-Za-z])[\w./-]+$`, which accepted any run of
 # word characters, dots and slashes: `unreviewed19.2` was a "path or file name" and its
 # 19.2 disappeared with it. That is the hole this round closes, so the rules below are
 # closed shapes rather than plausible-looking strings.
-SPAN_COMMIT_RE = re.compile(r"^[0-9a-f]{7,40}$|^[0-9a-f]{7,40}\.\.(?:[0-9a-f]{7,40}|\^)$")
+COMMIT_SHAPE_RE = re.compile(r"^[0-9a-f]{7,40}$|^[0-9a-f]{7,40}\.\.(?:[0-9a-f]{7,40}|\^)$")
 SPAN_PATH_RE = re.compile(r"^(?:[\w.-]+/)*[\w.-]+\.(?:%s)$" % FILE_EXT)
 
 # Names that are neither commit ids nor files in the bundle: a branch, a product-side
@@ -177,8 +207,8 @@ def known_paths(root):
 
 def _classify(inner, paths):
     """The kind this inline-code span is a name by, or None if it is not one."""
-    if SPAN_COMMIT_RE.match(inner):
-        return "commit id"
+    if inner in COMMIT_ALLOW:
+        return COMMIT_ALLOW[inner][0]
     if SPAN_PATH_RE.match(inner) and inner in paths:
         return "shipped file"
     if inner in SPAN_ALLOW:
@@ -279,12 +309,19 @@ def audit_index(index, r, s, f12, w52, tr, nsamples, n_r1, n_probes, paths):
          reader cannot find, and an earlier cut left that cell entirely unexamined --
          the structure check saw it, the value check did not.
       C. every digit outside that table is attributed *where it stands*: a backtick
-         span that is a name by construction (a git id, a shipped file, a declared
-         string), a prose line whose digit slots it can fill from the report, or a
-         constant whose occurrence count is pinned. A number that merely exists
+         span that is a name by construction (a declared git object, a shipped file, a
+         declared string), a prose line whose digit slots it can fill from the report, or
+         a constant whose occurrence count is pinned. A number that merely exists
          somewhere allowed does not pass -- an earlier version of this check asked
          that question and then reported "62/62 accounted for", which was true and
-         meant much less than it sounded.
+         meant much less than it sounded. "Outside the table" means outside its rows and
+         nothing more: an earlier cut stopped reading at the section heading, which left
+         the paragraphs under the table unaudited.
+
+    Git ids are names only because this file declares them (COMMIT_ALLOW) with the object
+    each one names and its occurrence count; the build resolves every entry with `git
+    rev-parse --verify`. A hex string that is not one of them is not a name -- it is a
+    span whose digits need a source, which is what the audit now says.
 
     All asserts sit before the checksum block, so a failure leaves no CHECKSUMS and no
     commit -- see the call site.
@@ -451,9 +488,12 @@ def audit_index(index, r, s, f12, w52, tr, nsamples, n_r1, n_probes, paths):
                    % ("PASS" if ok else "FAIL", label, want, got_where))
         if not ok:
             bad_cells.append((label, want, got, want_where, got_where))
-        target = want_where[1:-1] if want_where.startswith("`") and want_where.endswith("`") else ""
+        # Resolution is asked of the cell that is printed, not of the declaration, so the
+        # count below describes this table rather than the intention behind it.
+        target = (got_where[1:-1]
+                  if got_where.startswith("`") and got_where.endswith("`") else "")
         if target not in paths:
-            bad_refs.append((label, want_where, target or "<not a backticked path>"))
+            bad_refs.append((label, got_where, target or "<not a backticked path>"))
     bad_value = [b for b in bad_cells if b[1] != b[2]]
     bad_where = [b for b in bad_cells if b[3] != b[4]]
     out += ["", "%d/%d value cells exact, %d/%d Where cells exact, %d/%d Where pointers "
@@ -463,7 +503,14 @@ def audit_index(index, r, s, f12, w52, tr, nsamples, n_r1, n_probes, paths):
                len(rows) - len(bad_refs), len(rows)), ""]
 
     # -- C. every digit outside the table, at the position it occupies --------
-    table_span = set(range(start, end))
+    # Only the table's own lines are skipped, not the section around them. Excluding the
+    # whole section left the paragraphs under the table unaudited, so a stray figure
+    # added there -- a digit in prose that no rule explains -- never reached this check.
+    table_span = {i for i, _line in table_rows}
+    # Commit ids and the declared strings are counted the same way: an exact string with
+    # a pinned number of occurrences, so a name cannot quietly spread to a new claim.
+    declared_spans = dict(SPAN_ALLOW)
+    declared_spans.update(COMMIT_ALLOW)
     rules = prose_rules(r, tr, nsamples, n_r1, n_probes)
     # A prose file name is usually just the last component -- link text says
     # `[evidence/version.txt]`, the reproduce block says `tools/r1_report.py` -- so it
@@ -487,8 +534,13 @@ def audit_index(index, r, s, f12, w52, tr, nsamples, n_r1, n_probes, paths):
         text, spans, idents, files = _normalise(raw, paths)
         for content, kind in spans:
             if kind is None:
-                unresolved.append((i + 1, "backtick span %r is not a name this audit knows, "
-                                          "so its digits still need a source" % content))
+                if COMMIT_SHAPE_RE.match(content):
+                    unresolved.append((i + 1, "backtick span %r has the shape of a git object "
+                                              "id but is not one this snapshot declares, so its "
+                                              "digits still need a source" % content))
+                else:
+                    unresolved.append((i + 1, "backtick span %r is not a name this audit knows, "
+                                              "so its digits still need a source" % content))
             else:
                 span_ledger[(content, kind)] = span_ledger.get((content, kind), 0) + 1
         for name in files:
@@ -536,7 +588,7 @@ def audit_index(index, r, s, f12, w52, tr, nsamples, n_r1, n_probes, paths):
                                   % (tok, got_n, want_n, reason))
 
     span_problems = []
-    for content, (kind, want_n) in sorted(SPAN_ALLOW.items()):
+    for content, (kind, want_n) in sorted(declared_spans.items()):
         got_n = span_ledger.get((content, kind), 0)
         if got_n != want_n:
             span_problems.append("%r (%s) appears %d time(s), declared %d"
@@ -548,11 +600,13 @@ def audit_index(index, r, s, f12, w52, tr, nsamples, n_r1, n_probes, paths):
                                   "reviewed" % name))
 
     out += ["C. every digit outside the table is attributed where it stands: an inline-code",
-            "   span that is a name by construction (a git object id, a file this bundle",
-            "   ships, a declared string with a pinned count), a prose line whose digit slots",
-            "   it fills from the report, or a constant whose occurrence count is pinned. A",
-            "   number that merely exists somewhere allowed does not pass, and a span that",
-            "   only looks like a name does not count as one.",
+            "   span that is a name by construction (a declared git object id, a file this",
+            "   bundle ships, a declared string with a pinned count), a prose line whose digit",
+            "   slots it fills from the report, or a constant whose occurrence count is",
+            "   pinned. A number that merely exists somewhere allowed does not pass, and a",
+            "   span that only looks like a name does not count as one. Only the table's own",
+            "   lines are exempt -- the paragraphs under it are read like any other prose,",
+            "   because a figure added there is a claim in exactly the way a cell is.",
             "",
             "   inline code, ignored as names:"]
     if span_ledger:
@@ -562,7 +616,7 @@ def audit_index(index, r, s, f12, w52, tr, nsamples, n_r1, n_probes, paths):
         out.append("     %-26s %-56s x%d" % ("-", "none", 0))
 
     out += ["", "   declared names, with the count each must appear:"]
-    for content, (kind, want_n) in sorted(SPAN_ALLOW.items()):
+    for content, (kind, want_n) in sorted(declared_spans.items()):
         got_n = span_ledger.get((content, kind), 0)
         out.append("     %-4s %-56s x%d (declared x%d)  %s"
                    % ("PASS" if got_n == want_n else "FAIL", content, got_n, want_n, kind))
@@ -609,7 +663,7 @@ def audit_index(index, r, s, f12, w52, tr, nsamples, n_r1, n_probes, paths):
         prose_bad_slots += max(len(want), len(got)) - matched
     const_ok = sum(1 for tok, (_r, want_n) in DECLARED.items()
                    if used_declared.get(tok, 0) == want_n)
-    span_ok = sum(1 for content, (kind, want_n) in SPAN_ALLOW.items()
+    span_ok = sum(1 for content, (kind, want_n) in declared_spans.items()
                   if span_ledger.get((content, kind), 0) == want_n)
     ident_ok = sum(1 for name in PROSE_IDENTIFIERS if used_ident.get(name))
     out += ["",
@@ -626,7 +680,7 @@ def audit_index(index, r, s, f12, w52, tr, nsamples, n_r1, n_probes, paths):
                len(rows) - len(bad_where), len(rows),
                prose_total - prose_bad_slots, prose_total,
                const_ok, len(DECLARED),
-               span_ok, len(SPAN_ALLOW),
+               span_ok, len(declared_spans),
                ident_ok, len(PROSE_IDENTIFIERS))]
 
     assert not structural, "INDEX summary table is not the declared shape: %r" % (structural,)
@@ -922,6 +976,10 @@ def main():
     assert PRODUCT and WORK, (
         "set DOTA_BP_PRODUCT to the product checkout and DOTA_BP_WORK to the scratch "
         "clone; optional: DOTA_BP_GIT_SSH_KEY, DOTA_BP_REMOTE")
+    # Before anything is written: every git id the INDEX will print has to name an object
+    # that exists and is the object it claims to be. A declaration checked against the
+    # repository is a name; a declaration checked against itself is not.
+    check_declared_commits()
     if os.path.isdir(WORK):
         shutil.rmtree(WORK)
     subprocess.check_call(["git", "clone", "-q", REMOTE, WORK], env=ENV)
@@ -1097,24 +1155,30 @@ build time -- not "contains", equals. So does every `Where` pointer, and each on
 file the bundle actually ships: a row that points at the wrong evidence file is a number a
 reader cannot check, and leaving that column out of the comparison was a gap in the previous
 cut. Outside this table every digit is attributed **where it stands**, not merely somewhere:
-an inline-code span that is a name by construction -- a git object id, a file that resolves
-inside this bundle, or a declared string with a pinned count -- a prose line whose digit slots
-it fills from the report, or a constant whose occurrence count is pinned. A number that exists
-somewhere allowed does not pass, and neither does a span that merely looks like a name: an
-earlier cut accepted any run of letters, digits, dots and slashes as a "path", so a digit-bearing
-string that is not a file at all was waved through as one.
+an inline-code span that is a name by construction -- a declared git object id, a file that
+resolves inside this bundle, or a declared string with a pinned count -- a prose line whose
+digit slots it fills from the report, or a constant whose occurrence count is pinned. A number
+that exists somewhere allowed does not pass, and neither does a span that merely looks like a
+name: one earlier cut accepted any run of letters, digits, dots and slashes as a "path", and
+the next accepted any run of hex characters as a commit, so in both cases a digit could leave
+the ledger inside something that only resembled a name. Every git id printed here is declared
+with the object it names and the number of times it appears, and the build resolves each one
+through `git rev-parse --verify` before anything is written. Nor is the check skipped for the
+paragraphs under this table: only the table's own lines are exempt, because a figure added to
+the prose that follows it is a claim in exactly the way a cell is.
 `evidence/index-number-audit.txt` shows each of those decisions with the value it was checked
-against, and `build/audit-selftest.py` runs sixteen deliberate corruptions of this file -- a
+against, and `build/audit-selftest.py` runs nineteen deliberate corruptions of this file -- a
 scaled cell, a swapped `Where` pointer (it names the wrong but existing evidence file), a
 `Where` cell with digits appended, an extra row, a duplicated row, a missing row, a changed
 label, an altered and a repeated prose value, a number hidden in inline code, three spans that
 only look like names (a file-shaped string that does not exist, a bare path-shaped string, an
-identifier), a repeated constant, a repeated declared name, an orphaned rule -- and requires
-each to be caught by the check meant to catch it. The build stops before it writes
-`CHECKSUMS.sha256` if the audit or that self-test fails, so this bundle cannot ship a number it
-did not account for. No value in this table is typed by hand, and the script that does the
-checking ships as `build/bundle-builder.py`, copied from the running file before the checksums
-were computed.
+identifier), a figure added to the paragraphs under this table, a hex string that names no
+object, a repeated constant, a repeated declared name, a repeated commit id, an orphaned
+rule -- and requires each to be caught by the check meant to catch it. The build stops before
+it writes `CHECKSUMS.sha256` if the audit or that self-test fails, so this bundle cannot ship a
+number it did not account for. No value in this table is typed by hand, and the script that
+does the checking ships as `build/bundle-builder.py`, copied from the running file before the
+checksums were computed.
 
 ## The three findings that should survive this round
 
@@ -1284,41 +1348,34 @@ stated rather than left to be discovered.
     if staged:
         subprocess.check_call(["git", "-c", "user.name=ds-flash", "-c", "user.email=ds-flash@local",
                                "commit", "-q", "-m",
-                               "DATA-002-S0-R1-FIX-007: check the Where column, and only call a span a name when it is one\n\n"
-                               "fix-006 made the audit positional, but a reviewer found two inputs the\n"
-                               "new rules still did not read. Both are the same mistake one level down:\n"
-                               "a check that asks whether something is plausible instead of whether it\n"
-                               "is the declared thing.\n\n"
-                               "One: the summary table's third column. The parser split each row into\n"
-                               "three cells and then kept two; the structure check counted the cells\n"
-                               "and never read the third, and the value check compared only the first\n"
-                               "two. A row could name the wrong evidence file, or carry a stray number\n"
-                               "in that column, and pass. Now all three cells are compared exactly,\n"
-                               "and every Where pointer must resolve to a file this bundle ships -- a\n"
-                               "pointer to nothing is a number a reader cannot check.\n\n"
-                               "Two: the backtick-span rules. `^(?=[\\w./-]*[A-Za-z])[\\w./-]+$`\n"
-                               "accepted any run of word characters, dots and slashes as a path, so\n"
-                               "`unreviewed19.2` was a file name and its 19.2 vanished with it. Only\n"
-                               "two shapes are typed now -- a git object id, and a path whose\n"
-                               "extension is one the bundle uses and which resolves to a file that\n"
-                               "exists -- and everything else must be a declared string with a pinned\n"
-                               "occurrence count. The prose identifier filter is a closed allowlist\n"
-                               "too, and an entry nothing uses is itself a failure.\n\n"
-                               "The guard also ships its own negative tests, and the build runs them\n"
-                               "before writing checksums: sixteen corruptions of this INDEX -- scaled\n"
-                               "cell, swapped Where pointer, Where cell with digits appended, extra\n"
-                               "row, duplicated row, missing row, relabelled row, altered and repeated\n"
-                               "prose value, a number hidden in inline code, three spans that only\n"
-                               "look like names, a repeated constant, a repeated declared name, an\n"
-                               "orphaned rule -- each required to fail under the check meant to\n"
-                               "catch it.\n\n"
-                               "The published script no longer carries this machine: the product\n"
-                               "checkout, the scratch clone and any ssh identity come from the\n"
-                               "environment (DOTA_BP_PRODUCT, DOTA_BP_WORK, DOTA_BP_GIT_SSH_KEY,\n"
-                               "DOTA_BP_REMOTE) instead of a home directory and a key filename.\n\n"
+                               "DATA-002-S0-R1-FIX-008: a git id is a name only when it names an object, and only the table is exempt\n\n"
+                               "fix-007 compared all three columns and closed the path-shaped span, but a\n"
+                               "reviewer found two inputs the audit still did not read, and one count in\n"
+                               "its own report that described the wrong thing.\n\n"
+                               "One: a hex string was still taken for a commit on the strength of its\n"
+                               "shape. The rule was ^[0-9a-f]{7,40}$, so `deadbeef192` was a git object id\n"
+                               "and its digits left the ledger inside a name. Shape is not existence.\n"
+                               "The ids this INDEX prints are now declared with the object each names and\n"
+                               "the number of times it appears, and the build resolves every entry with\n"
+                               "`git rev-parse --verify` before it writes anything: a declared id is an\n"
+                               "object that exists and is the commit it claims to be, and any other hex\n"
+                               "string keeps its digits and fails the audit.\n\n"
+                               "Two: the stray-digit check skipped the whole 'Numbers a reader' section,\n"
+                               "from its heading to the next heading, rather than only the table's rows.\n"
+                               "Everything the document says under that table went unread, so a figure\n"
+                               "added there needed no source at all. Only the table lines are exempt now,\n"
+                               "and the paragraphs under it are audited like any other prose.\n\n"
+                               "Three: the Where-pointer tally counted the declared pointers instead of the\n"
+                               "cells printed in the table. Exact comparison already failed a wrong cell,\n"
+                               "so nothing slipped through, but the number did not describe the table it\n"
+                               "was printed beside. It now reads the cell.\n\n"
+                               "The guard ships nineteen negative tests instead of sixteen. The three added\n"
+                               "are a digit under the table, a hex string that names no object, and a\n"
+                               "declared commit id printed twice; the build still runs them before\n"
+                               "CHECKSUMS.sha256.\n\n"
                                "Statistics, assertions, samples, evidence and S0 are untouched; the\n"
-                               "fourteen printed values are the same strings as fix-006.\n\n"
-                               "Snapshot supersedes data-002-s0-r1-fix-004 (%s), which stays published." % PREV_TAG[1]],
+                               "fourteen printed values are the same strings as fix-007.\n\n"
+                               "Snapshot supersedes data-002-s0-r1-fix-007 (%s), which stays published." % PREV_TAG[1]],
                               cwd=WORK, env=ENV)
         subprocess.check_call(["git", "push", REMOTE, "main"], cwd=WORK, env=ENV)
     subprocess.run(["git", "tag", "-d", TAG], cwd=WORK, env=ENV, capture_output=True)
@@ -1327,31 +1384,32 @@ stated rather than left to be discovered.
     print("bundle head %s (staged this run: %s)" % (head[:7], staged))
     subprocess.check_call(["git", "-c", "user.name=ds-flash", "-c", "user.email=ds-flash@local",
                            "tag", "-a", TAG, "-m",
-                           "DATA-002-S0-R1-FIX-007 review bundle (snapshot)\n\n"
-                           "Supersedes snapshot data-002-s0-r1-fix-006 (%s), which is kept as published.\n"
+                           "DATA-002-S0-R1-FIX-008 review bundle (snapshot)\n\n"
+                           "Supersedes snapshot data-002-s0-r1-fix-007 (%s), which is kept as published.\n"
                            "Lineage: data-002-s0-r1 printed 1918.0%% and 9493.0%% (one value scaled\n"
                            "twice); fix-001 corrected the cells; fix-002 replaced containment with exact\n"
                            "equality; fix-003 corrected that inventory's own wording; fix-004 shipped the\n"
-                           "builder; fix-005 and fix-006 made the audit positional and proved it bites.\n\n"
-                           "fix-006 still left two inputs unread, and a reviewer found both. First, the\n"
-                           "summary table's third column: the parser split each row into three cells and\n"
-                           "kept two, so the structure check counted the Where cell and no check ever\n"
-                           "compared it -- a row could point at the wrong evidence file, or carry a\n"
-                           "stray number there, and pass. All three cells are now compared exactly, and\n"
-                           "every Where pointer must resolve to a file this bundle ships. Second, the\n"
-                           "backtick-span rule for paths: `^(?=[\\w./-]*[A-Za-z])[\\w./-]+$` accepted any\n"
-                           "run of word characters, dots and slashes, so `unreviewed19.2` was classified\n"
-                           "as a file name and its 19.2 went out with it. Only two shapes are typed now\n"
-                           "-- a git object id, and a path with an extension the bundle uses that\n"
-                           "resolves to a file that exists -- and every other span must be a declared\n"
-                           "string with a pinned occurrence count. The prose identifier filter is a\n"
-                           "closed allowlist as well, and an entry nothing uses is a failure.\n"
-                           "It ships sixteen negative tests, including the two disguises above and a\n"
-                           "swapped Where pointer, and the build runs them before CHECKSUMS.sha256.\n"
-                           "The published script carries no local paths and no key filename; those come\n"
-                           "from the environment. Every assert still runs ahead of the checksum write.\n"
-                           "The fourteen printed values, the statistics, the assertions, the samples and\n"
-                           "S0 are unchanged since fix-004.\n\n"
+                           "builder; fix-005 and fix-006 made the audit positional and proved it bites;\n"
+                           "fix-007 compared all three columns and tightened the span rules.\n\n"
+                           "A reviewer then found two inputs that cut still did not read, and one count\n"
+                           "that described the wrong thing. First, a hex string was a commit id on the\n"
+                           "strength of its shape alone, so `deadbeef192` was a name and its digits left\n"
+                           "the ledger. The ids this INDEX prints are declared with the object each names\n"
+                           "and its occurrence count, and the build resolves every one with\n"
+                           "`git rev-parse --verify` before writing anything; any other hex string keeps\n"
+                           "its digits and fails. Second, the stray-digit check skipped the whole section\n"
+                           "rather than only the table's rows, leaving the paragraphs under the table\n"
+                           "unaudited, where a figure could sit with no source; only the table is exempt\n"
+                           "now. Third, the Where-pointer tally counted declared pointers instead of the\n"
+                           "cells printed beside it; exact comparison already caught a wrong cell, but\n"
+                           "the number did not describe the table, and it now reads the cell.\n"
+                           "It ships nineteen negative tests, including a digit under the table, a hex\n"
+                           "string that names no object, and a declared commit id printed twice, and the\n"
+                           "build runs them before CHECKSUMS.sha256. The published script carries no\n"
+                           "local paths and no key filename; those come from the environment, and every\n"
+                           "assert still runs ahead of the checksum write. The fourteen printed values,\n"
+                           "the statistics, the assertions, the samples and S0 are unchanged since\n"
+                           "fix-004.\n\n"
                            "Product branch task/DATA-002-S0 = %s, parent S0 = %s, main = %s.\n"
                            "Verdict PARTIAL GO: Immortal All Pick Ranked is measurable at\n"
                            "%s matches/week (%.2f%% of the bracket), the ranked share inside it is\n"

@@ -57,12 +57,12 @@ entries: 138
       1139  DATA-002-S0-R1/samples/seed_leaderboard_se_asia.json
       1149  DATA-002-S0-R1/samples/seed_leaderboard_americas.json
       1242  DATA-002-S0-R1/samples/enum_GameModeEnumType.json
-      1403  DATA-002-S0-R1/evidence/index-audit-selftest.txt
       1435  DATA-002-S0-R1/samples/stratz_match_9136436089.json
       1436  DATA-002-S0-R1/samples/stratz_match_9136252130.json
       1438  DATA-002-S0-R1/samples/stratz_match_9134117303.json
       1536  DATA-002-S0-R1/evidence/version.txt
       1543  DATA-002-S0-R1/evidence/lane-capability.txt
+      1620  DATA-002-S0-R1/evidence/index-audit-selftest.txt
       1691  DATA-002-S0-R1/samples/schema_SteamAccountSeasonActiveLeaderboardType.json
       2042  DATA-002-S0-R1/samples/schema_PlayerLeaderBoardByHeroType.json
       2158  DATA-002-S0-R1/evidence/denominator.txt
@@ -83,15 +83,15 @@ entries: 138
       6621  DATA-002-S0-R1/tools/probe_r1_mutations.py
       6805  DATA-002-S0-R1/samples/burst_concurrent.json
       7364  DATA-002-S0-R1/samples-blob-shas.txt
-      7465  DATA-002-S0-R1/evidence/index-number-audit.txt
       7500  DATA-002-S0-R1/README.md
       7637  DATA-002-S0-R1/samples/burst.json
+      8082  DATA-002-S0-R1/evidence/index-number-audit.txt
       9060  DATA-002-S0-R1/samples/schema_MatchPlayerType.json
       9155  DATA-002-S0-R1/samples/catalog_heroes.json
      10111  DATA-002-S0-R1/samples/schema_MatchType.json
-     11534  DATA-002-S0-R1/INDEX.md
-     11693  DATA-002-S0-R1/build/audit-selftest.py
      11746  DATA-002-S0-R1/docs/DATA-002-S0-R1-boundaries.md
+     12115  DATA-002-S0-R1/INDEX.md
+     13488  DATA-002-S0-R1/build/audit-selftest.py
      16139  DATA-002-S0-R1/reports/tests.json
      16709  DATA-002-S0-R1/samples/versions_constants.json
      19552  DATA-002-S0-R1/tools/test_s0.py
@@ -110,7 +110,7 @@ entries: 138
      73077  DATA-002-S0-R1/samples/opendota_match_9134117303.json
      76196  DATA-002-S0-R1/samples/bfs_157609647.json
      79527  DATA-002-S0-R1/samples/harvest_393758238.json
-     80139  DATA-002-S0-R1/build/bundle-builder.py
+     83793  DATA-002-S0-R1/build/bundle-builder.py
      99186  DATA-002-S0-R1/changes-source.patch
     154407  DATA-002-S0-R1/samples/harvest_150982730.json
     158188  DATA-002-S0-R1/samples/harvest_370295873.json

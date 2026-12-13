@@ -18,8 +18,11 @@ INDEX audit negative tests
   PASS number disguised as file        C no source          C no source
   PASS number disguised as path        C no source          C no source
   PASS number disguised as identifier  C no source          C no source
+  PASS digit under the table           C no source          C no source
+  PASS hex string that is not a commit C no source          C no source
   PASS constant repeated               C constant count     C constant count
   PASS declared name repeated          C name count         C name count
+  PASS commit id repeated              C name count         C name count
   PASS rule orphaned                   C no source          C no source
 
-16/16 mutations caught by the intended check
+19/19 mutations caught by the intended check
