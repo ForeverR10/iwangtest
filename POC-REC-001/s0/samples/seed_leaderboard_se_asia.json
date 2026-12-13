@@ -1,0 +1,61 @@
+{
+ "data": {
+  "leaderboard": {
+   "season": {
+    "playerCount": 10796,
+    "players": [
+     {
+      "steamAccountId": 100594231,
+      "rank": 1,
+      "divisionId": "SE_ASIA"
+     },
+     {
+      "steamAccountId": 1005293040,
+      "rank": 1,
+      "divisionId": "SE_ASIA"
+     },
+     {
+      "steamAccountId": 162094694,
+      "rank": 2,
+      "divisionId": "SE_ASIA"
+     },
+     {
+      "steamAccountId": 393758238,
+      "rank": 2,
+      "divisionId": "SE_ASIA"
+     },
+     {
+      "steamAccountId": 124846584,
+      "rank": 2,
+      "divisionId": "SE_ASIA"
+     },
+     {
+      "steamAccountId": 373066595,
+      "rank": 2,
+      "divisionId": "SE_ASIA"
+     },
+     {
+      "steamAccountId": 370295873,
+      "rank": 3,
+      "divisionId": "SE_ASIA"
+     },
+     {
+      "steamAccountId": 484899620,
+      "rank": 3,
+      "divisionId": "SE_ASIA"
+     },
+     {
+      "steamAccountId": 885048775,
+      "rank": 3,
+      "divisionId": "SE_ASIA"
+     },
+     {
+      "steamAccountId": 143272364,
+      "rank": 3,
+      "divisionId": "SE_ASIA"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,268 @@
+[
+ {
+  "i": 0,
+  "http": 200,
+  "elapsed_s": 1.12,
+  "rate_limit": {
+   "x-ratelimit-remaining-minute": "147",
+   "x-ratelimit-remaining-hour": "1319",
+   "x-ratelimit-remaining-day": "14636",
+   "ratelimit-reset": "1",
+   "x-ratelimit-limit-second": "8",
+   "x-ratelimit-limit-minute": "150",
+   "x-ratelimit-limit-hour": "1500",
+   "x-ratelimit-limit-day": "15000",
+   "ratelimit-remaining": "7",
+   "ratelimit-limit": "8",
+   "x-ratelimit-remaining-second": "7"
+  },
+  "body": "{\"data\":{\"__typename\":\"DotaQuery\"}}"
+ },
+ {
+  "i": 1,
+  "http": 200,
+  "elapsed_s": 1.83,
+  "rate_limit": {
+   "x-ratelimit-remaining-minute": "146",
+   "x-ratelimit-remaining-hour": "1318",
+   "x-ratelimit-remaining-day": "14635",
+   "ratelimit-reset": "1",
+   "x-ratelimit-limit-second": "8",
+   "x-ratelimit-limit-minute": "150",
+   "x-ratelimit-limit-hour": "1500",
+   "x-ratelimit-limit-day": "15000",
+   "ratelimit-remaining": "7",
+   "ratelimit-limit": "8",
+   "x-ratelimit-remaining-second": "7"
+  },
+  "body": "{\"data\":{\"__typename\":\"DotaQuery\"}}"
+ },
+ {
+  "i": 2,
+  "http": 200,
+  "elapsed_s": 1.19,
+  "rate_limit": {
+   "x-ratelimit-remaining-minute": "145",
+   "x-ratelimit-remaining-hour": "1317",
+   "x-ratelimit-remaining-day": "14634",
+   "ratelimit-reset": "1",
+   "x-ratelimit-limit-second": "8",
+   "x-ratelimit-limit-minute": "150",
+   "x-ratelimit-limit-hour": "1500",
+   "x-ratelimit-limit-day": "15000",
+   "ratelimit-remaining": "7",
+   "ratelimit-limit": "8",
+   "x-ratelimit-remaining-second": "7"
+  },
+  "body": "{\"data\":{\"__typename\":\"DotaQuery\"}}"
+ },
+ {
+  "i": 3,
+  "http": 200,
+  "elapsed_s": 1.86,
+  "rate_limit": {
+   "x-ratelimit-remaining-minute": "144",
+   "x-ratelimit-remaining-hour": "1316",
+   "x-ratelimit-remaining-day": "14633",
+   "ratelimit-reset": "1",
+   "x-ratelimit-limit-second": "8",
+   "x-ratelimit-limit-minute": "150",
+   "x-ratelimit-limit-hour": "1500",
+   "x-ratelimit-limit-day": "15000",
+   "ratelimit-remaining": "7",
+   "ratelimit-limit": "8",
+   "x-ratelimit-remaining-second": "7"
+  },
+  "body": "{\"data\":{\"__typename\":\"DotaQuery\"}}"
+ },
+ {
+  "i": 4,
+  "http": 200,
+  "elapsed_s": 2.17,
+  "rate_limit": {
+   "x-ratelimit-remaining-minute": "143",
+   "x-ratelimit-remaining-hour": "1315",
+   "x-ratelimit-remaining-day": "14632",
+   "ratelimit-reset": "1",
+   "x-ratelimit-limit-second": "8",
+   "x-ratelimit-limit-minute": "150",
+   "x-ratelimit-limit-hour": "1500",
+   "x-ratelimit-limit-day": "15000",
+   "ratelimit-remaining": "7",
+   "ratelimit-limit": "8",
+   "x-ratelimit-remaining-second": "7"
+  },
+  "body": "{\"data\":{\"__typename\":\"DotaQuery\"}}"
+ },
+ {
+  "i": 5,
+  "http": 200,
+  "elapsed_s": 0.86,
+  "rate_limit": {
+   "x-ratelimit-remaining-minute": "142",
+   "x-ratelimit-remaining-hour": "1314",
+   "x-ratelimit-remaining-day": "14631",
+   "ratelimit-reset": "1",
+   "x-ratelimit-limit-second": "8",
+   "x-ratelimit-limit-minute": "150",
+   "x-ratelimit-limit-hour": "1500",
+   "x-ratelimit-limit-day": "15000",
+   "ratelimit-remaining": "7",
+   "ratelimit-limit": "8",
+   "x-ratelimit-remaining-second": "7"
+  },
+  "body": "{\"data\":{\"__typename\":\"DotaQuery\"}}"
+ },
+ {
+  "i": 6,
+  "http": 200,
+  "elapsed_s": 2.12,
+  "rate_limit": {
+   "x-ratelimit-remaining-minute": "141",
+   "x-ratelimit-remaining-hour": "1313",
+   "x-ratelimit-remaining-day": "14630",
+   "ratelimit-reset": "1",
+   "x-ratelimit-limit-second": "8",
+   "x-ratelimit-limit-minute": "150",
+   "x-ratelimit-limit-hour": "1500",
+   "x-ratelimit-limit-day": "15000",
+   "ratelimit-remaining": "7",
+   "ratelimit-limit": "8",
+   "x-ratelimit-remaining-second": "7"
+  },
+  "body": "{\"data\":{\"__typename\":\"DotaQuery\"}}"
+ },
+ {
+  "i": 7,
+  "http": 200,
+  "elapsed_s": 0.91,
+  "rate_limit": {
+   "x-ratelimit-remaining-minute": "140",
+   "x-ratelimit-remaining-hour": "1312",
+   "x-ratelimit-remaining-day": "14629",
+   "ratelimit-reset": "1",
+   "x-ratelimit-limit-second": "8",
+   "x-ratelimit-limit-minute": "150",
+   "x-ratelimit-limit-hour": "1500",
+   "x-ratelimit-limit-day": "15000",
+   "ratelimit-remaining": "7",
+   "ratelimit-limit": "8",
+   "x-ratelimit-remaining-second": "7"
+  },
+  "body": "{\"data\":{\"__typename\":\"DotaQuery\"}}"
+ },
+ {
+  "i": 8,
+  "http": 200,
+  "elapsed_s": 1.14,
+  "rate_limit": {
+   "x-ratelimit-remaining-minute": "139",
+   "x-ratelimit-remaining-hour": "1311",
+   "x-ratelimit-remaining-day": "14628",
+   "ratelimit-reset": "1",
+   "x-ratelimit-limit-second": "8",
+   "x-ratelimit-limit-minute": "150",
+   "x-ratelimit-limit-hour": "1500",
+   "x-ratelimit-limit-day": "15000",
+   "ratelimit-remaining": "7",
+   "ratelimit-limit": "8",
+   "x-ratelimit-remaining-second": "7"
+  },
+  "body": "{\"data\":{\"__typename\":\"DotaQuery\"}}"
+ },
+ {
+  "i": 9,
+  "http": 200,
+  "elapsed_s": 4.24,
+  "rate_limit": {
+   "x-ratelimit-remaining-minute": "138",
+   "x-ratelimit-remaining-hour": "1310",
+   "x-ratelimit-remaining-day": "14627",
+   "ratelimit-reset": "1",
+   "x-ratelimit-limit-second": "8",
+   "x-ratelimit-limit-minute": "150",
+   "x-ratelimit-limit-hour": "1500",
+   "x-ratelimit-limit-day": "15000",
+   "ratelimit-remaining": "7",
+   "ratelimit-limit": "8",
+   "x-ratelimit-remaining-second": "7"
+  },
+  "body": "{\"data\":{\"__typename\":\"DotaQuery\"}}"
+ },
+ {
+  "i": 10,
+  "http": 200,
+  "elapsed_s": 1.81,
+  "rate_limit": {
+   "x-ratelimit-remaining-minute": "137",
+   "x-ratelimit-remaining-hour": "1309",
+   "x-ratelimit-remaining-day": "14626",
+   "ratelimit-reset": "1",
+   "x-ratelimit-limit-second": "8",
+   "x-ratelimit-limit-minute": "150",
+   "x-ratelimit-limit-hour": "1500",
+   "x-ratelimit-limit-day": "15000",
+   "ratelimit-remaining": "7",
+   "ratelimit-limit": "8",
+   "x-ratelimit-remaining-second": "7"
+  },
+  "body": "{\"data\":{\"__typename\":\"DotaQuery\"}}"
+ },
+ {
+  "i": 11,
+  "http": 200,
+  "elapsed_s": 2.16,
+  "rate_limit": {
+   "x-ratelimit-remaining-minute": "136",
+   "x-ratelimit-remaining-hour": "1308",
+   "x-ratelimit-remaining-day": "14625",
+   "ratelimit-reset": "1",
+   "x-ratelimit-limit-second": "8",
+   "x-ratelimit-limit-minute": "150",
+   "x-ratelimit-limit-hour": "1500",
+   "x-ratelimit-limit-day": "15000",
+   "ratelimit-remaining": "7",
+   "ratelimit-limit": "8",
+   "x-ratelimit-remaining-second": "7"
+  },
+  "body": "{\"data\":{\"__typename\":\"DotaQuery\"}}"
+ },
+ {
+  "i": 12,
+  "http": 200,
+  "elapsed_s": 2.48,
+  "rate_limit": {
+   "x-ratelimit-remaining-minute": "135",
+   "x-ratelimit-remaining-hour": "1307",
+   "x-ratelimit-remaining-day": "14624",
+   "ratelimit-reset": "1",
+   "x-ratelimit-limit-second": "8",
+   "x-ratelimit-limit-minute": "150",
+   "x-ratelimit-limit-hour": "1500",
+   "x-ratelimit-limit-day": "15000",
+   "ratelimit-remaining": "7",
+   "ratelimit-limit": "8",
+   "x-ratelimit-remaining-second": "7"
+  },
+  "body": "{\"data\":{\"__typename\":\"DotaQuery\"}}"
+ },
+ {
+  "i": 13,
+  "http": 200,
+  "elapsed_s": 1.18,
+  "rate_limit": {
+   "x-ratelimit-remaining-minute": "134",
+   "x-ratelimit-remaining-hour": "1306",
+   "x-ratelimit-remaining-day": "14623",
+   "ratelimit-reset": "1",
+   "x-ratelimit-limit-second": "8",
+   "x-ratelimit-limit-minute": "150",
+   "x-ratelimit-limit-hour": "1500",
+   "x-ratelimit-limit-day": "15000",
+   "ratelimit-remaining": "7",
+   "ratelimit-limit": "8",
+   "x-ratelimit-remaining-second": "7"
+  },
+  "body": "{\"data\":{\"__typename\":\"DotaQuery\"}}"
+ }
+]

@@ -1,0 +1,137 @@
+{
+ "data": {
+  "__type": {
+   "name": "SteamAccountSeasonActiveLeaderboardRankType",
+   "kind": "OBJECT",
+   "inputFields": null,
+   "fields": [
+    {
+     "name": "steamAccountId",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Long",
+      "ofType": null
+     }
+    },
+    {
+     "name": "steamAccount",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "SteamAccountType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "avgImp",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "divisionId",
+     "args": [],
+     "type": {
+      "kind": "ENUM",
+      "name": "LeaderboardDivision",
+      "ofType": null
+     }
+    },
+    {
+     "name": "lastUpdateDateTime",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Long",
+      "ofType": null
+     }
+    },
+    {
+     "name": "matchCount",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "position",
+     "args": [],
+     "type": {
+      "kind": "ENUM",
+      "name": "MatchPlayerPositionType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "positionValue",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Byte",
+      "ofType": null
+     }
+    },
+    {
+     "name": "rank",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "rankShift",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "topHeroOne",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "topHeroTwo",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "topHeroThree",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "winRate",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Byte",
+      "ofType": null
+     }
+    }
+   ]
+  }
+ }
+}

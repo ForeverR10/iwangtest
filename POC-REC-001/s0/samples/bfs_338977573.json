@@ -1,0 +1,8308 @@
+{
+ "data": {
+  "player": {
+   "matches": [
+    {
+     "id": 9132265252,
+     "startDateTime": 1796905917,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 9,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 131995147
+      },
+      {
+       "heroId": 73,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 244179971
+      },
+      {
+       "heroId": 135,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 140006129
+      },
+      {
+       "heroId": 113,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 164936790
+      },
+      {
+       "heroId": 88,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 140001121
+      },
+      {
+       "heroId": 150,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 229476811
+      },
+      {
+       "heroId": 21,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 319491317
+      },
+      {
+       "heroId": 114,
+       "position": "POSITION_5",
+       "lane": "UNKNOWN",
+       "isRadiant": false,
+       "steamAccountId": 191774066
+      },
+      {
+       "heroId": 2,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 54,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 383770216
+      }
+     ]
+    },
+    {
+     "id": 9130124765,
+     "startDateTime": 1796821592,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 21,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 939829966
+      },
+      {
+       "heroId": 123,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 130843172
+      },
+      {
+       "heroId": 39,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 215782413
+      },
+      {
+       "heroId": 14,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 42,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 141893693
+      },
+      {
+       "heroId": 86,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1262350448
+      },
+      {
+       "heroId": 40,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 154655473
+      },
+      {
+       "heroId": 41,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 228954501
+      },
+      {
+       "heroId": 108,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 144674354
+      },
+      {
+       "heroId": 72,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 845336928
+      }
+     ]
+    },
+    {
+     "id": 9130028517,
+     "startDateTime": 1796818507,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 23,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 151969003
+      },
+      {
+       "heroId": 14,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 280463588
+      },
+      {
+       "heroId": 44,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 207610788
+      },
+      {
+       "heroId": 123,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 216717669
+      },
+      {
+       "heroId": 102,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 396239308
+      },
+      {
+       "heroId": 75,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1164395106
+      },
+      {
+       "heroId": 39,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 137159991
+      },
+      {
+       "heroId": 18,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1021772132
+      },
+      {
+       "heroId": 2,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 86,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 101675605
+      }
+     ]
+    },
+    {
+     "id": 9129955986,
+     "startDateTime": 1796815836,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 102,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 138007448
+      },
+      {
+       "heroId": 137,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 154546501
+      },
+      {
+       "heroId": 114,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 427319809
+      },
+      {
+       "heroId": 26,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 188363430
+      },
+      {
+       "heroId": 62,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 167328195
+      },
+      {
+       "heroId": 105,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1073939393
+      },
+      {
+       "heroId": 18,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 438979056
+      },
+      {
+       "heroId": 43,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 359709484
+      },
+      {
+       "heroId": 59,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 69,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 246980843
+      }
+     ]
+    },
+    {
+     "id": 9128217897,
+     "startDateTime": 1796737804,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 48,
+       "position": null,
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 140970267
+      },
+      {
+       "heroId": 93,
+       "position": null,
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 255854744
+      },
+      {
+       "heroId": 60,
+       "position": null,
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 187650190
+      },
+      {
+       "heroId": 16,
+       "position": null,
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 144880763
+      },
+      {
+       "heroId": 86,
+       "position": null,
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1382750583
+      },
+      {
+       "heroId": 14,
+       "position": null,
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 135819733
+      },
+      {
+       "heroId": 104,
+       "position": null,
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 140590937
+      },
+      {
+       "heroId": 101,
+       "position": null,
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 169756976
+      },
+      {
+       "heroId": 2,
+       "position": null,
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 8,
+       "position": null,
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 138536844
+      }
+     ]
+    },
+    {
+     "id": 9128116690,
+     "startDateTime": 1796735025,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 86,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 329056881
+      },
+      {
+       "heroId": 15,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 72,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 392259906
+      },
+      {
+       "heroId": 60,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 101634959
+      },
+      {
+       "heroId": 95,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 250224585
+      },
+      {
+       "heroId": 88,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 126303288
+      },
+      {
+       "heroId": 69,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 158773646
+      },
+      {
+       "heroId": 114,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 139309300
+      },
+      {
+       "heroId": 39,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1611115898
+      },
+      {
+       "heroId": 68,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 187873515
+      }
+     ]
+    },
+    {
+     "id": 9127987875,
+     "startDateTime": 1796730999,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": false,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 21,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 250743880
+      },
+      {
+       "heroId": 18,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 888743789
+      },
+      {
+       "heroId": 17,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 218877498
+      },
+      {
+       "heroId": 69,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 138051108
+      },
+      {
+       "heroId": 119,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1572796700
+      },
+      {
+       "heroId": 62,
+       "position": "POSITION_5",
+       "lane": "ROAMING",
+       "isRadiant": false,
+       "steamAccountId": 281430950
+      },
+      {
+       "heroId": 42,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1141423111
+      },
+      {
+       "heroId": 95,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 136693177
+      },
+      {
+       "heroId": 87,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 180148432
+      },
+      {
+       "heroId": 14,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      }
+     ]
+    },
+    {
+     "id": 9127914354,
+     "startDateTime": 1796728308,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": false,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 2,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 95,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 247688587
+      },
+      {
+       "heroId": 74,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 144567516
+      },
+      {
+       "heroId": 88,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 438281565
+      },
+      {
+       "heroId": 60,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 906051843
+      },
+      {
+       "heroId": 59,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 149559149
+      },
+      {
+       "heroId": 12,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 138064655
+      },
+      {
+       "heroId": 68,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 184217326
+      },
+      {
+       "heroId": 97,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 164936790
+      },
+      {
+       "heroId": 119,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 208396097
+      }
+     ]
+    },
+    {
+     "id": 9123790489,
+     "startDateTime": 1796561504,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 35,
+       "position": null,
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 129457999
+      },
+      {
+       "heroId": 99,
+       "position": null,
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 138260455
+      },
+      {
+       "heroId": 40,
+       "position": null,
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 170532647
+      },
+      {
+       "heroId": 145,
+       "position": null,
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 200132058
+      },
+      {
+       "heroId": 22,
+       "position": null,
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 145645753
+      },
+      {
+       "heroId": 93,
+       "position": null,
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 373445383
+      },
+      {
+       "heroId": 106,
+       "position": null,
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 62,
+       "position": null,
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 134962133
+      },
+      {
+       "heroId": 111,
+       "position": null,
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 101512080
+      },
+      {
+       "heroId": 57,
+       "position": null,
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 182202274
+      }
+     ]
+    },
+    {
+     "id": 9123666054,
+     "startDateTime": 1796558535,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 36,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 460425908
+      },
+      {
+       "heroId": 128,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 193293455
+      },
+      {
+       "heroId": 10,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 297505898
+      },
+      {
+       "heroId": 87,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 207639939
+      },
+      {
+       "heroId": 42,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1380972057
+      },
+      {
+       "heroId": 131,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 154318270
+      },
+      {
+       "heroId": 112,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 349695076
+      },
+      {
+       "heroId": 104,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 136480203
+      },
+      {
+       "heroId": 63,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 233937157
+      },
+      {
+       "heroId": 59,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      }
+     ]
+    },
+    {
+     "id": 9120952897,
+     "startDateTime": 1796471751,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 60,
+       "position": null,
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 138229827
+      },
+      {
+       "heroId": 95,
+       "position": null,
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 122642295
+      },
+      {
+       "heroId": 21,
+       "position": null,
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1222477716
+      },
+      {
+       "heroId": 71,
+       "position": null,
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 136,
+       "position": null,
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 135974659
+      },
+      {
+       "heroId": 102,
+       "position": null,
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 137896295
+      },
+      {
+       "heroId": 44,
+       "position": null,
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 864596715
+      },
+      {
+       "heroId": 42,
+       "position": null,
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 147230161
+      },
+      {
+       "heroId": 35,
+       "position": null,
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 896383504
+      },
+      {
+       "heroId": 87,
+       "position": null,
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 399975916
+      }
+     ]
+    },
+    {
+     "id": 9118325065,
+     "startDateTime": 1796385927,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 102,
+       "position": null,
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 900462009
+      },
+      {
+       "heroId": 114,
+       "position": null,
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 851793365
+      },
+      {
+       "heroId": 30,
+       "position": null,
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 354848394
+      },
+      {
+       "heroId": 8,
+       "position": null,
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 431743002
+      },
+      {
+       "heroId": 101,
+       "position": null,
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 292157514
+      },
+      {
+       "heroId": 22,
+       "position": null,
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 225145229
+      },
+      {
+       "heroId": 2,
+       "position": null,
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 131629749
+      },
+      {
+       "heroId": 1,
+       "position": null,
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 131014719
+      },
+      {
+       "heroId": 59,
+       "position": null,
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 21,
+       "position": null,
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1563119452
+      }
+     ]
+    },
+    {
+     "id": 9116269527,
+     "startDateTime": 1796306309,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 12,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 945106364
+      },
+      {
+       "heroId": 59,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 53,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 130219940
+      },
+      {
+       "heroId": 119,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 138435894
+      },
+      {
+       "heroId": 104,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 154648512
+      },
+      {
+       "heroId": 72,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 164491795
+      },
+      {
+       "heroId": 86,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1844426474
+      },
+      {
+       "heroId": 52,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 114807468
+      },
+      {
+       "heroId": 121,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 116263143
+      },
+      {
+       "heroId": 42,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 138691202
+      }
+     ]
+    },
+    {
+     "id": 9116010099,
+     "startDateTime": 1796299606,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 73,
+     "bracket": 7,
+     "isStats": false,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 39,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 163604393
+      },
+      {
+       "heroId": 5,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 202396176
+      },
+      {
+       "heroId": 129,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 155330115
+      },
+      {
+       "heroId": 75,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 103371837
+      },
+      {
+       "heroId": 93,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 112942603
+      },
+      {
+       "heroId": 1,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 63,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 441163311
+      },
+      {
+       "heroId": 9,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 492799992
+      },
+      {
+       "heroId": 36,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 906933303
+      },
+      {
+       "heroId": 77,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 139483212
+      }
+     ]
+    },
+    {
+     "id": 9115935640,
+     "startDateTime": 1796297432,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 15,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 376718708
+      },
+      {
+       "heroId": 87,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1132592237
+      },
+      {
+       "heroId": 1,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 75,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 149925644
+      },
+      {
+       "heroId": 29,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 416197244
+      },
+      {
+       "heroId": 59,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 138070169
+      },
+      {
+       "heroId": 85,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 920486569
+      },
+      {
+       "heroId": 102,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 148234586
+      },
+      {
+       "heroId": 8,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 143152279
+      },
+      {
+       "heroId": 50,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 319316093
+      }
+     ]
+    },
+    {
+     "id": 9114365714,
+     "startDateTime": 1796214761,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 35,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 126482026
+      },
+      {
+       "heroId": 68,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 405806187
+      },
+      {
+       "heroId": 1,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 149249626
+      },
+      {
+       "heroId": 2,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 59,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 199300815
+      },
+      {
+       "heroId": 120,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 181810282
+      },
+      {
+       "heroId": 85,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 313279600
+      },
+      {
+       "heroId": 32,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 89130020
+      },
+      {
+       "heroId": 42,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 164652230
+      },
+      {
+       "heroId": 5,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 128219552
+      }
+     ]
+    },
+    {
+     "id": 9114319827,
+     "startDateTime": 1796212316,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 57,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 188545512
+      },
+      {
+       "heroId": 22,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 147134631
+      },
+      {
+       "heroId": 114,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 951179548
+      },
+      {
+       "heroId": 120,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 278591766
+      },
+      {
+       "heroId": 101,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 261930072
+      },
+      {
+       "heroId": 129,
+       "position": "POSITION_4",
+       "lane": "JUNGLE",
+       "isRadiant": false,
+       "steamAccountId": 1478120482
+      },
+      {
+       "heroId": 1,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 5,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 296078785
+      },
+      {
+       "heroId": 35,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 150079080
+      },
+      {
+       "heroId": 45,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 259321133
+      }
+     ]
+    },
+    {
+     "id": 9114266640,
+     "startDateTime": 1796209146,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 1,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 74,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 351799864
+      },
+      {
+       "heroId": 30,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 139801321
+      },
+      {
+       "heroId": 85,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 228287625
+      },
+      {
+       "heroId": 14,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 136790661
+      },
+      {
+       "heroId": 57,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 188449854
+      },
+      {
+       "heroId": 51,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 139396173
+      },
+      {
+       "heroId": 48,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1112915047
+      },
+      {
+       "heroId": 50,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 205093050
+      },
+      {
+       "heroId": 47,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 173848975
+      }
+     ]
+    },
+    {
+     "id": 9113143682,
+     "startDateTime": 1796130772,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 28,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 128746973
+      },
+      {
+       "heroId": 25,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 325283769
+      },
+      {
+       "heroId": 2,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 88,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 205130996
+      },
+      {
+       "heroId": 56,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 89130020
+      },
+      {
+       "heroId": 69,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 219885373
+      },
+      {
+       "heroId": 64,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1038232139
+      },
+      {
+       "heroId": 26,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 167402723
+      },
+      {
+       "heroId": 35,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 456484484
+      },
+      {
+       "heroId": 114,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 192124260
+      }
+     ]
+    },
+    {
+     "id": 9113097109,
+     "startDateTime": 1796128576,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 8,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 349070052
+      },
+      {
+       "heroId": 28,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 102,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 304725642
+      },
+      {
+       "heroId": 101,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 139132163
+      },
+      {
+       "heroId": 21,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 287849656
+      },
+      {
+       "heroId": 69,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 137041637
+      },
+      {
+       "heroId": 114,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 136372073
+      },
+      {
+       "heroId": 85,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 130674907
+      },
+      {
+       "heroId": 5,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 187311241
+      },
+      {
+       "heroId": 17,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1287006631
+      }
+     ]
+    },
+    {
+     "id": 9113023186,
+     "startDateTime": 1796124627,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 104,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 183662306
+      },
+      {
+       "heroId": 5,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 257017240
+      },
+      {
+       "heroId": 42,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 141304373
+      },
+      {
+       "heroId": 74,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 141283832
+      },
+      {
+       "heroId": 21,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 138053210
+      },
+      {
+       "heroId": 2,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 206410962
+      },
+      {
+       "heroId": 101,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 359526485
+      },
+      {
+       "heroId": 106,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 8,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 234275171
+      },
+      {
+       "heroId": 79,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 185148817
+      }
+     ]
+    },
+    {
+     "id": 9112981828,
+     "startDateTime": 1796121967,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 31,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 951853798
+      },
+      {
+       "heroId": 56,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 366580119
+      },
+      {
+       "heroId": 14,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 124925371
+      },
+      {
+       "heroId": 102,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 140384350
+      },
+      {
+       "heroId": 25,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 409584149
+      },
+      {
+       "heroId": 137,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 190473983
+      },
+      {
+       "heroId": 131,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 122159475
+      },
+      {
+       "heroId": 47,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 185148817
+      },
+      {
+       "heroId": 1,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 85,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 151623182
+      }
+     ]
+    },
+    {
+     "id": 9112942511,
+     "startDateTime": 1796119096,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": false,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 128,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 140572158
+      },
+      {
+       "heroId": 2,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1038159462
+      },
+      {
+       "heroId": 114,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 344018652
+      },
+      {
+       "heroId": 121,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 387954832
+      },
+      {
+       "heroId": 5,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 364546614
+      },
+      {
+       "heroId": 85,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 298539027
+      },
+      {
+       "heroId": 36,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 417843671
+      },
+      {
+       "heroId": 49,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 426678295
+      },
+      {
+       "heroId": 26,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 311852473
+      },
+      {
+       "heroId": 1,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      }
+     ]
+    },
+    {
+     "id": 9112783210,
+     "startDateTime": 1796104106,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 101,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 133345617
+      },
+      {
+       "heroId": 18,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 140036768
+      },
+      {
+       "heroId": 32,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 375607501
+      },
+      {
+       "heroId": 87,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 101634959
+      },
+      {
+       "heroId": 28,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 187470748
+      },
+      {
+       "heroId": 98,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 136795626
+      },
+      {
+       "heroId": 15,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 165562363
+      },
+      {
+       "heroId": 31,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 188363430
+      },
+      {
+       "heroId": 126,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 147815369
+      },
+      {
+       "heroId": 2,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      }
+     ]
+    },
+    {
+     "id": 9112752143,
+     "startDateTime": 1796100561,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 101,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 345223320
+      },
+      {
+       "heroId": 68,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1514455652
+      },
+      {
+       "heroId": 57,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 112500024
+      },
+      {
+       "heroId": 86,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 166796973
+      },
+      {
+       "heroId": 8,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 110,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 166485089
+      },
+      {
+       "heroId": 35,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 139697733
+      },
+      {
+       "heroId": 103,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 229343586
+      },
+      {
+       "heroId": 18,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 389873505
+      },
+      {
+       "heroId": 21,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 189035350
+      }
+     ]
+    },
+    {
+     "id": 9112729329,
+     "startDateTime": 1796098021,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 126,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 179560392
+      },
+      {
+       "heroId": 101,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 144788955
+      },
+      {
+       "heroId": 6,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 389873505
+      },
+      {
+       "heroId": 21,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 174581844
+      },
+      {
+       "heroId": 103,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 165453294
+      },
+      {
+       "heroId": 106,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1611115898
+      },
+      {
+       "heroId": 119,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 136484742
+      },
+      {
+       "heroId": 42,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 190473983
+      },
+      {
+       "heroId": 68,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 325296725
+      },
+      {
+       "heroId": 1,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      }
+     ]
+    },
+    {
+     "id": 9112705198,
+     "startDateTime": 1796095236,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": false,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 1,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 58,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 136482985
+      },
+      {
+       "heroId": 30,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1209482324
+      },
+      {
+       "heroId": 23,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 139697733
+      },
+      {
+       "heroId": 102,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 174785878
+      },
+      {
+       "heroId": 14,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1179613424
+      },
+      {
+       "heroId": 97,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 165116223
+      },
+      {
+       "heroId": 87,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 313279600
+      },
+      {
+       "heroId": 137,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 359436318
+      },
+      {
+       "heroId": 8,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1923226185
+      }
+     ]
+    },
+    {
+     "id": 9106267035,
+     "startDateTime": 1795700253,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": false,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 87,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 141010701
+      },
+      {
+       "heroId": 22,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 161523380
+      },
+      {
+       "heroId": 14,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 138380799
+      },
+      {
+       "heroId": 102,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 402785449
+      },
+      {
+       "heroId": 1,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 26,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 173898824
+      },
+      {
+       "heroId": 86,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 206223092
+      },
+      {
+       "heroId": 32,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 335667284
+      },
+      {
+       "heroId": 44,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 124909167
+      },
+      {
+       "heroId": 85,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 240666859
+      }
+     ]
+    },
+    {
+     "id": 9106157430,
+     "startDateTime": 1795694949,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": false,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 136,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 142553424
+      },
+      {
+       "heroId": 2,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 54,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 201092743
+      },
+      {
+       "heroId": 5,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 137230142
+      },
+      {
+       "heroId": 85,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 130674907
+      },
+      {
+       "heroId": 35,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1361310610
+      },
+      {
+       "heroId": 102,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 372094606
+      },
+      {
+       "heroId": 7,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 129869775
+      },
+      {
+       "heroId": 123,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 139610979
+      },
+      {
+       "heroId": 42,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 144631318
+      }
+     ]
+    },
+    {
+     "id": 9105042582,
+     "startDateTime": 1795614825,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 102,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 190473983
+      },
+      {
+       "heroId": 68,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 224521566
+      },
+      {
+       "heroId": 16,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 239505578
+      },
+      {
+       "heroId": 88,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 193488625
+      },
+      {
+       "heroId": 93,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 348749935
+      },
+      {
+       "heroId": 106,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 6,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 417110220
+      },
+      {
+       "heroId": 78,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 419843503
+      },
+      {
+       "heroId": 14,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 253692152
+      },
+      {
+       "heroId": 111,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 122134735
+      }
+     ]
+    },
+    {
+     "id": 9104954531,
+     "startDateTime": 1795610815,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 22,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 242085741
+      },
+      {
+       "heroId": 85,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 107956823
+      },
+      {
+       "heroId": 92,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 142601855
+      },
+      {
+       "heroId": 6,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 184721689
+      },
+      {
+       "heroId": 2,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1007874050
+      },
+      {
+       "heroId": 29,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 381748918
+      },
+      {
+       "heroId": 137,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 126219042
+      },
+      {
+       "heroId": 1,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 97,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 138899135
+      },
+      {
+       "heroId": 119,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 171779625
+      }
+     ]
+    },
+    {
+     "id": 9104788665,
+     "startDateTime": 1795600506,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 7,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 233929011
+      },
+      {
+       "heroId": 5,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1060387995
+      },
+      {
+       "heroId": 135,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 142963239
+      },
+      {
+       "heroId": 123,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 180826737
+      },
+      {
+       "heroId": 21,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 371128458
+      },
+      {
+       "heroId": 71,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 234230773
+      },
+      {
+       "heroId": 16,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 113539345
+      },
+      {
+       "heroId": 106,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 26,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 147925654
+      },
+      {
+       "heroId": 42,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 139787673
+      }
+     ]
+    },
+    {
+     "id": 9104760499,
+     "startDateTime": 1795598075,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": false,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 26,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 139799393
+      },
+      {
+       "heroId": 85,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 161474835
+      },
+      {
+       "heroId": 6,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 191342419
+      },
+      {
+       "heroId": 28,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 126544444
+      },
+      {
+       "heroId": 5,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1060387995
+      },
+      {
+       "heroId": 69,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 90369834
+      },
+      {
+       "heroId": 41,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 242085741
+      },
+      {
+       "heroId": 98,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 251816123
+      },
+      {
+       "heroId": 32,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1189667997
+      },
+      {
+       "heroId": 106,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      }
+     ]
+    },
+    {
+     "id": 9104732768,
+     "startDateTime": 1795595585,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 2,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 85,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1263013550
+      },
+      {
+       "heroId": 60,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 177847586
+      },
+      {
+       "heroId": 15,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 124857412
+      },
+      {
+       "heroId": 126,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 139222581
+      },
+      {
+       "heroId": 22,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 136160918
+      },
+      {
+       "heroId": 58,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 897134633
+      },
+      {
+       "heroId": 16,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 334891307
+      },
+      {
+       "heroId": 106,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 182659213
+      },
+      {
+       "heroId": 18,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 103565915
+      }
+     ]
+    },
+    {
+     "id": 9104706282,
+     "startDateTime": 1795593105,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 59,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 62,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 875117397
+      },
+      {
+       "heroId": 68,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 174404216
+      },
+      {
+       "heroId": 99,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 177847586
+      },
+      {
+       "heroId": 41,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 176113359
+      },
+      {
+       "heroId": 28,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 136069212
+      },
+      {
+       "heroId": 88,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1186845449
+      },
+      {
+       "heroId": 66,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 897134633
+      },
+      {
+       "heroId": 114,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 190519083
+      },
+      {
+       "heroId": 29,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1869465989
+      }
+     ]
+    },
+    {
+     "id": 9104676715,
+     "startDateTime": 1795590155,
+     "gameVersionId": 192,
+     "gameMode": "TURBO",
+     "lobbyType": "UNRANKED",
+     "rank": 62,
+     "bracket": 6,
+     "isStats": false,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 84,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 216752939
+      },
+      {
+       "heroId": 102,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 326813417
+      },
+      {
+       "heroId": 75,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 199500407
+      },
+      {
+       "heroId": 14,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 360536253
+      },
+      {
+       "heroId": 6,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 35,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 376372012
+      },
+      {
+       "heroId": 94,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 194741539
+      },
+      {
+       "heroId": 30,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 826573794
+      },
+      {
+       "heroId": 7,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 138500500
+      },
+      {
+       "heroId": 108,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 239829853
+      }
+     ]
+    },
+    {
+     "id": 9104628921,
+     "startDateTime": 1795584820,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 87,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 246661064
+      },
+      {
+       "heroId": 80,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 874543874
+      },
+      {
+       "heroId": 41,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 945214883
+      },
+      {
+       "heroId": 31,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 139783852
+      },
+      {
+       "heroId": 60,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 874907014
+      },
+      {
+       "heroId": 9,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 140384350
+      },
+      {
+       "heroId": 11,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 234102455
+      },
+      {
+       "heroId": 73,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 131130908
+      },
+      {
+       "heroId": 59,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 55,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 208482530
+      }
+     ]
+    },
+    {
+     "id": 9104606078,
+     "startDateTime": 1795582135,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 36,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 140622809
+      },
+      {
+       "heroId": 9,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 140384350
+      },
+      {
+       "heroId": 32,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 165791144
+      },
+      {
+       "heroId": 71,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1179613424
+      },
+      {
+       "heroId": 18,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 116598324
+      },
+      {
+       "heroId": 80,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 874543874
+      },
+      {
+       "heroId": 2,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 85,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 162694584
+      },
+      {
+       "heroId": 102,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 374036675
+      },
+      {
+       "heroId": 86,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 170436417
+      }
+     ]
+    },
+    {
+     "id": 9104578762,
+     "startDateTime": 1795578995,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 21,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1005968478
+      },
+      {
+       "heroId": 48,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 43,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 367413661
+      },
+      {
+       "heroId": 62,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 310704627
+      },
+      {
+       "heroId": 100,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 147439203
+      },
+      {
+       "heroId": 5,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 145592211
+      },
+      {
+       "heroId": 59,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 120740050
+      },
+      {
+       "heroId": 18,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 138939316
+      },
+      {
+       "heroId": 121,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 337504887
+      },
+      {
+       "heroId": 57,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1722225574
+      }
+     ]
+    },
+    {
+     "id": 9104557733,
+     "startDateTime": 1795576525,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 62,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 151301043
+      },
+      {
+       "heroId": 114,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 106,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 324015571
+      },
+      {
+       "heroId": 26,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 297322260
+      },
+      {
+       "heroId": 104,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1411835864
+      },
+      {
+       "heroId": 129,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1554213240
+      },
+      {
+       "heroId": 138,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 867653189
+      },
+      {
+       "heroId": 14,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 145592211
+      },
+      {
+       "heroId": 74,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 314816978
+      },
+      {
+       "heroId": 38,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 141585296
+      }
+     ]
+    },
+    {
+     "id": 9104521360,
+     "startDateTime": 1795572530,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 95,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 135432977
+      },
+      {
+       "heroId": 121,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 139783852
+      },
+      {
+       "heroId": 16,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 202961607
+      },
+      {
+       "heroId": 85,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 107648947
+      },
+      {
+       "heroId": 104,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1272432525
+      },
+      {
+       "heroId": 9,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 160344164
+      },
+      {
+       "heroId": 69,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 123960536
+      },
+      {
+       "heroId": 59,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 131,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 295469755
+      },
+      {
+       "heroId": 93,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 143714325
+      }
+     ]
+    },
+    {
+     "id": 9104030947,
+     "startDateTime": 1795538525,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 27,
+       "position": "POSITION_5",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1300702410
+      },
+      {
+       "heroId": 40,
+       "position": "POSITION_4",
+       "lane": "JUNGLE",
+       "isRadiant": true,
+       "steamAccountId": 207315884
+      },
+      {
+       "heroId": 97,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 119799190
+      },
+      {
+       "heroId": 106,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 855876194
+      },
+      {
+       "heroId": 1,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 18,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 229500411
+      },
+      {
+       "heroId": 55,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 179702638
+      },
+      {
+       "heroId": 39,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 267810908
+      },
+      {
+       "heroId": 2,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 143195607
+      },
+      {
+       "heroId": 101,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 162158985
+      }
+     ]
+    },
+    {
+     "id": 9103974381,
+     "startDateTime": 1795536035,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 5,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 139396607
+      },
+      {
+       "heroId": 75,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 356866330
+      },
+      {
+       "heroId": 120,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 327841475
+      },
+      {
+       "heroId": 1,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 102,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 86760865
+      },
+      {
+       "heroId": 104,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1074196504
+      },
+      {
+       "heroId": 86,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 317775599
+      },
+      {
+       "heroId": 95,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 139036512
+      },
+      {
+       "heroId": 60,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1734997074
+      },
+      {
+       "heroId": 64,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 438315507
+      }
+     ]
+    },
+    {
+     "id": 9103920245,
+     "startDateTime": 1795533670,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 136,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1021909782
+      },
+      {
+       "heroId": 18,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 233756114
+      },
+      {
+       "heroId": 7,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 337504887
+      },
+      {
+       "heroId": 42,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 234433161
+      },
+      {
+       "heroId": 19,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 90,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 366826530
+      },
+      {
+       "heroId": 119,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 138636396
+      },
+      {
+       "heroId": 114,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1115828276
+      },
+      {
+       "heroId": 98,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 198380230
+      },
+      {
+       "heroId": 76,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 152220576
+      }
+     ]
+    },
+    {
+     "id": 9103840446,
+     "startDateTime": 1795530284,
+     "gameVersionId": 192,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 57,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 253873025
+      },
+      {
+       "heroId": 59,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 336218218
+      },
+      {
+       "heroId": 87,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 135660341
+      },
+      {
+       "heroId": 88,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 327468084
+      },
+      {
+       "heroId": 1,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 36,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 232821649
+      },
+      {
+       "heroId": 14,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 198155597
+      },
+      {
+       "heroId": 50,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 144342757
+      },
+      {
+       "heroId": 42,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 343717752
+      },
+      {
+       "heroId": 44,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 110512426
+      }
+     ]
+    },
+    {
+     "id": 9101019950,
+     "startDateTime": 1795349204,
+     "gameVersionId": 191,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 74,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 276933466
+      },
+      {
+       "heroId": 30,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 176895591
+      },
+      {
+       "heroId": 110,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 154530979
+      },
+      {
+       "heroId": 2,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 313280352
+      },
+      {
+       "heroId": 1,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 95,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 339745388
+      },
+      {
+       "heroId": 80,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 189105729
+      },
+      {
+       "heroId": 69,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 306748801
+      },
+      {
+       "heroId": 85,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 884469137
+      },
+      {
+       "heroId": 102,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 180367676
+      }
+     ]
+    },
+    {
+     "id": 9099617165,
+     "startDateTime": 1795271827,
+     "gameVersionId": 191,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 86,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 141689954
+      },
+      {
+       "heroId": 87,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 450692702
+      },
+      {
+       "heroId": 15,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 149012191
+      },
+      {
+       "heroId": 32,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 226841109
+      },
+      {
+       "heroId": 78,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 165748678
+      },
+      {
+       "heroId": 26,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 134163511
+      },
+      {
+       "heroId": 69,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1788958707
+      },
+      {
+       "heroId": 71,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 34,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 151654960
+      },
+      {
+       "heroId": 12,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1435270233
+      }
+     ]
+    },
+    {
+     "id": 9099516236,
+     "startDateTime": 1795268217,
+     "gameVersionId": 191,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 87,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 210750086
+      },
+      {
+       "heroId": 54,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 161204926
+      },
+      {
+       "heroId": 2,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1115501921
+      },
+      {
+       "heroId": 105,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1772057752
+      },
+      {
+       "heroId": 106,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 68654235
+      },
+      {
+       "heroId": 1,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 81,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 178396878
+      },
+      {
+       "heroId": 121,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 486191695
+      },
+      {
+       "heroId": 52,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 172664939
+      },
+      {
+       "heroId": 57,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 136816789
+      }
+     ]
+    },
+    {
+     "id": 9099452120,
+     "startDateTime": 1795265832,
+     "gameVersionId": 191,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 129,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 139124936
+      },
+      {
+       "heroId": 1,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 126,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 349726658
+      },
+      {
+       "heroId": 37,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 920486569
+      },
+      {
+       "heroId": 105,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 405209644
+      },
+      {
+       "heroId": 71,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 183687550
+      },
+      {
+       "heroId": 8,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 137784913
+      },
+      {
+       "heroId": 43,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1361310610
+      },
+      {
+       "heroId": 53,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 407359250
+      },
+      {
+       "heroId": 21,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 409195438
+      }
+     ]
+    },
+    {
+     "id": 9099367859,
+     "startDateTime": 1795262378,
+     "gameVersionId": 191,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 5,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 141129773
+      },
+      {
+       "heroId": 39,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 409514953
+      },
+      {
+       "heroId": 20,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 164382622
+      },
+      {
+       "heroId": 8,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 348333493
+      },
+      {
+       "heroId": 49,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 144318069
+      },
+      {
+       "heroId": 76,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 54560199
+      },
+      {
+       "heroId": 107,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 140081621
+      },
+      {
+       "heroId": 43,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 193385231
+      },
+      {
+       "heroId": 102,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 284019030
+      },
+      {
+       "heroId": 1,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      }
+     ]
+    },
+    {
+     "id": 9099306904,
+     "startDateTime": 1795259632,
+     "gameVersionId": 191,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 75,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1255550418
+      },
+      {
+       "heroId": 14,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 147478956
+      },
+      {
+       "heroId": 46,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1900587619
+      },
+      {
+       "heroId": 42,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 138943733
+      },
+      {
+       "heroId": 102,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1101067842
+      },
+      {
+       "heroId": 98,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 172664939
+      },
+      {
+       "heroId": 8,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 71,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 398308841
+      },
+      {
+       "heroId": 87,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 393356799
+      },
+      {
+       "heroId": 22,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 138074516
+      }
+     ]
+    },
+    {
+     "id": 9099120341,
+     "startDateTime": 1795249192,
+     "gameVersionId": 191,
+     "gameMode": "TURBO",
+     "lobbyType": "UNRANKED",
+     "rank": 54,
+     "bracket": 5,
+     "isStats": false,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 55,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 56245728
+      },
+      {
+       "heroId": 28,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 105349053
+      },
+      {
+       "heroId": 74,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1255775825
+      },
+      {
+       "heroId": 114,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 20,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 236689543
+      },
+      {
+       "heroId": 39,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 172831452
+      },
+      {
+       "heroId": 73,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 100345711
+      },
+      {
+       "heroId": 83,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 71251755
+      },
+      {
+       "heroId": 85,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 140794235
+      },
+      {
+       "heroId": 70,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 196616583
+      }
+     ]
+    },
+    {
+     "id": 9099094786,
+     "startDateTime": 1795247547,
+     "gameVersionId": 191,
+     "gameMode": "TURBO",
+     "lobbyType": "UNRANKED",
+     "rank": 50,
+     "bracket": 5,
+     "isStats": false,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 126,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 179664957
+      },
+      {
+       "heroId": 85,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 161414943
+      },
+      {
+       "heroId": 109,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 225798241
+      },
+      {
+       "heroId": 45,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 147329642
+      },
+      {
+       "heroId": 96,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 145480333
+      },
+      {
+       "heroId": 71,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1064447297
+      },
+      {
+       "heroId": 35,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 379964160
+      },
+      {
+       "heroId": 42,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 322419005
+      },
+      {
+       "heroId": 6,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 14,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 341953990
+      }
+     ]
+    },
+    {
+     "id": 9097798983,
+     "startDateTime": 1795172799,
+     "gameVersionId": 191,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 39,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 139711664
+      },
+      {
+       "heroId": 42,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 157041811
+      },
+      {
+       "heroId": 18,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 141865801
+      },
+      {
+       "heroId": 27,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 140215519
+      },
+      {
+       "heroId": 7,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 324452580
+      },
+      {
+       "heroId": 71,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 77,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 124991758
+      },
+      {
+       "heroId": 93,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 180491485
+      },
+      {
+       "heroId": 67,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 139423237
+      },
+      {
+       "heroId": 22,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 149004294
+      }
+     ]
+    },
+    {
+     "id": 9097579961,
+     "startDateTime": 1795154434,
+     "gameVersionId": 191,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 65,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1274775225
+      },
+      {
+       "heroId": 30,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 139697733
+      },
+      {
+       "heroId": 39,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1239273150
+      },
+      {
+       "heroId": 135,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 138051108
+      },
+      {
+       "heroId": 20,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 328708070
+      },
+      {
+       "heroId": 5,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 248270959
+      },
+      {
+       "heroId": 14,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 178759262
+      },
+      {
+       "heroId": 59,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 67,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 255745999
+      },
+      {
+       "heroId": 69,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 350180488
+      }
+     ]
+    },
+    {
+     "id": 9095220200,
+     "startDateTime": 1795000886,
+     "gameVersionId": 191,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 110,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 154433297
+      },
+      {
+       "heroId": 76,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 138810388
+      },
+      {
+       "heroId": 30,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 140944835
+      },
+      {
+       "heroId": 42,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 54,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 163852776
+      },
+      {
+       "heroId": 10,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 141360042
+      },
+      {
+       "heroId": 2,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 199602886
+      },
+      {
+       "heroId": 35,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 172218960
+      },
+      {
+       "heroId": 128,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 220075009
+      },
+      {
+       "heroId": 87,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 241863350
+      }
+     ]
+    },
+    {
+     "id": 9095069206,
+     "startDateTime": 1794988975,
+     "gameVersionId": 191,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 35,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 154945537
+      },
+      {
+       "heroId": 28,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 303551251
+      },
+      {
+       "heroId": 5,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 196040617
+      },
+      {
+       "heroId": 31,
+       "position": "POSITION_4",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 139222393
+      },
+      {
+       "heroId": 114,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 138522663
+      },
+      {
+       "heroId": 60,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 9,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 313531019
+      },
+      {
+       "heroId": 21,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 68654235
+      },
+      {
+       "heroId": 75,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 138377439
+      },
+      {
+       "heroId": 93,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 296899072
+      }
+     ]
+    },
+    {
+     "id": 9094101348,
+     "startDateTime": 1794921904,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 59,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 340556331
+      },
+      {
+       "heroId": 14,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 348749935
+      },
+      {
+       "heroId": 6,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 195664964
+      },
+      {
+       "heroId": 60,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 31,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 951853798
+      },
+      {
+       "heroId": 76,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 219174238
+      },
+      {
+       "heroId": 36,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 320391142
+      },
+      {
+       "heroId": 9,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 164380550
+      },
+      {
+       "heroId": 88,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 130029240
+      },
+      {
+       "heroId": 1,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 175723725
+      }
+     ]
+    },
+    {
+     "id": 9094055531,
+     "startDateTime": 1794919864,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": false,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 42,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 427165800
+      },
+      {
+       "heroId": 84,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 164288629
+      },
+      {
+       "heroId": 70,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 191971470
+      },
+      {
+       "heroId": 87,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 151161104
+      },
+      {
+       "heroId": 106,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 192193209
+      },
+      {
+       "heroId": 121,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 130029240
+      },
+      {
+       "heroId": 2,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 12,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 221449170
+      },
+      {
+       "heroId": 86,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 139348038
+      },
+      {
+       "heroId": 76,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 126219042
+      }
+     ]
+    },
+    {
+     "id": 9091417651,
+     "startDateTime": 1794748622,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 14,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 871361729
+      },
+      {
+       "heroId": 22,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 151936483
+      },
+      {
+       "heroId": 12,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 358263002
+      },
+      {
+       "heroId": 68,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 198773396
+      },
+      {
+       "heroId": 106,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 39,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 880015765
+      },
+      {
+       "heroId": 75,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 160637256
+      },
+      {
+       "heroId": 104,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 298884387
+      },
+      {
+       "heroId": 71,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1745336048
+      },
+      {
+       "heroId": 48,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 145563993
+      }
+     ]
+    },
+    {
+     "id": 9091367902,
+     "startDateTime": 1794746786,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": false,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 114,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 138205835
+      },
+      {
+       "heroId": 93,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 178458444
+      },
+      {
+       "heroId": 128,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1660215318
+      },
+      {
+       "heroId": 14,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 173898824
+      },
+      {
+       "heroId": 87,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 140126792
+      },
+      {
+       "heroId": 27,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 130683140
+      },
+      {
+       "heroId": 8,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 121022113
+      },
+      {
+       "heroId": 85,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 188934845
+      },
+      {
+       "heroId": 31,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 144933770
+      },
+      {
+       "heroId": 59,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      }
+     ]
+    },
+    {
+     "id": 9091273139,
+     "startDateTime": 1794743026,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 75,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 148962638
+      },
+      {
+       "heroId": 69,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 177493938
+      },
+      {
+       "heroId": 101,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 146136193
+      },
+      {
+       "heroId": 67,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 218713913
+      },
+      {
+       "heroId": 15,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 25,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 255854744
+      },
+      {
+       "heroId": 40,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 431743002
+      },
+      {
+       "heroId": 87,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 286582098
+      },
+      {
+       "heroId": 1,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 239185953
+      },
+      {
+       "heroId": 14,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 453368677
+      }
+     ]
+    },
+    {
+     "id": 9089866425,
+     "startDateTime": 1794665646,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 110,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 222654342
+      },
+      {
+       "heroId": 114,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 138533877
+      },
+      {
+       "heroId": 108,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1325480441
+      },
+      {
+       "heroId": 27,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 360065347
+      },
+      {
+       "heroId": 106,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 2,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 102634133
+      },
+      {
+       "heroId": 52,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 142902690
+      },
+      {
+       "heroId": 71,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 920486569
+      },
+      {
+       "heroId": 12,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 90468817
+      },
+      {
+       "heroId": 22,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 419591696
+      }
+     ]
+    },
+    {
+     "id": 9089792470,
+     "startDateTime": 1794662982,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 1,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 217857070
+      },
+      {
+       "heroId": 14,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 195377882
+      },
+      {
+       "heroId": 123,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 145022623
+      },
+      {
+       "heroId": 49,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 136186925
+      },
+      {
+       "heroId": 22,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 396444524
+      },
+      {
+       "heroId": 71,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 141538563
+      },
+      {
+       "heroId": 55,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 399470044
+      },
+      {
+       "heroId": 93,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 254401779
+      },
+      {
+       "heroId": 59,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 21,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 358353146
+      }
+     ]
+    },
+    {
+     "id": 9089209819,
+     "startDateTime": 1794629046,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 60,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 42,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1020953792
+      },
+      {
+       "heroId": 72,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 204173060
+      },
+      {
+       "heroId": 73,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 322316415
+      },
+      {
+       "heroId": 22,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 125871285
+      },
+      {
+       "heroId": 135,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1232829069
+      },
+      {
+       "heroId": 54,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 290489106
+      },
+      {
+       "heroId": 101,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 169088009
+      },
+      {
+       "heroId": 74,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 101284399
+      },
+      {
+       "heroId": 88,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 186233268
+      }
+     ]
+    },
+    {
+     "id": 9089177976,
+     "startDateTime": 1794626111,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 5,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 80,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 135432977
+      },
+      {
+       "heroId": 43,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 165132554
+      },
+      {
+       "heroId": 97,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 313780527
+      },
+      {
+       "heroId": 71,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 323889097
+      },
+      {
+       "heroId": 6,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 127529424
+      },
+      {
+       "heroId": 126,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 191076432
+      },
+      {
+       "heroId": 87,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 149423148
+      },
+      {
+       "heroId": 27,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 239752762
+      },
+      {
+       "heroId": 135,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 140220671
+      }
+     ]
+    },
+    {
+     "id": 9088351968,
+     "startDateTime": 1794581158,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 1,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 193101505
+      },
+      {
+       "heroId": 62,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 145774554
+      },
+      {
+       "heroId": 31,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 240183030
+      },
+      {
+       "heroId": 74,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 114235792
+      },
+      {
+       "heroId": 36,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 151936483
+      },
+      {
+       "heroId": 123,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 140167077
+      },
+      {
+       "heroId": 85,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 424643017
+      },
+      {
+       "heroId": 12,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 258751024
+      },
+      {
+       "heroId": 86,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 369395346
+      },
+      {
+       "heroId": 15,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      }
+     ]
+    },
+    {
+     "id": 9088227386,
+     "startDateTime": 1794576199,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 8,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 223753345
+      },
+      {
+       "heroId": 107,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 179265686
+      },
+      {
+       "heroId": 17,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 136926011
+      },
+      {
+       "heroId": 31,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 180790518
+      },
+      {
+       "heroId": 68,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 169439704
+      },
+      {
+       "heroId": 54,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 139566138
+      },
+      {
+       "heroId": 49,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 126679966
+      },
+      {
+       "heroId": 1,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 7,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 453116380
+      },
+      {
+       "heroId": 9,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 163220572
+      }
+     ]
+    },
+    {
+     "id": 9088129897,
+     "startDateTime": 1794571732,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": false,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 42,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 364359366
+      },
+      {
+       "heroId": 78,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 141204447
+      },
+      {
+       "heroId": 106,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 44,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1148545570
+      },
+      {
+       "heroId": 128,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 438548738
+      },
+      {
+       "heroId": 32,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 100912082
+      },
+      {
+       "heroId": 47,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 140059288
+      },
+      {
+       "heroId": 68,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 149813904
+      },
+      {
+       "heroId": 5,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 298837917
+      },
+      {
+       "heroId": 98,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 146136193
+      }
+     ]
+    },
+    {
+     "id": 9088078245,
+     "startDateTime": 1794568933,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 123,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 171541287
+      },
+      {
+       "heroId": 72,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 456758713
+      },
+      {
+       "heroId": 43,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 212711534
+      },
+      {
+       "heroId": 93,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 173515844
+      },
+      {
+       "heroId": 42,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1675354148
+      },
+      {
+       "heroId": 88,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 138377391
+      },
+      {
+       "heroId": 41,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 143625347
+      },
+      {
+       "heroId": 31,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 247600668
+      },
+      {
+       "heroId": 76,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 55,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 139885153
+      }
+     ]
+    },
+    {
+     "id": 9086887459,
+     "startDateTime": 1794488971,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": false,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 74,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 322680481
+      },
+      {
+       "heroId": 30,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 144836569
+      },
+      {
+       "heroId": 41,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 133803645
+      },
+      {
+       "heroId": 120,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 130623050
+      },
+      {
+       "heroId": 72,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1179485840
+      },
+      {
+       "heroId": 106,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 8,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 906768545
+      },
+      {
+       "heroId": 21,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1700236901
+      },
+      {
+       "heroId": 98,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 252586435
+      },
+      {
+       "heroId": 101,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 138604317
+      }
+     ]
+    },
+    {
+     "id": 9086780454,
+     "startDateTime": 1794483646,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 11,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 164043331
+      },
+      {
+       "heroId": 69,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1121165460
+      },
+      {
+       "heroId": 87,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 142009874
+      },
+      {
+       "heroId": 52,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 233937157
+      },
+      {
+       "heroId": 27,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 755905489
+      },
+      {
+       "heroId": 29,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 73,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 139253021
+      },
+      {
+       "heroId": 22,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1735892253
+      },
+      {
+       "heroId": 93,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 138852306
+      },
+      {
+       "heroId": 131,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 139036826
+      }
+     ]
+    },
+    {
+     "id": 9085590828,
+     "startDateTime": 1794402511,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 69,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 136970721
+      },
+      {
+       "heroId": 110,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 234667177
+      },
+      {
+       "heroId": 59,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 32,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 490201587
+      },
+      {
+       "heroId": 55,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 146179589
+      },
+      {
+       "heroId": 31,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 165176203
+      },
+      {
+       "heroId": 49,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 139967912
+      },
+      {
+       "heroId": 74,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1713403905
+      },
+      {
+       "heroId": 76,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 344962233
+      },
+      {
+       "heroId": 8,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 183014847
+      }
+     ]
+    },
+    {
+     "id": 9085460806,
+     "startDateTime": 1794396006,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": false,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 22,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 136406953
+      },
+      {
+       "heroId": 36,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 107101402
+      },
+      {
+       "heroId": 104,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 146899592
+      },
+      {
+       "heroId": 114,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 453866573
+      },
+      {
+       "heroId": 19,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 2,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 332826573
+      },
+      {
+       "heroId": 35,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 136366501
+      },
+      {
+       "heroId": 112,
+       "position": "POSITION_4",
+       "lane": "ROAMING",
+       "isRadiant": false,
+       "steamAccountId": 155103330
+      },
+      {
+       "heroId": 76,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 358727342
+      },
+      {
+       "heroId": 62,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1927351184
+      }
+     ]
+    },
+    {
+     "id": 9084320709,
+     "startDateTime": 1794316837,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 35,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 183701453
+      },
+      {
+       "heroId": 87,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 135570777
+      },
+      {
+       "heroId": 97,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 218367089
+      },
+      {
+       "heroId": 86,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 458622073
+      },
+      {
+       "heroId": 18,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 362938822
+      },
+      {
+       "heroId": 28,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 106,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 261396328
+      },
+      {
+       "heroId": 54,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 169238352
+      },
+      {
+       "heroId": 47,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 139967912
+      },
+      {
+       "heroId": 7,
+       "position": "POSITION_4",
+       "lane": "ROAMING",
+       "isRadiant": false,
+       "steamAccountId": 144349905
+      }
+     ]
+    },
+    {
+     "id": 9084272578,
+     "startDateTime": 1794314612,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 26,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 145341231
+      },
+      {
+       "heroId": 120,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 177994508
+      },
+      {
+       "heroId": 60,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 1,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 184186011
+      },
+      {
+       "heroId": 71,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 172623292
+      },
+      {
+       "heroId": 76,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1256536371
+      },
+      {
+       "heroId": 104,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 246445928
+      },
+      {
+       "heroId": 123,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 458622073
+      },
+      {
+       "heroId": 9,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 254401779
+      },
+      {
+       "heroId": 41,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 313365661
+      }
+     ]
+    },
+    {
+     "id": 9084217989,
+     "startDateTime": 1794311757,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 128,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1444040048
+      },
+      {
+       "heroId": 2,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 139885153
+      },
+      {
+       "heroId": 45,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 136711142
+      },
+      {
+       "heroId": 112,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 249001924
+      },
+      {
+       "heroId": 114,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 852138026
+      },
+      {
+       "heroId": 71,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 194665816
+      },
+      {
+       "heroId": 15,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 174594377
+      },
+      {
+       "heroId": 93,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 243580260
+      },
+      {
+       "heroId": 59,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 75,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 59712959
+      }
+     ]
+    },
+    {
+     "id": 9084179118,
+     "startDateTime": 1794309436,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 60,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 142556065
+      },
+      {
+       "heroId": 14,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 51,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 188352855
+      },
+      {
+       "heroId": 47,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1325480441
+      },
+      {
+       "heroId": 8,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 195455708
+      },
+      {
+       "heroId": 49,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1843894607
+      },
+      {
+       "heroId": 75,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 249274505
+      },
+      {
+       "heroId": 40,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 148047911
+      },
+      {
+       "heroId": 17,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1298049293
+      },
+      {
+       "heroId": 32,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 111440483
+      }
+     ]
+    },
+    {
+     "id": 9083192063,
+     "startDateTime": 1794236211,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 75,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 139124784
+      },
+      {
+       "heroId": 93,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 144556591
+      },
+      {
+       "heroId": 114,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 45,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 113497151
+      },
+      {
+       "heroId": 97,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 173746039
+      },
+      {
+       "heroId": 48,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 152496029
+      },
+      {
+       "heroId": 101,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 143625347
+      },
+      {
+       "heroId": 2,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 460692529
+      },
+      {
+       "heroId": 104,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 139334433
+      },
+      {
+       "heroId": 39,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 326033102
+      }
+     ]
+    },
+    {
+     "id": 9083136980,
+     "startDateTime": 1794233951,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 60,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 120673586
+      },
+      {
+       "heroId": 87,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 139817055
+      },
+      {
+       "heroId": 36,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 138461321
+      },
+      {
+       "heroId": 128,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 136577077
+      },
+      {
+       "heroId": 138,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 867653189
+      },
+      {
+       "heroId": 30,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 400686078
+      },
+      {
+       "heroId": 67,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 232076811
+      },
+      {
+       "heroId": 59,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 137,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 145453767
+      },
+      {
+       "heroId": 7,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 393486084
+      }
+     ]
+    },
+    {
+     "id": 9083067034,
+     "startDateTime": 1794231056,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 27,
+       "position": null,
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 407117064
+      },
+      {
+       "heroId": 106,
+       "position": null,
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 128,
+       "position": null,
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 242441196
+      },
+      {
+       "heroId": 6,
+       "position": null,
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 139563725
+      },
+      {
+       "heroId": 43,
+       "position": null,
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 172644167
+      },
+      {
+       "heroId": 40,
+       "position": null,
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 160868485
+      },
+      {
+       "heroId": 76,
+       "position": null,
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 150108932
+      },
+      {
+       "heroId": 8,
+       "position": null,
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 136411344
+      },
+      {
+       "heroId": 5,
+       "position": null,
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 144103927
+      },
+      {
+       "heroId": 2,
+       "position": null,
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 168481675
+      }
+     ]
+    },
+    {
+     "id": 9083025471,
+     "startDateTime": 1794229191,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 71,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 139295920
+      },
+      {
+       "heroId": 75,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 190466483
+      },
+      {
+       "heroId": 67,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 168996708
+      },
+      {
+       "heroId": 14,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 172644167
+      },
+      {
+       "heroId": 47,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 144164637
+      },
+      {
+       "heroId": 85,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 388363668
+      },
+      {
+       "heroId": 84,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 120591381
+      },
+      {
+       "heroId": 59,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 12,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 195455708
+      },
+      {
+       "heroId": 104,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 126219042
+      }
+     ]
+    },
+    {
+     "id": 9082972339,
+     "startDateTime": 1794226591,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 93,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 140437333
+      },
+      {
+       "heroId": 8,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 313844659
+      },
+      {
+       "heroId": 45,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 136711142
+      },
+      {
+       "heroId": 23,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 50113934
+      },
+      {
+       "heroId": 86,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 381010008
+      },
+      {
+       "heroId": 138,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 294748805
+      },
+      {
+       "heroId": 21,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1262672820
+      },
+      {
+       "heroId": 126,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 411370515
+      },
+      {
+       "heroId": 105,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 164925669
+      },
+      {
+       "heroId": 60,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      }
+     ]
+    },
+    {
+     "id": 9081812116,
+     "startDateTime": 1794148796,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 59,
+       "position": null,
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 110,
+       "position": null,
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 224328011
+      },
+      {
+       "heroId": 74,
+       "position": null,
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 404577977
+      },
+      {
+       "heroId": 1,
+       "position": null,
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 140600460
+      },
+      {
+       "heroId": 54,
+       "position": null,
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 90659528
+      },
+      {
+       "heroId": 22,
+       "position": null,
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 136671902
+      },
+      {
+       "heroId": 135,
+       "position": null,
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 213551671
+      },
+      {
+       "heroId": 76,
+       "position": null,
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 371014207
+      },
+      {
+       "heroId": 9,
+       "position": null,
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 216895469
+      },
+      {
+       "heroId": 70,
+       "position": null,
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 129206862
+      }
+     ]
+    },
+    {
+     "id": 9081730764,
+     "startDateTime": 1794145981,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 70,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 55,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 157478321
+      },
+      {
+       "heroId": 71,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1024479571
+      },
+      {
+       "heroId": 93,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 157716009
+      },
+      {
+       "heroId": 40,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 465174890
+      },
+      {
+       "heroId": 65,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1114301405
+      },
+      {
+       "heroId": 104,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 261107196
+      },
+      {
+       "heroId": 8,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 237724581
+      },
+      {
+       "heroId": 39,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 151937321
+      },
+      {
+       "heroId": 27,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 150018048
+      }
+     ]
+    },
+    {
+     "id": 9081562792,
+     "startDateTime": 1794139911,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": false,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 5,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 155678473
+      },
+      {
+       "heroId": 106,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 112492564
+      },
+      {
+       "heroId": 14,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 949707453
+      },
+      {
+       "heroId": 41,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 139637817
+      },
+      {
+       "heroId": 26,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 877708095
+      },
+      {
+       "heroId": 1,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 365196693
+      },
+      {
+       "heroId": 40,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 378191005
+      },
+      {
+       "heroId": 11,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 368343617
+      },
+      {
+       "heroId": 60,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 86,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 136311840
+      }
+     ]
+    },
+    {
+     "id": 9081507071,
+     "startDateTime": 1794137646,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": false,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 69,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 142407115
+      },
+      {
+       "heroId": 101,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 137850148
+      },
+      {
+       "heroId": 106,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 71,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 160344164
+      },
+      {
+       "heroId": 48,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 316827918
+      },
+      {
+       "heroId": 14,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1300273280
+      },
+      {
+       "heroId": 26,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 196756178
+      },
+      {
+       "heroId": 30,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 170700608
+      },
+      {
+       "heroId": 20,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1686662925
+      },
+      {
+       "heroId": 19,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 144167014
+      }
+     ]
+    },
+    {
+     "id": 9079942018,
+     "startDateTime": 1794054622,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 8,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 86,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 155358098
+      },
+      {
+       "heroId": 59,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 155646996
+      },
+      {
+       "heroId": 37,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 951853798
+      },
+      {
+       "heroId": 28,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 148863556
+      },
+      {
+       "heroId": 51,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 217878294
+      },
+      {
+       "heroId": 49,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 166501091
+      },
+      {
+       "heroId": 135,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 465401193
+      },
+      {
+       "heroId": 18,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 474313454
+      },
+      {
+       "heroId": 22,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1325480441
+      }
+     ]
+    },
+    {
+     "id": 9078383279,
+     "startDateTime": 1793966110,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": false,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 97,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 214410347
+      },
+      {
+       "heroId": 8,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 72,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 402344434
+      },
+      {
+       "heroId": 101,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 218465115
+      },
+      {
+       "heroId": 47,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 144017543
+      },
+      {
+       "heroId": 85,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 198860347
+      },
+      {
+       "heroId": 26,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 342024431
+      },
+      {
+       "heroId": 119,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 375964696
+      },
+      {
+       "heroId": 41,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 349517364
+      },
+      {
+       "heroId": 39,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1060058266
+      }
+     ]
+    },
+    {
+     "id": 9078346645,
+     "startDateTime": 1793964046,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 72,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 153542742
+      },
+      {
+       "heroId": 13,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 265598116
+      },
+      {
+       "heroId": 75,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 137266913
+      },
+      {
+       "heroId": 60,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 178485364
+      },
+      {
+       "heroId": 54,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 256070721
+      },
+      {
+       "heroId": 28,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 146899592
+      },
+      {
+       "heroId": 101,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 164652230
+      },
+      {
+       "heroId": 1,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 56,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 386500812
+      },
+      {
+       "heroId": 5,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 198606257
+      }
+     ]
+    },
+    {
+     "id": 9074333031,
+     "startDateTime": 1793706265,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 48,
+       "position": null,
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 191642848
+      },
+      {
+       "heroId": 52,
+       "position": null,
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 115991881
+      },
+      {
+       "heroId": 101,
+       "position": null,
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 138318834
+      },
+      {
+       "heroId": 108,
+       "position": null,
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 136938441
+      },
+      {
+       "heroId": 14,
+       "position": null,
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 217664097
+      },
+      {
+       "heroId": 31,
+       "position": null,
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1846814287
+      },
+      {
+       "heroId": 93,
+       "position": null,
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 146347574
+      },
+      {
+       "heroId": 29,
+       "position": null,
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1668699071
+      },
+      {
+       "heroId": 106,
+       "position": null,
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 72,
+       "position": null,
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 398308841
+      }
+     ]
+    },
+    {
+     "id": 9074291810,
+     "startDateTime": 1793703965,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 8,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 204142501
+      },
+      {
+       "heroId": 26,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 816662153
+      },
+      {
+       "heroId": 32,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 144716077
+      },
+      {
+       "heroId": 22,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 478846802
+      },
+      {
+       "heroId": 98,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 315357189
+      },
+      {
+       "heroId": 87,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 163779790
+      },
+      {
+       "heroId": 93,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 166021598
+      },
+      {
+       "heroId": 15,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 136949696
+      },
+      {
+       "heroId": 21,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 157041811
+      },
+      {
+       "heroId": 14,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      }
+     ]
+    },
+    {
+     "id": 9072763003,
+     "startDateTime": 1793605870,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 101,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 127008204
+      },
+      {
+       "heroId": 97,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1030506784
+      },
+      {
+       "heroId": 2,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 182962098
+      },
+      {
+       "heroId": 7,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 211088830
+      },
+      {
+       "heroId": 10,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 286855094
+      },
+      {
+       "heroId": 93,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 895917483
+      },
+      {
+       "heroId": 36,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 393238814
+      },
+      {
+       "heroId": 9,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 311040977
+      },
+      {
+       "heroId": 60,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 226438110
+      },
+      {
+       "heroId": 19,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      }
+     ]
+    },
+    {
+     "id": 9071678763,
+     "startDateTime": 1793540700,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 42,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 161610039
+      },
+      {
+       "heroId": 8,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 182962098
+      },
+      {
+       "heroId": 71,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 116116462
+      },
+      {
+       "heroId": 32,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 297284340
+      },
+      {
+       "heroId": 123,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 139550166
+      },
+      {
+       "heroId": 27,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 437133599
+      },
+      {
+       "heroId": 106,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 31,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 119375001
+      },
+      {
+       "heroId": 93,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 161463226
+      },
+      {
+       "heroId": 14,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 463790049
+      }
+     ]
+    },
+    {
+     "id": 9071605792,
+     "startDateTime": 1793538136,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 29,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 142416407
+      },
+      {
+       "heroId": 101,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 183783034
+      },
+      {
+       "heroId": 86,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 315843320
+      },
+      {
+       "heroId": 93,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 136350756
+      },
+      {
+       "heroId": 95,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 149004294
+      },
+      {
+       "heroId": 12,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1117344219
+      },
+      {
+       "heroId": 107,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 410438876
+      },
+      {
+       "heroId": 59,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 104,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 851396095
+      },
+      {
+       "heroId": 64,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 990179651
+      }
+     ]
+    },
+    {
+     "id": 9071528204,
+     "startDateTime": 1793535251,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 71,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 278657230
+      },
+      {
+       "heroId": 98,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 137216029
+      },
+      {
+       "heroId": 39,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1131189119
+      },
+      {
+       "heroId": 97,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 410438876
+      },
+      {
+       "heroId": 6,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 15,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1017987463
+      },
+      {
+       "heroId": 48,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1038114357
+      },
+      {
+       "heroId": 119,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 246141308
+      },
+      {
+       "heroId": 83,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 182813780
+      },
+      {
+       "heroId": 72,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 149124141
+      }
+     ]
+    },
+    {
+     "id": 9071443013,
+     "startDateTime": 1793531790,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 74,
+     "bracket": 7,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 121,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 236793735
+      },
+      {
+       "heroId": 69,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 146803300
+      },
+      {
+       "heroId": 120,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 327667538
+      },
+      {
+       "heroId": 14,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 136974136
+      },
+      {
+       "heroId": 8,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 42,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1735892253
+      },
+      {
+       "heroId": 35,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 145563993
+      },
+      {
+       "heroId": 114,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 178632870
+      },
+      {
+       "heroId": 26,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 138849584
+      },
+      {
+       "heroId": 84,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 961934215
+      }
+     ]
+    },
+    {
+     "id": 9071364618,
+     "startDateTime": 1793528155,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 8,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 394709067
+      },
+      {
+       "heroId": 93,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 1869465989
+      },
+      {
+       "heroId": 62,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 137061677
+      },
+      {
+       "heroId": 40,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 131475981
+      },
+      {
+       "heroId": 35,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 172623292
+      },
+      {
+       "heroId": 67,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 148598635
+      },
+      {
+       "heroId": 2,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 154560179
+      },
+      {
+       "heroId": 106,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 21,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 220028658
+      },
+      {
+       "heroId": 135,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 233756114
+      }
+     ]
+    },
+    {
+     "id": 9071310812,
+     "startDateTime": 1793525406,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": false,
+     "players": [
+      {
+       "heroId": 26,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 203626729
+      },
+      {
+       "heroId": 70,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 189571944
+      },
+      {
+       "heroId": 22,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 172623292
+      },
+      {
+       "heroId": 114,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 14,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 137061677
+      },
+      {
+       "heroId": 71,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 130773362
+      },
+      {
+       "heroId": 67,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 135972196
+      },
+      {
+       "heroId": 75,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 186293003
+      },
+      {
+       "heroId": 74,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 179160605
+      },
+      {
+       "heroId": 98,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 233756114
+      }
+     ]
+    },
+    {
+     "id": 9071026229,
+     "startDateTime": 1793505954,
+     "gameVersionId": 190,
+     "gameMode": "ALL_PICK_RANKED",
+     "lobbyType": "RANKED",
+     "rank": 80,
+     "bracket": 8,
+     "isStats": true,
+     "didRadiantWin": true,
+     "players": [
+      {
+       "heroId": 15,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 225145229
+      },
+      {
+       "heroId": 40,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 122592919
+      },
+      {
+       "heroId": 43,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": true,
+       "steamAccountId": 242684247
+      },
+      {
+       "heroId": 8,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": true,
+       "steamAccountId": 408860791
+      },
+      {
+       "heroId": 27,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": true,
+       "steamAccountId": 140181241
+      },
+      {
+       "heroId": 17,
+       "position": "POSITION_2",
+       "lane": "MID_LANE",
+       "isRadiant": false,
+       "steamAccountId": 147483929
+      },
+      {
+       "heroId": 84,
+       "position": "POSITION_5",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 138897199
+      },
+      {
+       "heroId": 101,
+       "position": "POSITION_4",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 1244109516
+      },
+      {
+       "heroId": 70,
+       "position": "POSITION_1",
+       "lane": "SAFE_LANE",
+       "isRadiant": false,
+       "steamAccountId": 338977573
+      },
+      {
+       "heroId": 2,
+       "position": "POSITION_3",
+       "lane": "OFF_LANE",
+       "isRadiant": false,
+       "steamAccountId": 120878742
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

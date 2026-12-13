@@ -1,0 +1,119 @@
+{
+ "data": {
+  "__type": {
+   "name": "PlayerLeaderBoardByHeroType",
+   "kind": "OBJECT",
+   "inputFields": null,
+   "fields": [
+    {
+     "name": "heroId",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "seasonBracket",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Byte",
+      "ofType": null
+     }
+    },
+    {
+     "name": "steamAccountId",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Long",
+      "ofType": null
+     }
+    },
+    {
+     "name": "steamAccount",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "SteamAccountType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "impAverage",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Byte",
+      "ofType": null
+     }
+    },
+    {
+     "name": "position",
+     "args": [],
+     "type": {
+      "kind": "ENUM",
+      "name": "MatchPlayerPositionType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "wins",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Byte",
+      "ofType": null
+     }
+    },
+    {
+     "name": "losses",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Byte",
+      "ofType": null
+     }
+    },
+    {
+     "name": "winStreak",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Byte",
+      "ofType": null
+     }
+    },
+    {
+     "name": "regionId",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Byte",
+      "ofType": null
+     }
+    },
+    {
+     "name": "changeInRanking",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "createdDateTime",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Long",
+      "ofType": null
+     }
+    }
+   ]
+  }
+ }
+}

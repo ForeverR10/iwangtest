@@ -1,0 +1,5085 @@
+diff --git a/poc/POC-REC-001/README.md b/poc/POC-REC-001/README.md
+new file mode 100644
+index 0000000..29de057
+--- /dev/null
++++ b/poc/POC-REC-001/README.md
+@@ -0,0 +1,138 @@
++# POC-REC-001 — 位置级英雄推荐原型（边际胜率）
++
++**它做什么**：给定一个位置，按「该英雄在该位置的近期队伍胜率」给出候选名单，并把样本量、95% 区间、证据等级、以及与 50% 基线的差距逐行印出来。
++
++**它不做什么**：不用 Counter，不用 Synergy。DATA-003 实测 7,341 个英雄对子里 **0 个**达到 n≥30，任何成对项都只能是先验冒充测量。所以排除一个已选英雄只是把它从池子里拿掉，**不改变其余任何英雄的分数**——因为没有成对项可以改变。
++
++**它也不是因果**。`shrunk` 是「阵容里有这个英雄的队伍赢了多少」，不是「选他能多赢多少」。英雄强度、选手水平、选人顺序、其余四个位置的选择，全在这一个数里。
++
++---
++
++## 一、这轮真正的结论
++
++三个位置能给出有统计意义的短名单，两个位置（1、5）连第 1 名和第 2 名都分不开。
++
++| 位置 | 有数据英雄 | 中位样本 | moderate+ 候选 | **能区分的名次** | TOP5 与第 6 名分差 |
++|---|---|---|---|---|---|
++| 1 | 127 | 99 | 65 | **1** | 0.02pp |
++| 2 | 127 | 390 | 104 | **1** | 0.33pp |
++| 3 | 127 | 268 | 82 | **2** | 0.06pp |
++| 4 | 127 | 463 | 88 | **2** | 0.34pp |
++| 5 | 127 | 243 | 75 | **1** | 0.33pp |
++
++「能区分的名次」= 从第 1 名起、相邻两行在排序键上连续相差 ≥1pp 的个数。**五个位置全部 ≤2，而 TOP5 的出口与第 6 名全部相差不到 0.35pp。**
++
++这意味着：
++
++- **能回答**：「这个英雄比位置中位数强吗」——差距 2.3–6.8pp，远大于区间宽度。
++- **不能回答**：「第 1 名比第 3 名好在哪」——差 0.5pp 上下，落在区间里。
++- **TOP5 的真实语义是一组候选，不是一个次序。** 第 5 名和第 6 名在统计上没有分别，把它们排成前后只是为了让输出有个截断。
++
++程序自己会说这件事：`[reading]` 一行给出可区分名次，`note` 一行在出口并列时报「cut is arbitrary」。
++
++## 二、五个位置的名单（结算周 1795651200）
++
++排序键 = 区间下界 `lo`（保守），门槛 = moderate。
++
++| 位置 | TOP5：英雄（收缩胜率 / 区间下界 / 样本） |
++|---|---|
++| 1 | skeleton_king 53.6 / 51.9 / 3,490 · broodmother 55.0 / 51.7 / 680 · sven 52.5 / 51.7 / 15,460 · windrunner 53.5 / 51.6 / 2,588 · faceless_void 52.8 / 51.6 / 5,790 |
++| 2 | visage 56.8 / 53.9 / 877 · marci 55.0 / 52.9 / 2,068 · omniknight 55.0 / 52.5 / 1,430 · primal_beast 53.5 / 52.2 / 5,319 · magnataur 53.4 / 51.9 / 4,233 |
++| 3 | omniknight 55.0 / 54.0 / 8,956 · marci 55.8 / 53.0 / 972 · abaddon 53.5 / 52.6 / 13,668 · beastmaster 53.7 / 52.6 / 7,268 · faceless_void 56.3 / 52.0 / 324 |
++| 4 | nyx_assassin 55.1 / 54.1 / 9,378 · grimstroke 53.8 / 52.6 / 6,614 · earthshaker 53.5 / 52.1 / 4,713 · lich 53.2 / 51.2 / 2,321 · bounty_hunter 52.3 / 51.2 / 7,842 |
++| 5 | dazzle 53.9 / 53.0 / 11,648 · grimstroke 53.2 / 52.1 / 7,471 · chen 53.5 / 51.8 / 3,088 · oracle 53.1 / 51.7 / 4,505 · omniknight 53.8 / 51.4 / 1,449 |
++
++注意位置 1 与 5 的名单内部：`broodmother 55.0%` 排在 `skeleton_king 53.6%` 之后，`omniknight 53.8%` 排在 `chen 53.5%` 之后——**因为排序看的是下界，不是点估计**。点估计高但样本少的行，下界会掉下去。
++
++## 三、证据分布：能用的和不能用的
++
++| 位置 | strong | moderate | weak | insufficient（不给） | 无数据 |
++|---|---|---|---|---|---|
++| 1 | 49 | 16 | 23 | 39 | 1 |
++| 2 | 68 | 36 | 15 | 8 | 1 |
++| 3 | 62 | 20 | 29 | 16 | 1 |
++| 4 | 69 | 19 | 27 | 12 | 1 |
++| 5 | 59 | 16 | 28 | 24 | 1 |
++
++`insufficient` 是 n<30，一律不进名单、只在 `[withheld]` 里带原因出现。唯一没有数据的英雄是 150（`bex`），五个位置都没有一场，显式标 `no_cell` 而不是从宇宙里消失。宇宙是 128 个英雄（id 最大 155，中间 27 个断号）。
++
++位置 1 只有 65/127 能进名单，因为 carry 位置英雄集中，一半英雄每周不到 30 场——**这是覆盖率的真实上限，不是实现缺陷**。
++
++## 四、一个真实陷阱，和它为什么被抓住
++
++位置 2 上，`dark_seer` 原始胜率 **63.7%**，是全位置最高。但 n=91。
++
++- 收缩后 54.3%（`WIN_PRIOR=200` 只把它从 63.7 拉到 54.3，因为 91 场相对 200 个伪观测不算太小）
++- 区间 48.6–60.0，**跨过 50%**，也就是「不能说它比平均英雄强」
++- 按点估计排，它进第 4，把 n=5,319 的 `primal_beast`（53.5%）挤出名单
++
++默认按 `lo` 排序后，`dark_seer` 掉到名单外，`primal_beast` 第 4。**同一个位置、同一份数据，换一个排序键，名单就换一个人。**
++
++这不是调参调出来的漂亮结果，而是 `WIN_PRIOR=200` 尚未校准的直接后果：先验越大，91 场的行被拉得越狠。四档敏感性（50/100/200/400）下 5 战 5 胜分别是 54.5/52.4/51.2/50.6%，收缩强度差 4pp——**这是生产前必须校准的项，不是可以默认的项**。
++
++## 五、口径（每一项都能在代码里指到）
++
++| 项 | 做法 | 位置 |
++|---|---|---|
++| 胜率 | `(w + 0.5s) / (n + s)`，s=`WIN_PRIOR`=200 伪观测 | `pairs_model.hero_win_rates` |
++| 区间 | Beta 后验分位，`α=β=s/2`，自实现不完全 Beta | `pairs_model.posterior` |
++| 证据等级 | insufficient(<30) / weak(<90 或半宽>0.20) / moderate(<300 或半宽>0.05) / strong | `pairs_model.tier`（DATA-003 原样复用，未改阈值） |
++| 基线 | 0.5，**构造事实**：每场每位置必有胜负，按选人加权的位置均值恒为 0.5 | 实测 0.5007–0.5015 |
++| 排序 | 默认 `ci_lo`（下界），可选 `shrunk` | `recommend.recommend` |
++| 排除 | 只从池子里去掉，不参与任何重算 | 有测试逐英雄比对排除前后分数 |
++| 英雄宇宙 | `constants.heroes`，128 个，含 5 个位置全空的 1 个 | `recommend.hero_names` |
++
++**没有的东西**：Counter 权重、Synergy 权重、熟练度、对手阵容、己方阵容、ban 概率、选人顺序。一个都没有。
++
++## 六、限制（不是免责声明，是会改变结论的东西）
++
++1. **结果变量是队伍胜负**，不是该英雄的贡献。7.0 万场的均值里混着选手水平与对局质量。
++2. **结算周不是当前补丁**。这是「位置字段能解析完整的最新一周」，不是「现在」。
++3. **`WIN_PRIOR=200` 未校准**。上面第四节就是它的后果。
++4. **位置是记录字段，不是角色**。同一英雄会出现在多个位置（`faceless_void` 在位置 1、3 都进前五；`omniknight` 在 2、3、5 都进）。观测到的头部与社区惯例（1=carry、5=辅助）一致，但这是观察，不是断言。
++5. **英雄名是内部 id**（`npc_dota_hero_*` 去前缀）。没有手打中文名——手打的名字是最容易看起来像数据的东西。
++6. **样本是 9 个榜单种子的 303 场**，DATA-002 已实测它不是总体随机抽样；边际数据走的是人口聚合表，与那 303 场无关。
++7. **STRATZ ToS 从未取得**（本机 403），缓存/再分发/商用边界一律按未验证处理。
++
++## 七、运行
++
++```bash
++# 依赖同仓库的 POC-DATA-002-S0（样本）与 POC-DATA-003（加载器/先验/tier）
++python tools/recommend_cli.py --position 2
++python tools/recommend_cli.py --position 3 --picked visage,pudge --banned invoker
++python tools/recommend_cli.py --position 2 --min-tier strong --top 5
++python tools/recommend_cli.py --position 2 --rank-by shrunk      # 点估计排序，对照用
++python tools/recommend_cli.py --position 2 --json --out out/     # 写 JSON + TXT
++```
++
++`--picked` / `--banned` / `--exclude` 接受 id 或内部名（`8` 或 `juggernaut`），逗号分隔。位置可写 `2` 或 `POSITION_2`。
++
++```
++python tools/test_recommend.py     # 24/24
++python tools/build_out.py          # 重建 out/，README 的全部数字来自它
++python tools/recheck.py            # 48/48：README 引用的数字与 out/ 逐项比对
++```
++
++## 八、文件
++
++```
++POC-REC-001/
++├── tools/
++│   ├── recommend.py        # 候选、证据、排序、排除、可区分名次
++│   ├── recommend_cli.py    # 命令行与终端渲染
++│   ├── test_recommend.py   # 24 项
++│   ├── build_out.py        # 生成 out/ 与 summary.json
++│   └── recheck.py          # README 数字回查
++├── out/
++│   ├── summary.json        # 五个位置 + 对照 + 限制
++│   ├── recommend-position_{1..5}.json
++│   └── example-draft.json  # 排除 visage/pudge/invoker 后的位置 2
++└── README.md
++```
++
++## 九、下一步（不在本轮范围）
++
++1. **校准 `WIN_PRIOR`**：用历史周做留一周回测（第 t 周估、第 t+1 周验），而不是继续拍。
++2. **把「可区分名次」做成推荐的一部分**：既然头部不可分，输出应该给「一组」而不是「五名」，或者用分层（同一层的英雄给出同一档）。
++3. **实时接入**：当前读本地样本，不接 API、不启动游戏。接入是独立任务。
++4. **成对数据**：不阻塞主线。等它的成本与收益有明确测算再决定。
+diff --git a/poc/POC-REC-001/out/example-draft.json b/poc/POC-REC-001/out/example-draft.json
+new file mode 100644
+index 0000000..45e12f9
+--- /dev/null
++++ b/poc/POC-REC-001/out/example-draft.json
+@@ -0,0 +1,466 @@
++{
++ "context": {
++  "baseline": {
++   "basis": "each match has one winner per position, so the pick-weighted mean win rate of a position is 0.5 by construction; 0.5 is the no-information baseline, not the average hero",
++   "value": 0.5
++  },
++  "cells_by_tier": {
++   "insufficient": 8,
++   "moderate": 36,
++   "no_cell": 1,
++   "strong": 68,
++   "weak": 15
++  },
++  "heroes_in_universe": 128,
++  "heroes_with_a_cell": 127,
++  "heroes_without_a_cell": 1,
++  "max_cell_n": 14345,
++  "median_cell_n": 390,
++  "median_shrunk": 0.49877750611246946,
++  "minimum_cell_n": 3,
++  "observed_floor": {
++   "min_n": 30,
++   "why": "below this many games no estimate is offered at all, and the row is reported as insufficient instead of ranked"
++  },
++  "pick_weighted_shrunk": 0.5006805326452622,
++  "position": "POSITION_2",
++  "position_total_picks": 191587
++ },
++ "counts": {
++  "below_cut": 96,
++  "below_floor": 8,
++  "below_tier": 15,
++  "eligible": 101,
++  "excluded": 3,
++  "identity": "universe_total == eligible + withheld_total + excluded; below_cut is the part of eligible that was not returned",
++  "no_cell": 1,
++  "returned": 5,
++  "universe_total": 128,
++  "withheld_total": 24
++ },
++ "cut": {
++  "first_left_out": "sand_king",
++  "last_returned": "earthshaker",
++  "margin_pp": 0.676735769957304,
++  "note": null,
++  "tied": false
++ },
++ "excluded": [
++  {
++   "detail": "removed by the caller (picked, banned or manual)",
++   "hero": 14,
++   "n": 2170,
++   "name": "pudge",
++   "shrunk": 0.4649789029535865,
++   "tier": "strong",
++   "why": "excluded"
++  },
++  {
++   "detail": "removed by the caller (picked, banned or manual)",
++   "hero": 74,
++   "n": 14345,
++   "name": "invoker",
++   "shrunk": 0.5065658301821931,
++   "tier": "strong",
++   "why": "excluded"
++  },
++  {
++   "detail": "removed by the caller (picked, banned or manual)",
++   "hero": 92,
++   "n": 877,
++   "name": "visage",
++   "shrunk": 0.5682451253481894,
++   "tier": "strong",
++   "why": "excluded"
++  }
++ ],
++ "min_n": 30,
++ "min_tier": "moderate",
++ "not_recommended": [
++  {
++   "ci_hi": 0.5263312040187884,
++   "ci_lo": 0.5089798224798869,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 16,
++   "n": 12542,
++   "name": "sand_king",
++   "shrunk": 0.5176581384398053,
++   "tier": "strong",
++   "why": "below_cut"
++  },
++  {
++   "ci_hi": 0.5529039055400062,
++   "ci_lo": 0.5084712206444237,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 82,
++   "n": 1737,
++   "name": "meepo",
++   "shrunk": 0.5307176045431079,
++   "tier": "strong",
++   "why": "below_cut"
++  },
++  {
++   "ci_hi": 0.5632173762132879,
++   "ci_lo": 0.5079315519833472,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 38,
++   "n": 1049,
++   "name": "beastmaster",
++   "shrunk": 0.5356285028022418,
++   "tier": "strong",
++   "why": "below_cut"
++  },
++  {
++   "ci_hi": 0.5385950791824143,
++   "ci_lo": 0.5067887605109718,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 114,
++   "n": 3588,
++   "name": "monkey_king",
++   "shrunk": 0.5227032734952481,
++   "tier": "strong",
++   "why": "below_cut"
++  },
++  {
++   "ci_hi": 0.5653973977605347,
++   "ci_lo": 0.5061689514841419,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 77,
++   "n": 888,
++   "name": "lycan",
++   "shrunk": 0.5358455882352942,
++   "tier": "strong",
++   "why": "below_cut"
++  }
++ ],
++ "picks": [
++  {
++   "ci_hi": 0.5702508418762591,
++   "ci_lo": 0.5293131938378792,
++   "half_width": 0.020468824019189924,
++   "hero": 136,
++   "n": 2068,
++   "name": "marci",
++   "pick_share": 0.01079305612806612,
++   "pick_share_of_position": 7.210881658945876e-06,
++   "rank": 1,
++   "raw": 0.554642166344294,
++   "reason": "n=2,068, 55.0% shrunk (raw 55.5%); 95% CI 52.9%-57.0% (half-width 0.020); strong evidence: n=2068 and half-width 0.020; +5.0pp vs 0.5 baseline, +5.1pp vs position median 49.9%; occupies 1.08% of this position's slots",
++   "shrunk": 0.5498236331569665,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=2068 and half-width 0.020",
++   "w": 1147
++  },
++  {
++   "ci_hi": 0.5737777893955354,
++   "ci_lo": 0.5254932076495606,
++   "half_width": 0.02414229087298736,
++   "hero": 57,
++   "n": 1430,
++   "name": "omniknight",
++   "pick_share": 0.007464088368962333,
++   "pick_share_of_position": 4.9867856964573724e-06,
++   "rank": 2,
++   "raw": 0.5566433566433566,
++   "reason": "n=1,430, 55.0% shrunk (raw 55.7%); 95% CI 52.5%-57.4% (half-width 0.024); strong evidence: n=1430 and half-width 0.024; +5.0pp vs 0.5 baseline, +5.1pp vs position median 49.9%; occupies 0.75% of this position's slots",
++   "shrunk": 0.5496932515337424,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=1430 and half-width 0.024",
++   "w": 796
++  },
++  {
++   "ci_hi": 0.5485673902730923,
++   "ci_lo": 0.5222544604621362,
++   "half_width": 0.01315646490547806,
++   "hero": 137,
++   "n": 5319,
++   "name": "primal_beast",
++   "pick_share": 0.027756181809643572,
++   "pick_share_of_position": 1.8544010144917855e-05,
++   "rank": 3,
++   "raw": 0.536755029140816,
++   "reason": "n=5,319, 53.5% shrunk (raw 53.7%); 95% CI 52.2%-54.9% (half-width 0.013); strong evidence: n=5319 and half-width 0.013; +3.5pp vs 0.5 baseline, +3.7pp vs position median 49.9%; occupies 2.78% of this position's slots",
++   "shrunk": 0.5354230838920094,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=5319 and half-width 0.013",
++   "w": 2855
++  },
++  {
++   "ci_hi": 0.5483927445893642,
++   "ci_lo": 0.5190271132451016,
++   "half_width": 0.014682815672131255,
++   "hero": 97,
++   "n": 4233,
++   "name": "magnataur",
++   "pick_share": 0.0220896316742412,
++   "pick_share_of_position": 1.4758166547327707e-05,
++   "rank": 4,
++   "raw": 0.5353177415544531,
++   "reason": "n=4,233, 53.4% shrunk (raw 53.5%); 95% CI 51.9%-54.8% (half-width 0.015); strong evidence: n=4233 and half-width 0.015; +3.4pp vs 0.5 baseline, +3.5pp vs position median 49.9%; occupies 2.21% of this position's slots",
++   "shrunk": 0.533724340175953,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=4233 and half-width 0.015",
++   "w": 2266
++  },
++  {
++   "ci_hi": 0.5326535284693819,
++   "ci_lo": 0.51574718017946,
++   "half_width": 0.00845317414496094,
++   "hero": 7,
++   "n": 13207,
++   "name": "earthshaker",
++   "pick_share": 0.06891432864947222,
++   "pick_share_of_position": 4.604192386295753e-05,
++   "rank": 5,
++   "raw": 0.5245703036268645,
++   "reason": "n=13,207, 52.4% shrunk (raw 52.5%); 95% CI 51.6%-53.3% (half-width 0.008); strong evidence: n=13207 and half-width 0.008; +2.4pp vs 0.5 baseline, +2.5pp vs position median 49.9%; occupies 6.89% of this position's slots",
++   "shrunk": 0.5242037741478333,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=13207 and half-width 0.008",
++   "w": 6928
++  }
++ ],
++ "position": "POSITION_2",
++ "rank_by": "ci_lo",
++ "requested_top": 5,
++ "separation": {
++  "adjacent_gaps_pp": [
++   0.382,
++   0.324,
++   0.323,
++   0.328,
++   0.677,
++   0.051,
++   0.054,
++   0.114,
++   0.062,
++   0.008,
++   0.335,
++   0.4,
++   0.113,
++   0.275,
++   0.172,
++   0.122,
++   0.13,
++   0.062,
++   0.087,
++   0.078,
++   0.147,
++   0.061,
++   0.068,
++   0.007,
++   0.003,
++   0.159,
++   0.092,
++   0.04,
++   0.085,
++   0.048,
++   0.044,
++   0.281,
++   0.181,
++   0.062,
++   0.058,
++   0.063,
++   0.032,
++   0.026,
++   0.037,
++   0.002,
++   0.116,
++   0.059,
++   0.017,
++   0.025,
++   0.192,
++   0.076,
++   0.32,
++   0.042,
++   0.169,
++   0.022,
++   0.06,
++   0.236,
++   0.072,
++   0.026,
++   0.113,
++   0.062,
++   0.03,
++   0.203,
++   0.013,
++   0.023,
++   0.025,
++   0.156,
++   0.207,
++   0.035,
++   0.281,
++   0.031,
++   0.127,
++   0.083,
++   0.003,
++   0.06,
++   0.068,
++   0.16,
++   0.072,
++   0.326,
++   0.012,
++   0.396,
++   0.061,
++   0.196,
++   0.106,
++   0.022,
++   0.183,
++   0.084,
++   0.203,
++   0.131,
++   0.153,
++   0.316,
++   0.031,
++   0.007,
++   0.104,
++   0.433,
++   0.003,
++   0.122,
++   0.114,
++   0.157,
++   0.447,
++   0.24,
++   0.187,
++   0.527,
++   0.455,
++   0.804
++  ],
++  "distinguishable_prefix": 1,
++  "key": "ci_lo",
++  "note": "no two adjacent rows are 1pp apart, so the whole list is one tier: read it as a shortlist, not as a ranking",
++  "threshold_pp": 1.0
++ },
++ "settled_week_epoch": 1795651200,
++ "shortfall": [],
++ "uses_counter_or_synergy": false,
++ "win_prior": 200.0,
++ "win_prior_calibrated": false,
++ "withheld": [
++  {
++   "ci_hi": 0.5741127612709533,
++   "ci_lo": 0.44359333169995807,
++   "detail": "n=24 is below the 30-game floor",
++   "hero": 31,
++   "n": 24,
++   "name": "lich",
++   "raw": 0.5833333333333334,
++   "shrunk": 0.5089285714285714,
++   "tier": "insufficient",
++   "why": "below_floor"
++  },
++  {
++   "ci_hi": 0.5706789125397336,
++   "ci_lo": 0.4455872300604824,
++   "detail": "n=44 clears the floor but the interval is too wide (n=44 is below 3x the floor (90))",
++   "hero": 87,
++   "n": 44,
++   "name": "disruptor",
++   "raw": 0.5454545454545454,
++   "shrunk": 0.5081967213114754,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.570700970798498,
++   "ci_lo": 0.43839360112906434,
++   "detail": "n=18 is below the 30-game floor",
++   "hero": 83,
++   "n": 18,
++   "name": "treant",
++   "raw": 0.5555555555555556,
++   "shrunk": 0.5045871559633027,
++   "tier": "insufficient",
++   "why": "below_floor"
++  },
++  {
++   "ci_hi": 0.5582100760948379,
++   "ci_lo": 0.44178992390516214,
++   "detail": "n=82 clears the floor but the interval is too wide (n=82 is below 3x the floor (90))",
++   "hero": 48,
++   "n": 82,
++   "name": "luna",
++   "raw": 0.5,
++   "shrunk": 0.5,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.5588361622940283,
++   "ci_lo": 0.4411638377059717,
++   "detail": "n=76 clears the floor but the interval is too wide (n=76 is below 3x the floor (90))",
++   "hero": 62,
++   "n": 76,
++   "name": "bounty_hunter",
++   "raw": 0.5,
++   "shrunk": 0.5,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.5646986867359374,
++   "ci_lo": 0.43530131326406263,
++   "detail": "n=28 is below the 30-game floor",
++   "hero": 67,
++   "n": 28,
++   "name": "spectre",
++   "raw": 0.5,
++   "shrunk": 0.5,
++   "tier": "insufficient",
++   "why": "below_floor"
++  },
++  {
++   "ci_hi": 0.5667678201862145,
++   "ci_lo": 0.4332321798137855,
++   "detail": "n=14 is below the 30-game floor",
++   "hero": 131,
++   "n": 14,
++   "name": "ringmaster",
++   "raw": 0.5,
++   "shrunk": 0.5,
++   "tier": "insufficient",
++   "why": "below_floor"
++  },
++  {
++   "ci_hi": 0.5677174650190864,
++   "ci_lo": 0.4322825349809136,
++   "detail": "n=8 is below the 30-game floor",
++   "hero": 109,
++   "n": 8,
++   "name": "terrorblade",
++   "raw": 0.5,
++   "shrunk": 0.5,
++   "tier": "insufficient",
++   "why": "below_floor"
++  },
++  {
++   "ci_hi": 0.5565453046292532,
++   "ci_lo": 0.4399199716572184,
++   "detail": "n=81 clears the floor but the interval is too wide (n=81 is below 3x the floor (90))",
++   "hero": 103,
++   "n": 81,
++   "name": "elder_titan",
++   "raw": 0.49382716049382713,
++   "shrunk": 0.498220640569395,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.5660996670194436,
++   "ci_lo": 0.4290202051925007,
++   "detail": "n=3 is below the 30-game floor",
++   "hero": 66,
++   "n": 3,
++   "name": "chen",
++   "raw": 0.3333333333333333,
++   "shrunk": 0.4975369458128079,
++   "tier": "insufficient",
++   "why": "below_floor"
++  }
++ ]
++}
+diff --git a/poc/POC-REC-001/out/recommend-position_1.json b/poc/POC-REC-001/out/recommend-position_1.json
+new file mode 100644
+index 0000000..46fec04
+--- /dev/null
++++ b/poc/POC-REC-001/out/recommend-position_1.json
+@@ -0,0 +1,402 @@
++{
++ "context": {
++  "baseline": {
++   "basis": "each match has one winner per position, so the pick-weighted mean win rate of a position is 0.5 by construction; 0.5 is the no-information baseline, not the average hero",
++   "value": 0.5
++  },
++  "cells_by_tier": {
++   "insufficient": 39,
++   "moderate": 16,
++   "no_cell": 1,
++   "strong": 49,
++   "weak": 23
++  },
++  "heroes_in_universe": 128,
++  "heroes_with_a_cell": 127,
++  "heroes_without_a_cell": 1,
++  "max_cell_n": 16337,
++  "median_cell_n": 99,
++  "median_shrunk": 0.4966641957005189,
++  "minimum_cell_n": 1,
++  "observed_floor": {
++   "min_n": 30,
++   "why": "below this many games no estimate is offered at all, and the row is reported as insufficient instead of ranked"
++  },
++  "pick_weighted_shrunk": 0.5006545699389666,
++  "position": "POSITION_1",
++  "position_total_picks": 191771
++ },
++ "counts": {
++  "below_cut": 60,
++  "below_floor": 39,
++  "below_tier": 23,
++  "eligible": 65,
++  "excluded": 0,
++  "identity": "universe_total == eligible + withheld_total + excluded; below_cut is the part of eligible that was not returned",
++  "no_cell": 1,
++  "returned": 5,
++  "universe_total": 128,
++  "withheld_total": 63
++ },
++ "cut": {
++  "first_left_out": "clinkz",
++  "last_returned": "faceless_void",
++  "margin_pp": 0.01537470961920917,
++  "note": "the cut is not a finding: these two rows are within 0.0pp on the ranking key",
++  "tied": true
++ },
++ "excluded": [],
++ "min_n": 30,
++ "min_tier": "moderate",
++ "not_recommended": [
++  {
++   "ci_hi": 0.5462922151491512,
++   "ci_lo": 0.5155777584004682,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 56,
++   "n": 3855,
++   "name": "clinkz",
++   "shrunk": 0.5309494451294698,
++   "tier": "strong",
++   "why": "below_cut"
++  },
++  {
++   "ci_hi": 0.530074789567152,
++   "ci_lo": 0.5148496156616602,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 114,
++   "n": 16337,
++   "name": "monkey_king",
++   "shrunk": 0.5224647759569451,
++   "tier": "strong",
++   "why": "below_cut"
++  },
++  {
++   "ci_hi": 0.5431622832838912,
++   "ci_lo": 0.51150832240819,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 95,
++   "n": 3621,
++   "name": "troll_warlord",
++   "shrunk": 0.5273488615545668,
++   "tier": "strong",
++   "why": "below_cut"
++  },
++  {
++   "ci_hi": 0.5837258191022556,
++   "ci_lo": 0.5105209729808848,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 82,
++   "n": 509,
++   "name": "meepo",
++   "shrunk": 0.5472496473906912,
++   "tier": "strong",
++   "why": "below_cut"
++  },
++  {
++   "ci_hi": 0.5897327621059958,
++   "ci_lo": 0.507629450323293,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 57,
++   "n": 363,
++   "name": "omniknight",
++   "shrunk": 0.5488454706927176,
++   "tier": "strong",
++   "why": "below_cut"
++  }
++ ],
++ "picks": [
++  {
++   "ci_hi": 0.5515719275863376,
++   "ci_lo": 0.5193943317572121,
++   "half_width": 0.016088797914562747,
++   "hero": 42,
++   "n": 3490,
++   "name": "skeleton_king",
++   "pick_share": 0.018195324106654157,
++   "pick_share_of_position": 1.214470115737902e-05,
++   "rank": 1,
++   "raw": 0.5375358166189111,
++   "reason": "n=3,490, 53.6% shrunk (raw 53.8%); 95% CI 51.9%-55.2% (half-width 0.016); strong evidence: n=3490 and half-width 0.016; +3.6pp vs 0.5 baseline, +3.9pp vs position median 49.7%; occupies 1.82% of this position's slots",
++   "shrunk": 0.5355013550135501,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=3490 and half-width 0.016",
++   "w": 1876
++  },
++  {
++   "ci_hi": 0.5827352921187412,
++   "ci_lo": 0.5170494324702304,
++   "half_width": 0.03284292982425541,
++   "hero": 61,
++   "n": 680,
++   "name": "broodmother",
++   "pick_share": 0.003547319310866109,
++   "pick_share_of_position": 2.367703520296927e-06,
++   "rank": 2,
++   "raw": 0.5647058823529412,
++   "reason": "n=680, 55.0% shrunk (raw 56.5%); 95% CI 51.7%-58.3% (half-width 0.033); strong evidence: n=680 and half-width 0.033; +5.0pp vs 0.5 baseline, +5.3pp vs position median 49.7%; occupies 0.35% of this position's slots",
++   "shrunk": 0.55,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=680 and half-width 0.033",
++   "w": 384
++  },
++  {
++   "ci_hi": 0.5324670183181297,
++   "ci_lo": 0.5168245918175671,
++   "half_width": 0.00782121325028129,
++   "hero": 18,
++   "n": 15460,
++   "name": "sven",
++   "pick_share": 0.08059269684885448,
++   "pick_share_of_position": 5.37926234761949e-05,
++   "rank": 3,
++   "raw": 0.5249676584734799,
++   "reason": "n=15,460, 52.5% shrunk (raw 52.5%); 95% CI 51.7%-53.2% (half-width 0.008); strong evidence: n=15460 and half-width 0.008; +2.5pp vs 0.5 baseline, +2.8pp vs position median 49.7%; occupies 8.06% of this position's slots",
++   "shrunk": 0.5246487867177523,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=15460 and half-width 0.008",
++   "w": 8116
++  },
++  {
++   "ci_hi": 0.5532783424423542,
++   "ci_lo": 0.5162583089841064,
++   "half_width": 0.01851001672912389,
++   "hero": 21,
++   "n": 2588,
++   "name": "windrunner",
++   "pick_share": 0.013493366695337138,
++   "pick_share_of_position": 9.006319709461565e-06,
++   "rank": 4,
++   "raw": 0.5374806800618238,
++   "reason": "n=2,588, 53.5% shrunk (raw 53.7%); 95% CI 51.6%-55.3% (half-width 0.019); strong evidence: n=2588 and half-width 0.019; +3.5pp vs 0.5 baseline, +3.8pp vs position median 49.7%; occupies 1.35% of this position's slots",
++   "shrunk": 0.5347919655667145,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=2588 and half-width 0.019",
++   "w": 1391
++  },
++  {
++   "ci_hi": 0.5410118126601446,
++   "ci_lo": 0.5157315054966602,
++   "half_width": 0.012640153581742197,
++   "hero": 41,
++   "n": 5790,
++   "name": "faceless_void",
++   "pick_share": 0.03018479422420309,
++   "pick_share_of_position": 2.014722591370956e-05,
++   "rank": 5,
++   "raw": 0.5293609671848014,
++   "reason": "n=5,790, 52.8% shrunk (raw 52.9%); 95% CI 51.6%-54.1% (half-width 0.013); strong evidence: n=5790 and half-width 0.013; +2.8pp vs 0.5 baseline, +3.2pp vs position median 49.7%; occupies 3.02% of this position's slots",
++   "shrunk": 0.5283806343906511,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=5790 and half-width 0.013",
++   "w": 3065
++  }
++ ],
++ "position": "POSITION_1",
++ "rank_by": "ci_lo",
++ "requested_top": 5,
++ "separation": {
++  "adjacent_gaps_pp": [
++   0.234,
++   0.022,
++   0.057,
++   0.053,
++   0.015,
++   0.073,
++   0.334,
++   0.099,
++   0.289,
++   0.098,
++   0.137,
++   0.104,
++   0.136,
++   0.103,
++   0.196,
++   0.093,
++   0.585,
++   0.209,
++   0.082,
++   0.047,
++   0.106,
++   0.077,
++   0.116,
++   0.023,
++   0.592,
++   0.286,
++   0.043,
++   0.35,
++   0.17,
++   0.004,
++   0.151,
++   0.054,
++   0.016,
++   0.167,
++   0.016,
++   0.056,
++   0.152,
++   0.409,
++   0.35,
++   0.323,
++   0.27,
++   0.028,
++   0.038,
++   0.159,
++   0.273,
++   0.013,
++   0.099,
++   0.226,
++   0.067,
++   0.304,
++   0.348,
++   0.189,
++   0.234,
++   0.431,
++   0.142,
++   0.256,
++   0.223,
++   0.358,
++   0.055,
++   0.937,
++   0.322,
++   0.036,
++   1.015,
++   5.016
++  ],
++  "distinguishable_prefix": 1,
++  "key": "ci_lo",
++  "note": "no two adjacent rows are 1pp apart, so the whole list is one tier: read it as a shortlist, not as a ranking",
++  "threshold_pp": 1.0
++ },
++ "settled_week_epoch": 1795651200,
++ "shortfall": [],
++ "uses_counter_or_synergy": false,
++ "win_prior": 200.0,
++ "win_prior_calibrated": false,
++ "withheld": [
++  {
++   "ci_hi": 0.580006086936919,
++   "ci_lo": 0.4628651907260064,
++   "detail": "n=78 clears the floor but the interval is too wide (n=78 is below 3x the floor (90))",
++   "hero": 60,
++   "n": 78,
++   "name": "night_stalker",
++   "raw": 0.5769230769230769,
++   "shrunk": 0.5215827338129496,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.5819808790984098,
++   "ci_lo": 0.4466024971625302,
++   "detail": "n=8 is below the 30-game floor",
++   "hero": 68,
++   "n": 8,
++   "name": "ancient_apparition",
++   "raw": 0.875,
++   "shrunk": 0.5144230769230769,
++   "tier": "insufficient",
++   "why": "below_floor"
++  },
++  {
++   "ci_hi": 0.580269781377865,
++   "ci_lo": 0.4438950242183637,
++   "detail": "n=5 is below the 30-game floor",
++   "hero": 33,
++   "n": 5,
++   "name": "enigma",
++   "raw": 1.0,
++   "shrunk": 0.5121951219512195,
++   "tier": "insufficient",
++   "why": "below_floor"
++  },
++  {
++   "ci_hi": 0.5736945935932454,
++   "ci_lo": 0.4501235129137058,
++   "detail": "n=50 clears the floor but the interval is too wide (n=50 is below 3x the floor (90))",
++   "hero": 85,
++   "n": 50,
++   "name": "undying",
++   "raw": 0.56,
++   "shrunk": 0.512,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.576907191745704,
++   "ci_lo": 0.44552326886332594,
++   "detail": "n=21 is below the 30-game floor",
++   "hero": 121,
++   "n": 21,
++   "name": "grimstroke",
++   "raw": 0.6190476190476191,
++   "shrunk": 0.5113122171945701,
++   "tier": "insufficient",
++   "why": "below_floor"
++  },
++  {
++   "ci_hi": 0.5699921446212102,
++   "ci_lo": 0.4490258742298465,
++   "detail": "n=61 clears the floor but the interval is too wide (n=61 is below 3x the floor (90))",
++   "hero": 129,
++   "n": 61,
++   "name": "mars",
++   "raw": 0.5409836065573771,
++   "shrunk": 0.5095785440613027,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.5764175795775373,
++   "ci_lo": 0.4422817089653108,
++   "detail": "n=12 is below the 30-game floor",
++   "hero": 83,
++   "n": 12,
++   "name": "treant",
++   "raw": 0.6666666666666666,
++   "shrunk": 0.5094339622641509,
++   "tier": "insufficient",
++   "why": "below_floor"
++  },
++  {
++   "ci_hi": 0.5756266425305512,
++   "ci_lo": 0.44272942867246456,
++   "detail": "n=16 is below the 30-game floor",
++   "hero": 58,
++   "n": 16,
++   "name": "enchantress",
++   "raw": 0.625,
++   "shrunk": 0.5092592592592593,
++   "tier": "insufficient",
++   "why": "below_floor"
++  },
++  {
++   "ci_hi": 0.5726826915924903,
++   "ci_lo": 0.44441787656978704,
++   "detail": "n=32 clears the floor but the interval is too wide (n=32 is below 3x the floor (90))",
++   "hero": 137,
++   "n": 32,
++   "name": "primal_beast",
++   "raw": 0.5625,
++   "shrunk": 0.5086206896551724,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.564355935464846,
++   "ci_lo": 0.4464779942354653,
++   "detail": "n=75 clears the floor but the interval is too wide (n=75 is below 3x the floor (90))",
++   "hero": 103,
++   "n": 75,
++   "name": "elder_titan",
++   "raw": 0.52,
++   "shrunk": 0.5054545454545455,
++   "tier": "weak",
++   "why": "below_tier"
++  }
++ ]
++}
+diff --git a/poc/POC-REC-001/out/recommend-position_2.json b/poc/POC-REC-001/out/recommend-position_2.json
+new file mode 100644
+index 0000000..69027bb
+--- /dev/null
++++ b/poc/POC-REC-001/out/recommend-position_2.json
+@@ -0,0 +1,441 @@
++{
++ "context": {
++  "baseline": {
++   "basis": "each match has one winner per position, so the pick-weighted mean win rate of a position is 0.5 by construction; 0.5 is the no-information baseline, not the average hero",
++   "value": 0.5
++  },
++  "cells_by_tier": {
++   "insufficient": 8,
++   "moderate": 36,
++   "no_cell": 1,
++   "strong": 68,
++   "weak": 15
++  },
++  "heroes_in_universe": 128,
++  "heroes_with_a_cell": 127,
++  "heroes_without_a_cell": 1,
++  "max_cell_n": 14345,
++  "median_cell_n": 390,
++  "median_shrunk": 0.49877750611246946,
++  "minimum_cell_n": 3,
++  "observed_floor": {
++   "min_n": 30,
++   "why": "below this many games no estimate is offered at all, and the row is reported as insufficient instead of ranked"
++  },
++  "pick_weighted_shrunk": 0.5006805326452622,
++  "position": "POSITION_2",
++  "position_total_picks": 191587
++ },
++ "counts": {
++  "below_cut": 99,
++  "below_floor": 8,
++  "below_tier": 15,
++  "eligible": 104,
++  "excluded": 0,
++  "identity": "universe_total == eligible + withheld_total + excluded; below_cut is the part of eligible that was not returned",
++  "no_cell": 1,
++  "returned": 5,
++  "universe_total": 128,
++  "withheld_total": 24
++ },
++ "cut": {
++  "first_left_out": "earthshaker",
++  "last_returned": "magnataur",
++  "margin_pp": 0.32799330656416714,
++  "note": "the cut is not a finding: these two rows are within 0.3pp on the ranking key",
++  "tied": true
++ },
++ "excluded": [],
++ "min_n": 30,
++ "min_tier": "moderate",
++ "not_recommended": [
++  {
++   "ci_hi": 0.5326535284693819,
++   "ci_lo": 0.51574718017946,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 7,
++   "n": 13207,
++   "name": "earthshaker",
++   "shrunk": 0.5242037741478333,
++   "tier": "strong",
++   "why": "below_cut"
++  },
++  {
++   "ci_hi": 0.5263312040187884,
++   "ci_lo": 0.5089798224798869,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 16,
++   "n": 12542,
++   "name": "sand_king",
++   "shrunk": 0.5176581384398053,
++   "tier": "strong",
++   "why": "below_cut"
++  },
++  {
++   "ci_hi": 0.5529039055400062,
++   "ci_lo": 0.5084712206444237,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 82,
++   "n": 1737,
++   "name": "meepo",
++   "shrunk": 0.5307176045431079,
++   "tier": "strong",
++   "why": "below_cut"
++  },
++  {
++   "ci_hi": 0.5632173762132879,
++   "ci_lo": 0.5079315519833472,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 38,
++   "n": 1049,
++   "name": "beastmaster",
++   "shrunk": 0.5356285028022418,
++   "tier": "strong",
++   "why": "below_cut"
++  },
++  {
++   "ci_hi": 0.5385950791824143,
++   "ci_lo": 0.5067887605109718,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 114,
++   "n": 3588,
++   "name": "monkey_king",
++   "shrunk": 0.5227032734952481,
++   "tier": "strong",
++   "why": "below_cut"
++  }
++ ],
++ "picks": [
++  {
++   "ci_hi": 0.597687335772207,
++   "ci_lo": 0.5385628342919517,
++   "half_width": 0.029562250740127638,
++   "hero": 92,
++   "n": 877,
++   "name": "visage",
++   "pick_share": 0.004578635123218768,
++   "pick_share_of_position": 3.05900345937878e-06,
++   "rank": 1,
++   "raw": 0.5838084378563284,
++   "reason": "n=877, 56.8% shrunk (raw 58.4%); 95% CI 53.9%-59.8% (half-width 0.030); strong evidence: n=877 and half-width 0.030; +6.8pp vs 0.5 baseline, +6.9pp vs position median 49.9%; occupies 0.46% of this position's slots",
++   "shrunk": 0.5682451253481894,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=877 and half-width 0.030",
++   "w": 512
++  },
++  {
++   "ci_hi": 0.5702508418762591,
++   "ci_lo": 0.5293131938378792,
++   "half_width": 0.020468824019189924,
++   "hero": 136,
++   "n": 2068,
++   "name": "marci",
++   "pick_share": 0.01079305612806612,
++   "pick_share_of_position": 7.210881658945876e-06,
++   "rank": 2,
++   "raw": 0.554642166344294,
++   "reason": "n=2,068, 55.0% shrunk (raw 55.5%); 95% CI 52.9%-57.0% (half-width 0.020); strong evidence: n=2068 and half-width 0.020; +5.0pp vs 0.5 baseline, +5.1pp vs position median 49.9%; occupies 1.08% of this position's slots",
++   "shrunk": 0.5498236331569665,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=2068 and half-width 0.020",
++   "w": 1147
++  },
++  {
++   "ci_hi": 0.5737777893955354,
++   "ci_lo": 0.5254932076495606,
++   "half_width": 0.02414229087298736,
++   "hero": 57,
++   "n": 1430,
++   "name": "omniknight",
++   "pick_share": 0.007464088368962333,
++   "pick_share_of_position": 4.9867856964573724e-06,
++   "rank": 3,
++   "raw": 0.5566433566433566,
++   "reason": "n=1,430, 55.0% shrunk (raw 55.7%); 95% CI 52.5%-57.4% (half-width 0.024); strong evidence: n=1430 and half-width 0.024; +5.0pp vs 0.5 baseline, +5.1pp vs position median 49.9%; occupies 0.75% of this position's slots",
++   "shrunk": 0.5496932515337424,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=1430 and half-width 0.024",
++   "w": 796
++  },
++  {
++   "ci_hi": 0.5485673902730923,
++   "ci_lo": 0.5222544604621362,
++   "half_width": 0.01315646490547806,
++   "hero": 137,
++   "n": 5319,
++   "name": "primal_beast",
++   "pick_share": 0.027756181809643572,
++   "pick_share_of_position": 1.8544010144917855e-05,
++   "rank": 4,
++   "raw": 0.536755029140816,
++   "reason": "n=5,319, 53.5% shrunk (raw 53.7%); 95% CI 52.2%-54.9% (half-width 0.013); strong evidence: n=5319 and half-width 0.013; +3.5pp vs 0.5 baseline, +3.7pp vs position median 49.9%; occupies 2.78% of this position's slots",
++   "shrunk": 0.5354230838920094,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=5319 and half-width 0.013",
++   "w": 2855
++  },
++  {
++   "ci_hi": 0.5483927445893642,
++   "ci_lo": 0.5190271132451016,
++   "half_width": 0.014682815672131255,
++   "hero": 97,
++   "n": 4233,
++   "name": "magnataur",
++   "pick_share": 0.0220896316742412,
++   "pick_share_of_position": 1.4758166547327707e-05,
++   "rank": 5,
++   "raw": 0.5353177415544531,
++   "reason": "n=4,233, 53.4% shrunk (raw 53.5%); 95% CI 51.9%-54.8% (half-width 0.015); strong evidence: n=4233 and half-width 0.015; +3.4pp vs 0.5 baseline, +3.5pp vs position median 49.9%; occupies 2.21% of this position's slots",
++   "shrunk": 0.533724340175953,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=4233 and half-width 0.015",
++   "w": 2266
++  }
++ ],
++ "position": "POSITION_2",
++ "rank_by": "ci_lo",
++ "requested_top": 5,
++ "separation": {
++  "adjacent_gaps_pp": [
++   0.925,
++   0.382,
++   0.324,
++   0.323,
++   0.328,
++   0.677,
++   0.051,
++   0.054,
++   0.114,
++   0.062,
++   0.008,
++   0.335,
++   0.4,
++   0.03,
++   0.083,
++   0.275,
++   0.172,
++   0.122,
++   0.13,
++   0.062,
++   0.087,
++   0.078,
++   0.147,
++   0.061,
++   0.068,
++   0.007,
++   0.003,
++   0.159,
++   0.092,
++   0.04,
++   0.085,
++   0.048,
++   0.044,
++   0.281,
++   0.181,
++   0.062,
++   0.058,
++   0.063,
++   0.032,
++   0.026,
++   0.037,
++   0.002,
++   0.116,
++   0.059,
++   0.017,
++   0.025,
++   0.192,
++   0.076,
++   0.32,
++   0.042,
++   0.169,
++   0.022,
++   0.06,
++   0.236,
++   0.072,
++   0.026,
++   0.113,
++   0.062,
++   0.03,
++   0.203,
++   0.013,
++   0.023,
++   0.025,
++   0.156,
++   0.207,
++   0.035,
++   0.281,
++   0.031,
++   0.127,
++   0.083,
++   0.003,
++   0.023,
++   0.037,
++   0.068,
++   0.16,
++   0.072,
++   0.326,
++   0.012,
++   0.396,
++   0.061,
++   0.196,
++   0.106,
++   0.022,
++   0.183,
++   0.084,
++   0.203,
++   0.131,
++   0.153,
++   0.316,
++   0.031,
++   0.007,
++   0.104,
++   0.433,
++   0.003,
++   0.122,
++   0.114,
++   0.157,
++   0.447,
++   0.24,
++   0.187,
++   0.527,
++   0.455,
++   0.804
++  ],
++  "distinguishable_prefix": 1,
++  "key": "ci_lo",
++  "note": "no two adjacent rows are 1pp apart, so the whole list is one tier: read it as a shortlist, not as a ranking",
++  "threshold_pp": 1.0
++ },
++ "settled_week_epoch": 1795651200,
++ "shortfall": [],
++ "uses_counter_or_synergy": false,
++ "win_prior": 200.0,
++ "win_prior_calibrated": false,
++ "withheld": [
++  {
++   "ci_hi": 0.5741127612709533,
++   "ci_lo": 0.44359333169995807,
++   "detail": "n=24 is below the 30-game floor",
++   "hero": 31,
++   "n": 24,
++   "name": "lich",
++   "raw": 0.5833333333333334,
++   "shrunk": 0.5089285714285714,
++   "tier": "insufficient",
++   "why": "below_floor"
++  },
++  {
++   "ci_hi": 0.5706789125397336,
++   "ci_lo": 0.4455872300604824,
++   "detail": "n=44 clears the floor but the interval is too wide (n=44 is below 3x the floor (90))",
++   "hero": 87,
++   "n": 44,
++   "name": "disruptor",
++   "raw": 0.5454545454545454,
++   "shrunk": 0.5081967213114754,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.570700970798498,
++   "ci_lo": 0.43839360112906434,
++   "detail": "n=18 is below the 30-game floor",
++   "hero": 83,
++   "n": 18,
++   "name": "treant",
++   "raw": 0.5555555555555556,
++   "shrunk": 0.5045871559633027,
++   "tier": "insufficient",
++   "why": "below_floor"
++  },
++  {
++   "ci_hi": 0.5582100760948379,
++   "ci_lo": 0.44178992390516214,
++   "detail": "n=82 clears the floor but the interval is too wide (n=82 is below 3x the floor (90))",
++   "hero": 48,
++   "n": 82,
++   "name": "luna",
++   "raw": 0.5,
++   "shrunk": 0.5,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.5588361622940283,
++   "ci_lo": 0.4411638377059717,
++   "detail": "n=76 clears the floor but the interval is too wide (n=76 is below 3x the floor (90))",
++   "hero": 62,
++   "n": 76,
++   "name": "bounty_hunter",
++   "raw": 0.5,
++   "shrunk": 0.5,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.5646986867359374,
++   "ci_lo": 0.43530131326406263,
++   "detail": "n=28 is below the 30-game floor",
++   "hero": 67,
++   "n": 28,
++   "name": "spectre",
++   "raw": 0.5,
++   "shrunk": 0.5,
++   "tier": "insufficient",
++   "why": "below_floor"
++  },
++  {
++   "ci_hi": 0.5667678201862145,
++   "ci_lo": 0.4332321798137855,
++   "detail": "n=14 is below the 30-game floor",
++   "hero": 131,
++   "n": 14,
++   "name": "ringmaster",
++   "raw": 0.5,
++   "shrunk": 0.5,
++   "tier": "insufficient",
++   "why": "below_floor"
++  },
++  {
++   "ci_hi": 0.5677174650190864,
++   "ci_lo": 0.4322825349809136,
++   "detail": "n=8 is below the 30-game floor",
++   "hero": 109,
++   "n": 8,
++   "name": "terrorblade",
++   "raw": 0.5,
++   "shrunk": 0.5,
++   "tier": "insufficient",
++   "why": "below_floor"
++  },
++  {
++   "ci_hi": 0.5565453046292532,
++   "ci_lo": 0.4399199716572184,
++   "detail": "n=81 clears the floor but the interval is too wide (n=81 is below 3x the floor (90))",
++   "hero": 103,
++   "n": 81,
++   "name": "elder_titan",
++   "raw": 0.49382716049382713,
++   "shrunk": 0.498220640569395,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.5660996670194436,
++   "ci_lo": 0.4290202051925007,
++   "detail": "n=3 is below the 30-game floor",
++   "hero": 66,
++   "n": 3,
++   "name": "chen",
++   "raw": 0.3333333333333333,
++   "shrunk": 0.4975369458128079,
++   "tier": "insufficient",
++   "why": "below_floor"
++  }
++ ]
++}
+diff --git a/poc/POC-REC-001/out/recommend-position_3.json b/poc/POC-REC-001/out/recommend-position_3.json
+new file mode 100644
+index 0000000..36ae42a
+--- /dev/null
++++ b/poc/POC-REC-001/out/recommend-position_3.json
+@@ -0,0 +1,419 @@
++{
++ "context": {
++  "baseline": {
++   "basis": "each match has one winner per position, so the pick-weighted mean win rate of a position is 0.5 by construction; 0.5 is the no-information baseline, not the average hero",
++   "value": 0.5
++  },
++  "cells_by_tier": {
++   "insufficient": 16,
++   "moderate": 20,
++   "no_cell": 1,
++   "strong": 62,
++   "weak": 29
++  },
++  "heroes_in_universe": 128,
++  "heroes_with_a_cell": 127,
++  "heroes_without_a_cell": 1,
++  "max_cell_n": 13668,
++  "median_cell_n": 268,
++  "median_shrunk": 0.4937685459940653,
++  "minimum_cell_n": 2,
++  "observed_floor": {
++   "min_n": 30,
++   "why": "below this many games no estimate is offered at all, and the row is reported as insufficient instead of ranked"
++  },
++  "pick_weighted_shrunk": 0.5009917056838651,
++  "position": "POSITION_3",
++  "position_total_picks": 191754
++ },
++ "counts": {
++  "below_cut": 77,
++  "below_floor": 16,
++  "below_tier": 29,
++  "eligible": 82,
++  "excluded": 0,
++  "identity": "universe_total == eligible + withheld_total + excluded; below_cut is the part of eligible that was not returned",
++  "no_cell": 1,
++  "returned": 5,
++  "universe_total": 128,
++  "withheld_total": 46
++ },
++ "cut": {
++  "first_left_out": "visage",
++  "last_returned": "faceless_void",
++  "margin_pp": 0.062068121042102575,
++  "note": "the cut is not a finding: these two rows are within 0.1pp on the ranking key",
++  "tied": true
++ },
++ "excluded": [],
++ "min_n": 30,
++ "min_tier": "moderate",
++ "not_recommended": [
++  {
++   "ci_hi": 0.5667652837873902,
++   "ci_lo": 0.5197169882885646,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 92,
++   "n": 1521,
++   "name": "visage",
++   "shrunk": 0.5432887855897733,
++   "tier": "strong",
++   "why": "below_cut"
++  },
++  {
++   "ci_hi": 0.5907676240021829,
++   "ci_lo": 0.5149885461723898,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 112,
++   "n": 460,
++   "name": "winter_wyvern",
++   "shrunk": 0.553030303030303,
++   "tier": "strong",
++   "why": "below_cut"
++  },
++  {
++   "ci_hi": 0.5551309198199306,
++   "ci_lo": 0.5130225741013419,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 33,
++   "n": 1955,
++   "name": "enigma",
++   "shrunk": 0.5341067285382831,
++   "tier": "strong",
++   "why": "below_cut"
++  },
++  {
++   "ci_hi": 0.5306466931069735,
++   "ci_lo": 0.5073643281648401,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 135,
++   "n": 6875,
++   "name": "dawnbreaker",
++   "shrunk": 0.5190106007067138,
++   "tier": "strong",
++   "why": "below_cut"
++  },
++  {
++   "ci_hi": 0.5273729841865133,
++   "ci_lo": 0.5030334359908011,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 77,
++   "n": 6277,
++   "name": "lycan",
++   "shrunk": 0.5152076578662961,
++   "tier": "strong",
++   "why": "below_cut"
++  }
++ ],
++ "picks": [
++  {
++   "ci_hi": 0.5605277662107255,
++   "ci_lo": 0.5401503949833568,
++   "half_width": 0.010188685613684356,
++   "hero": 57,
++   "n": 8956,
++   "name": "omniknight",
++   "pick_share": 0.04669269828691781,
++   "pick_share_of_position": 3.116840003715948e-05,
++   "rank": 1,
++   "raw": 0.5514738722644037,
++   "reason": "n=8,956, 55.0% shrunk (raw 55.1%); 95% CI 54.0%-56.1% (half-width 0.010); strong evidence: n=8956 and half-width 0.010; +5.0pp vs 0.5 baseline, +5.7pp vs position median 49.4%; occupies 4.67% of this position's slots",
++   "shrunk": 0.550349497597204,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=8956 and half-width 0.010",
++   "w": 4939
++  },
++  {
++   "ci_hi": 0.5863415432686452,
++   "ci_lo": 0.5295118464564439,
++   "half_width": 0.028414848406100646,
++   "hero": 136,
++   "n": 972,
++   "name": "marci",
++   "pick_share": 0.005069910018872056,
++   "pick_share_of_position": 3.384276116355451e-06,
++   "rank": 2,
++   "raw": 0.5699588477366255,
++   "reason": "n=972, 55.8% shrunk (raw 57.0%); 95% CI 53.0%-58.6% (half-width 0.028); strong evidence: n=972 and half-width 0.028; +5.8pp vs 0.5 baseline, +6.4pp vs position median 49.4%; occupies 0.51% of this position's slots",
++   "shrunk": 0.5580204778156996,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=972 and half-width 0.028",
++   "w": 554
++  },
++  {
++   "ci_hi": 0.5429086230287794,
++   "ci_lo": 0.5263060343277175,
++   "half_width": 0.008301294350530952,
++   "hero": 102,
++   "n": 13668,
++   "name": "abaddon",
++   "pick_share": 0.07125765048118529,
++   "pick_share_of_position": 4.756604431506888e-05,
++   "rank": 3,
++   "raw": 0.5351185250219491,
++   "reason": "n=13,668, 53.5% shrunk (raw 53.5%); 95% CI 52.6%-54.3% (half-width 0.008); strong evidence: n=13668 and half-width 0.008; +3.5pp vs 0.5 baseline, +4.1pp vs position median 49.4%; occupies 7.13% of this position's slots",
++   "shrunk": 0.5346120565330257,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=13668 and half-width 0.008",
++   "w": 7314
++  },
++  {
++   "ci_hi": 0.5485235771920998,
++   "ci_lo": 0.5259085285651963,
++   "half_width": 0.011307524313451722,
++   "hero": 38,
++   "n": 7268,
++   "name": "beastmaster",
++   "pick_share": 0.037892689945677675,
++   "pick_share_of_position": 2.5294201492781077e-05,
++   "rank": 4,
++   "raw": 0.5382498624105668,
++   "reason": "n=7,268, 53.7% shrunk (raw 53.8%); 95% CI 52.6%-54.9% (half-width 0.011); strong evidence: n=7268 and half-width 0.011; +3.7pp vs 0.5 baseline, +4.3pp vs position median 49.4%; occupies 3.79% of this position's slots",
++   "shrunk": 0.5372254954472415,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=7268 and half-width 0.011",
++   "w": 3912
++  },
++  {
++   "ci_hi": 0.605161147977924,
++   "ci_lo": 0.5203376694989856,
++   "half_width": 0.04241173923946917,
++   "hero": 41,
++   "n": 324,
++   "name": "faceless_void",
++   "pick_share": 0.0016917077646519097,
++   "pick_share_of_position": 1.1292520305988112e-06,
++   "rank": 5,
++   "raw": 0.6018518518518519,
++   "reason": "n=324, 56.3% shrunk (raw 60.2%); 95% CI 52.0%-60.5% (half-width 0.042); strong evidence: n=324 and half-width 0.042; +6.3pp vs 0.5 baseline, +6.9pp vs position median 49.4%; occupies 0.17% of this position's slots",
++   "shrunk": 0.5629770992366412,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=324 and half-width 0.042",
++   "w": 195
++  }
++ ],
++ "position": "POSITION_3",
++ "rank_by": "ci_lo",
++ "requested_top": 5,
++ "separation": {
++  "adjacent_gaps_pp": [
++   1.064,
++   0.321,
++   0.04,
++   0.557,
++   0.062,
++   0.473,
++   0.197,
++   0.566,
++   0.433,
++   0.081,
++   0.489,
++   0.003,
++   0.318,
++   0.26,
++   0.019,
++   0.017,
++   0.291,
++   0.015,
++   0.013,
++   0.066,
++   0.137,
++   0.194,
++   0.21,
++   0.007,
++   0.093,
++   0.014,
++   0.114,
++   0.009,
++   0.079,
++   0.008,
++   0.204,
++   0.284,
++   0.224,
++   0.013,
++   0.076,
++   0.07,
++   0.493,
++   0.106,
++   0.056,
++   0.047,
++   0.251,
++   0.026,
++   0.114,
++   0.006,
++   0.268,
++   0.039,
++   0.649,
++   0.082,
++   0.098,
++   0.045,
++   0.083,
++   0.063,
++   0.041,
++   0.241,
++   0.132,
++   0.088,
++   0.108,
++   0.001,
++   0.023,
++   0.078,
++   0.111,
++   0.133,
++   0.196,
++   0.228,
++   0.284,
++   0.025,
++   0.006,
++   0.091,
++   0.364,
++   0.077,
++   0.349,
++   0.169,
++   0.14,
++   0.269,
++   0.032,
++   0.02,
++   0.377,
++   0.2,
++   0.441,
++   0.18,
++   0.241
++  ],
++  "distinguishable_prefix": 2,
++  "key": "ci_lo",
++  "note": "the first 2 rows are each at least 1pp apart from the next; beyond that the gap is inside the intervals, so those rows are one tier rather than an order",
++  "threshold_pp": 1.0
++ },
++ "settled_week_epoch": 1795651200,
++ "shortfall": [],
++ "uses_counter_or_synergy": false,
++ "win_prior": 200.0,
++ "win_prior_calibrated": false,
++ "withheld": [
++  {
++   "ci_hi": 0.5837863117048983,
++   "ci_lo": 0.46005424016038887,
++   "detail": "n=49 clears the floor but the interval is too wide (n=49 is below 3x the floor (90))",
++   "hero": 119,
++   "n": 49,
++   "name": "dark_willow",
++   "raw": 0.6122448979591837,
++   "shrunk": 0.5220883534136547,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.5810130934987683,
++   "ci_lo": 0.45573515628348105,
++   "detail": "n=43 clears the floor but the interval is too wide (n=43 is below 3x the floor (90))",
++   "hero": 105,
++   "n": 43,
++   "name": "techies",
++   "raw": 0.6046511627906976,
++   "shrunk": 0.5185185185185185,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.5799702293879818,
++   "ci_lo": 0.4533756159071345,
++   "detail": "n=38 clears the floor but the interval is too wide (n=38 is below 3x the floor (90))",
++   "hero": 56,
++   "n": 38,
++   "name": "clinkz",
++   "raw": 0.6052631578947368,
++   "shrunk": 0.5168067226890757,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.5765144144243095,
++   "ci_lo": 0.4457166006031912,
++   "detail": "n=23 is below the 30-game floor",
++   "hero": 10,
++   "n": 23,
++   "name": "morphling",
++   "raw": 0.6086956521739131,
++   "shrunk": 0.5112107623318386,
++   "tier": "insufficient",
++   "why": "below_floor"
++  },
++  {
++   "ci_hi": 0.5685307062522043,
++   "ci_lo": 0.4468593116325792,
++   "detail": "n=58 clears the floor but the interval is too wide (n=58 is below 3x the floor (90))",
++   "hero": 90,
++   "n": 58,
++   "name": "keeper_of_the_light",
++   "raw": 0.5344827586206896,
++   "shrunk": 0.5077519379844961,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.5742759601271246,
++   "ci_lo": 0.4398143705620896,
++   "detail": "n=11 is below the 30-game floor",
++   "hero": 87,
++   "n": 11,
++   "name": "disruptor",
++   "raw": 0.6363636363636364,
++   "shrunk": 0.5071090047393365,
++   "tier": "insufficient",
++   "why": "below_floor"
++  },
++  {
++   "ci_hi": 0.568728089943761,
++   "ci_lo": 0.43989592671277933,
++   "detail": "n=30 clears the floor but the interval is too wide (n=30 is below 3x the floor (90))",
++   "hero": 25,
++   "n": 30,
++   "name": "lina",
++   "raw": 0.5333333333333333,
++   "shrunk": 0.5043478260869565,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.5692491180670913,
++   "ci_lo": 0.4354039535683114,
++   "detail": "n=13 is below the 30-game floor",
++   "hero": 113,
++   "n": 13,
++   "name": "arc_warden",
++   "raw": 0.5384615384615384,
++   "shrunk": 0.5023474178403756,
++   "tier": "insufficient",
++   "why": "below_floor"
++  },
++  {
++   "ci_hi": 0.5689177603053395,
++   "ci_lo": 0.4356924119347241,
++   "detail": "n=15 is below the 30-game floor",
++   "hero": 3,
++   "n": 15,
++   "name": "bane",
++   "raw": 0.5333333333333333,
++   "shrunk": 0.5023255813953489,
++   "tier": "insufficient",
++   "why": "below_floor"
++  },
++  {
++   "ci_hi": 0.5619113166176248,
++   "ci_lo": 0.4418352878128644,
++   "detail": "n=65 clears the floor but the interval is too wide (n=65 is below 3x the floor (90))",
++   "hero": 138,
++   "n": 65,
++   "name": "muerta",
++   "raw": 0.5076923076923077,
++   "shrunk": 0.5018867924528302,
++   "tier": "weak",
++   "why": "below_tier"
++  }
++ ]
++}
+diff --git a/poc/POC-REC-001/out/recommend-position_4.json b/poc/POC-REC-001/out/recommend-position_4.json
+new file mode 100644
+index 0000000..f870f9d
+--- /dev/null
++++ b/poc/POC-REC-001/out/recommend-position_4.json
+@@ -0,0 +1,425 @@
++{
++ "context": {
++  "baseline": {
++   "basis": "each match has one winner per position, so the pick-weighted mean win rate of a position is 0.5 by construction; 0.5 is the no-information baseline, not the average hero",
++   "value": 0.5
++  },
++  "cells_by_tier": {
++   "insufficient": 12,
++   "moderate": 19,
++   "no_cell": 1,
++   "strong": 69,
++   "weak": 27
++  },
++  "heroes_in_universe": 128,
++  "heroes_with_a_cell": 127,
++  "heroes_without_a_cell": 1,
++  "max_cell_n": 15672,
++  "median_cell_n": 463,
++  "median_shrunk": 0.49061032863849763,
++  "minimum_cell_n": 4,
++  "observed_floor": {
++   "min_n": 30,
++   "why": "below this many games no estimate is offered at all, and the row is reported as insufficient instead of ranked"
++  },
++  "pick_weighted_shrunk": 0.5015058450641023,
++  "position": "POSITION_4",
++  "position_total_picks": 192232
++ },
++ "counts": {
++  "below_cut": 83,
++  "below_floor": 12,
++  "below_tier": 27,
++  "eligible": 88,
++  "excluded": 0,
++  "identity": "universe_total == eligible + withheld_total + excluded; below_cut is the part of eligible that was not returned",
++  "no_cell": 1,
++  "returned": 5,
++  "universe_total": 128,
++  "withheld_total": 40
++ },
++ "cut": {
++  "first_left_out": "winter_wyvern",
++  "last_returned": "bounty_hunter",
++  "margin_pp": 0.3390852769371122,
++  "note": "the cut is not a finding: these two rows are within 0.3pp on the ranking key",
++  "tied": true
++ },
++ "excluded": [],
++ "min_n": 30,
++ "min_tier": "moderate",
++ "not_recommended": [
++  {
++   "ci_hi": 0.5522719317523297,
++   "ci_lo": 0.508443725266261,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 112,
++   "n": 1791,
++   "name": "winter_wyvern",
++   "shrunk": 0.5303867403314917,
++   "tier": "strong",
++   "why": "below_cut"
++  },
++  {
++   "ci_hi": 0.5554700406792108,
++   "ci_lo": 0.501763309846865,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 102,
++   "n": 1126,
++   "name": "abaddon",
++   "shrunk": 0.528657616892911,
++   "tier": "strong",
++   "why": "below_cut"
++  },
++  {
++   "ci_hi": 0.5342002435063478,
++   "ci_lo": 0.5013137689966243,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 131,
++   "n": 3346,
++   "name": "ringmaster",
++   "shrunk": 0.5177664974619289,
++   "tier": "strong",
++   "why": "below_cut"
++  },
++  {
++   "ci_hi": 0.5163446501537692,
++   "ci_lo": 0.5007904013327789,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 86,
++   "n": 15672,
++   "name": "rubick",
++   "shrunk": 0.5085685483870968,
++   "tier": "strong",
++   "why": "below_cut"
++  },
++  {
++   "ci_hi": 0.5361372885818128,
++   "ci_lo": 0.5005339472845662,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 27,
++   "n": 2825,
++   "name": "shadow_shaman",
++   "shrunk": 0.5183471074380165,
++   "tier": "strong",
++   "why": "below_cut"
++  }
++ ],
++ "picks": [
++  {
++   "ci_hi": 0.5611088720906992,
++   "ci_lo": 0.5411887033551466,
++   "half_width": 0.00996008436777629,
++   "hero": 88,
++   "n": 9378,
++   "name": "nyx_assassin",
++   "pick_share": 0.04877116528684944,
++   "pick_share_of_position": 3.2474869723650216e-05,
++   "rank": 1,
++   "raw": 0.5522499466837278,
++   "reason": "n=9,378, 55.1% shrunk (raw 55.2%); 95% CI 54.1%-56.1% (half-width 0.010); strong evidence: n=9378 and half-width 0.010; +5.1pp vs 0.5 baseline, +6.1pp vs position median 49.1%; occupies 4.88% of this position's slots",
++   "shrunk": 0.5511589058258509,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=9378 and half-width 0.010",
++   "w": 5179
++  },
++  {
++   "ci_hi": 0.5499820836412255,
++   "ci_lo": 0.5263101731252391,
++   "half_width": 0.011835955257993191,
++   "hero": 121,
++   "n": 6614,
++   "name": "grimstroke",
++   "pick_share": 0.03439749136747514,
++   "pick_share_of_position": 2.290398526279089e-05,
++   "rank": 2,
++   "raw": 0.5393105533716359,
++   "reason": "n=6,614, 53.8% shrunk (raw 53.9%); 95% CI 52.6%-55.0% (half-width 0.012); strong evidence: n=6614 and half-width 0.012; +3.8pp vs 0.5 baseline, +4.8pp vs position median 49.1%; occupies 3.44% of this position's slots",
++   "shrunk": 0.538156736131494,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=6614 and half-width 0.012",
++   "w": 3567
++  },
++  {
++   "ci_hi": 0.5492451266327407,
++   "ci_lo": 0.5213565842423122,
++   "half_width": 0.013944271195214242,
++   "hero": 7,
++   "n": 4713,
++   "name": "earthshaker",
++   "pick_share": 0.024511690310770894,
++   "pick_share_of_position": 1.632140517592635e-05,
++   "rank": 3,
++   "raw": 0.5368130702312752,
++   "reason": "n=4,713, 53.5% shrunk (raw 53.7%); 95% CI 52.1%-54.9% (half-width 0.014); strong evidence: n=4713 and half-width 0.014; +3.5pp vs 0.5 baseline, +4.5pp vs position median 49.1%; occupies 2.45% of this position's slots",
++   "shrunk": 0.535314471809485,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=4713 and half-width 0.014",
++   "w": 2530
++  },
++  {
++   "ci_hi": 0.5513802725181449,
++   "ci_lo": 0.5124352848215494,
++   "half_width": 0.019472493848297745,
++   "hero": 31,
++   "n": 2321,
++   "name": "lich",
++   "pick_share": 0.012072534010067812,
++   "pick_share_of_position": 8.038642646846935e-06,
++   "rank": 4,
++   "raw": 0.5346833261525205,
++   "reason": "n=2,321, 53.2% shrunk (raw 53.5%); 95% CI 51.2%-55.1% (half-width 0.019); strong evidence: n=2321 and half-width 0.019; +3.2pp vs 0.5 baseline, +4.1pp vs position median 49.1%; occupies 1.21% of this position's slots",
++   "shrunk": 0.5319317731059103,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=2321 and half-width 0.019",
++   "w": 1241
++  },
++  {
++   "ci_hi": 0.5336657685402315,
++   "ci_lo": 0.5118345780356321,
++   "half_width": 0.010915595252299681,
++   "hero": 62,
++   "n": 7842,
++   "name": "bounty_hunter",
++   "pick_share": 0.040783479635561844,
++   "pick_share_of_position": 2.715617271501059e-05,
++   "rank": 5,
++   "raw": 0.523335883703137,
++   "reason": "n=7,842, 52.3% shrunk (raw 52.3%); 95% CI 51.2%-53.4% (half-width 0.011); strong evidence: n=7842 and half-width 0.011; +2.3pp vs 0.5 baseline, +3.2pp vs position median 49.1%; occupies 4.08% of this position's slots",
++   "shrunk": 0.5227555334493907,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=7842 and half-width 0.011",
++   "w": 4104
++  }
++ ],
++ "position": "POSITION_4",
++ "rank_by": "ci_lo",
++ "requested_top": 5,
++ "separation": {
++  "adjacent_gaps_pp": [
++   1.488,
++   0.495,
++   0.892,
++   0.06,
++   0.339,
++   0.668,
++   0.045,
++   0.052,
++   0.026,
++   0.075,
++   0.21,
++   0.363,
++   0.056,
++   0.021,
++   0.005,
++   0.046,
++   0.036,
++   0.085,
++   0.237,
++   0.016,
++   0.046,
++   0.065,
++   0.121,
++   0.014,
++   0.004,
++   0.117,
++   0.084,
++   0.053,
++   0.269,
++   0.145,
++   0.11,
++   0.012,
++   0.004,
++   0.052,
++   0.001,
++   0.03,
++   0.013,
++   0.235,
++   0.196,
++   0.244,
++   0.169,
++   0.068,
++   0.064,
++   0.167,
++   0.2,
++   0.067,
++   0.376,
++   0.061,
++   0.315,
++   0.141,
++   0.006,
++   0.188,
++   0.029,
++   0.292,
++   0.242,
++   0.014,
++   0.039,
++   0.02,
++   0.029,
++   0.065,
++   0.213,
++   0.005,
++   0.294,
++   0.36,
++   0.087,
++   0.135,
++   0.009,
++   0.205,
++   0.453,
++   0.053,
++   0.099,
++   0.005,
++   0.105,
++   0.111,
++   0.22,
++   0.251,
++   0.053,
++   0.063,
++   0.065,
++   0.113,
++   0.111,
++   0.0,
++   0.05,
++   0.598,
++   2.037,
++   0.252,
++   0.112
++  ],
++  "distinguishable_prefix": 2,
++  "key": "ci_lo",
++  "note": "the first 2 rows are each at least 1pp apart from the next; beyond that the gap is inside the intervals, so those rows are one tier rather than an order",
++  "threshold_pp": 1.0
++ },
++ "settled_week_epoch": 1795651200,
++ "shortfall": [],
++ "uses_counter_or_synergy": false,
++ "win_prior": 200.0,
++ "win_prior_calibrated": false,
++ "withheld": [
++  {
++   "ci_hi": 0.5843188957951497,
++   "ci_lo": 0.46438696296536364,
++   "detail": "n=65 clears the floor but the interval is too wide (n=65 is below 3x the floor (90))",
++   "hero": 49,
++   "n": 65,
++   "name": "dragon_knight",
++   "raw": 0.6,
++   "shrunk": 0.5245283018867924,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.5764175795775373,
++   "ci_lo": 0.4422817089653108,
++   "detail": "n=12 is below the 30-game floor",
++   "hero": 46,
++   "n": 12,
++   "name": "templar_assassin",
++   "raw": 0.6666666666666666,
++   "shrunk": 0.5094339622641509,
++   "tier": "insufficient",
++   "why": "below_floor"
++  },
++  {
++   "ci_hi": 0.566050100751454,
++   "ci_lo": 0.4419528022117447,
++   "detail": "n=48 clears the floor but the interval is too wide (n=48 is below 3x the floor (90))",
++   "hero": 108,
++   "n": 48,
++   "name": "abyssal_underlord",
++   "raw": 0.5208333333333334,
++   "shrunk": 0.5040322580645161,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.5692491180670913,
++   "ci_lo": 0.4354039535683114,
++   "detail": "n=13 is below the 30-game floor",
++   "hero": 95,
++   "n": 13,
++   "name": "troll_warlord",
++   "raw": 0.5384615384615384,
++   "shrunk": 0.5023474178403756,
++   "tier": "insufficient",
++   "why": "below_floor"
++  },
++  {
++   "ci_hi": 0.5635993819159921,
++   "ci_lo": 0.4364006180840079,
++   "detail": "n=36 clears the floor but the interval is too wide (n=36 is below 3x the floor (90))",
++   "hero": 44,
++   "n": 36,
++   "name": "phantom_assassin",
++   "raw": 0.5,
++   "shrunk": 0.5,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.5577467134280596,
++   "ci_lo": 0.4385619984532241,
++   "detail": "n=69 clears the floor but the interval is too wide (n=69 is below 3x the floor (90))",
++   "hero": 76,
++   "n": 69,
++   "name": "obsidian_destroyer",
++   "raw": 0.4927536231884058,
++   "shrunk": 0.49814126394052044,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.5563890080957208,
++   "ci_lo": 0.43608960483106785,
++   "detail": "n=64 clears the floor but the interval is too wide (n=64 is below 3x the floor (90))",
++   "hero": 99,
++   "n": 64,
++   "name": "bristleback",
++   "raw": 0.484375,
++   "shrunk": 0.4962121212121212,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.5587086832092609,
++   "ci_lo": 0.4330915605823975,
++   "detail": "n=42 clears the floor but the interval is too wide (n=42 is below 3x the floor (90))",
++   "hero": 96,
++   "n": 42,
++   "name": "centaur",
++   "raw": 0.47619047619047616,
++   "shrunk": 0.49586776859504134,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.5613480009778868,
++   "ci_lo": 0.42963938650791533,
++   "detail": "n=20 is below the 30-game floor",
++   "hero": 13,
++   "n": 20,
++   "name": "puck",
++   "raw": 0.45,
++   "shrunk": 0.4954545454545455,
++   "tier": "insufficient",
++   "why": "below_floor"
++  },
++  {
++   "ci_hi": 0.562133372091921,
++   "ci_lo": 0.4286035826371517,
++   "detail": "n=14 is below the 30-game floor",
++   "hero": 82,
++   "n": 14,
++   "name": "meepo",
++   "raw": 0.42857142857142855,
++   "shrunk": 0.4953271028037383,
++   "tier": "insufficient",
++   "why": "below_floor"
++  }
++ ]
++}
+diff --git a/poc/POC-REC-001/out/recommend-position_5.json b/poc/POC-REC-001/out/recommend-position_5.json
+new file mode 100644
+index 0000000..c7d7651
+--- /dev/null
++++ b/poc/POC-REC-001/out/recommend-position_5.json
+@@ -0,0 +1,412 @@
++{
++ "context": {
++  "baseline": {
++   "basis": "each match has one winner per position, so the pick-weighted mean win rate of a position is 0.5 by construction; 0.5 is the no-information baseline, not the average hero",
++   "value": 0.5
++  },
++  "cells_by_tier": {
++   "insufficient": 24,
++   "moderate": 16,
++   "no_cell": 1,
++   "strong": 59,
++   "weak": 28
++  },
++  "heroes_in_universe": 128,
++  "heroes_with_a_cell": 127,
++  "heroes_without_a_cell": 1,
++  "max_cell_n": 11648,
++  "median_cell_n": 243,
++  "median_shrunk": 0.4899072558647027,
++  "minimum_cell_n": 5,
++  "observed_floor": {
++   "min_n": 30,
++   "why": "below this many games no estimate is offered at all, and the row is reported as insufficient instead of ranked"
++  },
++  "pick_weighted_shrunk": 0.5012885230286986,
++  "position": "POSITION_5",
++  "position_total_picks": 191451
++ },
++ "counts": {
++  "below_cut": 70,
++  "below_floor": 24,
++  "below_tier": 28,
++  "eligible": 75,
++  "excluded": 0,
++  "identity": "universe_total == eligible + withheld_total + excluded; below_cut is the part of eligible that was not returned",
++  "no_cell": 1,
++  "returned": 5,
++  "universe_total": 128,
++  "withheld_total": 53
++ },
++ "cut": {
++  "first_left_out": "lich",
++  "last_returned": "omniknight",
++  "margin_pp": 0.3325961413793266,
++  "note": "the cut is not a finding: these two rows are within 0.3pp on the ranking key",
++  "tied": true
++ },
++ "excluded": [],
++ "min_n": 30,
++ "min_tier": "moderate",
++ "not_recommended": [
++  {
++   "ci_hi": 0.531436017510714,
++   "ci_lo": 0.5104792839556467,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 31,
++   "n": 8530,
++   "name": "lich",
++   "shrunk": 0.5209621993127148,
++   "tier": "strong",
++   "why": "below_cut"
++  },
++  {
++   "ci_hi": 0.5292048614646774,
++   "ci_lo": 0.508392966032261,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 87,
++   "n": 8655,
++   "name": "disruptor",
++   "shrunk": 0.5188029361942406,
++   "tier": "strong",
++   "why": "below_cut"
++  },
++  {
++   "ci_hi": 0.531936109153321,
++   "ci_lo": 0.5051845581911039,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 112,
++   "n": 5159,
++   "name": "winter_wyvern",
++   "shrunk": 0.5185668968091062,
++   "tier": "strong",
++   "why": "below_cut"
++  },
++  {
++   "ci_hi": 0.526046385319205,
++   "ci_lo": 0.5010251810599584,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 27,
++   "n": 5930,
++   "name": "shadow_shaman",
++   "shrunk": 0.5135399673735725,
++   "tier": "strong",
++   "why": "below_cut"
++  },
++  {
++   "ci_hi": 0.561826031160308,
++   "ci_lo": 0.5006801993877161,
++   "detail": "clears the evidence floor but ranks outside the top 5",
++   "hero": 7,
++   "n": 822,
++   "name": "earthshaker",
++   "shrunk": 0.5313111545988258,
++   "tier": "strong",
++   "why": "below_cut"
++  }
++ ],
++ "picks": [
++  {
++   "ci_hi": 0.5482999785162974,
++   "ci_lo": 0.530350510001881,
++   "half_width": 0.008974734257208183,
++   "hero": 50,
++   "n": 11648,
++   "name": "dazzle",
++   "pick_share": 0.060822912043443075,
++   "pick_share_of_position": 4.066488418217044e-05,
++   "rank": 1,
++   "raw": 0.5400068681318682,
++   "reason": "n=11,648, 53.9% shrunk (raw 54.0%); 95% CI 53.0%-54.8% (half-width 0.009); strong evidence: n=11648 and half-width 0.009; +3.9pp vs 0.5 baseline, +4.9pp vs position median 49.0%; occupies 6.08% of this position's slots",
++   "shrunk": 0.5393315327481432,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=11648 and half-width 0.009",
++   "w": 6290
++  },
++  {
++   "ci_hi": 0.5435512102849316,
++   "ci_lo": 0.5212222570262384,
++   "half_width": 0.011164476629346609,
++   "hero": 121,
++   "n": 7471,
++   "name": "grimstroke",
++   "pick_share": 0.03901260997833068,
++   "pick_share_of_position": 2.6082987695161304e-05,
++   "rank": 2,
++   "raw": 0.5332619461919422,
++   "reason": "n=7,471, 53.2% shrunk (raw 53.3%); 95% CI 52.1%-54.4% (half-width 0.011); strong evidence: n=7471 and half-width 0.011; +3.2pp vs 0.5 baseline, +4.2pp vs position median 49.0%; occupies 3.90% of this position's slots",
++   "shrunk": 0.53239473341155,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=7471 and half-width 0.011",
++   "w": 3984
++  },
++  {
++   "ci_hi": 0.5523035889782477,
++   "ci_lo": 0.5182153697533067,
++   "half_width": 0.017044109612470493,
++   "hero": 66,
++   "n": 3088,
++   "name": "chen",
++   "pick_share": 0.016126674150849802,
++   "pick_share_of_position": 1.0781945726628614e-05,
++   "rank": 3,
++   "raw": 0.5375647668393783,
++   "reason": "n=3,088, 53.5% shrunk (raw 53.8%); 95% CI 51.8%-55.2% (half-width 0.017); strong evidence: n=3088 and half-width 0.017; +3.5pp vs 0.5 baseline, +4.5pp vs position median 49.0%; occupies 1.61% of this position's slots",
++   "shrunk": 0.5352798053527981,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=3088 and half-width 0.017",
++   "w": 1660
++  },
++  {
++   "ci_hi": 0.5455936481885146,
++   "ci_lo": 0.5170803639630321,
++   "half_width": 0.014256642112741247,
++   "hero": 111,
++   "n": 4505,
++   "name": "oracle",
++   "pick_share": 0.023525572409471843,
++   "pick_share_of_position": 1.5728689160215388e-05,
++   "rank": 4,
++   "raw": 0.532741398446171,
++   "reason": "n=4,505, 53.1% shrunk (raw 53.3%); 95% CI 51.7%-54.6% (half-width 0.014); strong evidence: n=4505 and half-width 0.014; +3.1pp vs 0.5 baseline, +4.1pp vs position median 49.0%; occupies 2.35% of this position's slots",
++   "shrunk": 0.5313496280552603,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=4505 and half-width 0.014",
++   "w": 2400
++  },
++  {
++   "ci_hi": 0.5619111888518091,
++   "ci_lo": 0.51380524536944,
++   "half_width": 0.024052971741184592,
++   "hero": 57,
++   "n": 1449,
++   "name": "omniknight",
++   "pick_share": 0.0075685977599665825,
++   "pick_share_of_position": 5.060200851788304e-06,
++   "rank": 5,
++   "raw": 0.5431331953071084,
++   "reason": "n=1,449, 53.8% shrunk (raw 54.3%); 95% CI 51.4%-56.2% (half-width 0.024); strong evidence: n=1449 and half-width 0.024; +3.8pp vs 0.5 baseline, +4.8pp vs position median 49.0%; occupies 0.76% of this position's slots",
++   "shrunk": 0.537901758641601,
++   "tier": "strong",
++   "tier_rank": 3,
++   "tier_reason": "n=1449 and half-width 0.024",
++   "w": 787
++  }
++ ],
++ "position": "POSITION_5",
++ "rank_by": "ci_lo",
++ "requested_top": 5,
++ "separation": {
++  "adjacent_gaps_pp": [
++   0.913,
++   0.301,
++   0.114,
++   0.328,
++   0.333,
++   0.209,
++   0.321,
++   0.416,
++   0.034,
++   0.137,
++   0.278,
++   0.236,
++   0.089,
++   0.08,
++   0.069,
++   0.013,
++   0.05,
++   0.273,
++   0.193,
++   0.237,
++   0.065,
++   0.04,
++   0.208,
++   0.006,
++   0.099,
++   0.046,
++   0.243,
++   0.187,
++   0.288,
++   0.124,
++   0.225,
++   0.032,
++   0.1,
++   0.046,
++   0.07,
++   0.011,
++   0.021,
++   0.105,
++   0.05,
++   0.077,
++   0.148,
++   0.159,
++   0.202,
++   0.017,
++   0.057,
++   0.35,
++   0.02,
++   0.208,
++   0.141,
++   0.126,
++   0.234,
++   0.139,
++   0.486,
++   0.112,
++   0.186,
++   0.005,
++   0.016,
++   0.214,
++   0.058,
++   0.215,
++   0.282,
++   0.445,
++   0.327,
++   0.06,
++   0.165,
++   0.235,
++   0.022,
++   0.11,
++   0.023,
++   0.034,
++   0.466,
++   0.65,
++   1.513,
++   0.037
++  ],
++  "distinguishable_prefix": 1,
++  "key": "ci_lo",
++  "note": "no two adjacent rows are 1pp apart, so the whole list is one tier: read it as a shortlist, not as a ranking",
++  "threshold_pp": 1.0
++ },
++ "settled_week_epoch": 1795651200,
++ "shortfall": [],
++ "uses_counter_or_synergy": false,
++ "win_prior": 200.0,
++ "win_prior_calibrated": false,
++ "withheld": [
++  {
++   "ci_hi": 0.5696171705203597,
++   "ci_lo": 0.4519727249571588,
++   "detail": "n=76 clears the floor but the interval is too wide (n=76 is below 3x the floor (90))",
++   "hero": 129,
++   "n": 76,
++   "name": "mars",
++   "raw": 0.5394736842105263,
++   "shrunk": 0.5108695652173914,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.5749984365247656,
++   "ci_lo": 0.4464690438180696,
++   "detail": "n=31 clears the floor but the interval is too wide (n=31 is below 3x the floor (90))",
++   "hero": 60,
++   "n": 31,
++   "name": "night_stalker",
++   "raw": 0.5806451612903226,
++   "shrunk": 0.5108225108225108,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.5746613580558915,
++   "ci_lo": 0.43956257452373393,
++   "detail": "n=9 is below the 30-game floor",
++   "hero": 61,
++   "n": 9,
++   "name": "broodmother",
++   "raw": 0.6666666666666666,
++   "shrunk": 0.507177033492823,
++   "tier": "insufficient",
++   "why": "below_floor"
++  },
++  {
++   "ci_hi": 0.5713964173628483,
++   "ci_lo": 0.43786662790807895,
++   "detail": "n=14 is below the 30-game floor",
++   "hero": 120,
++   "n": 14,
++   "name": "pangolier",
++   "raw": 0.5714285714285714,
++   "shrunk": 0.5046728971962616,
++   "tier": "insufficient",
++   "why": "below_floor"
++  },
++  {
++   "ci_hi": 0.5696940680209082,
++   "ci_lo": 0.4391589784354437,
++   "detail": "n=24 is below the 30-game floor",
++   "hero": 49,
++   "n": 24,
++   "name": "dragon_knight",
++   "raw": 0.5416666666666666,
++   "shrunk": 0.5044642857142857,
++   "tier": "insufficient",
++   "why": "below_floor"
++  },
++  {
++   "ci_hi": 0.568728089943761,
++   "ci_lo": 0.43989592671277933,
++   "detail": "n=30 clears the floor but the interval is too wide (n=30 is below 3x the floor (90))",
++   "hero": 104,
++   "n": 30,
++   "name": "legion_commander",
++   "raw": 0.5333333333333333,
++   "shrunk": 0.5043478260869565,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.564166765921982,
++   "ci_lo": 0.4434116179763805,
++   "detail": "n=62 clears the floor but the interval is too wide (n=62 is below 3x the floor (90))",
++   "hero": 70,
++   "n": 62,
++   "name": "ursa",
++   "raw": 0.5161290322580645,
++   "shrunk": 0.5038167938931297,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.5614380015467759,
++   "ci_lo": 0.4422532865719404,
++   "detail": "n=69 clears the floor but the interval is too wide (n=69 is below 3x the floor (90))",
++   "hero": 6,
++   "n": 69,
++   "name": "drow_ranger",
++   "raw": 0.5072463768115942,
++   "shrunk": 0.5018587360594795,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.559703257487854,
++   "ci_lo": 0.440296742512146,
++   "detail": "n=68 clears the floor but the interval is too wide (n=68 is below 3x the floor (90))",
++   "hero": 23,
++   "n": 68,
++   "name": "kunkka",
++   "raw": 0.5,
++   "shrunk": 0.5,
++   "tier": "weak",
++   "why": "below_tier"
++  },
++  {
++   "ci_hi": 0.5646986867359374,
++   "ci_lo": 0.43530131326406263,
++   "detail": "n=28 is below the 30-game floor",
++   "hero": 67,
++   "n": 28,
++   "name": "spectre",
++   "raw": 0.5,
++   "shrunk": 0.5,
++   "tier": "insufficient",
++   "why": "below_floor"
++  }
++ ]
++}
+diff --git a/poc/POC-REC-001/out/summary.json b/poc/POC-REC-001/out/summary.json
+new file mode 100644
+index 0000000..9950300
+--- /dev/null
++++ b/poc/POC-REC-001/out/summary.json
+@@ -0,0 +1,1103 @@
++{
++ "contrasts": {
++  "POSITION_1": {
++   "adjacent_gaps_pp": [
++    0.234,
++    0.022,
++    0.057,
++    0.053,
++    0.015,
++    0.073,
++    0.334,
++    0.099,
++    0.289,
++    0.098,
++    0.137,
++    0.104,
++    0.136,
++    0.103,
++    0.196,
++    0.093,
++    0.585,
++    0.209,
++    0.082,
++    0.047,
++    0.106,
++    0.077,
++    0.116,
++    0.023,
++    0.592,
++    0.286,
++    0.043,
++    0.35,
++    0.17,
++    0.004,
++    0.151,
++    0.054,
++    0.016,
++    0.167,
++    0.016,
++    0.056,
++    0.152,
++    0.409,
++    0.35,
++    0.323,
++    0.27,
++    0.028,
++    0.038,
++    0.159,
++    0.273,
++    0.013,
++    0.099,
++    0.226,
++    0.067,
++    0.304,
++    0.348,
++    0.189,
++    0.234,
++    0.431,
++    0.142,
++    0.256,
++    0.223,
++    0.358,
++    0.055,
++    0.937,
++    0.322,
++    0.036,
++    1.015,
++    5.016
++   ],
++   "by_ci_lo": [
++    "skeleton_king",
++    "broodmother",
++    "sven",
++    "windrunner",
++    "faceless_void"
++   ],
++   "by_shrunk": [
++    "broodmother",
++    "omniknight",
++    "meepo",
++    "leshrac",
++    "skeleton_king"
++   ],
++   "cut_margin_pp": 0.01537470961920917,
++   "cut_tied": true,
++   "differs": true,
++   "distinguishable_prefix": 1,
++   "separation_note": "no two adjacent rows are 1pp apart, so the whole list is one tier: read it as a shortlist, not as a ranking"
++  },
++  "POSITION_2": {
++   "adjacent_gaps_pp": [
++    0.925,
++    0.382,
++    0.324,
++    0.323,
++    0.328,
++    0.677,
++    0.051,
++    0.054,
++    0.114,
++    0.062,
++    0.008,
++    0.335,
++    0.4,
++    0.03,
++    0.083,
++    0.275,
++    0.172,
++    0.122,
++    0.13,
++    0.062,
++    0.087,
++    0.078,
++    0.147,
++    0.061,
++    0.068,
++    0.007,
++    0.003,
++    0.159,
++    0.092,
++    0.04,
++    0.085,
++    0.048,
++    0.044,
++    0.281,
++    0.181,
++    0.062,
++    0.058,
++    0.063,
++    0.032,
++    0.026,
++    0.037,
++    0.002,
++    0.116,
++    0.059,
++    0.017,
++    0.025,
++    0.192,
++    0.076,
++    0.32,
++    0.042,
++    0.169,
++    0.022,
++    0.06,
++    0.236,
++    0.072,
++    0.026,
++    0.113,
++    0.062,
++    0.03,
++    0.203,
++    0.013,
++    0.023,
++    0.025,
++    0.156,
++    0.207,
++    0.035,
++    0.281,
++    0.031,
++    0.127,
++    0.083,
++    0.003,
++    0.023,
++    0.037,
++    0.068,
++    0.16,
++    0.072,
++    0.326,
++    0.012,
++    0.396,
++    0.061,
++    0.196,
++    0.106,
++    0.022,
++    0.183,
++    0.084,
++    0.203,
++    0.131,
++    0.153,
++    0.316,
++    0.031,
++    0.007,
++    0.104,
++    0.433,
++    0.003,
++    0.122,
++    0.114,
++    0.157,
++    0.447,
++    0.24,
++    0.187,
++    0.527,
++    0.455,
++    0.804
++   ],
++   "by_ci_lo": [
++    "visage",
++    "marci",
++    "omniknight",
++    "primal_beast",
++    "magnataur"
++   ],
++   "by_shrunk": [
++    "visage",
++    "marci",
++    "omniknight",
++    "dark_seer",
++    "lycan"
++   ],
++   "cut_margin_pp": 0.32799330656416714,
++   "cut_tied": true,
++   "differs": true,
++   "distinguishable_prefix": 1,
++   "separation_note": "no two adjacent rows are 1pp apart, so the whole list is one tier: read it as a shortlist, not as a ranking"
++  },
++  "POSITION_3": {
++   "adjacent_gaps_pp": [
++    1.064,
++    0.321,
++    0.04,
++    0.557,
++    0.062,
++    0.473,
++    0.197,
++    0.566,
++    0.433,
++    0.081,
++    0.489,
++    0.003,
++    0.318,
++    0.26,
++    0.019,
++    0.017,
++    0.291,
++    0.015,
++    0.013,
++    0.066,
++    0.137,
++    0.194,
++    0.21,
++    0.007,
++    0.093,
++    0.014,
++    0.114,
++    0.009,
++    0.079,
++    0.008,
++    0.204,
++    0.284,
++    0.224,
++    0.013,
++    0.076,
++    0.07,
++    0.493,
++    0.106,
++    0.056,
++    0.047,
++    0.251,
++    0.026,
++    0.114,
++    0.006,
++    0.268,
++    0.039,
++    0.649,
++    0.082,
++    0.098,
++    0.045,
++    0.083,
++    0.063,
++    0.041,
++    0.241,
++    0.132,
++    0.088,
++    0.108,
++    0.001,
++    0.023,
++    0.078,
++    0.111,
++    0.133,
++    0.196,
++    0.228,
++    0.284,
++    0.025,
++    0.006,
++    0.091,
++    0.364,
++    0.077,
++    0.349,
++    0.169,
++    0.14,
++    0.269,
++    0.032,
++    0.02,
++    0.377,
++    0.2,
++    0.441,
++    0.18,
++    0.241
++   ],
++   "by_ci_lo": [
++    "omniknight",
++    "marci",
++    "abaddon",
++    "beastmaster",
++    "faceless_void"
++   ],
++   "by_shrunk": [
++    "faceless_void",
++    "marci",
++    "winter_wyvern",
++    "omniknight",
++    "visage"
++   ],
++   "cut_margin_pp": 0.062068121042102575,
++   "cut_tied": true,
++   "differs": true,
++   "distinguishable_prefix": 2,
++   "separation_note": "the first 2 rows are each at least 1pp apart from the next; beyond that the gap is inside the intervals, so those rows are one tier rather than an order"
++  },
++  "POSITION_4": {
++   "adjacent_gaps_pp": [
++    1.488,
++    0.495,
++    0.892,
++    0.06,
++    0.339,
++    0.668,
++    0.045,
++    0.052,
++    0.026,
++    0.075,
++    0.21,
++    0.363,
++    0.056,
++    0.021,
++    0.005,
++    0.046,
++    0.036,
++    0.085,
++    0.237,
++    0.016,
++    0.046,
++    0.065,
++    0.121,
++    0.014,
++    0.004,
++    0.117,
++    0.084,
++    0.053,
++    0.269,
++    0.145,
++    0.11,
++    0.012,
++    0.004,
++    0.052,
++    0.001,
++    0.03,
++    0.013,
++    0.235,
++    0.196,
++    0.244,
++    0.169,
++    0.068,
++    0.064,
++    0.167,
++    0.2,
++    0.067,
++    0.376,
++    0.061,
++    0.315,
++    0.141,
++    0.006,
++    0.188,
++    0.029,
++    0.292,
++    0.242,
++    0.014,
++    0.039,
++    0.02,
++    0.029,
++    0.065,
++    0.213,
++    0.005,
++    0.294,
++    0.36,
++    0.087,
++    0.135,
++    0.009,
++    0.205,
++    0.453,
++    0.053,
++    0.099,
++    0.005,
++    0.105,
++    0.111,
++    0.22,
++    0.251,
++    0.053,
++    0.063,
++    0.065,
++    0.113,
++    0.111,
++    0.0,
++    0.05,
++    0.598,
++    2.037,
++    0.252,
++    0.112
++   ],
++   "by_ci_lo": [
++    "nyx_assassin",
++    "grimstroke",
++    "earthshaker",
++    "lich",
++    "bounty_hunter"
++   ],
++   "by_shrunk": [
++    "nyx_assassin",
++    "grimstroke",
++    "earthshaker",
++    "dawnbreaker",
++    "lich"
++   ],
++   "cut_margin_pp": 0.3390852769371122,
++   "cut_tied": true,
++   "differs": true,
++   "distinguishable_prefix": 2,
++   "separation_note": "the first 2 rows are each at least 1pp apart from the next; beyond that the gap is inside the intervals, so those rows are one tier rather than an order"
++  },
++  "POSITION_5": {
++   "adjacent_gaps_pp": [
++    0.913,
++    0.301,
++    0.114,
++    0.328,
++    0.333,
++    0.209,
++    0.321,
++    0.416,
++    0.034,
++    0.137,
++    0.278,
++    0.236,
++    0.089,
++    0.08,
++    0.069,
++    0.013,
++    0.05,
++    0.273,
++    0.193,
++    0.237,
++    0.065,
++    0.04,
++    0.208,
++    0.006,
++    0.099,
++    0.046,
++    0.243,
++    0.187,
++    0.288,
++    0.124,
++    0.225,
++    0.032,
++    0.1,
++    0.046,
++    0.07,
++    0.011,
++    0.021,
++    0.105,
++    0.05,
++    0.077,
++    0.148,
++    0.159,
++    0.202,
++    0.017,
++    0.057,
++    0.35,
++    0.02,
++    0.208,
++    0.141,
++    0.126,
++    0.234,
++    0.139,
++    0.486,
++    0.112,
++    0.186,
++    0.005,
++    0.016,
++    0.214,
++    0.058,
++    0.215,
++    0.282,
++    0.445,
++    0.327,
++    0.06,
++    0.165,
++    0.235,
++    0.022,
++    0.11,
++    0.023,
++    0.034,
++    0.466,
++    0.65,
++    1.513,
++    0.037
++   ],
++   "by_ci_lo": [
++    "dazzle",
++    "grimstroke",
++    "chen",
++    "oracle",
++    "omniknight"
++   ],
++   "by_shrunk": [
++    "dazzle",
++    "omniknight",
++    "chen",
++    "grimstroke",
++    "oracle"
++   ],
++   "cut_margin_pp": 0.3325961413793266,
++   "cut_tied": true,
++   "differs": true,
++   "distinguishable_prefix": 1,
++   "separation_note": "no two adjacent rows are 1pp apart, so the whole list is one tier: read it as a shortlist, not as a ranking"
++  }
++ },
++ "example_draft": {
++  "excluded": [
++   "pudge",
++   "invoker",
++   "visage"
++  ],
++  "note": "the first row is the one the full list would have returned, so the list shifted up by one and every remaining score is unchanged; the position-2 file carries the same heroes with the same numbers",
++  "position": "POSITION_2",
++  "top": [
++   {
++    "ci_hi": 0.5702508418762591,
++    "ci_lo": 0.5293131938378792,
++    "hero": 136,
++    "n": 2068,
++    "name": "marci",
++    "rank": 1,
++    "raw": 0.554642166344294,
++    "shrunk": 0.5498236331569665,
++    "tier": "strong",
++    "vs_baseline_pp": 4.982363315696647
++   },
++   {
++    "ci_hi": 0.5737777893955354,
++    "ci_lo": 0.5254932076495606,
++    "hero": 57,
++    "n": 1430,
++    "name": "omniknight",
++    "rank": 2,
++    "raw": 0.5566433566433566,
++    "shrunk": 0.5496932515337424,
++    "tier": "strong",
++    "vs_baseline_pp": 4.969325153374237
++   },
++   {
++    "ci_hi": 0.5485673902730923,
++    "ci_lo": 0.5222544604621362,
++    "hero": 137,
++    "n": 5319,
++    "name": "primal_beast",
++    "rank": 3,
++    "raw": 0.536755029140816,
++    "shrunk": 0.5354230838920094,
++    "tier": "strong",
++    "vs_baseline_pp": 3.5423083892009433
++   },
++   {
++    "ci_hi": 0.5483927445893642,
++    "ci_lo": 0.5190271132451016,
++    "hero": 97,
++    "n": 4233,
++    "name": "magnataur",
++    "rank": 4,
++    "raw": 0.5353177415544531,
++    "shrunk": 0.533724340175953,
++    "tier": "strong",
++    "vs_baseline_pp": 3.372434017595305
++   },
++   {
++    "ci_hi": 0.5326535284693819,
++    "ci_lo": 0.51574718017946,
++    "hero": 7,
++    "n": 13207,
++    "name": "earthshaker",
++    "rank": 5,
++    "raw": 0.5245703036268645,
++    "shrunk": 0.5242037741478333,
++    "tier": "strong",
++    "vs_baseline_pp": 2.4203774147833257
++   }
++  ]
++ },
++ "limits": [
++  "the outcome is the team's win, not this hero's contribution to it: the rate mixes hero strength, player skill, pick order and the rest of the draft",
++  "the settled week is the latest week whose position labels resolve; it is not the current patch, and this file makes no claim about the live patch",
++  "win_prior=200 is a declared strength, not a fitted one; it is uncalibrated",
++  "hero-position indices are the data's own; the usual 1=carry..5=hard-support reading is a community convention and is not verified here",
++  "a position label is where the player was recorded, not a role: the same hero appears in several positions",
++  "no pair evidence is used at all, so this cannot rank heroes by matchup",
++  "names are internal ids (npc_dota_hero_*), not display names: a hand-typed display name would be an error that looks like data",
++  "STRATZ terms of service were never obtained; the sample is research-grade and its redistribution status is unverified"
++ ],
++ "parameters": {
++  "min_n": 30,
++  "min_tier": "moderate",
++  "rank_by": "ci_lo",
++  "settled_week_epoch": 1795651200,
++  "top": 5,
++  "win_prior": 200.0,
++  "win_prior_calibrated": false
++ },
++ "positions": {
++  "POSITION_1": {
++   "cells_by_tier": {
++    "insufficient": 39,
++    "moderate": 16,
++    "no_cell": 1,
++    "strong": 49,
++    "weak": 23
++   },
++   "counts": {
++    "below_cut": 60,
++    "below_floor": 39,
++    "below_tier": 23,
++    "eligible": 65,
++    "excluded": 0,
++    "identity": "universe_total == eligible + withheld_total + excluded; below_cut is the part of eligible that was not returned",
++    "no_cell": 1,
++    "returned": 5,
++    "universe_total": 128,
++    "withheld_total": 63
++   },
++   "cut": {
++    "first_left_out": "clinkz",
++    "last_returned": "faceless_void",
++    "margin_pp": 0.01537470961920917,
++    "note": "the cut is not a finding: these two rows are within 0.0pp on the ranking key",
++    "tied": true
++   },
++   "heroes_with_a_cell": 127,
++   "median_cell_n": 99,
++   "median_shrunk": 0.4966641957005189,
++   "pick_weighted_shrunk": 0.5006545699389666,
++   "position_total_picks": 191771,
++   "shortfall": [],
++   "top": [
++    {
++     "ci_hi": 0.5515719275863376,
++     "ci_lo": 0.5193943317572121,
++     "hero": 42,
++     "n": 3490,
++     "name": "skeleton_king",
++     "rank": 1,
++     "raw": 0.5375358166189111,
++     "shrunk": 0.5355013550135501,
++     "tier": "strong",
++     "vs_baseline_pp": 3.5501355013550118
++    },
++    {
++     "ci_hi": 0.5827352921187412,
++     "ci_lo": 0.5170494324702304,
++     "hero": 61,
++     "n": 680,
++     "name": "broodmother",
++     "rank": 2,
++     "raw": 0.5647058823529412,
++     "shrunk": 0.55,
++     "tier": "strong",
++     "vs_baseline_pp": 5.000000000000004
++    },
++    {
++     "ci_hi": 0.5324670183181297,
++     "ci_lo": 0.5168245918175671,
++     "hero": 18,
++     "n": 15460,
++     "name": "sven",
++     "rank": 3,
++     "raw": 0.5249676584734799,
++     "shrunk": 0.5246487867177523,
++     "tier": "strong",
++     "vs_baseline_pp": 2.464878671775228
++    },
++    {
++     "ci_hi": 0.5532783424423542,
++     "ci_lo": 0.5162583089841064,
++     "hero": 21,
++     "n": 2588,
++     "name": "windrunner",
++     "rank": 4,
++     "raw": 0.5374806800618238,
++     "shrunk": 0.5347919655667145,
++     "tier": "strong",
++     "vs_baseline_pp": 3.479196556671449
++    },
++    {
++     "ci_hi": 0.5410118126601446,
++     "ci_lo": 0.5157315054966602,
++     "hero": 41,
++     "n": 5790,
++     "name": "faceless_void",
++     "rank": 5,
++     "raw": 0.5293609671848014,
++     "shrunk": 0.5283806343906511,
++     "tier": "strong",
++     "vs_baseline_pp": 2.8380634390651083
++    }
++   ]
++  },
++  "POSITION_2": {
++   "cells_by_tier": {
++    "insufficient": 8,
++    "moderate": 36,
++    "no_cell": 1,
++    "strong": 68,
++    "weak": 15
++   },
++   "counts": {
++    "below_cut": 99,
++    "below_floor": 8,
++    "below_tier": 15,
++    "eligible": 104,
++    "excluded": 0,
++    "identity": "universe_total == eligible + withheld_total + excluded; below_cut is the part of eligible that was not returned",
++    "no_cell": 1,
++    "returned": 5,
++    "universe_total": 128,
++    "withheld_total": 24
++   },
++   "cut": {
++    "first_left_out": "earthshaker",
++    "last_returned": "magnataur",
++    "margin_pp": 0.32799330656416714,
++    "note": "the cut is not a finding: these two rows are within 0.3pp on the ranking key",
++    "tied": true
++   },
++   "heroes_with_a_cell": 127,
++   "median_cell_n": 390,
++   "median_shrunk": 0.49877750611246946,
++   "pick_weighted_shrunk": 0.5006805326452622,
++   "position_total_picks": 191587,
++   "shortfall": [],
++   "top": [
++    {
++     "ci_hi": 0.597687335772207,
++     "ci_lo": 0.5385628342919517,
++     "hero": 92,
++     "n": 877,
++     "name": "visage",
++     "rank": 1,
++     "raw": 0.5838084378563284,
++     "shrunk": 0.5682451253481894,
++     "tier": "strong",
++     "vs_baseline_pp": 6.824512534818938
++    },
++    {
++     "ci_hi": 0.5702508418762591,
++     "ci_lo": 0.5293131938378792,
++     "hero": 136,
++     "n": 2068,
++     "name": "marci",
++     "rank": 2,
++     "raw": 0.554642166344294,
++     "shrunk": 0.5498236331569665,
++     "tier": "strong",
++     "vs_baseline_pp": 4.982363315696647
++    },
++    {
++     "ci_hi": 0.5737777893955354,
++     "ci_lo": 0.5254932076495606,
++     "hero": 57,
++     "n": 1430,
++     "name": "omniknight",
++     "rank": 3,
++     "raw": 0.5566433566433566,
++     "shrunk": 0.5496932515337424,
++     "tier": "strong",
++     "vs_baseline_pp": 4.969325153374237
++    },
++    {
++     "ci_hi": 0.5485673902730923,
++     "ci_lo": 0.5222544604621362,
++     "hero": 137,
++     "n": 5319,
++     "name": "primal_beast",
++     "rank": 4,
++     "raw": 0.536755029140816,
++     "shrunk": 0.5354230838920094,
++     "tier": "strong",
++     "vs_baseline_pp": 3.5423083892009433
++    },
++    {
++     "ci_hi": 0.5483927445893642,
++     "ci_lo": 0.5190271132451016,
++     "hero": 97,
++     "n": 4233,
++     "name": "magnataur",
++     "rank": 5,
++     "raw": 0.5353177415544531,
++     "shrunk": 0.533724340175953,
++     "tier": "strong",
++     "vs_baseline_pp": 3.372434017595305
++    }
++   ]
++  },
++  "POSITION_3": {
++   "cells_by_tier": {
++    "insufficient": 16,
++    "moderate": 20,
++    "no_cell": 1,
++    "strong": 62,
++    "weak": 29
++   },
++   "counts": {
++    "below_cut": 77,
++    "below_floor": 16,
++    "below_tier": 29,
++    "eligible": 82,
++    "excluded": 0,
++    "identity": "universe_total == eligible + withheld_total + excluded; below_cut is the part of eligible that was not returned",
++    "no_cell": 1,
++    "returned": 5,
++    "universe_total": 128,
++    "withheld_total": 46
++   },
++   "cut": {
++    "first_left_out": "visage",
++    "last_returned": "faceless_void",
++    "margin_pp": 0.062068121042102575,
++    "note": "the cut is not a finding: these two rows are within 0.1pp on the ranking key",
++    "tied": true
++   },
++   "heroes_with_a_cell": 127,
++   "median_cell_n": 268,
++   "median_shrunk": 0.4937685459940653,
++   "pick_weighted_shrunk": 0.5009917056838651,
++   "position_total_picks": 191754,
++   "shortfall": [],
++   "top": [
++    {
++     "ci_hi": 0.5605277662107255,
++     "ci_lo": 0.5401503949833568,
++     "hero": 57,
++     "n": 8956,
++     "name": "omniknight",
++     "rank": 1,
++     "raw": 0.5514738722644037,
++     "shrunk": 0.550349497597204,
++     "tier": "strong",
++     "vs_baseline_pp": 5.034949759720398
++    },
++    {
++     "ci_hi": 0.5863415432686452,
++     "ci_lo": 0.5295118464564439,
++     "hero": 136,
++     "n": 972,
++     "name": "marci",
++     "rank": 2,
++     "raw": 0.5699588477366255,
++     "shrunk": 0.5580204778156996,
++     "tier": "strong",
++     "vs_baseline_pp": 5.802047781569963
++    },
++    {
++     "ci_hi": 0.5429086230287794,
++     "ci_lo": 0.5263060343277175,
++     "hero": 102,
++     "n": 13668,
++     "name": "abaddon",
++     "rank": 3,
++     "raw": 0.5351185250219491,
++     "shrunk": 0.5346120565330257,
++     "tier": "strong",
++     "vs_baseline_pp": 3.461205653302568
++    },
++    {
++     "ci_hi": 0.5485235771920998,
++     "ci_lo": 0.5259085285651963,
++     "hero": 38,
++     "n": 7268,
++     "name": "beastmaster",
++     "rank": 4,
++     "raw": 0.5382498624105668,
++     "shrunk": 0.5372254954472415,
++     "tier": "strong",
++     "vs_baseline_pp": 3.722549544724152
++    },
++    {
++     "ci_hi": 0.605161147977924,
++     "ci_lo": 0.5203376694989856,
++     "hero": 41,
++     "n": 324,
++     "name": "faceless_void",
++     "rank": 5,
++     "raw": 0.6018518518518519,
++     "shrunk": 0.5629770992366412,
++     "tier": "strong",
++     "vs_baseline_pp": 6.297709923664119
++    }
++   ]
++  },
++  "POSITION_4": {
++   "cells_by_tier": {
++    "insufficient": 12,
++    "moderate": 19,
++    "no_cell": 1,
++    "strong": 69,
++    "weak": 27
++   },
++   "counts": {
++    "below_cut": 83,
++    "below_floor": 12,
++    "below_tier": 27,
++    "eligible": 88,
++    "excluded": 0,
++    "identity": "universe_total == eligible + withheld_total + excluded; below_cut is the part of eligible that was not returned",
++    "no_cell": 1,
++    "returned": 5,
++    "universe_total": 128,
++    "withheld_total": 40
++   },
++   "cut": {
++    "first_left_out": "winter_wyvern",
++    "last_returned": "bounty_hunter",
++    "margin_pp": 0.3390852769371122,
++    "note": "the cut is not a finding: these two rows are within 0.3pp on the ranking key",
++    "tied": true
++   },
++   "heroes_with_a_cell": 127,
++   "median_cell_n": 463,
++   "median_shrunk": 0.49061032863849763,
++   "pick_weighted_shrunk": 0.5015058450641023,
++   "position_total_picks": 192232,
++   "shortfall": [],
++   "top": [
++    {
++     "ci_hi": 0.5611088720906992,
++     "ci_lo": 0.5411887033551466,
++     "hero": 88,
++     "n": 9378,
++     "name": "nyx_assassin",
++     "rank": 1,
++     "raw": 0.5522499466837278,
++     "shrunk": 0.5511589058258509,
++     "tier": "strong",
++     "vs_baseline_pp": 5.1158905825850916
++    },
++    {
++     "ci_hi": 0.5499820836412255,
++     "ci_lo": 0.5263101731252391,
++     "hero": 121,
++     "n": 6614,
++     "name": "grimstroke",
++     "rank": 2,
++     "raw": 0.5393105533716359,
++     "shrunk": 0.538156736131494,
++     "tier": "strong",
++     "vs_baseline_pp": 3.815673613149395
++    },
++    {
++     "ci_hi": 0.5492451266327407,
++     "ci_lo": 0.5213565842423122,
++     "hero": 7,
++     "n": 4713,
++     "name": "earthshaker",
++     "rank": 3,
++     "raw": 0.5368130702312752,
++     "shrunk": 0.535314471809485,
++     "tier": "strong",
++     "vs_baseline_pp": 3.5314471809484993
++    },
++    {
++     "ci_hi": 0.5513802725181449,
++     "ci_lo": 0.5124352848215494,
++     "hero": 31,
++     "n": 2321,
++     "name": "lich",
++     "rank": 4,
++     "raw": 0.5346833261525205,
++     "shrunk": 0.5319317731059103,
++     "tier": "strong",
++     "vs_baseline_pp": 3.1931773105910333
++    },
++    {
++     "ci_hi": 0.5336657685402315,
++     "ci_lo": 0.5118345780356321,
++     "hero": 62,
++     "n": 7842,
++     "name": "bounty_hunter",
++     "rank": 5,
++     "raw": 0.523335883703137,
++     "shrunk": 0.5227555334493907,
++     "tier": "strong",
++     "vs_baseline_pp": 2.275553344939074
++    }
++   ]
++  },
++  "POSITION_5": {
++   "cells_by_tier": {
++    "insufficient": 24,
++    "moderate": 16,
++    "no_cell": 1,
++    "strong": 59,
++    "weak": 28
++   },
++   "counts": {
++    "below_cut": 70,
++    "below_floor": 24,
++    "below_tier": 28,
++    "eligible": 75,
++    "excluded": 0,
++    "identity": "universe_total == eligible + withheld_total + excluded; below_cut is the part of eligible that was not returned",
++    "no_cell": 1,
++    "returned": 5,
++    "universe_total": 128,
++    "withheld_total": 53
++   },
++   "cut": {
++    "first_left_out": "lich",
++    "last_returned": "omniknight",
++    "margin_pp": 0.3325961413793266,
++    "note": "the cut is not a finding: these two rows are within 0.3pp on the ranking key",
++    "tied": true
++   },
++   "heroes_with_a_cell": 127,
++   "median_cell_n": 243,
++   "median_shrunk": 0.4899072558647027,
++   "pick_weighted_shrunk": 0.5012885230286986,
++   "position_total_picks": 191451,
++   "shortfall": [],
++   "top": [
++    {
++     "ci_hi": 0.5482999785162974,
++     "ci_lo": 0.530350510001881,
++     "hero": 50,
++     "n": 11648,
++     "name": "dazzle",
++     "rank": 1,
++     "raw": 0.5400068681318682,
++     "shrunk": 0.5393315327481432,
++     "tier": "strong",
++     "vs_baseline_pp": 3.933153274814316
++    },
++    {
++     "ci_hi": 0.5435512102849316,
++     "ci_lo": 0.5212222570262384,
++     "hero": 121,
++     "n": 7471,
++     "name": "grimstroke",
++     "rank": 2,
++     "raw": 0.5332619461919422,
++     "shrunk": 0.53239473341155,
++     "tier": "strong",
++     "vs_baseline_pp": 3.239473341154997
++    },
++    {
++     "ci_hi": 0.5523035889782477,
++     "ci_lo": 0.5182153697533067,
++     "hero": 66,
++     "n": 3088,
++     "name": "chen",
++     "rank": 3,
++     "raw": 0.5375647668393783,
++     "shrunk": 0.5352798053527981,
++     "tier": "strong",
++     "vs_baseline_pp": 3.5279805352798066
++    },
++    {
++     "ci_hi": 0.5455936481885146,
++     "ci_lo": 0.5170803639630321,
++     "hero": 111,
++     "n": 4505,
++     "name": "oracle",
++     "rank": 4,
++     "raw": 0.532741398446171,
++     "shrunk": 0.5313496280552603,
++     "tier": "strong",
++     "vs_baseline_pp": 3.1349628055260315
++    },
++    {
++     "ci_hi": 0.5619111888518091,
++     "ci_lo": 0.51380524536944,
++     "hero": 57,
++     "n": 1449,
++     "name": "omniknight",
++     "rank": 5,
++     "raw": 0.5431331953071084,
++     "shrunk": 0.537901758641601,
++     "tier": "strong",
++     "vs_baseline_pp": 3.7901758641600947
++    }
++   ]
++  }
++ },
++ "task": "POC-REC-001",
++ "what_it_is": "one position ranked by that hero's own win rate in that position, settled week, shrunk toward 0.5 by an uncalibrated prior",
++ "what_it_is_not": "a counter or synergy model; see uses_counter_or_synergy=false on every result and DATA-003 for the 0-of-7341 measurement"
++}
+diff --git a/poc/POC-REC-001/tools/build_out.py b/poc/POC-REC-001/tools/build_out.py
+new file mode 100644
+index 0000000..0f948d8
+--- /dev/null
++++ b/poc/POC-REC-001/tools/build_out.py
+@@ -0,0 +1,127 @@
++"""Regenerate out/ and the one table a reader actually wants.
++
++Every number in README.md is produced here, so the README can be checked by re-running
++this script rather than by trusting it. It also computes the two contrasts the README
++uses as arguments: the point-estimate ranking versus the lower-bound ranking, and how
++close the fifth and sixth rows are at each position.
++"""
++import json
++import os
++import sys
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++if HERE not in sys.path:
++    sys.path.insert(0, HERE)
++
++import recommend as R
++
++OUT = os.path.join(os.path.dirname(HERE), "out")
++TOP = 5
++MIN_TIER = "moderate"
++RANK_BY = "ci_lo"
++
++
++def row(p):
++    return {"rank": p["rank"], "hero": p["hero"], "name": p["name"],
++            "shrunk": p["shrunk"], "raw": p["raw"], "n": p["n"],
++            "ci_lo": p["ci_lo"], "ci_hi": p["ci_hi"], "tier": p["tier"],
++            "vs_baseline_pp": (p["shrunk"] - 0.5) * 100.0}
++
++
++def main():
++    os.makedirs(OUT, exist_ok=True)
++    summary = {
++        "task": "POC-REC-001",
++        "what_it_is": "one position ranked by that hero's own win rate in that position, "
++                      "settled week, shrunk toward 0.5 by an uncalibrated prior",
++        "what_it_is_not": "a counter or synergy model; see uses_counter_or_synergy=false "
++                          "on every result and DATA-003 for the 0-of-7341 measurement",
++        "parameters": {
++            "win_prior": R.M.WIN_PRIOR,
++            "win_prior_calibrated": False,
++            "min_n": R.M.DEFAULT_MIN_N,
++            "min_tier": MIN_TIER,
++            "rank_by": RANK_BY,
++            "top": TOP,
++            "settled_week_epoch": int(R.M.settled_epoch()),
++        },
++        "positions": {},
++        "contrasts": {},
++        "limits": [
++            "the outcome is the team's win, not this hero's contribution to it: the "
++            "rate mixes hero strength, player skill, pick order and the rest of the draft",
++            "the settled week is the latest week whose position labels resolve; it is not "
++            "the current patch, and this file makes no claim about the live patch",
++            "win_prior=200 is a declared strength, not a fitted one; it is uncalibrated",
++            "hero-position indices are the data's own; the usual 1=carry..5=hard-support "
++            "reading is a community convention and is not verified here",
++            "a position label is where the player was recorded, not a role: the same hero "
++            "appears in several positions",
++            "no pair evidence is used at all, so this cannot rank heroes by matchup",
++            "names are internal ids (npc_dota_hero_*), not display names: a hand-typed "
++            "display name would be an error that looks like data",
++            "STRATZ terms of service were never obtained; the sample is research-grade "
++            "and its redistribution status is unverified",
++        ],
++    }
++
++    for pos in R.POSITIONS:
++        res = R.recommend(pos, top=TOP, min_tier=MIN_TIER, rank_by=RANK_BY)
++        ctx = res["context"]
++        summary["positions"][pos] = {
++            "position_total_picks": ctx["position_total_picks"],
++            "heroes_with_a_cell": ctx["heroes_with_a_cell"],
++            "median_cell_n": ctx["median_cell_n"],
++            "median_shrunk": ctx["median_shrunk"],
++            "pick_weighted_shrunk": ctx["pick_weighted_shrunk"],
++            "cells_by_tier": ctx["cells_by_tier"],
++            "counts": res["counts"],
++            "top": [row(p) for p in res["picks"]],
++            "cut": res["cut"],
++            "shortfall": res["shortfall"],
++        }
++        stem = os.path.join(OUT, "recommend-%s" % pos.lower())
++        with open(stem + ".json", "w", encoding="utf-8", newline="\n") as f:
++            json.dump(res, f, ensure_ascii=False, indent=1, sort_keys=True)
++            f.write("\n")
++
++        # the same position under the other ranking key, to show what the choice buys
++        alt = R.recommend(pos, top=TOP, min_tier=MIN_TIER, rank_by="shrunk")
++
++        summary["contrasts"][pos] = {
++            "by_ci_lo": [p["name"] for p in res["picks"]],
++            "by_shrunk": [p["name"] for p in alt["picks"]],
++            "differs": [p["name"] for p in res["picks"]] != [p["name"] for p in alt["picks"]],
++            "cut_margin_pp": res["cut"]["margin_pp"] if res["cut"] else None,
++            "cut_tied": res["cut"]["tied"] if res["cut"] else None,
++            "adjacent_gaps_pp": res["separation"]["adjacent_gaps_pp"],
++            "distinguishable_prefix": res["separation"]["distinguishable_prefix"],
++            "separation_note": res["separation"]["note"],
++        }
++
++    # one worked draft: two allies already picked, one ban, so the file shows exclusion
++    draft = R.recommend("POSITION_2",
++                        exclude=[R.resolve_token("visage"), R.resolve_token("pudge"),
++                                 R.resolve_token("invoker")],
++                        top=TOP, min_tier=MIN_TIER, rank_by=RANK_BY)
++    with open(os.path.join(OUT, "example-draft.json"), "w", encoding="utf-8", newline="\n") as f:
++        json.dump(draft, f, ensure_ascii=False, indent=1, sort_keys=True)
++        f.write("\n")
++    summary["example_draft"] = {
++        "position": "POSITION_2",
++        "excluded": [e["name"] for e in draft["excluded"]],
++        "top": [row(p) for p in draft["picks"]],
++        "note": "the first row is the one the full list would have returned, so the list "
++                "shifted up by one and every remaining score is unchanged; the position-2 "
++                "file carries the same heroes with the same numbers",
++    }
++
++    with open(os.path.join(OUT, "summary.json"), "w", encoding="utf-8", newline="\n") as f:
++        json.dump(summary, f, ensure_ascii=False, indent=1, sort_keys=True)
++        f.write("\n")
++    print("wrote out/ (%d position files + summary.json + example-draft.json)" % len(R.POSITIONS))
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/poc/POC-REC-001/tools/recheck.py b/poc/POC-REC-001/tools/recheck.py
+new file mode 100644
+index 0000000..43bd63a
+--- /dev/null
++++ b/poc/POC-REC-001/tools/recheck.py
+@@ -0,0 +1,172 @@
++"""Check that every figure README.md quotes is the figure out/summary.json holds.
++
++The DATA-003 review found two failures of exactly this kind: a table whose third column
++was parsed but never compared, and a worked example that did not exist in the data. Both
++were invisible because the numbers were typed by hand and nothing read them back.
++
++So this script does not contain expected values. It derives each line from summary.json
++in the same shape the README writes it, then asserts that line is present verbatim. A
++stale or invented figure fails here instead of in review.
++
++Run: python tools/recheck.py [--json out.json]
++"""
++from __future__ import annotations
++
++import argparse
++import io
++import json
++import os
++import re
++import sys
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++ROOT = os.path.dirname(HERE)
++sys.path.insert(0, HERE)
++
++import recommend as R                                      # noqa: E402
++
++README = os.path.join(ROOT, "README.md")
++SUMMARY = os.path.join(ROOT, "out", "summary.json")
++
++RESULTS = []
++
++
++def ck(name, want, got):
++    ok = want == got
++    RESULTS.append({"name": name, "want": want, "got": got, "ok": bool(ok)})
++
++
++def ck_in(name, needle):
++    """The strongest form available: the derived line must appear in the document."""
++    txt = io.open(README, encoding="utf-8").read()
++    RESULTS.append({"name": name, "want": needle, "got": "present" if needle in txt else "ABSENT",
++                    "ok": needle in txt})
++
++
++def pct1(x):
++    return "%.1f" % (100.0 * x)
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--json")
++    a = ap.parse_args()
++
++    s = json.load(io.open(SUMMARY, encoding="utf-8"))
++    txt = io.open(README, encoding="utf-8").read()
++
++    # --- table 1: coverage, median sample, eligible count, separable ranks, cut margin
++    for i, pos in enumerate(R.POSITIONS, start=1):
++        d = s["positions"][pos]
++        ct = s["contrasts"][pos]
++        line = "| %d | %d | %d | %d | **%d** | %.2fpp |" % (
++            i, d["heroes_with_a_cell"], d["median_cell_n"], d["counts"]["eligible"],
++            ct["distinguishable_prefix"], abs(ct["cut_margin_pp"]))
++        ck_in("table 1 row, position %d" % i, line)
++
++    # --- table 2: the five names per position, with shrunk / lo / n
++    for i, pos in enumerate(R.POSITIONS, start=1):
++        d = s["positions"][pos]
++        cells = ["%s %s / %s / %s" % (x["name"], pct1(x["shrunk"]), pct1(x["ci_lo"]),
++                                      format(x["n"], ",")) for x in d["top"]]
++        line = "| %d | %s |" % (i, " · ".join(cells))
++        ck_in("table 2 row, position %d" % i, line)
++
++    # --- table 3: evidence tiers per position
++    for i, pos in enumerate(R.POSITIONS, start=1):
++        t = s["positions"][pos]["cells_by_tier"]
++        line = "| %d | %d | %d | %d | %d | %d |" % (
++            i, t.get("strong", 0), t.get("moderate", 0), t.get("weak", 0),
++            t.get("insufficient", 0), t.get("no_cell", 0))
++        ck_in("table 3 row, position %d" % i, line)
++
++    # --- the ordering claims in section 2 (they look like mistakes if unstated)
++    p1 = [x["name"] for x in s["positions"]["POSITION_1"]["top"]]
++    p5 = [x["name"] for x in s["positions"]["POSITION_5"]["top"]]
++    ck("position 1: broodmother ranked after skeleton_king",
++       True, p1.index("broodmother") > p1.index("skeleton_king"))
++    ck("position 5: omniknight ranked after chen",
++       True, p5.index("omniknight") > p5.index("chen"))
++
++    # --- section 4: the dark_seer example, ALL of it, from the point-estimate ranking
++    deep = R.recommend("POSITION_2", top=6, rank_by="shrunk", min_tier="moderate")
++    names = [p["name"] for p in deep["picks"]]
++    ds = [p for p in deep["picks"] if p["name"] == "dark_seer"]
++    ck("dark_seer is in the point-estimate top 4", True, bool(ds) and ds[0]["rank"] == 4)
++    if ds:
++        d = ds[0]
++        ck("dark_seer raw 63.7%", "63.7", pct1(d["raw"]))
++        ck("dark_seer n=91", 91, d["n"])
++        ck("dark_seer shrunk 54.3%", "54.3", pct1(d["shrunk"]))
++        ck("dark_seer interval 48.6-60.0", ["48.6", "60.0"],
++           [pct1(d["ci_lo"]), pct1(d["ci_hi"])])
++        ck("dark_seer interval straddles 0.5", True, d["ci_lo"] < 0.5 < d["ci_hi"])
++        ck_in("dark_seer raw is quoted as 63.7%", "原始胜率 **63.7%**")
++        ck_in("dark_seer interval is quoted", "48.6–60.0")
++    ck("primal_beast is not in the point-estimate top 4", False, "primal_beast" in names[:4])
++    ck_in("primal_beast 53.5% with n=5,319 is quoted", "（53.5%）挤出名单")
++    pb = [p for p in deep["picks"] if p["name"] == "primal_beast"]
++    if pb:
++        ck("primal_beast n=5,319", "5,319", format(pb[0]["n"], ","))
++
++    # --- the same hero, two keys, two different lists (the whole argument of section 4)
++    by_lo = [p["name"] for p in R.recommend("POSITION_2", top=5, rank_by="ci_lo")["picks"]]
++    ck("default key drops dark_seer from the top 5", False, "dark_seer" in by_lo)
++
++    # --- baseline: a construction, so it must sit at 0.5 to 3 decimals
++    for i, pos in enumerate(R.POSITIONS, start=1):
++        w = s["positions"][pos]["pick_weighted_shrunk"]
++        ck("position %d pick-weighted mean sits on 0.5" % i, True, abs(w - 0.5) <= 0.01)
++    ck_in("the baseline range is quoted", "0.5007–0.5015")
++
++    # --- the universe
++    ck("128 heroes", 128, len(R.M.HERO_IDS))
++    ck("max hero id 155", 155, max(R.M.HERO_IDS))
++    ck("gaps in the id range", 27, 155 - 128)
++    ck_in("the universe sentence is present", "128 个英雄（id 最大 155，中间 27 个断号）")
++    bex = [r for r in R.cell_rows("POSITION_4") if r["hero"] == 150]
++    ck("hero 150 is bex", "bex", bex[0]["name"] if bex else None)
++    ck("hero 150 has no cell", "no_cell", bex[0]["tier"] if bex else None)
++    ck_in("bex is named in the README", "`bex`")
++
++    # --- position 1 coverage claim
++    p1c = s["positions"]["POSITION_1"]["counts"]
++    ck("position 1 eligible 65 of 127", [65, 127],
++       [p1c["eligible"], s["positions"]["POSITION_1"]["heroes_with_a_cell"]])
++    ck_in("the 65/127 sentence is present", "位置 1 只有 65/127 能进名单")
++
++    # --- the WIN_PRIOR sensitivity figures quoted in section 4
++    five = []
++    for strength in (50.0, 100.0, 200.0, 400.0):
++        five.append("%.1f" % (100.0 * (5.0 + strength * 0.5) / (5.0 + strength)))
++    ck("5-of-5 under four strengths", ["54.5", "52.4", "51.2", "50.6"], five)
++    ck_in("the four strengths are quoted in order", "54.5/52.4/51.2/50.6%")
++
++    # --- the draft example
++    draft = s["example_draft"]
++    ck("the draft excludes three heroes", ["invoker", "pudge", "visage"],
++       sorted(draft["excluded"]))
++    ck("the draft keeps marci first", "marci", draft["top"][0]["name"])
++    ck_in("the draft example is named", "example-draft.json")
++
++    # --- every row of table 2 must name five heroes, or the format drifted
++    for i, pos in enumerate(R.POSITIONS, start=1):
++        ck("position %d lists 5 names" % i, 5, len(s["positions"][pos]["top"]))
++
++    # --- the README must not still claim a CI column that the table no longer prints
++    ck("no stale '95% CI' column header", False, "95% CI          evidence" in txt)
++    ck_in("the lo column is explained", "排序键 = 区间下界 `lo`（保守）")
++
++    bad = [r for r in RESULTS if not r["ok"]]
++    for r in RESULTS:
++        if not r["ok"]:
++            print("FAIL  %s\n        want %r\n        got  %r" % (r["name"], r["want"], r["got"]))
++    print("%d/%d figures recomputed from out/" % (len(RESULTS) - len(bad), len(RESULTS)))
++    if a.json:
++        with open(a.json, "w", encoding="utf-8") as f:
++            json.dump({"task": "POC-REC-001", "checks": RESULTS}, f, ensure_ascii=False, indent=1)
++    return 1 if bad else 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/poc/POC-REC-001/tools/recommend.py b/poc/POC-REC-001/tools/recommend.py
+new file mode 100644
+index 0000000..4ff380c
+--- /dev/null
++++ b/poc/POC-REC-001/tools/recommend.py
+@@ -0,0 +1,367 @@
++"""Rank one position's heroes by their own win rate, and say how strong the evidence is.
++
++What this is: for one position, the hero-by-position win rate of the settled week,
++shrunk toward 0.5 by WIN_PRIOR pseudo-observations, with a 95% Beta interval and the
++evidence tier DATA-003 already defines. Every number here comes from
++`(position, hero, picks, wins)` -- nothing else.
++
++What this is not: a counter or synergy model. DATA-003 measured 0 of 7,341 hero pairs
++reaching n>=30, so a pair term in a score would be a prior presented as a measurement.
++Filtering a picked hero removes it from the pool and shifts nothing else, because there
++is no pair term to shift.
++
++Nor is `shrunk` a causal quantity. It is the win rate of teams that happened to have
++this hero in this position. Hero strength, player skill, pick order and the rest of the
++draft are all inside that single number; picking the hero does not transfer it.
++"""
++import functools
++import os
++import statistics
++import sys
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++if HERE not in sys.path:
++    sys.path.insert(0, HERE)
++
++
++def _data003_tools():
++    """Locate POC-DATA-003/tools, which owns the loaders, priors and tier rule.
++
++    Reused rather than reimplemented: two copies of `tier()` would drift, and the
++    review of DATA-003 was about exactly that kind of second definition appearing.
++    DATA003_TOOLS overrides for a bundle that ships the modules elsewhere.
++    """
++    env = os.environ.get("DATA003_TOOLS")
++    if env:
++        return env
++    repo = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
++    return os.path.join(repo, "poc", "POC-DATA-003", "tools")
++
++
++_D3 = _data003_tools()
++if _D3 not in sys.path:
++    sys.path.insert(0, _D3)
++
++import pairs_model as M                       # reuse the DATA-003 loaders, priors, tiers
++
++POSITIONS = M.POSITIONS
++TIER_ORDER = {"no_cell": -1, "insufficient": 0, "weak": 1, "moderate": 2, "strong": 3}
++TIER_WORD = {"no_cell": "no cell", "insufficient": "insufficient",
++             "weak": "weak", "moderate": "moderate", "strong": "strong"}
++
++
++@functools.lru_cache(maxsize=1)
++def hero_names():
++    """{id: 'antimage'} from constants.heroes -- the same catalogue R1 draws HERO_IDS from.
++
++    Only the internal name is available. A display name would have to be typed by hand,
++    and a hand-typed name is a place for an error to look like data.
++    """
++    cat = M.S0.load("catalog_heroes")["data"]["constants"]["heroes"]
++    return {int(h["id"]): h["name"].replace("npc_dota_hero_", "") for h in cat}
++
++
++@functools.lru_cache(maxsize=2)
++def population(epoch=None):
++    """Per-position picks and wins for the settled week, cached: it is ~5 API dumps."""
++    return M.population_week(M.settled_epoch() if epoch is None else epoch)
++
++
++def name_of(hero):
++    return hero_names().get(int(hero), str(hero))
++
++
++def resolve_token(token):
++    """Accept a hero id or an internal name; return the id or raise with a useful message."""
++    tok = str(token).strip().lower()
++    if not tok:
++        raise ValueError("empty hero reference")
++    if tok.isdigit():
++        hid = int(tok)
++        if hid not in hero_names():
++            raise ValueError(
++                "hero id %d is not in constants.heroes (%d heroes, ids up to %d with gaps)"
++                % (hid, len(hero_names()), max(hero_names())))
++        return hid
++    for hid, nm in hero_names().items():
++        if nm == tok:
++            return hid
++    raise ValueError("no hero named %r; pass the id or the internal name (e.g. antimage)" % tok)
++
++
++def cell_rows(pos, strength=None, min_n=M.DEFAULT_MIN_N, epoch=None):
++    """Every hero in one position, with its evidence attached.
++
++    A hero with no games still appears, as `no_cell`: dropping it would make the
++    position look like it had fewer candidates than it has, and the count of such
++    heroes is itself a data-coverage fact worth printing.
++    """
++    s = M.WIN_PRIOR if strength is None else float(strength)
++    pop = population(epoch)
++    d = pop[pos]
++    total = float(d["total"])
++    rows = []
++    for hero in M.HERO_IDS:
++        n = int(d["counts"].get(hero, 0))
++        w = int(d["wins"].get(hero, 0))
++        if n == 0:
++            rows.append({
++                "hero": hero, "name": name_of(hero), "n": 0, "w": 0,
++                "raw": None, "shrunk": None, "ci_lo": None, "ci_hi": None,
++                "half_width": None, "tier": "no_cell", "tier_rank": TIER_ORDER["no_cell"],
++                "tier_reason": "no All Pick Ranked games in the settled week",
++                "pick_share": 0.0,
++            })
++            continue
++        post = M.posterior(w, n, s * 0.5, s * 0.5)
++        tier, reason = M.tier(n, post["ci_lo"], post["ci_hi"], min_n)
++        rows.append({
++            "hero": hero, "name": name_of(hero), "n": n, "w": w,
++            "raw": post["raw"], "shrunk": post["shrunk"],
++            "ci_lo": post["ci_lo"], "ci_hi": post["ci_hi"],
++            "half_width": (post["ci_hi"] - post["ci_lo"]) / 2.0,
++            "tier": tier, "tier_rank": TIER_ORDER[tier], "tier_reason": reason,
++            "pick_share": M.pick_prob(pop, pos, hero),
++        })
++    for r in rows:
++        r["pick_share_of_position"] = (r["pick_share"] / (total / M.HERO_COUNT)) if total else None
++    return rows
++
++
++def position_context(pos, strength=None, min_n=M.DEFAULT_MIN_N, epoch=None):
++    """The denominators a reader needs to judge the ranking itself."""
++    rows = cell_rows(pos, strength, min_n, epoch)
++    seen = [r for r in rows if r["n"] > 0]
++    shr = sorted(r["shrunk"] for r in seen)
++    weight = sum(r["n"] for r in seen)
++    tiers = {}
++    for r in rows:
++        tiers[r["tier"]] = tiers.get(r["tier"], 0) + 1
++    return {
++        "position": pos,
++        "position_total_picks": int(population(epoch)[pos]["total"]),
++        "heroes_in_universe": len(M.HERO_IDS),
++        "heroes_with_a_cell": len(seen),
++        "heroes_without_a_cell": len(rows) - len(seen),
++        "minimum_cell_n": min((r["n"] for r in seen), default=0),
++        "median_cell_n": statistics.median([r["n"] for r in seen]) if seen else 0,
++        "max_cell_n": max((r["n"] for r in seen), default=0),
++        "median_shrunk": statistics.median(shr) if shr else None,
++        "pick_weighted_shrunk": (sum(r["shrunk"] * r["n"] for r in seen) / weight) if weight else None,
++        "cells_by_tier": tiers,
++        "observed_floor": {
++            "min_n": min_n,
++            "why": "below this many games no estimate is offered at all, and the row is "
++                   "reported as insufficient instead of ranked",
++        },
++        "baseline": {
++            "value": 0.5,
++            "basis": "each match has one winner per position, so the pick-weighted mean "
++                     "win rate of a position is 0.5 by construction; 0.5 is the "
++                     "no-information baseline, not the average hero",
++        },
++    }
++
++
++def _sort_key(row, rank_by):
++    if rank_by == "ci_lo":
++        return (-row["ci_lo"], -row["shrunk"], -row["n"], row["hero"])
++    if rank_by == "shrunk":
++        return (-row["shrunk"], -row["ci_lo"], -row["n"], row["hero"])
++    raise ValueError("rank_by must be 'shrunk' or 'ci_lo', not %r" % (rank_by,))
++
++
++def _reason(row, ctx):
++    med = ctx["median_shrunk"]
++    vs_base = (row["shrunk"] - 0.5) * 100.0
++    parts = [
++        "n=%s, %s shrunk (raw %s)" % (format(row["n"], ","),
++                                      pct(row["shrunk"]), pct(row["raw"])),
++        "95%% CI %s-%s (half-width %.3f)" % (pct(row["ci_lo"]), pct(row["ci_hi"]),
++                                             row["half_width"]),
++        "%s evidence: %s" % (TIER_WORD[row["tier"]], row["tier_reason"]),
++    ]
++    if med is not None:
++        parts.append("%s vs 0.5 baseline, %s vs position median %s"
++                     % (signed(vs_base), signed((row["shrunk"] - med) * 100.0), pct(med)))
++    parts.append("occupies %.2f%% of this position's slots"
++                 % (100.0 * row["pick_share"]))
++    return "; ".join(parts)
++
++
++def pct(x):
++    return "%.1f%%" % (100.0 * x) if x is not None else "n/a"
++
++
++def signed(pp):
++    return "%+.1fpp" % pp
++
++
++def recommend(pos, exclude=(), top=5, min_n=M.DEFAULT_MIN_N, min_tier="moderate",
++              rank_by="ci_lo", strength=None, epoch=None):
++    """The top candidates, what was withheld and why, and the denominators behind them.
++
++    `min_tier` defaults to moderate: a hero that clears the observation floor but whose
++    interval is still wide enough to contain both a 45% and a 55% win rate is not a
++    recommendation, it is a placeholder. Set it to 'weak' to see those rows labelled
++    instead of dropped, or 'strong' to see how few survive.
++
++    `rank_by` defaults to ci_lo, the lower end of the interval, and that is a deliberate
++    choice rather than a taste: on POSITION_2 a 91-game row (dark_seer, raw 63.7%) ranks
++    fourth by point estimate ahead of a 5,319-game row, because 200 pseudo-observations
++    only pulls 63.7% down to 54.3%. Ranking on the lower bound demotes it without needing
++    a second rule. `--rank-by shrunk` shows the point-estimate order for comparison.
++    """
++    if min_tier not in TIER_ORDER or min_tier in ("no_cell", "insufficient"):
++        raise ValueError("min_tier must be one of weak/moderate/strong")
++    if top < 1:
++        raise ValueError("top must be >= 1")
++
++    rows = cell_rows(pos, strength, min_n, epoch)
++    ctx = position_context(pos, strength, min_n, epoch)
++    excluded = set(int(h) for h in exclude)
++    by_hero = {r["hero"]: r for r in rows}
++
++    dropped = []
++    for hid in sorted(excluded):
++        r = by_hero.get(hid)
++        dropped.append({"hero": hid, "name": name_of(hid), "why": "excluded",
++                        "detail": "removed by the caller (picked, banned or manual)",
++                        "n": r["n"] if r else None,
++                        "shrunk": r["shrunk"] if r else None,
++                        "tier": r["tier"] if r else None})
++
++    pool = [r for r in rows if r["hero"] not in excluded]
++    eligible = [r for r in pool if r["tier_rank"] >= TIER_ORDER[min_tier]]
++    eligible.sort(key=lambda r: _sort_key(r, rank_by))
++
++    picks = []
++    for i, r in enumerate(eligible[:top], start=1):
++        row = dict(r)
++        row["rank"] = i
++        row["reason"] = _reason(r, ctx)
++        picks.append(row)
++
++    # The interesting rows are the ones just outside the cut: a candidate that clears the
++    # tier but not the cut, and a candidate whose win rate looks high but whose sample is
++    # too thin to say so. Both are shown, because both are what a reader would otherwise
++    # assume had been considered and rejected on merit.
++    rest = eligible[top:]
++    not_recommended = []
++    for r in rest[:top]:
++        not_recommended.append({"hero": r["hero"], "name": r["name"], "why": "below_cut",
++                                "detail": "clears the evidence floor but ranks outside the top %d" % top,
++                                "n": r["n"], "shrunk": r["shrunk"],
++                                "ci_lo": r["ci_lo"], "ci_hi": r["ci_hi"], "tier": r["tier"]})
++
++    withheld = []
++    for r in pool:
++        if r["tier_rank"] >= TIER_ORDER[min_tier]:
++            continue
++        if r["n"] == 0:
++            why, detail = "no_cell", "no All Pick Ranked games in the settled week"
++        elif r["n"] < min_n:
++            why = "below_floor"
++            detail = "n=%d is below the %d-game floor" % (r["n"], min_n)
++        else:
++            why = "below_tier"
++            detail = "n=%d clears the floor but the interval is too wide (%s)" % (
++                r["n"], r["tier_reason"])
++        withheld.append({"hero": r["hero"], "name": r["name"], "why": why,
++                         "detail": detail, "n": r["n"], "shrunk": r["shrunk"],
++                         "raw": r["raw"], "ci_lo": r["ci_lo"], "ci_hi": r["ci_hi"],
++                         "tier": r["tier"]})
++    # Sorted by the same key as the ranking, so the list reads as "the ones that would
++    # have contested the top 5 if the evidence had been there" rather than as a dump.
++    withheld.sort(key=lambda r: (-(r["shrunk"] if r["shrunk"] is not None else -1.0),
++                                 -(r["n"] or 0), r["hero"]))
++
++    shortfall = []
++    if len(picks) < top:
++        shortfall.append(
++            "only %d of the requested %d rows reach '%s' at this position; the list is "
++            "short on purpose rather than padded with weaker evidence"
++            % (len(picks), top, min_tier))
++
++    # Where the cut falls, and whether it means anything. A fifth and sixth row that
++    # differ by 0.0pp are the same recommendation printed twice, and saying so is cheaper
++    # than letting the reader treat the boundary as a finding.
++    cut = None
++    if picks and rest:
++        key = "ci_lo" if rank_by == "ci_lo" else "shrunk"
++        margin = (picks[-1][key] - rest[0][key]) * 100.0
++        cut = {
++            "last_returned": picks[-1]["name"],
++            "first_left_out": rest[0]["name"],
++            "margin_pp": margin,
++            "tied": abs(margin) < 0.5,
++            "note": "the cut is not a finding: these two rows are within %.1fpp on the "
++                    "ranking key" % abs(margin) if abs(margin) < 0.5 else None,
++        }
++
++    # How many ranks this position can tell apart. The intervals of the top rows overlap,
++    # so "which of the first three is best" is not a question this data answers; "is this
++    # row better than the middle of the pool" is. Recording the run of >=1pp gaps from the
++    # top keeps that distinction in the output instead of in a sentence nobody reads.
++    key = "ci_lo" if rank_by == "ci_lo" else "shrunk"
++    gaps_all = [(eligible[i][key] - eligible[i + 1][key]) * 100.0
++                for i in range(len(eligible) - 1)]
++    prefix = 1 if gaps_all else 0
++    for g in gaps_all:
++        if g >= 1.0:
++            prefix += 1
++        else:
++            break
++    separation = {
++        "key": key,
++        "adjacent_gaps_pp": [round(g, 3) for g in gaps_all],
++        "distinguishable_prefix": prefix,
++        "threshold_pp": 1.0,
++        "note": ("the first %d rows are each at least 1pp apart from the next; beyond "
++                 "that the gap is inside the intervals, so those rows are one tier rather "
++                 "than an order" % prefix) if prefix >= 2 else
++                ("no two adjacent rows are 1pp apart, so the whole list is one tier: read "
++                 "it as a shortlist, not as a ranking"),
++    }
++
++    return {
++        "position": pos,
++        "requested_top": top,
++        "rank_by": rank_by,
++        "min_tier": min_tier,
++        "min_n": min_n,
++        "win_prior": (M.WIN_PRIOR if strength is None else float(strength)),
++        "win_prior_calibrated": False,
++        "settled_week_epoch": int(M.settled_epoch() if epoch is None else epoch),
++        "context": ctx,
++        "picks": picks,
++        "not_recommended": not_recommended,
++        "withheld": withheld[:2 * top],
++        "excluded": dropped,
++        "shortfall": shortfall,
++        "cut": cut,
++        "separation": separation,
++        "uses_counter_or_synergy": False,
++        "counts": {
++            "universe_total": len(rows),
++            "eligible": len(eligible),
++            "returned": len(picks),
++            "excluded": len(dropped),
++            "below_cut": max(0, len(eligible) - len(picks)),
++            "below_floor": sum(1 for r in withheld if r["why"] == "below_floor"),
++            "below_tier": sum(1 for r in withheld if r["why"] == "below_tier"),
++            "no_cell": sum(1 for r in withheld if r["why"] == "no_cell"),
++            "withheld_total": len(withheld),
++            "identity": "universe_total == eligible + withheld_total + excluded; "
++                        "below_cut is the part of eligible that was not returned",
++        },
++    }
++
++
++def sweep(pos, strength=None, min_n=M.DEFAULT_MIN_N, tiers=("moderate", "strong")):
++    """How many candidates survive each evidence bar -- the honest version of "coverage"."""
++    rows = cell_rows(pos, strength, min_n)
++    out = {"position": pos, "min_n": min_n}
++    for t in tiers:
++        out[t] = sum(1 for r in rows if r["tier_rank"] >= TIER_ORDER[t])
++    return out
+diff --git a/poc/POC-REC-001/tools/recommend_cli.py b/poc/POC-REC-001/tools/recommend_cli.py
+new file mode 100644
+index 0000000..174d7d0
+--- /dev/null
++++ b/poc/POC-REC-001/tools/recommend_cli.py
+@@ -0,0 +1,178 @@
++#!/usr/bin/env python3
++"""Command line front end for the marginal-win-rate recommendation prototype.
++
++One position in, a short ranked list out, with the evidence printed next to every row.
++The output is deliberately awkward about uncertainty: it would rather return three rows
++and say why than five rows and let the last two look like the first three.
++"""
++import argparse
++import json
++import os
++import sys
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++if HERE not in sys.path:
++    sys.path.insert(0, HERE)
++
++import recommend as R
++
++
++def normalise_position(tok):
++    t = str(tok).strip().upper()
++    if t.isdigit():
++        i = int(t)
++        if 1 <= i <= len(R.POSITIONS):
++            return "POSITION_%d" % i
++    if t.startswith("POSITION_") and t[9:].isdigit():
++        i = int(t[9:])
++        if 1 <= i <= len(R.POSITIONS):
++            return "POSITION_%d" % i
++    raise SystemExit("position must be 1-%d or POSITION_1-...POSITION_%d, got %r"
++                     % (len(R.POSITIONS), len(R.POSITIONS), tok))
++
++
++def parse_heroes(values, flag):
++    """Every --picked/--banned/--exclude value, ids or internal names, deduplicated."""
++    out, bad = [], []
++    for v in values or []:
++        for piece in str(v).replace(";", ",").split(","):
++            if not piece.strip():
++                continue
++            try:
++                out.append(R.resolve_token(piece))
++            except ValueError as exc:
++                bad.append("%s %s: %s" % (flag, piece.strip(), exc))
++    if bad:
++        raise SystemExit("\n".join(bad))
++    return sorted(set(out))
++
++
++def render(res):
++    c = res["context"]
++    lines = []
++    lines.append("[position] %s  settled week %d  %s picks  %d heroes (%d with a cell)"
++                 % (res["position"], res["settled_week_epoch"],
++                    format(c["position_total_picks"], ","),
++                    c["heroes_in_universe"], c["heroes_with_a_cell"]))
++    t = c["cells_by_tier"]
++    lines.append("[evidence] floor n=%d | strong %d, moderate %d, weak %d, insufficient %d, "
++                 "no cell %d | median n=%s | median shrunk %s"
++                 % (res["min_n"], t.get("strong", 0), t.get("moderate", 0),
++                    t.get("weak", 0), t.get("insufficient", 0), t.get("no_cell", 0),
++                    format(int(c["median_cell_n"]), ","), R.pct(c["median_shrunk"])))
++    key_note = ("ci_lo (the lo column)"
++                if res["rank_by"] == "ci_lo" else "shrunk (the first percentage column)")
++    lines.append("[scoring]  hero-by-position win rate, shrunk with WIN_PRIOR=%g "
++                 "(uncalibrated), ranked by %s | no counter or synergy term"
++                 % (res["win_prior"], key_note))
++    lines.append("")
++    if res["picks"]:
++        # `lo` is printed as its own column because it is the default ranking key, and a
++        # list that looks unsorted on the column a reader checks first reads as a bug.
++        lines.append("  %-4s %-20s %8s %7s %8s %-10s %9s"
++                     % ("#", "hero", "shrunk", "lo", "n", "evidence", "vs 0.5"))
++        for p in res["picks"]:
++            lines.append("  %-4d %-20s %7.1f%% %6.1f%% %8s %-10s %+8.1fpp"
++                         % (p["rank"], p["name"], 100 * p["shrunk"], 100 * p["ci_lo"],
++                            format(p["n"], ","), p["tier"],
++                            100 * (p["shrunk"] - 0.5)))
++        lines.append("  (lo = lower end of the 95%% interval %s; full intervals are in the "
++                     "JSON)" % ("- the ranking key" if res["rank_by"] == "ci_lo"
++                                else "- not the ranking key here"))
++    else:
++        lines.append("  (no candidate clears the '%s' bar at this position)"
++                     % res["min_tier"])
++    for s in res["shortfall"]:
++        lines.append("")
++        lines.append("  note: %s" % s)
++    if res["cut"] and res["cut"]["tied"]:
++        lines.append("")
++        lines.append("  note: #%d %s and #%d %s differ by %.1fpp on the ranking key; the "
++                     "cut between them is arbitrary"
++                     % (len(res["picks"]), res["cut"]["last_returned"],
++                        len(res["picks"]) + 1, res["cut"]["first_left_out"],
++                        abs(res["cut"]["margin_pp"])))
++    sep = res["separation"]
++    lines.append("")
++    lines.append("[reading]  %s" % sep["note"])
++
++    if res["excluded"]:
++        lines.append("")
++        lines.append("[excluded by caller] %d" % len(res["excluded"]))
++        for e in res["excluded"]:
++            lines.append("  %-20s %s" % (e["name"], e["detail"]))
++
++    if res["not_recommended"]:
++        lines.append("")
++        lines.append("[next in line, not returned]")
++        for e in res["not_recommended"]:
++            lines.append("  %-20s %-10s %s  n=%s"
++                         % (e["name"], e["tier"], R.pct(e["shrunk"]),
++                            format(e["n"], ",")))
++
++    if res["withheld"]:
++        lines.append("")
++        lines.append("[withheld: not enough evidence to rank] showing %d of %d"
++                     % (len(res["withheld"]), res["counts"]["withheld_total"]))
++        for e in res["withheld"]:
++            raw = R.pct(e["raw"]) if e["raw"] is not None else "n/a"
++            lines.append("  %-20s raw %-7s n=%-7s %-12s %s"
++                         % (e["name"], raw, format(e["n"], ","), e["why"], e["detail"]))
++    return "\n".join(lines)
++
++
++def write_outputs(outdir, res):
++    os.makedirs(outdir, exist_ok=True)
++    stem = os.path.join(outdir, "recommend-%s" % res["position"].lower())
++    with open(stem + ".json", "w", encoding="utf-8", newline="\n") as f:
++        json.dump(res, f, ensure_ascii=False, indent=1, sort_keys=True)
++        f.write("\n")
++    with open(stem + ".txt", "w", encoding="utf-8", newline="\n") as f:
++        f.write(render(res) + "\n")
++    return stem + ".json", stem + ".txt"
++
++
++def main(argv=None):
++    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
++    ap.add_argument("--position", required=True,
++                    help="1-5 or POSITION_1-5 (the data's own index; the usual "
++                         "1=carry..5=hard-support reading is a convention, not verified)")
++    ap.add_argument("--picked", action="append", default=[],
++                    help="heroes already picked, ids or names, comma separated")
++    ap.add_argument("--banned", action="append", default=[],
++                    help="heroes already banned, ids or names, comma separated")
++    ap.add_argument("--exclude", action="append", default=[],
++                    help="anything else to keep out of the pool")
++    ap.add_argument("--top", type=int, default=5)
++    ap.add_argument("--min-n", type=int, default=R.M.DEFAULT_MIN_N,
++                    help="games below which no estimate is offered (default 30)")
++    ap.add_argument("--min-tier", default="moderate",
++                    choices=("weak", "moderate", "strong"),
++                    help="weakest evidence level allowed into the returned list")
++    ap.add_argument("--rank-by", default="ci_lo", choices=("shrunk", "ci_lo"),
++                    help="shrunk = best estimate; ci_lo = conservative lower bound")
++    ap.add_argument("--strength", type=float, default=None,
++                    help="win-rate prior strength (default %g, uncalibrated)" % R.M.WIN_PRIOR)
++    ap.add_argument("--out", default=None, help="write recommend-<pos>.json/.txt here")
++    ap.add_argument("--json", action="store_true", help="print the result object only")
++    a = ap.parse_args(argv)
++
++    pos = normalise_position(a.position)
++    exclude = parse_heroes(a.picked + a.banned + a.exclude, "--picked/--banned/--exclude")
++    res = R.recommend(pos, exclude=exclude, top=a.top, min_n=a.min_n,
++                      min_tier=a.min_tier, rank_by=a.rank_by, strength=a.strength)
++
++    if a.out:
++        j, t = write_outputs(a.out, res)
++        if not a.json:
++            sys.stderr.write("[wrote] %s\n[wrote] %s\n" % (j, t))
++
++    if a.json:
++        print(json.dumps(res, ensure_ascii=False, indent=1, sort_keys=True))
++    else:
++        print(render(res))
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/poc/POC-REC-001/tools/test_recommend.py b/poc/POC-REC-001/tools/test_recommend.py
+new file mode 100644
+index 0000000..2b50f54
+--- /dev/null
++++ b/poc/POC-REC-001/tools/test_recommend.py
+@@ -0,0 +1,357 @@
++"""POC-REC-001 tests: the score's provenance, the ranking being visible, and the contract.
++
++Run: python tools/test_recommend.py [--json out.json]
++
++The groups defend different claims:
++  statistics  the shrunk rate is the same object DATA-003 already publishes, not a second
++              definition; the 0.5 baseline is a construction, not an assumption
++  universe    which heroes exist, which have no cell, and that none is silently dropped
++  ranking     the printed order is the stated key's order, at both keys
++  exclusion   removing a hero removes exactly that hero -- no pair term can move the rest
++  evidence    a thin sample is reported, never ranked, and never pads the list to five
++  contract    reproducible files, parseable JSON, and errors on impossible arguments
++"""
++from __future__ import annotations
++
++import argparse
++import json
++import os
++import subprocess
++import sys
++import tempfile
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++sys.path.insert(0, HERE)
++import recommend as R                                      # noqa: E402
++
++CASES = []
++
++
++def check(group, name):
++    def wrap(fn):
++        try:
++            detail = fn()
++            CASES.append({"group": group, "name": name, "ok": True, "detail": detail})
++        except Exception as exc:                           # noqa: BLE001 - report the message
++            CASES.append({"group": group, "name": name, "ok": False,
++                          "detail": "%s: %s" % (type(exc).__name__, exc)})
++        return fn
++    return wrap
++
++
++def close(a, b, tol=1e-9):
++    return abs(float(a) - float(b)) <= tol
++
++
++# --------------------------------------------------------------------------- statistics
++@check("statistics", "the shrunk rate equals DATA-003's hero_win_rates, cell for cell")
++def _():
++    pop = R.population()
++    rates = R.M.hero_win_rates(pop)
++    pairs = 0
++    for pos in R.POSITIONS:
++        for row in R.cell_rows(pos):
++            want = rates[(pos, row["hero"])]
++            got = row["shrunk"]
++            assert (want is None) == (got is None), (pos, row["hero"], want, got)
++            if want is not None:
++                assert close(want, got), (pos, row["hero"], want, got)
++                pairs += 1
++    return {"cells_compared": pairs}
++
++
++@check("statistics", "a 5-of-5 cell shrinks to 51.2% and is refused, not ranked")
++def _():
++    post = R.M.posterior(5, 5, R.M.WIN_PRIOR * 0.5, R.M.WIN_PRIOR * 0.5)
++    assert post["raw"] == 1.0
++    assert close(post["shrunk"], 105.0 / 205.0, 1e-12), post["shrunk"]
++    tier, reason = R.M.tier(5, post["ci_lo"], post["ci_hi"], 30)
++    assert tier == "insufficient", (tier, reason)
++    return {"shrunk": round(post["shrunk"], 4), "tier": tier}
++
++
++@check("statistics", "the 0.5 baseline is a construction: pick-weighted mean is 0.5")
++def _():
++    out = {}
++    for pos in R.POSITIONS:
++        ctx = R.position_context(pos)
++        assert close(ctx["pick_weighted_shrunk"], 0.5, 0.01), (pos, ctx["pick_weighted_shrunk"])
++        out[pos] = round(ctx["pick_weighted_shrunk"], 4)
++    return out
++
++
++# ----------------------------------------------------------------------------- universe
++@check("universe", "128 heroes, max id 155, every id present in constants.heroes")
++def _():
++    names = R.hero_names()
++    assert len(R.M.HERO_IDS) == len(names) == 128, (len(R.M.HERO_IDS), len(names))
++    assert max(R.M.HERO_IDS) == 155, max(R.M.HERO_IDS)
++    missing = [h for h in R.M.HERO_IDS if h not in names]
++    assert not missing, missing
++    return {"heroes": 128, "max_id": 155, "gaps": 155 - 128}
++
++
++@check("universe", "hero 150 (bex) has no cell anywhere and is reported, not dropped")
++def _():
++    seen = []
++    for pos in R.POSITIONS:
++        rows = [r for r in R.cell_rows(pos) if r["hero"] == 150]
++        assert len(rows) == 1, (pos, len(rows))
++        assert rows[0]["n"] == 0 and rows[0]["tier"] == "no_cell", rows[0]
++        assert rows[0]["shrunk"] is None
++        seen.append(pos)
++    return {"positions_without_a_cell": seen}
++
++
++@check("universe", "every position returns the full universe, not just the heroes seen")
++def _():
++    sizes = {pos: len(R.cell_rows(pos)) for pos in R.POSITIONS}
++    assert set(sizes.values()) == {128}, sizes
++    return sizes
++
++
++# ------------------------------------------------------------------------------ ranking
++@check("ranking", "the returned order is the stated key's order (both keys)")
++def _():
++    out = {}
++    for key, field in (("ci_lo", "ci_lo"), ("shrunk", "shrunk")):
++        res = R.recommend("POSITION_2", top=10, rank_by=key)
++        vals = [p[field] for p in res["picks"]]
++        assert vals == sorted(vals, reverse=True), (key, vals)
++        out[key] = [round(v, 4) for v in vals]
++    return out
++
++
++@check("ranking", "the ranking key is the number the row prints")
++def _():
++    res = R.recommend("POSITION_3", top=5, rank_by="ci_lo")
++    for p in res["picks"]:
++        assert close(p["ci_lo"], min(p["ci_lo"], p["ci_hi"]))
++        assert p["half_width"] > 0
++        assert close(p["half_width"], (p["ci_hi"] - p["ci_lo"]) / 2.0)
++    # a row whose point estimate is higher can still rank lower: that is the point of
++    # ranking on the lower bound, and it only reads correctly if ci_lo is printed
++    inversions = [(p["rank"], p["name"], round(p["shrunk"], 4), round(p["ci_lo"], 4))
++                  for i, p in enumerate(res["picks"][1:], start=2)
++                  if p["shrunk"] > res["picks"][i - 2]["shrunk"]]
++    return {"point_estimate_inversions": inversions}
++
++
++@check("ranking", "min_tier=strong returns only strong rows, and strong implies n>=300")
++def _():
++    res = R.recommend("POSITION_2", top=8, min_tier="strong")
++    assert res["picks"], "no strong rows at POSITION_2: the fixture changed"
++    for p in res["picks"]:
++        assert p["tier"] == "strong", p["name"]
++        assert p["n"] >= 300, (p["name"], p["n"])
++    return {"rows": len(res["picks"]), "min_n_seen": min(p["n"] for p in res["picks"])}
++
++
++@check("ranking", "separation reports the run of >=1pp gaps, and it matches the gaps")
++def _():
++    res = R.recommend("POSITION_2", top=5, rank_by="ci_lo")
++    sep = res["separation"]
++    gaps = sep["adjacent_gaps_pp"]
++    assert sep["key"] == "ci_lo"
++    assert all(g >= -1e-9 for g in gaps), gaps[:5]          # descending key
++    run = 1
++    for g in gaps:
++        if g >= sep["threshold_pp"]:
++            run += 1
++        else:
++            break
++    assert sep["distinguishable_prefix"] == run, (sep["distinguishable_prefix"], run)
++    assert res["picks"][0]["ci_lo"] >= res["picks"][-1]["ci_lo"]
++    return {"prefix": sep["distinguishable_prefix"], "first_gaps": gaps[:4]}
++
++
++@check("ranking", "a flat position is reported as a shortlist, not as an order")
++def _():
++    # POSITION_1 is the flat one: no two adjacent rows are 1pp apart on the lower bound
++    res = R.recommend("POSITION_1", top=5, rank_by="ci_lo")
++    sep = res["separation"]
++    assert sep["distinguishable_prefix"] == 1, sep
++    assert "shortlist" in sep["note"], sep["note"]
++    return {"prefix": sep["distinguishable_prefix"], "note": sep["note"][:60]}
++
++
++@check("ranking", "the cut between #top and #top+1 is reported, and ties are called ties")
++def _():
++    res = R.recommend("POSITION_2", top=5, rank_by="ci_lo")
++    cut = res["cut"]
++    assert cut is not None, "no row was left out, so the cut cannot be checked here"
++    last, nxt = res["picks"][-1], res["not_recommended"][0]
++    assert close(cut["margin_pp"], (last["ci_lo"] - nxt["ci_lo"]) * 100.0, 1e-9)
++    assert cut["tied"] == (abs(cut["margin_pp"]) < 0.5)
++    return {"margin_pp": round(cut["margin_pp"], 4), "tied": cut["tied"]}
++
++
++# ---------------------------------------------------------------------------- exclusion
++@check("exclusion", "excluding the top hero removes exactly that hero")
++def _():
++    base = R.recommend("POSITION_2", top=5)
++    victim = base["picks"][0]["hero"]
++    after = R.recommend("POSITION_2", top=5, exclude=[victim])
++    assert victim not in [p["hero"] for p in after["picks"]]
++    assert [e["hero"] for e in after["excluded"]] == [victim]
++    assert after["excluded"][0]["why"] == "excluded"
++    return {"excluded": after["excluded"][0]["name"]}
++
++
++@check("exclusion", "excluding a hero moves no other hero's score (there is no pair term)")
++def _():
++    base = {p["hero"]: p["shrunk"] for p in R.recommend("POSITION_2", top=128)["picks"]}
++    victim = sorted(base)[0]
++    after = R.recommend("POSITION_2", top=128, exclude=[victim])
++    after_map = {p["hero"]: p["shrunk"] for p in after["picks"]}
++    assert victim not in after_map
++    for hero, val in after_map.items():
++        assert close(val, base[hero]), (hero, val, base[hero])
++    assert len(after_map) == len(base) - 1, (len(after_map), len(base))
++    return {"unchanged": len(after_map)}
++
++
++@check("exclusion", "exclusion preserves the relative order of the survivors")
++def _():
++    base = [p["hero"] for p in R.recommend("POSITION_2", top=20)["picks"]]
++    after = [p["hero"] for p in R.recommend("POSITION_2", top=20, exclude=[base[0]])["picks"]]
++    # top=20 still asks for 20 rows, so the survivor list is refilled from row 21 onwards;
++    # the claim is that the first 19 keep their order, not that the list stays short
++    assert after[:len(base) - 1] == [h for h in base if h != base[0]], (base[:6], after[:6])
++    return {"checked": len(base) - 1, "refilled_tail": after[-1]}
++
++
++@check("exclusion", "unknown hero references are refused with a readable message")
++def _():
++    msgs = []
++    for bad in ("not_a_hero", "99999", ""):
++        try:
++            R.resolve_token(bad)
++        except ValueError as exc:
++            msgs.append(str(exc))
++        else:
++            raise AssertionError("%r was accepted" % bad)
++    return {"messages": msgs}
++
++
++# ----------------------------------------------------------------------------- evidence
++@check("evidence", "an impossible floor returns zero rows and says why, instead of padding")
++def _():
++    res = R.recommend("POSITION_2", top=5, min_n=10 ** 7)
++    assert res["picks"] == [], [p["name"] for p in res["picks"]]
++    assert res["shortfall"], "an empty list must carry the reason"
++    assert res["counts"]["returned"] == 0
++    assert res["counts"]["withheld_total"] == 128, res["counts"]
++    return {"shortfall": res["shortfall"][0][:80], "withheld": res["counts"]["withheld_total"]}
++
++
++@check("evidence", "every withheld row carries a machine and a human reason")
++def _():
++    res = R.recommend("POSITION_1", top=5)
++    assert res["withheld"], "POSITION_1 has thin rows; the fixture changed"
++    whys = set()
++    for w in res["withheld"]:
++        assert w["why"] in ("no_cell", "below_floor", "below_tier"), w["why"]
++        assert w["detail"] and len(w["detail"]) > 10, w["detail"]
++        whys.add(w["why"])
++    bex = [w for w in res["withheld"] if w["hero"] == 150]
++    return {"whys": sorted(whys), "bex_listed": bool(bex)}
++
++
++@check("evidence", "no hero is lost: eligible + not returned + withheld + excluded == 128")
++def _():
++    checked = {}
++    for pos in R.POSITIONS:
++        res = R.recommend(pos, top=5)
++        c = res["counts"]
++        # below_cut is the part of eligible that was not returned, so it is counted once,
++        # inside eligible. Adding it again would double-count 60 rows at POSITION_1.
++        total = c["eligible"] + c["withheld_total"] + c["excluded"]
++        assert total == c["universe_total"] == 128, (pos, c, total)
++        assert c["returned"] == len(res["picks"])
++        assert c["below_cut"] == c["eligible"] - c["returned"]
++        checked[pos] = total
++    return checked
++
++
++@check("evidence", "the output states that no pair term was used")
++def _():
++    res = R.recommend("POSITION_5", top=5)
++    assert res["uses_counter_or_synergy"] is False
++    assert res["win_prior_calibrated"] is False
++    return {"win_prior": res["win_prior"], "calibrated": res["win_prior_calibrated"]}
++
++
++# ----------------------------------------------------------------------------- contract
++@check("contract", "the same arguments produce the same bytes twice")
++def _():
++    a = json.dumps(R.recommend("POSITION_4", top=5), sort_keys=True)
++    b = json.dumps(R.recommend("POSITION_4", top=5), sort_keys=True)
++    assert a == b
++    return {"bytes": len(a)}
++
++
++@check("contract", "the CLI writes a JSON file identical to its --json stdout")
++def _():
++    with tempfile.TemporaryDirectory() as tmp:
++        cmd = [sys.executable, os.path.join(HERE, "recommend_cli.py"),
++               "--position", "2", "--picked", "8,2", "--banned", "14",
++               "--top", "3", "--out", tmp, "--json"]
++        p = subprocess.run(cmd, capture_output=True, text=True)
++        assert p.returncode == 0, p.stderr[-400:]
++        stdout_obj = json.loads(p.stdout)
++        path = os.path.join(tmp, "recommend-position_2.json")
++        assert os.path.exists(path), os.listdir(tmp)
++        file_obj = json.load(open(path, encoding="utf-8"))
++        assert stdout_obj == file_obj
++        assert len(file_obj["picks"]) <= 3
++        assert {e["hero"] for e in file_obj["excluded"]} == {8, 2, 14}
++        assert os.path.exists(os.path.join(tmp, "recommend-position_2.txt"))
++    return {"picks": [p["name"] for p in file_obj["picks"]]}
++
++
++@check("contract", "impossible arguments exit non-zero instead of guessing")
++def _():
++    rc = {}
++    for args in (["--position", "6"], ["--position", "mid"], ["--top", "0"],
++                 ["--position", "2", "--picked", "not_a_hero"],
++                 ["--position", "2", "--min-tier", "insufficient"]):
++        p = subprocess.run([sys.executable, os.path.join(HERE, "recommend_cli.py")] + args,
++                           capture_output=True, text=True)
++        assert p.returncode != 0, (args, p.stdout[-200:])
++        rc[" ".join(args)] = p.returncode
++    return rc
++
++
++@check("contract", "position may be written as 2 or POSITION_2, and both agree")
++def _():
++    a = R.recommend("POSITION_2", top=5)
++    sys.path.insert(0, HERE)
++    import recommend_cli as C
++    assert C.normalise_position("2") == C.normalise_position("POSITION_2") == "POSITION_2"
++    assert C.normalise_position("5") == "POSITION_5"
++    assert a["position"] == "POSITION_2"
++    return {"normalised": [C.normalise_position("1"), C.normalise_position("POSITION_3")]}
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--json")
++    a = ap.parse_args()
++    failed = [c for c in CASES if not c["ok"]]
++    for c in CASES:
++        print("%-4s %-11s %s" % ("ok" if c["ok"] else "FAIL", c["group"], c["name"]))
++        if not c["ok"]:
++            print("        detail: %s" % str(c["detail"])[:400])
++    print("\n%d/%d passed" % (len(CASES) - len(failed), len(CASES)))
++    if a.json:
++        with open(a.json, "w", encoding="utf-8") as f:
++            json.dump({"task": "POC-REC-001",
++                       "summary": {"passed": len(CASES) - len(failed), "total": len(CASES)},
++                       "results": CASES}, f, ensure_ascii=False, indent=1)
++        print("wrote %s" % a.json)
++    return 1 if failed else 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())

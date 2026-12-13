@@ -1,0 +1,25 @@
+{
+ "data": {
+  "__type": {
+   "name": "FilterHeroWinRequestGroupBy",
+   "kind": "ENUM",
+   "enumValues": [
+    {
+     "name": "HERO_ID"
+    },
+    {
+     "name": "ALL"
+    },
+    {
+     "name": "HERO_ID_DURATION_MINUTES"
+    },
+    {
+     "name": "TIME"
+    },
+    {
+     "name": "HERO_ID_POSITION_BRACKET"
+    }
+   ]
+  }
+ }
+}

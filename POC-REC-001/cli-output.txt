@@ -1,0 +1,34 @@
+[position] POSITION_2  settled week 1795651200  191,587 picks  128 heroes (127 with a cell)
+[evidence] floor n=30 | strong 68, moderate 36, weak 15, insufficient 8, no cell 1 | median n=390 | median shrunk 49.9%
+[scoring]  hero-by-position win rate, shrunk with WIN_PRIOR=200 (uncalibrated), ranked by ci_lo (the lo column) | no counter or synergy term
+
+  #    hero                   shrunk      lo        n evidence      vs 0.5
+  1    visage                  56.8%   53.9%      877 strong         +6.8pp
+  2    marci                   55.0%   52.9%    2,068 strong         +5.0pp
+  3    omniknight              55.0%   52.5%    1,430 strong         +5.0pp
+  4    primal_beast            53.5%   52.2%    5,319 strong         +3.5pp
+  5    magnataur               53.4%   51.9%    4,233 strong         +3.4pp
+  (lo = lower end of the 95% interval - the ranking key; full intervals are in the JSON)
+
+  note: #5 magnataur and #6 earthshaker differ by 0.3pp on the ranking key; the cut between them is arbitrary
+
+[reading]  no two adjacent rows are 1pp apart, so the whole list is one tier: read it as a shortlist, not as a ranking
+
+[next in line, not returned]
+  earthshaker          strong     52.4%  n=13,207
+  sand_king            strong     51.8%  n=12,542
+  meepo                strong     53.1%  n=1,737
+  beastmaster          strong     53.6%  n=1,049
+  monkey_king          strong     52.3%  n=3,588
+
+[withheld: not enough evidence to rank] showing 10 of 24
+  lich                 raw 58.3%   n=24      below_floor  n=24 is below the 30-game floor
+  disruptor            raw 54.5%   n=44      below_tier   n=44 clears the floor but the interval is too wide (n=44 is below 3x the floor (90))
+  treant               raw 55.6%   n=18      below_floor  n=18 is below the 30-game floor
+  luna                 raw 50.0%   n=82      below_tier   n=82 clears the floor but the interval is too wide (n=82 is below 3x the floor (90))
+  bounty_hunter        raw 50.0%   n=76      below_tier   n=76 clears the floor but the interval is too wide (n=76 is below 3x the floor (90))
+  spectre              raw 50.0%   n=28      below_floor  n=28 is below the 30-game floor
+  ringmaster           raw 50.0%   n=14      below_floor  n=14 is below the 30-game floor
+  terrorblade          raw 50.0%   n=8       below_floor  n=8 is below the 30-game floor
+  elder_titan          raw 49.4%   n=81      below_tier   n=81 clears the floor but the interval is too wide (n=81 is below 3x the floor (90))
+  chen                 raw 33.3%   n=3       below_floor  n=3 is below the 30-game floor

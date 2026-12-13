@@ -1,0 +1,1246 @@
+{
+ "endpoint": "https://api.stratz.com/graphql",
+ "opendota_base": "https://api.opendota.com/api",
+ "user_agent": "STRATZ_API",
+ "probes": {
+  "limits_smoke": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 35,
+   "elapsed_s": 0.94,
+   "rate_limit": {
+    "x-ratelimit-remaining-minute": "149",
+    "x-ratelimit-remaining-hour": "1416",
+    "x-ratelimit-remaining-day": "14733",
+    "ratelimit-reset": "1",
+    "x-ratelimit-limit-second": "8",
+    "x-ratelimit-limit-minute": "150",
+    "x-ratelimit-limit-hour": "1500",
+    "x-ratelimit-limit-day": "15000",
+    "ratelimit-remaining": "7",
+    "ratelimit-limit": "8",
+    "x-ratelimit-remaining-second": "7"
+   },
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:11:42Z"
+  },
+  "schema_DotaQuery": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 1882,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:11:44Z"
+  },
+  "schema_MatchType": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 5655,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:11:46Z"
+  },
+  "schema_MatchPlayerType": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 5054,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:11:48Z"
+  },
+  "schema_PlayerType": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 3351,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:11:49Z"
+  },
+  "schema_PlayerMatchesRequestType": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 3473,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:11:50Z"
+  },
+  "schema_PlayerLeaderBoardByHeroType": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 1155,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:11:51Z"
+  },
+  "schema_MatchStatsLaneReportType": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 402,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:11:53Z"
+  },
+  "schema_MatchStatsLaneReportFactionObjectType": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 460,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:11:54Z"
+  },
+  "schema_SteamAccountSeasonActiveLeaderboardType": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 975,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:11:59Z"
+  },
+  "schema_SteamAccountSeasonActiveLeaderboardRankType": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 1362,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:02Z"
+  },
+  "enum_MatchLaneType": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 190,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:04Z"
+  },
+  "enum_MatchPlayerPositionType": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 247,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:06Z"
+  },
+  "enum_LobbyTypeEnum": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 321,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:07Z"
+  },
+  "enum_GameModeEnumType": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 681,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:08Z"
+  },
+  "enum_LaneOutcomeEnums": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 189,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:10Z"
+  },
+  "enum_LeaderboardDivision": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 153,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:11Z"
+  },
+  "enum_RankBracket": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 246,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:13Z"
+  },
+  "catalog_heroes": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 5542,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:15Z"
+  },
+  "volume_all_positions": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 160820,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:21Z"
+  },
+  "volume_position_1": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 153011,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:23Z"
+  },
+  "volume_position_2": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 155058,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:28Z"
+  },
+  "volume_position_3": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 154655,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:30Z"
+  },
+  "volume_position_4": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 154718,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:32Z"
+  },
+  "volume_position_5": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 154360,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:35Z"
+  },
+  "seed_leaderboard_americas": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 690,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:36Z"
+  },
+  "seed_leaderboard_se_asia": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 680,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:37Z"
+  },
+  "seed_leaderboard_europe": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 671,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:37Z"
+  },
+  "seed_leaderboard_china": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 660,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:38Z"
+  },
+  "privacy_905826735": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 150,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:43Z"
+  },
+  "privacy_1058110150": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 62,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:45Z"
+  },
+  "privacy_283629288": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 150,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:46Z"
+  },
+  "privacy_124051329": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 61,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:47Z"
+  },
+  "privacy_150982730": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 150,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:48Z"
+  },
+  "privacy_169267678": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 61,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:50Z"
+  },
+  "privacy_366208401": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 61,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:51Z"
+  },
+  "privacy_850854679": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 150,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:52Z"
+  },
+  "privacy_367060739": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 150,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:53Z"
+  },
+  "privacy_249545185": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 61,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:55Z"
+  },
+  "privacy_100594231": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 150,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:12:56Z"
+  },
+  "privacy_1005293040": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 62,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:01Z"
+  },
+  "privacy_162094694": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 150,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:03Z"
+  },
+  "privacy_393758238": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 150,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:05Z"
+  },
+  "privacy_124846584": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 150,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:07Z"
+  },
+  "privacy_373066595": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 150,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:09Z"
+  },
+  "privacy_370295873": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 150,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:11Z"
+  },
+  "privacy_484899620": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 150,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:12Z"
+  },
+  "privacy_885048775": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 61,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:13Z"
+  },
+  "privacy_143272364": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 61,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:14Z"
+  },
+  "privacy_485772385": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 61,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:15Z"
+  },
+  "privacy_1267986232": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 62,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:17Z"
+  },
+  "privacy_1150772339": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 151,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:21Z"
+  },
+  "privacy_153071409": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 61,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:22Z"
+  },
+  "privacy_114040350": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 150,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:23Z"
+  },
+  "privacy_904539938": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 150,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:24Z"
+  },
+  "privacy_356400427": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 150,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:25Z"
+  },
+  "privacy_93618577": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 149,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:26Z"
+  },
+  "privacy_1767474797": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 62,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:28Z"
+  },
+  "privacy_1116768636": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 62,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:29Z"
+  },
+  "privacy_176135170": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 150,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:35Z"
+  },
+  "privacy_260765084": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 150,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:36Z"
+  },
+  "privacy_227657377": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 150,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:37Z"
+  },
+  "privacy_145121690": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 150,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:40Z"
+  },
+  "privacy_149240068": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 150,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:40Z"
+  },
+  "privacy_136178375": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 150,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:42Z"
+  },
+  "privacy_326815964": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 150,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:44Z"
+  },
+  "privacy_302425972": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 150,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:45Z"
+  },
+  "privacy_134711350": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 150,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:48Z"
+  },
+  "privacy_490598998": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 150,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:49Z"
+  },
+  "harvest_905826735": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 107802,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:13:58Z"
+  },
+  "harvest_283629288": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 118040,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:14:00Z"
+  },
+  "harvest_150982730": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 90754,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:14:07Z"
+  },
+  "harvest_850854679": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 35491,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:14:09Z"
+  },
+  "harvest_367060739": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 119576,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:14:12Z"
+  },
+  "harvest_100594231": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 108132,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:14:15Z"
+  },
+  "harvest_162094694": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 119187,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:14:18Z"
+  },
+  "harvest_393758238": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 48379,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:14:20Z"
+  },
+  "harvest_124846584": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 119171,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:14:22Z"
+  },
+  "harvest_373066595": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 119815,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:14:24Z"
+  },
+  "harvest_370295873": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 95723,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:14:28Z"
+  },
+  "harvest_484899620": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 119751,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:14:30Z"
+  },
+  "bfs_19744": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 118535,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:14:37Z"
+  },
+  "bfs_126186207": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 41079,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:14:39Z"
+  },
+  "bfs_157609647": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 46566,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:14:40Z"
+  },
+  "bfs_210190190": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 113496,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:14:49Z"
+  },
+  "bfs_338977573": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 119041,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:14:52Z"
+  },
+  "bfs_836585113": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 34,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:14:54Z"
+  },
+  "stratz_match_9136436089": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 918,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:15:48Z"
+  },
+  "opendota_match_9136436089": {
+   "source": "opendota",
+   "http": 200,
+   "ok": true,
+   "bytes": 67540,
+   "elapsed_s": 0.97,
+   "rate_limit": {
+    "x-rate-limit-remaining-minute": "55",
+    "x-rate-limit-remaining-day": "2697"
+   },
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:15:49Z"
+  },
+  "stratz_match_9136252130": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 919,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:15:50Z"
+  },
+  "opendota_match_9136252130": {
+   "source": "opendota",
+   "http": 200,
+   "ok": true,
+   "bytes": 67875,
+   "elapsed_s": 1.02,
+   "rate_limit": {
+    "x-rate-limit-remaining-minute": "54",
+    "x-rate-limit-remaining-day": "2696"
+   },
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:15:51Z"
+  },
+  "stratz_match_9134117303": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 921,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:15:52Z"
+  },
+  "opendota_match_9134117303": {
+   "source": "opendota",
+   "http": 200,
+   "ok": true,
+   "bytes": 67914,
+   "elapsed_s": 4.4,
+   "rate_limit": {
+    "x-rate-limit-remaining-minute": "53",
+    "x-rate-limit-remaining-day": "2695"
+   },
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:15:56Z"
+  },
+  "denied_matches_by_ids": {
+   "source": "stratz",
+   "http": 200,
+   "ok": false,
+   "bytes": 72,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": "User is not an admin.",
+   "fetched_at": "2026-12-12T17:15:13Z"
+  },
+  "versions_constants": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 9804,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:17:41Z"
+  },
+  "versions_winstats_immortal": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 41261,
+   "elapsed_s": 0.0,
+   "rate_limit": {},
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:17:43Z"
+  },
+  "burst": {
+   "source": "stratz",
+   "http": "series",
+   "ok": true,
+   "bytes": 0,
+   "elapsed_s": 25.07,
+   "codes": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "fetched_at": "2026-12-12T17:18:08Z"
+  },
+  "burst_concurrent": {
+   "source": "stratz",
+   "http": "series",
+   "ok": true,
+   "bytes": 0,
+   "codes": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "fetched_at": "2026-12-12T17:18:33Z"
+  },
+  "r1_schema_herostats": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 12953,
+   "elapsed_s": 0.93,
+   "rate_limit": {
+    "x-ratelimit-remaining-minute": "141",
+    "x-ratelimit-remaining-hour": "1273",
+    "x-ratelimit-remaining-day": "14590",
+    "ratelimit-reset": "1",
+    "x-ratelimit-limit-second": "8",
+    "x-ratelimit-limit-minute": "150",
+    "x-ratelimit-limit-hour": "1500",
+    "x-ratelimit-limit-day": "15000",
+    "ratelimit-remaining": "7",
+    "ratelimit-limit": "8",
+    "x-ratelimit-remaining-second": "7"
+   },
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:47:49Z"
+  },
+  "r1_enum_groupby": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 209,
+   "elapsed_s": 0.93,
+   "rate_limit": {
+    "x-ratelimit-remaining-minute": "140",
+    "x-ratelimit-remaining-hour": "1272",
+    "x-ratelimit-remaining-day": "14589",
+    "ratelimit-reset": "1",
+    "x-ratelimit-limit-second": "8",
+    "x-ratelimit-limit-minute": "150",
+    "x-ratelimit-limit-hour": "1500",
+    "x-ratelimit-limit-day": "15000",
+    "ratelimit-remaining": "7",
+    "ratelimit-limit": "8",
+    "x-ratelimit-remaining-second": "7"
+   },
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:47:50Z"
+  },
+  "r1_alp_all": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 160719,
+   "elapsed_s": 7.54,
+   "rate_limit": {
+    "x-ratelimit-remaining-minute": "139",
+    "x-ratelimit-remaining-hour": "1271",
+    "x-ratelimit-remaining-day": "14588",
+    "ratelimit-reset": "1",
+    "x-ratelimit-limit-second": "8",
+    "x-ratelimit-limit-minute": "150",
+    "x-ratelimit-limit-hour": "1500",
+    "x-ratelimit-limit-day": "15000",
+    "ratelimit-remaining": "7",
+    "ratelimit-limit": "8",
+    "x-ratelimit-remaining-second": "7"
+   },
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:47:58Z"
+  },
+  "r1_alp_pos1": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 152517,
+   "elapsed_s": 2.3,
+   "rate_limit": {
+    "x-ratelimit-remaining-minute": "138",
+    "x-ratelimit-remaining-hour": "1270",
+    "x-ratelimit-remaining-day": "14587",
+    "ratelimit-reset": "1",
+    "x-ratelimit-limit-second": "8",
+    "x-ratelimit-limit-minute": "150",
+    "x-ratelimit-limit-hour": "1500",
+    "x-ratelimit-limit-day": "15000",
+    "ratelimit-remaining": "7",
+    "ratelimit-limit": "8",
+    "x-ratelimit-remaining-second": "7"
+   },
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:48:00Z"
+  },
+  "r1_alp_pos2": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 154952,
+   "elapsed_s": 1.82,
+   "rate_limit": {
+    "x-ratelimit-remaining-minute": "137",
+    "x-ratelimit-remaining-hour": "1269",
+    "x-ratelimit-remaining-day": "14586",
+    "ratelimit-reset": "1",
+    "x-ratelimit-limit-second": "8",
+    "x-ratelimit-limit-minute": "150",
+    "x-ratelimit-limit-hour": "1500",
+    "x-ratelimit-limit-day": "15000",
+    "ratelimit-remaining": "7",
+    "ratelimit-limit": "8",
+    "x-ratelimit-remaining-second": "7"
+   },
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:48:02Z"
+  },
+  "r1_alp_pos3": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 154482,
+   "elapsed_s": 1.6,
+   "rate_limit": {
+    "x-ratelimit-remaining-minute": "136",
+    "x-ratelimit-remaining-hour": "1268",
+    "x-ratelimit-remaining-day": "14585",
+    "ratelimit-reset": "1",
+    "x-ratelimit-limit-second": "8",
+    "x-ratelimit-limit-minute": "150",
+    "x-ratelimit-limit-hour": "1500",
+    "x-ratelimit-limit-day": "15000",
+    "ratelimit-remaining": "7",
+    "ratelimit-limit": "8",
+    "x-ratelimit-remaining-second": "7"
+   },
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:48:04Z"
+  },
+  "r1_alp_pos4": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 154452,
+   "elapsed_s": 1.48,
+   "rate_limit": {
+    "x-ratelimit-remaining-minute": "135",
+    "x-ratelimit-remaining-hour": "1267",
+    "x-ratelimit-remaining-day": "14584",
+    "ratelimit-reset": "1",
+    "x-ratelimit-limit-second": "8",
+    "x-ratelimit-limit-minute": "150",
+    "x-ratelimit-limit-hour": "1500",
+    "x-ratelimit-limit-day": "15000",
+    "ratelimit-remaining": "7",
+    "ratelimit-limit": "8",
+    "x-ratelimit-remaining-second": "7"
+   },
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:48:05Z"
+  },
+  "r1_alp_pos5": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 154002,
+   "elapsed_s": 2.55,
+   "rate_limit": {
+    "x-ratelimit-remaining-minute": "134",
+    "x-ratelimit-remaining-hour": "1266",
+    "x-ratelimit-remaining-day": "14583",
+    "ratelimit-reset": "1",
+    "x-ratelimit-limit-second": "8",
+    "x-ratelimit-limit-minute": "150",
+    "x-ratelimit-limit-hour": "1500",
+    "x-ratelimit-limit-day": "15000",
+    "ratelimit-remaining": "7",
+    "ratelimit-limit": "8",
+    "x-ratelimit-remaining-second": "7"
+   },
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:48:08Z"
+  },
+  "r1_alp_gameversion": {
+   "source": "stratz",
+   "http": 200,
+   "ok": true,
+   "bytes": 965202,
+   "elapsed_s": 5.94,
+   "rate_limit": {
+    "x-ratelimit-remaining-minute": "133",
+    "x-ratelimit-remaining-hour": "1265",
+    "x-ratelimit-remaining-day": "14582",
+    "ratelimit-reset": "1",
+    "x-ratelimit-limit-second": "8",
+    "x-ratelimit-limit-minute": "150",
+    "x-ratelimit-limit-hour": "1500",
+    "x-ratelimit-limit-day": "15000",
+    "ratelimit-remaining": "7",
+    "ratelimit-limit": "8",
+    "x-ratelimit-remaining-second": "7"
+   },
+   "first_error": null,
+   "fetched_at": "2026-12-12T17:48:14Z"
+  }
+ },
+ "selection": {
+  "bfs_seeds": [
+   19744,
+   126186207,
+   157609647,
+   210190190,
+   338977573,
+   836585113
+  ],
+  "crosstalk_matches": [
+   9136436089,
+   9136252130,
+   9134117303
+  ]
+ }
+}
