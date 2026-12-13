@@ -42,24 +42,24 @@ questions and answers them separately:
 
 ## Pinned paths
 
-- [INDEX.md](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-008/DATA-002-S0-R1/INDEX.md)
-- [browse the directory](https://github.com/ForeverR10/iwangtest/tree/data-002-s0-r1-fix-008/DATA-002-S0-R1)
-- [REVIEW-NOTES.md](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-008/DATA-002-S0-R1/REVIEW-NOTES.md)
-- [evidence/denominator.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-008/DATA-002-S0-R1/evidence/denominator.txt)
-- [evidence/version.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-008/DATA-002-S0-R1/evidence/version.txt)
-- [evidence/lane-capability.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-008/DATA-002-S0-R1/evidence/lane-capability.txt)
-- [evidence/representativeness.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-008/DATA-002-S0-R1/evidence/representativeness.txt)
-- [evidence/pair-sufficiency.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-008/DATA-002-S0-R1/evidence/pair-sufficiency.txt)
-- [evidence/s0-correction.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-008/DATA-002-S0-R1/evidence/s0-correction.txt)
-- [evidence/questions.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-008/DATA-002-S0-R1/evidence/questions.txt)
-- [evidence/mutation-probes.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-008/DATA-002-S0-R1/evidence/mutation-probes.txt)
-- [evidence/claims-and-limits.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-008/DATA-002-S0-R1/evidence/claims-and-limits.txt)
-- [reports/report.json](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-008/DATA-002-S0-R1/reports/report.json)
-- [reports/tests.json](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-008/DATA-002-S0-R1/reports/tests.json)
-- [reports/tests-run.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-008/DATA-002-S0-R1/reports/tests-run.txt)
-- [reports/probe-matrix.json](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-008/DATA-002-S0-R1/reports/probe-matrix.json)
-- [changes-source.patch](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-008/DATA-002-S0-R1/changes-source.patch)
-- [samples-blob-shas.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-008/DATA-002-S0-R1/samples-blob-shas.txt)
+- [INDEX.md](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-009/DATA-002-S0-R1/INDEX.md)
+- [browse the directory](https://github.com/ForeverR10/iwangtest/tree/data-002-s0-r1-fix-009/DATA-002-S0-R1)
+- [REVIEW-NOTES.md](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-009/DATA-002-S0-R1/REVIEW-NOTES.md)
+- [evidence/denominator.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-009/DATA-002-S0-R1/evidence/denominator.txt)
+- [evidence/version.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-009/DATA-002-S0-R1/evidence/version.txt)
+- [evidence/lane-capability.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-009/DATA-002-S0-R1/evidence/lane-capability.txt)
+- [evidence/representativeness.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-009/DATA-002-S0-R1/evidence/representativeness.txt)
+- [evidence/pair-sufficiency.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-009/DATA-002-S0-R1/evidence/pair-sufficiency.txt)
+- [evidence/s0-correction.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-009/DATA-002-S0-R1/evidence/s0-correction.txt)
+- [evidence/questions.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-009/DATA-002-S0-R1/evidence/questions.txt)
+- [evidence/mutation-probes.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-009/DATA-002-S0-R1/evidence/mutation-probes.txt)
+- [evidence/claims-and-limits.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-009/DATA-002-S0-R1/evidence/claims-and-limits.txt)
+- [reports/report.json](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-009/DATA-002-S0-R1/reports/report.json)
+- [reports/tests.json](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-009/DATA-002-S0-R1/reports/tests.json)
+- [reports/tests-run.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-009/DATA-002-S0-R1/reports/tests-run.txt)
+- [reports/probe-matrix.json](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-009/DATA-002-S0-R1/reports/probe-matrix.json)
+- [changes-source.patch](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-009/DATA-002-S0-R1/changes-source.patch)
+- [samples-blob-shas.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-009/DATA-002-S0-R1/samples-blob-shas.txt)
 
 ## Reproduce without a token
 
@@ -112,7 +112,12 @@ name: one earlier cut accepted any run of letters, digits, dots and slashes as a
 the next accepted any run of hex characters as a commit, so in both cases a digit could leave
 the ledger inside something that only resembled a name. Every git id printed here is declared
 with the object it names and the number of times it appears, and the build resolves each one
-through `git rev-parse --verify` before anything is written. Nor is the check skipped for the
+through `git rev-parse --verify` before anything is written. Resolving is not identifying: a
+commit can exist and still be the wrong one, so the S0 id is pinned in full, checked against
+the commit the shipped S0 bundle records for itself -- and that record has to match the digest
+in the bundle's own `CHECKSUMS.sha256` -- and required to be an ancestor of the branch head,
+which is what makes the patch range the range from S0 to this branch rather than any two
+objects that happen to exist. Nor is the check skipped for the
 paragraphs under this table: only the table's own lines are exempt, because a figure added to
 the prose that follows it is a claim in exactly the way a cell is.
 `evidence/index-number-audit.txt` shows each of those decisions with the value it was checked

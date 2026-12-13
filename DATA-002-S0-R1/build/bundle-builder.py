@@ -32,9 +32,15 @@ SSH_KEY = os.environ.get("DOTA_BP_GIT_SSH_KEY", "").strip()
 POC_REL = "poc/POC-DATA-002-S0"
 POC = os.path.join(PRODUCT or ".", POC_REL)
 DELIV = "DATA-002-S0-R1"
-TAG = "data-002-s0-r1-fix-008"
-PREV_TAG = ("data-002-s0-r1-fix-007", "70d8d1f")
-S0_COMMIT = "7e36166"
+TAG = "data-002-s0-r1-fix-009"
+PREV_TAG = ("data-002-s0-r1-fix-008", "03fafd5")
+# The S0 baseline, by full object id. Seven characters are enough for a reader and not
+# enough for a check: `"7e36166".startswith("7e36166")` is true whatever the repository
+# holds, so the earlier test compared the constant with a value derived from itself and
+# established only that the string it typed was the string it typed. The identity is
+# pinned here in full, resolved back through git, and cross-checked against the commit
+# the shipped S0 bundle records for itself.
+S0_COMMIT = "7e36166cdd89c27b8870d6bc072deddb140b4823"
 REMOTE = os.environ.get("DOTA_BP_REMOTE", "ssh://git@github.com/ForeverR10/iwangtest.git")
 ENV = dict(os.environ, GIT_SSH_COMMAND=(
     "ssh %s-o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=accept-new"
@@ -61,25 +67,98 @@ BASE = _git("rev-parse", "main") if _HAS_PRODUCT else "0" * 40
 # string that looks like one.
 COMMIT_ALLOW = {
     "0cf85f1": ("commit id (branch head)", 2),
-    "7e36166": ("commit id (S0 parent)", 1),
+    "7e36166": ("commit id (S0 baseline)", 1),
     "7e36166..0cf85f1": ("commit id (patch range)", 1),
     "c659a9b": ("commit id (main, unmoved)", 1),
 }
 
 
 def check_declared_commits():
-    """Every declared id resolves, and it resolves to the commit it claims to be."""
+    """Every declared id resolves, and it resolves to the object the INDEX claims to name.
+
+    Existence is not identity, and identity is not the claim either: `c659a9b` is a real
+    commit and an ancestor of the branch head, so it would satisfy an ancestry test while
+    being the wrong baseline -- and the patch is cut from `S0..HEAD`, so the wrong baseline
+    silently changes what this round claims to have changed. The S0 id is pinned in full
+    and handed to `check_baseline`, which resolves it and cross-checks it against the S0
+    bundle this snapshot ships.
+    """
     if not _HAS_PRODUCT:
         return
+    resolved = {}
     for spec in COMMIT_ALLOW:
         for part in spec.split(".."):
-            subprocess.check_output(
-                ["git", "rev-parse", "--verify", part.rstrip("^") + "^{commit}"],
-                cwd=PRODUCT, stderr=subprocess.STDOUT)
-    for short, live in (("0cf85f1", COMMIT), ("c659a9b", BASE), ("7e36166", S0_COMMIT)):
-        assert live.startswith(short), (
-            "the INDEX declares %s but the repository says %s: a snapshot that names the "
-            "wrong object is a document its reader cannot reproduce" % (short, live[:12]))
+            short = part.rstrip("^")
+            try:
+                resolved[short] = subprocess.check_output(
+                    ["git", "rev-parse", "--verify", short + "^{commit}"],
+                    cwd=PRODUCT, stderr=subprocess.STDOUT).decode().strip()
+            except subprocess.CalledProcessError:
+                raise AssertionError(
+                    "the INDEX declares %r, but this checkout has no such commit: a snapshot "
+                    "that names an object nobody can resolve is a document its reader cannot "
+                    "reproduce" % short)
+    for short, live in (("0cf85f1", COMMIT), ("c659a9b", BASE)):
+        assert live == resolved[short], (
+            "the INDEX declares %s but the checkout says %s: a snapshot that names the "
+            "wrong object is a document its reader cannot reproduce" % (short, live))
+
+
+def check_baseline(product, work, commit, s0):
+    """The pinned commit is S0 -- not merely a commit -- and it is behind the branch head.
+
+    Four claims, none of which a comparison with itself can support:
+
+      * the pinned full id resolves to exactly itself, which also rules out a short pin
+        picking up an ambiguous prefix;
+      * the S0 bundle this snapshot ships records that same commit for itself, and its
+        reports/report.json still hashes to the digest in the bundle's own CHECKSUMS.
+        That is what makes the constant *the baseline* rather than an object that exists;
+      * the pinned commit is an ancestor of the branch head, so `S0..HEAD` is this round's
+        range rather than two unrelated objects;
+      * the range is non-empty, so there is a round to review.
+    """
+    try:
+        live = subprocess.check_output(
+            ["git", "rev-parse", "--verify", s0 + "^{commit}"],
+            cwd=product, stderr=subprocess.STDOUT).decode().strip()
+    except subprocess.CalledProcessError:
+        raise AssertionError(
+            "the S0 baseline is pinned to %s, which is not a commit in this checkout: the "
+            "patch would be cut from a range that does not exist" % s0)
+    assert live == s0, (
+        "the S0 baseline is pinned to %s but that id resolves to %s: the pin is not the "
+        "object it claims to name" % (s0, live))
+
+    bundle = os.path.join(work, "DATA-002-S0")
+    recorded_path = os.path.join(bundle, "reports", "report.json")
+    sums_path = os.path.join(bundle, "CHECKSUMS.sha256")
+    assert os.path.isfile(recorded_path) and os.path.isfile(sums_path), (
+        "the shipped DATA-002-S0 bundle is what identifies the baseline; without it there "
+        "is nothing to distinguish S0 from any other commit")
+    listed = [ln.split() for ln in open(sums_path, encoding="utf-8") if ln.strip()]
+    digest = [p[0] for p in listed
+              if len(p) == 2 and p[1].lstrip("*") == "DATA-002-S0/reports/report.json"]
+    assert digest, "DATA-002-S0/CHECKSUMS.sha256 does not cover reports/report.json"
+    got = sha256(recorded_path)
+    assert got == digest[0], (
+        "the S0 bundle's report.json does not match its own CHECKSUMS (%s vs %s), so it "
+        "cannot serve as the baseline anchor" % (got[:12], digest[0][:12]))
+    recorded = jload(recorded_path).get("commit", "")
+    assert recorded == s0, (
+        "the baseline is pinned to %s but the shipped S0 bundle records %s as its own "
+        "commit: the pinned object is not this round's baseline"
+        % (s0, recorded or "<no commit field>"))
+
+    rc = subprocess.call(["git", "merge-base", "--is-ancestor", s0, commit],
+                         cwd=product, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    assert rc == 0, (
+        "the pinned baseline %s is not an ancestor of the branch head %s, so `S0..HEAD` is "
+        "not this round's evolution" % (s0, commit))
+    assert s0 != commit, "the baseline and the head are the same commit: there is no round"
+    count = int(subprocess.check_output(
+        ["git", "rev-list", "--count", "%s..%s" % (s0, commit)], cwd=product).decode().strip())
+    assert count > 0, "`%s..%s` is empty: there is nothing to review" % (s0[:7], commit[:7])
 
 
 def jload(path):
@@ -983,6 +1062,10 @@ def main():
     if os.path.isdir(WORK):
         shutil.rmtree(WORK)
     subprocess.check_call(["git", "clone", "-q", REMOTE, WORK], env=ENV)
+    # The baseline claim needs the S0 bundle, which the clone brings, so it is checked
+    # here -- after the clone, before the first file of this snapshot is written, and
+    # long before CHECKSUMS.sha256, the commit and the tag.
+    check_baseline(PRODUCT, WORK, COMMIT, S0_COMMIT)
     out = os.path.join(WORK, DELIV)
     shutil.rmtree(out, ignore_errors=True)
     for d in ("evidence", "reports", "tools", "docs", "samples", "build"):
@@ -1163,7 +1246,12 @@ name: one earlier cut accepted any run of letters, digits, dots and slashes as a
 the next accepted any run of hex characters as a commit, so in both cases a digit could leave
 the ledger inside something that only resembled a name. Every git id printed here is declared
 with the object it names and the number of times it appears, and the build resolves each one
-through `git rev-parse --verify` before anything is written. Nor is the check skipped for the
+through `git rev-parse --verify` before anything is written. Resolving is not identifying: a
+commit can exist and still be the wrong one, so the S0 id is pinned in full, checked against
+the commit the shipped S0 bundle records for itself -- and that record has to match the digest
+in the bundle's own `CHECKSUMS.sha256` -- and required to be an ancestor of the branch head,
+which is what makes the patch range the range from S0 to this branch rather than any two
+objects that happen to exist. Nor is the check skipped for the
 paragraphs under this table: only the table's own lines are exempt, because a figure added to
 the prose that follows it is a claim in exactly the way a cell is.
 `evidence/index-number-audit.txt` shows each of those decisions with the value it was checked
@@ -1348,34 +1436,32 @@ stated rather than left to be discovered.
     if staged:
         subprocess.check_call(["git", "-c", "user.name=ds-flash", "-c", "user.email=ds-flash@local",
                                "commit", "-q", "-m",
-                               "DATA-002-S0-R1-FIX-008: a git id is a name only when it names an object, and only the table is exempt\n\n"
-                               "fix-007 compared all three columns and closed the path-shaped span, but a\n"
-                               "reviewer found two inputs the audit still did not read, and one count in\n"
-                               "its own report that described the wrong thing.\n\n"
-                               "One: a hex string was still taken for a commit on the strength of its\n"
-                               "shape. The rule was ^[0-9a-f]{7,40}$, so `deadbeef192` was a git object id\n"
-                               "and its digits left the ledger inside a name. Shape is not existence.\n"
-                               "The ids this INDEX prints are now declared with the object each names and\n"
-                               "the number of times it appears, and the build resolves every entry with\n"
-                               "`git rev-parse --verify` before it writes anything: a declared id is an\n"
-                               "object that exists and is the commit it claims to be, and any other hex\n"
-                               "string keeps its digits and fails the audit.\n\n"
-                               "Two: the stray-digit check skipped the whole 'Numbers a reader' section,\n"
-                               "from its heading to the next heading, rather than only the table's rows.\n"
-                               "Everything the document says under that table went unread, so a figure\n"
-                               "added there needed no source at all. Only the table lines are exempt now,\n"
-                               "and the paragraphs under it are audited like any other prose.\n\n"
-                               "Three: the Where-pointer tally counted the declared pointers instead of the\n"
-                               "cells printed in the table. Exact comparison already failed a wrong cell,\n"
-                               "so nothing slipped through, but the number did not describe the table it\n"
-                               "was printed beside. It now reads the cell.\n\n"
-                               "The guard ships nineteen negative tests instead of sixteen. The three added\n"
-                               "are a digit under the table, a hex string that names no object, and a\n"
-                               "declared commit id printed twice; the build still runs them before\n"
-                               "CHECKSUMS.sha256.\n\n"
-                               "Statistics, assertions, samples, evidence and S0 are untouched; the\n"
-                               "fourteen printed values are the same strings as fix-007.\n\n"
-                               "Snapshot supersedes data-002-s0-r1-fix-007 (%s), which stays published." % PREV_TAG[1]],
+                               "DATA-002-S0-R1-FIX-009: pin the baseline by full id, and prove it is the baseline\n\n"
+                               "fix-008 stopped calling any hex string a commit, but it pinned S0 as a\n"
+                               "seven-character constant and then asserted that the constant started with\n"
+                               "itself: S0_COMMIT was \"7e36166\" and the check compared it with a value\n"
+                               "derived from the same string, so it held whatever the checkout contained. The\n"
+                               "object was resolved first, so a nonexistent id did fail -- but existing is\n"
+                               "not the claim. c659a9b exists, is an ancestor of the branch head, and is not\n"
+                               "S0; pinning it would have cut the patch from a range covering 119 files\n"
+                               "instead of 16, and the bundle would have described a different round.\n\n"
+                               "The baseline is now the full id 7e36166cdd89c27b8870d6bc072deddb140b4823, and\n"
+                               "four things are checked before the first file of the snapshot is written: it\n"
+                               "resolves to exactly itself, so a short pin cannot pick up an ambiguous\n"
+                               "prefix; the shipped DATA-002-S0 bundle records the same commit for itself,\n"
+                               "and its report.json still hashes to the digest in that bundle's own\n"
+                               "CHECKSUMS, so the anchor is the published S0 rather than a local edit; it is\n"
+                               "an ancestor of the branch head, so the range is this round's evolution; and\n"
+                               "the range is non-empty.\n\n"
+                               "Honest limit: the other two ids are still checked by prefix against the live\n"
+                               "HEAD and main, and those values come from the same checkout the check reads,\n"
+                               "so they establish that the document agrees with the repository rather than\n"
+                               "proving it named the right branch. The baseline is the one where being right\n"
+                               "decided what the patch says.\n\n"
+                               "Statistics, assertions, samples, evidence and S0 are untouched; the fourteen\n"
+                               "printed values are the same strings as fix-008, and the nineteen INDEX\n"
+                               "negative tests are unchanged.\n\n"
+                               "Snapshot supersedes data-002-s0-r1-fix-008 (%s), which stays published." % PREV_TAG[1]],
                               cwd=WORK, env=ENV)
         subprocess.check_call(["git", "push", REMOTE, "main"], cwd=WORK, env=ENV)
     subprocess.run(["git", "tag", "-d", TAG], cwd=WORK, env=ENV, capture_output=True)
@@ -1384,33 +1470,38 @@ stated rather than left to be discovered.
     print("bundle head %s (staged this run: %s)" % (head[:7], staged))
     subprocess.check_call(["git", "-c", "user.name=ds-flash", "-c", "user.email=ds-flash@local",
                            "tag", "-a", TAG, "-m",
-                           "DATA-002-S0-R1-FIX-008 review bundle (snapshot)\n\n"
-                           "Supersedes snapshot data-002-s0-r1-fix-007 (%s), which is kept as published.\n"
+                           "DATA-002-S0-R1-FIX-009 review bundle (snapshot)\n\n"
+                           "Supersedes snapshot data-002-s0-r1-fix-008 (%s), which is kept as published.\n"
                            "Lineage: data-002-s0-r1 printed 1918.0%% and 9493.0%% (one value scaled\n"
                            "twice); fix-001 corrected the cells; fix-002 replaced containment with exact\n"
                            "equality; fix-003 corrected that inventory's own wording; fix-004 shipped the\n"
                            "builder; fix-005 and fix-006 made the audit positional and proved it bites;\n"
-                           "fix-007 compared all three columns and tightened the span rules.\n\n"
-                           "A reviewer then found two inputs that cut still did not read, and one count\n"
-                           "that described the wrong thing. First, a hex string was a commit id on the\n"
-                           "strength of its shape alone, so `deadbeef192` was a name and its digits left\n"
-                           "the ledger. The ids this INDEX prints are declared with the object each names\n"
-                           "and its occurrence count, and the build resolves every one with\n"
-                           "`git rev-parse --verify` before writing anything; any other hex string keeps\n"
-                           "its digits and fails. Second, the stray-digit check skipped the whole section\n"
-                           "rather than only the table's rows, leaving the paragraphs under the table\n"
-                           "unaudited, where a figure could sit with no source; only the table is exempt\n"
-                           "now. Third, the Where-pointer tally counted declared pointers instead of the\n"
-                           "cells printed beside it; exact comparison already caught a wrong cell, but\n"
-                           "the number did not describe the table, and it now reads the cell.\n"
-                           "It ships nineteen negative tests, including a digit under the table, a hex\n"
-                           "string that names no object, and a declared commit id printed twice, and the\n"
-                           "build runs them before CHECKSUMS.sha256. The published script carries no\n"
-                           "local paths and no key filename; those come from the environment, and every\n"
-                           "assert still runs ahead of the checksum write. The fourteen printed values,\n"
-                           "the statistics, the assertions, the samples and S0 are unchanged since\n"
-                           "fix-004.\n\n"
-                           "Product branch task/DATA-002-S0 = %s, parent S0 = %s, main = %s.\n"
+                           "fix-007 compared all three columns and tightened the span rules; fix-008\n"
+                           "declared the git ids instead of trusting a hex shape and narrowed the exempt\n"
+                           "range to the table's own rows.\n\n"
+                           "fix-008 still checked the baseline against itself. The S0 id was the constant\n"
+                           "\"7e36166\" and the assertion asked whether that constant began with \"7e36166\",\n"
+                           "which is true whatever the checkout holds. It resolved the object first, so an\n"
+                           "id that named nothing did fail -- but existing is not the claim being made.\n"
+                           "c659a9b exists, is an ancestor of the branch head, and is not S0; with it\n"
+                           "pinned, the patch would have been cut from a range of 119 files instead of 16\n"
+                           "and the snapshot would have described a different round.\n"
+                           "The baseline is now the full id 7e36166cdd89c27b8870d6bc072deddb140b4823, and\n"
+                           "four claims are checked before the snapshot writes its first file: the pin\n"
+                           "resolves to itself; the shipped DATA-002-S0 bundle records that same commit for\n"
+                           "itself and its report.json still matches the digest in that bundle's own\n"
+                           "CHECKSUMS; the commit is an ancestor of the branch head, so the patch range is\n"
+                           "this round's evolution; and the range is non-empty.\n"
+                           "The other two ids are still checked by prefix against the live HEAD and main.\n"
+                           "That shows the document agrees with the checkout; it does not prove the\n"
+                           "document named the right branch, and this note says so rather than implying\n"
+                           "otherwise. The baseline is the id where being right decided what the patch\n"
+                           "says.\n"
+                           "It still ships nineteen negative tests and still runs them before\n"
+                           "CHECKSUMS.sha256; the published script carries no local paths and no key\n"
+                           "filename; every assert runs ahead of the checksum write. The fourteen printed\n"
+                           "values, the statistics, the assertions, the samples and S0 are unchanged.\n\n"
+                           "Product branch task/DATA-002-S0 = %s, baseline S0 = %s, main = %s.\n"
                            "Verdict PARTIAL GO: Immortal All Pick Ranked is measurable at\n"
                            "%s matches/week (%.2f%% of the bracket), the ranked share inside it is\n"
                            "not measurable and is swept instead; the sample cannot supply\n"

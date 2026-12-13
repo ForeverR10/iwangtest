@@ -52,14 +52,14 @@ C. every digit outside the table is attributed where it stands: an inline-code
 
    inline code, ignored as names:
      bundle directory           DATA-002-S0-R1/                                          x1
-     commit id (S0 parent)      7e36166                                                  x1
+     commit id (S0 baseline)    7e36166                                                  x1
      commit id (branch head)    0cf85f1                                                  x2
      commit id (main, unmoved)  c659a9b                                                  x1
      commit id (patch range)    7e36166..0cf85f1                                         x1
      product branch             task/DATA-002-S0                                         x1
      product directory          poc/POC-DATA-002-S0                                      x1
      product file, not shipped  poc/POC-DATA-002-S0/docs/DATA-002-S0-R1-统计边界修正.md        x1
-     shipped file               CHECKSUMS.sha256                                         x2
+     shipped file               CHECKSUMS.sha256                                         x3
      shipped file               docs/DATA-002-S0-R1-boundaries.md                        x1
      shipped file               evidence/s0-correction.txt                               x1
      shipped file               tools/s0_report.py                                       x1
@@ -67,7 +67,7 @@ C. every digit outside the table is attributed where it stands: an inline-code
 
    declared names, with the count each must appear:
      PASS 0cf85f1                                                  x2 (declared x2)  commit id (branch head)
-     PASS 7e36166                                                  x1 (declared x1)  commit id (S0 parent)
+     PASS 7e36166                                                  x1 (declared x1)  commit id (S0 baseline)
      PASS 7e36166..0cf85f1                                         x1 (declared x1)  commit id (patch range)
      PASS DATA-002-S0-R1/                                          x1 (declared x1)  bundle directory
      PASS c659a9b                                                  x1 (declared x1)  commit id (main, unmoved)
@@ -77,7 +77,7 @@ C. every digit outside the table is attributed where it stands: an inline-code
      PASS task/DATA-002-S0                                         x1 (declared x1)  product branch
 
    prose identifiers on the allowlist:
-     PASS S0     x7
+     PASS S0     x10
      PASS R1     x3
      PASS L1     x1
      PASS L2     x1
@@ -94,7 +94,7 @@ C. every digit outside the table is attributed where it stands: an inline-code
      PASS line 71   mutations against the report   7
      PASS line 72   must still pass                61
      PASS line 78   so the bundle yields           78 81 59 61 81 81 61 61
-     PASS line 157  aggregates carry no rows for patch 192
+     PASS line 162  aggregates carry no rows for patch 192
 
    constants, with the count each must appear:
      PASS 002    x2 (declared x2)  the task id DATA-002, in the title and once in prose
