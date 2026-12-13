@@ -29,7 +29,7 @@
 ## 一致性怎么核
 
 ```bash
-sha256sum -c POC-REC-001-FIX-002/CHECKSUMS.sha256   # 在仓库根跑，20/20 OK
+sha256sum -c POC-REC-001-FIX-002/CHECKSUMS.sha256   # 在仓库根跑，12/12 OK
 ```
 
 逐文件 sha256 在 `MANIFEST.json` 的 `files[].sha256_head`；对得上 `files/` 与 `CHECKSUMS` 两处，就等于拿到了 `37bc2cb` 那 5 个文件的字节。
