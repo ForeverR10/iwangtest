@@ -1,0 +1,80 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ---- 系统 / 编辑器 ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# ---- 本地工具与大文件（不入库） ----
+*.exe
+tools/vrf/
+deliverables/*.zip
+
+# ---- 运行生成物 ----
+# 注：testdata/diag-out 中随交付包提交的少量证据图是基线的一部分；
+# 重跑 tools/recognize.py 会覆盖/新增该目录内容，新增图不必入库。
+testdata/diag-out/*-verify-*.png
+testdata/diag-out/*-boxes.png
+**/testdata/diag-out/*-boxes.png
+**/testdata/diag-out/*-verify-*.png
+
+# ---- R2 测试产出（脚本可重建，不入库）----
+# 合成图由 tools/synth_slots.py 生成；报告由 tools/test_r2.py 生成。
+**/testdata/synthetic/
+**/testdata/r2-report.json
+
+# ---- CV-002 测试产出 ----
+# 报告由 tools/test_cv002.py 生成。索引 data/client_assets_index.json 相反：
+# 它是交付物本身（可离线校验、可 diff），必须入库。
+**/testdata/cv002-report.json
+
+# ---- CV-003 测试产出 ----
+# 报告由 tools/test_cv003.py 生成；索引与模板库仍是交付物，入库。
+**/testdata/cv003-report.json
+
+# ---- CV-004-S0 审查产出 ----
+# 逐槽测量由 tools/audit_states.py 生成，结论写在 docs/15，JSON 不入库。
+**/testdata/state-audit.json
+
+# ---- CV-004-S1 回归基线产出 ----
+# 报告由 tools/test_cv004s1.py 生成，就地重测归档帧；冻结值写在 tools 里，JSON 不入库。
+**/testdata/cv004s1-report.json
+
+# ---- CV-005 契约测试产出 ----
+# 报告由 tools/test_cv005.py 生成，就地重测归档帧与合成记录，JSON 不入库。
+**/testdata/cv005-report.json
+
+# ---- DRAFT-001 状态模型测试产出 ----
+# 报告由 tools/test_draft001.py 生成，纯值场景、无归档帧，JSON 不入库。
+**/testdata/draft001-report.json
+
+# ---- CV-006 7029 重建测试产出 ----
+# 报告由 tools/test_cv006.py 生成；data/grid_order.json 与 client_assets_index.json
+# 相反，它们是交付物本身（带 7029 溯源戳），必须入库。
+**/testdata/cv006-report.json
+
+# ---- DATA-001 数据源验证产出 ----
+# 报告与断言输出由 tools/data001_report.py / test_data001.py 生成；样本 samples/ 入库，
+# 因为它们是"真实 API 返回"的证据本体。
+**/testdata/data001-report.json
+**/testdata/data001-tests.json
+
+# ---- .NET / C# 构建产物 ----
+# 由 dotnet build/test 生成，可由源码重建，不入库。
+bin/
+obj/
+TestResults/
+*.user
+*.suo

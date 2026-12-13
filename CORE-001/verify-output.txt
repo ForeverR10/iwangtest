@@ -1,0 +1,39 @@
+# CORE-001 — how the package was checked
+
+Everything below ran in the product repository or in a throwaway directory.
+No absolute path from this machine appears in this file.
+
+0. tree hashes, read from the product repository
+   $ git rev-parse c659a9b^{tree}    # base
+   c1079b3af1e5ded88f1247a0b1dc144804de0902
+   $ git rev-parse d7c1b08^{tree}    # head
+   d6ca8343dc2806b2109e0e582ce77915263d6346
+
+1. the base export hashes to the base tree
+   $ git archive c659a9b | tar -x ; git init ; git -c core.autocrlf=false add -A ; git write-tree
+   c1079b3af1e5ded88f1247a0b1dc144804de0902
+   MATCH
+
+2. applying changes.patch to that export reproduces the head tree, whole repository
+   $ git -c core.autocrlf=false apply -p1 --whitespace=nowarn changes.patch
+     -p1: the patch carries a/ b/ prefixes and the export root is the repository root.
+     core.autocrlf=false is not optional here: a plain apply rewrites added lines to
+     CRLF, which changes the hash without changing a character of content.
+     --whitespace=nowarn is for the three CLI-generated files that are CRLF on purpose;
+     their CR shows up as trailing whitespace in the diff.
+   d6ca8343dc2806b2109e0e582ce77915263d6346
+   MATCH: base + patch is the head commit, not just the touched files
+
+3. and it equals an independent export of the head commit
+
+4. every file in files/ is the head commit's copy at the same path
+   32 files identical
+
+5. the patch is reversible: applying it backwards to a head export lands on the base tree
+   $ git -c core.autocrlf=false apply -R -p1 --whitespace=nowarn changes.patch
+   the copy starts at the head tree: d6ca8343dc2806b2109e0e582ce77915263d6346
+   c1079b3af1e5ded88f1247a0b1dc144804de0902
+   MATCH the base tree: the patch is exactly the difference between the two commits
+
+RESULT: base + patch = head (whole-repository tree hash, plus diff -r); files/ = the
+head commit's 32 files; the patch reverses back to base. All four hold.

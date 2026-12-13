@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DotaBpAssistant.Core/DotaBpAssistant.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DotaBpAssistant.Core.Tests/DotaBpAssistant.Core.Tests.csproj" />
+  </Folder>
+</Solution>

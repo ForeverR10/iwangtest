@@ -1,0 +1,352 @@
+{
+  "package": "CORE-001",
+  "task": "CORE-001",
+  "what": "Read-only mirror of a product commit on branch task/CORE-001. Not a product commit, not a merge, not an acceptance. Published so the Core, its tests and the rulings it implements can be read over HTTPS without access to the private repository.",
+  "product_repo": {
+    "forgejo": "ssh://git@106.54.204.9:2222/iwang/DotaBpAssistant.git",
+    "base": {
+      "branch": "main",
+      "commit": "c659a9bcf767c9ee9f2b3334ecbbd1998c02222d",
+      "tree": "c1079b3af1e5ded88f1247a0b1dc144804de0902"
+    },
+    "head": {
+      "branch": "task/CORE-001",
+      "commit": "d7c1b08fc73badf462463b5194d83f3f9c4376a9",
+      "tree": "d6ca8343dc2806b2109e0e582ce77915263d6346"
+    },
+    "main_untouched": "c659a9bcf767c9ee9f2b3334ecbbd1998c02222d",
+    "earlier_branches_untouched": {
+      "task/REC-001-FIX-003": "d764855d88074b05531198f64b7fbb87b8719c92",
+      "task/REC-001-FIX-002": "37bc2cb5880ea507e53ddbf1f8e676927080f114"
+    },
+    "path_in_repo": "repository root (this task adds the first product code)"
+  },
+  "diff": {
+    "path": "changes.patch",
+    "base": "c659a9b",
+    "head": "d7c1b08",
+    "files": 32,
+    "insertions": 3355,
+    "deletions": 0,
+    "bytes": 141162,
+    "cr_bytes": 47,
+    "sha256": "66a869033c37b3e09ebc3bb101f1b30230e03cc97040638b6e56f25435c2561d"
+  },
+  "files": [
+    {
+      "path": ".gitignore",
+      "status": "modified",
+      "bytes": 2537,
+      "cr_bytes": 0,
+      "sha256_base": "0346221bfb1efc7c242da2020b8c6b1fb8a2a6d74a0b168a67f34c23a407328b",
+      "sha256_head": "3dadd6a88675d7d385183e2892e9e91dde3dbaf6f888b4e038604941b67f76f4",
+      "git_blob_sha1_head": "96d522201976aead57fe01baea851033b546b140"
+    },
+    {
+      "path": "DotaBpAssistant.slnx",
+      "status": "added",
+      "bytes": 271,
+      "cr_bytes": 8,
+      "sha256_base": null,
+      "sha256_head": "e96eac1ed3bbf532374fbe47fad679ecc2ecba1a2916b394409195cd04c6740d",
+      "git_blob_sha1_head": "1405c1b8ffee3f872cf4799db4b813cd24015f64"
+    },
+    {
+      "path": "src/DotaBpAssistant.Core/DotaBpAssistant.Core.csproj",
+      "status": "added",
+      "bytes": 411,
+      "cr_bytes": 15,
+      "sha256_base": null,
+      "sha256_head": "c338a6f24e9b0cea918c5337d414e83d1c1489e76c339f2258b3387d348f7af5",
+      "git_blob_sha1_head": "f1f8d90f4dcd2bcd32e548c56fdf448dfc1924db"
+    },
+    {
+      "path": "src/DotaBpAssistant.Core/Draft/DraftMode.cs",
+      "status": "added",
+      "bytes": 1642,
+      "cr_bytes": 0,
+      "sha256_base": null,
+      "sha256_head": "d3656131080b9ba5970962d0bf8615a4058b2ebed64693b4ca6f2113e122e999",
+      "git_blob_sha1_head": "b84f2ceb3ad4a1629959dd5c445b257c9dacc5dd"
+    },
+    {
+      "path": "src/DotaBpAssistant.Core/Draft/DraftOptions.cs",
+      "status": "added",
+      "bytes": 1449,
+      "cr_bytes": 0,
+      "sha256_base": null,
+      "sha256_head": "81e37ba1f5b252798dc825572f5877f0854d27fa7d32d95b264e4f37fa40fe0c",
+      "git_blob_sha1_head": "4f97803f547ec7ac154dde0f2ba9da08dd13a9fe"
+    },
+    {
+      "path": "src/DotaBpAssistant.Core/Draft/DraftRounds.cs",
+      "status": "added",
+      "bytes": 2070,
+      "cr_bytes": 0,
+      "sha256_base": null,
+      "sha256_head": "df9b5a62fff1ba0d52202b693e32a31ccdc22d31a9d5a052c936689c8cae9beb",
+      "git_blob_sha1_head": "c086d84f1d80c0560366d2fd847413c75d5b624d"
+    },
+    {
+      "path": "src/DotaBpAssistant.Core/Draft/DraftRuleException.cs",
+      "status": "added",
+      "bytes": 1046,
+      "cr_bytes": 0,
+      "sha256_base": null,
+      "sha256_head": "c17ae6160b8119056600726e8f5c77acf5ac1d45aeaad278348e7ea5dca45bc4",
+      "git_blob_sha1_head": "1efc472548226b769213ba3e04f0b2ee14b0ad22"
+    },
+    {
+      "path": "src/DotaBpAssistant.Core/Draft/DraftSession.Documents.cs",
+      "status": "added",
+      "bytes": 10002,
+      "cr_bytes": 0,
+      "sha256_base": null,
+      "sha256_head": "808e61c5ea63a03a5da67f055f65d22fff5d4d51b57d7274da4aad2489f05fa8",
+      "git_blob_sha1_head": "a86506bab4ce59e5762664e35bd608f0a7797ea1"
+    },
+    {
+      "path": "src/DotaBpAssistant.Core/Draft/DraftSession.cs",
+      "status": "added",
+      "bytes": 22005,
+      "cr_bytes": 0,
+      "sha256_base": null,
+      "sha256_head": "2a124c75111fcdc78bea45032e3bd273fab41347f80a9f835f4091a020f8affc",
+      "git_blob_sha1_head": "4d52566d231381becdfca4fed450a71667a8c1ed"
+    },
+    {
+      "path": "src/DotaBpAssistant.Core/Draft/EffectiveSlot.cs",
+      "status": "added",
+      "bytes": 662,
+      "cr_bytes": 0,
+      "sha256_base": null,
+      "sha256_head": "5121a6f43a7e742b5614c34f0b4142ead04b4035ad820f2eeb68253c84f46477",
+      "git_blob_sha1_head": "e309af7765b798189a5745cad0362ef8356da80a"
+    },
+    {
+      "path": "src/DotaBpAssistant.Core/Draft/HeroId.cs",
+      "status": "added",
+      "bytes": 2596,
+      "cr_bytes": 0,
+      "sha256_base": null,
+      "sha256_head": "e053f2f4cd83f96c53396a34656ba6e4e3632641ba667f2b2798e593b7b00b22",
+      "git_blob_sha1_head": "92c7b7bb32166f10d02f93c6bc3c33844ecd7c38"
+    },
+    {
+      "path": "src/DotaBpAssistant.Core/Draft/HeroPool.cs",
+      "status": "added",
+      "bytes": 3341,
+      "cr_bytes": 0,
+      "sha256_base": null,
+      "sha256_head": "5183e72ecdbc00914482894f8110b5627ba8b926671e1dc8fd80d6b39ed33049",
+      "git_blob_sha1_head": "ee75ef716549b872083586871ae40c2972524da1"
+    },
+    {
+      "path": "src/DotaBpAssistant.Core/Draft/Positions.cs",
+      "status": "added",
+      "bytes": 1873,
+      "cr_bytes": 0,
+      "sha256_base": null,
+      "sha256_head": "a05c9819c2f6eaaee1d836dedd2d285be20f1720d9fb94fb03c91f3c7fbf2106",
+      "git_blob_sha1_head": "7e6ab6cddc81a534c12cdeb48aaf7b92356efd26"
+    },
+    {
+      "path": "src/DotaBpAssistant.Core/Draft/Side.cs",
+      "status": "added",
+      "bytes": 657,
+      "cr_bytes": 0,
+      "sha256_base": null,
+      "sha256_head": "a8b3dd6e8c3c04c41d85b1ad8c4c6ecdb1aa45d03716c9dbb8d78dc130e194eb",
+      "git_blob_sha1_head": "1f9aa2a6b7cd7ecfff0c2d7a9d5975aceb40d36e"
+    },
+    {
+      "path": "src/DotaBpAssistant.Core/Draft/SlotId.cs",
+      "status": "added",
+      "bytes": 1603,
+      "cr_bytes": 0,
+      "sha256_base": null,
+      "sha256_head": "3f590f9637de3c4eb2ab8df42b1783fd1a24483a39ac68ecc3032cea1987a325",
+      "git_blob_sha1_head": "fe557a89208f133108e0fe70b42740e4775772fe"
+    },
+    {
+      "path": "src/DotaBpAssistant.Core/Draft/SlotOverride.cs",
+      "status": "added",
+      "bytes": 2614,
+      "cr_bytes": 0,
+      "sha256_base": null,
+      "sha256_head": "f17e4ef52557b71a39a046cfc748a50ff743ce1ff9625792f18f3c7b1ee64982",
+      "git_blob_sha1_head": "c862d006a8b76aec34ac0b399596154598e1a639"
+    },
+    {
+      "path": "src/DotaBpAssistant.Core/Draft/SlotStates.cs",
+      "status": "added",
+      "bytes": 2945,
+      "cr_bytes": 0,
+      "sha256_base": null,
+      "sha256_head": "2bdb5b448b8abb67be5bcd8010c0d942f4f839ca098e34caae0551273f56ac9c",
+      "git_blob_sha1_head": "0eb5c125f13ae127d51b1f581be94c5ee54df127"
+    },
+    {
+      "path": "src/DotaBpAssistant.Core/README.md",
+      "status": "added",
+      "bytes": 10916,
+      "cr_bytes": 0,
+      "sha256_base": null,
+      "sha256_head": "9ce35ec780e838cd7c5322b72ee32aab230b6623d15409996b884086e790cc7b",
+      "git_blob_sha1_head": "157278745c6be0f2220c1a55b5f2a44a40af5878"
+    },
+    {
+      "path": "src/DotaBpAssistant.Core/Serialization/DraftDocuments.cs",
+      "status": "added",
+      "bytes": 5525,
+      "cr_bytes": 0,
+      "sha256_base": null,
+      "sha256_head": "62fa1984bc79c0244f8510a9445b012d339c7f6b3fe17b7c8e536e8e343d7bde",
+      "git_blob_sha1_head": "deee5db6ae64a85f3f9b02263513e5a737615116"
+    },
+    {
+      "path": "src/DotaBpAssistant.Core/Serialization/DraftJson.cs",
+      "status": "added",
+      "bytes": 3836,
+      "cr_bytes": 0,
+      "sha256_base": null,
+      "sha256_head": "022fb7f6b758d22e86ea815ea96c711d7e8d1df206c71a38926cf92ddc19a5ba",
+      "git_blob_sha1_head": "fd1cdd858903d5c0e90ad8853f4e0443f0d2bcf9"
+    },
+    {
+      "path": "tests/DotaBpAssistant.Core.Tests/BoundaryTests.cs",
+      "status": "added",
+      "bytes": 3071,
+      "cr_bytes": 0,
+      "sha256_base": null,
+      "sha256_head": "91c7302e1bdd6910fc737f49caed804c38246397c91df3407fee086747b9bb8a",
+      "git_blob_sha1_head": "5d631aedba74219e1ab0f8d0792888c4aa20bfb3"
+    },
+    {
+      "path": "tests/DotaBpAssistant.Core.Tests/DotaBpAssistant.Core.Tests.csproj",
+      "status": "added",
+      "bytes": 762,
+      "cr_bytes": 24,
+      "sha256_base": null,
+      "sha256_head": "0379dda4aa0dbaa279d514cc6c7cc62b51042ffad8ab2c1c2da580f1218db891",
+      "git_blob_sha1_head": "09b8fbba9cac8af761ee1d1122fe7e239f5951d2"
+    },
+    {
+      "path": "tests/DotaBpAssistant.Core.Tests/HeroPoolTests.cs",
+      "status": "added",
+      "bytes": 5713,
+      "cr_bytes": 0,
+      "sha256_base": null,
+      "sha256_head": "7b5927702c5af376ec5e6f205348c10af40cb1baca60486e4f0d1c9e3236ae93",
+      "git_blob_sha1_head": "d0a9c7a409661cb2867e7198e5fc562c0ee697f1"
+    },
+    {
+      "path": "tests/DotaBpAssistant.Core.Tests/IllegalTransitionTests.cs",
+      "status": "added",
+      "bytes": 3402,
+      "cr_bytes": 0,
+      "sha256_base": null,
+      "sha256_head": "5218202b0f94f4857cd5bd3bffbfb6ee65442448124ae0d9470f68eb240d6776",
+      "git_blob_sha1_head": "05bc15008c6dfe49f926a4daf47cbe15ea55d4d5"
+    },
+    {
+      "path": "tests/DotaBpAssistant.Core.Tests/ModeTests.cs",
+      "status": "added",
+      "bytes": 4125,
+      "cr_bytes": 0,
+      "sha256_base": null,
+      "sha256_head": "dcc5423a46178f11b035d770d602223a90a16d8d950e663c7010e740fe88cbb8",
+      "git_blob_sha1_head": "c6ce3f57cb8a00d093323206768d43780bcd2a2d"
+    },
+    {
+      "path": "tests/DotaBpAssistant.Core.Tests/OverrideTests.cs",
+      "status": "added",
+      "bytes": 7728,
+      "cr_bytes": 0,
+      "sha256_base": null,
+      "sha256_head": "2e127b48d0c2ba90fc9459fdfbcbb8f0d3b17ed7b598fcbec764cf0089710df3",
+      "git_blob_sha1_head": "112b18354904da821ec70489f207e2d92fae3dd0"
+    },
+    {
+      "path": "tests/DotaBpAssistant.Core.Tests/PositionTests.cs",
+      "status": "added",
+      "bytes": 5598,
+      "cr_bytes": 0,
+      "sha256_base": null,
+      "sha256_head": "969bdef1b51539c1960bc3ab025183fdeb4167b1e1de6d40a912f706f2e16a9d",
+      "git_blob_sha1_head": "136a6f1ebfe136899c9fd954bc4162ff612798b5"
+    },
+    {
+      "path": "tests/DotaBpAssistant.Core.Tests/RoundFlowTests.cs",
+      "status": "added",
+      "bytes": 4651,
+      "cr_bytes": 0,
+      "sha256_base": null,
+      "sha256_head": "f5f402d1464faf20d2a7cfbd56020f8f480212c81cdf3294aee10ad3856fa408",
+      "git_blob_sha1_head": "889a773f127b2795a3fbb82aa69c23d372f94749"
+    },
+    {
+      "path": "tests/DotaBpAssistant.Core.Tests/SerializationTests.cs",
+      "status": "added",
+      "bytes": 9167,
+      "cr_bytes": 0,
+      "sha256_base": null,
+      "sha256_head": "ae1fd0ecdefbcb8066d653255ad18fefc7b031b70a4fbc8de524f754e28a52ef",
+      "git_blob_sha1_head": "cee886a6b0428041c063907d2a80c72b79dccf44"
+    },
+    {
+      "path": "tests/DotaBpAssistant.Core.Tests/SlotStateTests.cs",
+      "status": "added",
+      "bytes": 2982,
+      "cr_bytes": 0,
+      "sha256_base": null,
+      "sha256_head": "72090acc1db99f818bc08573bddedef82ea079e2639a6806662e52b4b91d5e18",
+      "git_blob_sha1_head": "11dfdb9e1184618ff2027a6401d8b2d7e5369517"
+    },
+    {
+      "path": "tests/DotaBpAssistant.Core.Tests/StatelessBehaviourTests.cs",
+      "status": "added",
+      "bytes": 2736,
+      "cr_bytes": 0,
+      "sha256_base": null,
+      "sha256_head": "91894e5e5016ece18c0b1290731b9e74989d528b605a0d24970f4b2aa6a5365b",
+      "git_blob_sha1_head": "a26a0d0b69c1f8ce2a6e12563db946b249bf7249"
+    },
+    {
+      "path": "tests/DotaBpAssistant.Core.Tests/TestDrafts.cs",
+      "status": "added",
+      "bytes": 4493,
+      "cr_bytes": 0,
+      "sha256_base": null,
+      "sha256_head": "2b3673480cde4426a40583f68d152a8854b0d00fe8951d90da6f521ee77b0d1e",
+      "git_blob_sha1_head": "7559ef05a5b4c66ba82636e68dff6c52ffc60106"
+    }
+  ],
+  "tree_identity": {
+    "claim": "base tree + changes.patch reproduces the head tree, byte for byte, for the whole repository (not just the touched files)",
+    "how": "export c659a9b with git archive, git add, read the tree hash, apply changes.patch with -p1, git add, read it again; both are compared with git rev-parse above",
+    "second_claim": "each file in files/ is the head commit's copy of that path at the same relative path",
+    "caveat": "files/ holds the 32 paths this commit touches, so its own tree hash is not the repository tree; the per-file comparison and the patch round trip are the evidence",
+    "evidence": "verify-output.txt"
+  },
+  "tests": {
+    "framework": "xunit 2.9.3 on net10.0",
+    "result": "102 passed, 0 failed, 0 skipped",
+    "command": "dotnet test DotaBpAssistant.slnx",
+    "evidence": "test-output.txt"
+  },
+  "dependencies": [
+    {
+      "name": "Stateless",
+      "version": "5.20.1",
+      "license": "Apache-2.0",
+      "why": "stage transitions and stage-level guards only"
+    }
+  ],
+  "not_included": {
+    "build output": "bin/ and obj/ are generated, not published",
+    "other POC material": "unchanged by this commit; not copied here",
+    "secrets": "none; this mirror is public"
+  },
+  "checksums": "CHECKSUMS.sha256 lists every file here except itself, with root-relative paths"
+}
