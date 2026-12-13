@@ -1,0 +1,24 @@
+base     c659a9b c1079b3af1e5ded88f1247a0b1dc144804de0902
+reviewed d7c1b08 d6ca8343dc2806b2109e0e582ce77915263d6346
+head     cfce376 200d2a89b159ced216ca9a6d2ce7da7667003919
+
+--- 1. base + changes.patch (forward and reverse) --------------------
+[MATCH] base: export c659a9b hashes to c1079b3af1e5ded88f1247a0b1dc144804de0902  (expected c1079b3af1e5ded88f1247a0b1dc144804de0902)
+[MATCH] base: c659a9b + patch -> tree  200d2a89b159ced216ca9a6d2ce7da7667003919 (expected 200d2a89b159ced216ca9a6d2ce7da7667003919)
+[MATCH] base: patch applied backwards returns to c659a9b
+
+--- 2. reviewed + revision.patch (forward and reverse) --------------
+[MATCH] reviewed: export d7c1b08 hashes to d6ca8343dc2806b2109e0e582ce77915263d6346  (expected d6ca8343dc2806b2109e0e582ce77915263d6346)
+[MATCH] reviewed: d7c1b08 + patch -> tree  200d2a89b159ced216ca9a6d2ce7da7667003919 (expected 200d2a89b159ced216ca9a6d2ce7da7667003919)
+[MATCH] reviewed: patch applied backwards returns to d7c1b08
+
+--- 3. patched base vs an independent export of head ----------------
+[MATCH] every file of patched-base equals head-export, by hash
+
+--- 4. files/ equals head, byte for byte ----------------------------
+[MATCH] 11 files in files/ compare equal to head
+
+--- 5. files/ lists exactly the paths revision.patch touches --------
+[MATCH] files/ == paths in revision.patch
+
+ALL CHECKS PASSED

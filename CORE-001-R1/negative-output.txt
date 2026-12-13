@@ -1,0 +1,30 @@
+==============================================================================
+A: the duplicate check stops exempting the target slot
+  file: src/DotaBpAssistant.Core/Draft/DraftSession.cs
+  suite exit: 1   red tests: 3
+    - PickRecordTests.A_pick_can_be_registered_after_vision_has_already_seen_it
+    - PickRecordTests.A_submit_does_not_downgrade_a_reading_that_says_confirmed
+    - PickRecordTests.A_submit_leaves_the_reading_it_was_made_on_top_of
+  caught by the intended test(s)
+==============================================================================
+B: the 2-2-1 history check is dropped from Restore
+  file: src/DotaBpAssistant.Core/Draft/DraftSession.Documents.cs
+  suite exit: 1   red tests: 5
+    - SnapshotValidationTests.A_closed_round_that_is_not_fully_revealed_is_refused
+    - SnapshotValidationTests.A_pick_in_a_round_that_has_not_started_is_refused
+    - SnapshotValidationTests.A_side_that_holds_more_picks_than_the_round_allows_is_refused
+    - SnapshotValidationTests.A_snapshot_that_claims_round_two_without_finishing_round_one_is_refused
+    - SnapshotValidationTests.A_snapshot_that_skips_to_the_final_round_is_refused
+  caught by the intended test(s)
+==============================================================================
+C: Reveal confirms the latest reading instead of the pick record
+  file: src/DotaBpAssistant.Core/Draft/DraftSession.cs
+  suite exit: 1   red tests: 5
+    - PickRecordTests.Reveal_confirms_the_pick_record_not_the_reading
+    - SerializationTests.A_restored_session_produces_an_identical_context
+    - SerializationTests.A_snapshot_restores_the_stage_and_the_picks
+    - SnapshotValidationTests.A_completed_draft_round_trips_unchanged
+    - SnapshotValidationTests.A_restored_round_two_snapshot_still_finishes_two_two_one
+  caught by the intended test(s)
+==============================================================================
+ALL MUTATIONS CAUGHT

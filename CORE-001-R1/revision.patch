@@ -1,0 +1,1643 @@
+diff --git a/src/DotaBpAssistant.Core/Draft/DraftRounds.cs b/src/DotaBpAssistant.Core/Draft/DraftRounds.cs
+index c086d84..72ba101 100644
+--- a/src/DotaBpAssistant.Core/Draft/DraftRounds.cs
++++ b/src/DotaBpAssistant.Core/Draft/DraftRounds.cs
+@@ -41,7 +41,13 @@ public static class DraftRounds
+     public const int PicksPerSideTotal = 5;
+ 
+     /// <summary>Picks each side must hold before a round can be revealed.</summary>
+-    public static readonly IReadOnlyList<int> PicksPerSidePerRound = new[] { 2, 2, 1 };
++    /// <remarks>
++    /// A read-only wrapper, not the array itself: this field is <c>static readonly</c>, so a
++    /// caller who cast it back to <c>int[]</c> could change the shape of every draft in the
++    /// process.
++    /// </remarks>
++    public static readonly IReadOnlyList<int> PicksPerSidePerRound =
++        Array.AsReadOnly(new[] { 2, 2, 1 });
+ 
+     public static int RoundNumber(DraftStage stage) => stage switch
+     {
+diff --git a/src/DotaBpAssistant.Core/Draft/DraftSession.Documents.cs b/src/DotaBpAssistant.Core/Draft/DraftSession.Documents.cs
+index a86506b..ef132f0 100644
+--- a/src/DotaBpAssistant.Core/Draft/DraftSession.Documents.cs
++++ b/src/DotaBpAssistant.Core/Draft/DraftSession.Documents.cs
+@@ -91,6 +91,7 @@ public sealed partial class DraftSession
+                 HeroId = observation?.Hero?.Value,
+                 Confirmation = observation?.Confirmation ?? ConfirmationState.Unknown,
+                 SubmittedRound = _submittedRound.TryGetValue(slot, out var round) ? round : null,
++                SubmittedHero = _pickedHeroes.TryGetValue(slot, out var picked) ? picked.Value : null,
+                 Revealed = _revealed.Contains(slot),
+                 RevealedHero = _revealedHeroes.TryGetValue(slot, out var revealedHero) ? revealedHero.Value : null,
+                 Override = ToOverrideSnapshot(_overrides.GetValueOrDefault(slot)),
+@@ -120,80 +121,384 @@ public sealed partial class DraftSession
+     }
+ 
+     /// <summary>
+-    /// Rebuilds a session from a snapshot. Validates the document before using any of it, and
+-    /// refuses documents whose slots contradict themselves.
++    /// Rebuilds a session from a snapshot, refusing any document whose state is not a legal
++    /// draft.
+     /// </summary>
++    /// <remarks>
++    /// <para>
++    /// Nothing is repaired and nothing is guessed. A snapshot that fails a check is rejected
++    /// with <see cref="DraftDocumentException"/>, because a resumed draft that is quietly
++    /// "fixed" would keep producing plausible but wrong picks.
++    /// </para>
++    /// <para>
++    /// The checks run from the document's shape to the draft's history, each stage assuming
++    /// the previous one: kind and version, then enums and ranges, then the ten slots, then
++    /// what each slot says about itself, then whether the round structure could have been
++    /// produced by playing 2-2-1. Only then is a session constructed.
++    /// </para>
++    /// </remarks>
+     public static DraftSession Restore(DraftSnapshot snapshot)
+     {
+         if (snapshot is null) throw new ArgumentNullException(nameof(snapshot));
+ 
+-        if (snapshot.Kind != DraftSnapshot.DocumentKind)
+-            throw new DraftDocumentException(
+-                "wrong_kind", $"expected kind '{DraftSnapshot.DocumentKind}', got '{snapshot.Kind}'");
++        RequireDocument(snapshot);
+ 
+-        if (snapshot.SchemaVersion != DraftJson.SchemaVersion)
+-            throw new DraftDocumentException(
+-                "unsupported_schema_version",
+-                $"the draft snapshot is schema_version {snapshot.SchemaVersion}; this build reads {DraftJson.SchemaVersion}");
++        var slots = ReadSlots(snapshot.Slots);
++        var markers = ReadMarkers(snapshot.Mode, snapshot.QueueMarkers);
++        var me = ReadMe(snapshot.Me);
++        var pool = ReadPool(snapshot.Pool);
+ 
+-        var markers = new Dictionary<SlotId, LanePosition>();
+-        foreach (var (key, position) in snapshot.QueueMarkers ?? new Dictionary<string, LanePosition>())
+-            markers[SlotId.Parse(key)] = position;
++        ValidateSlots(slots, me);
++        ValidateRounds(snapshot.Stage, slots);
+ 
+         var options = new DraftOptions
+         {
+             Mode = snapshot.Mode,
+-            Pool = snapshot.Pool is { State: HeroPoolState.Known } known
+-                ? HeroPool.Known((known.Heroes ?? Array.Empty<string>()).Select(HeroId.Parse))
+-                : HeroPool.Unknown,
+-            Banned = (snapshot.Banned ?? Array.Empty<string>()).Select(HeroId.Parse).ToArray(),
+-            Unavailable = (snapshot.Unavailable ?? Array.Empty<string>()).Select(HeroId.Parse).ToArray(),
++            Pool = pool,
++            Banned = ReadHeroes(snapshot.Banned, "banned"),
++            Unavailable = ReadHeroes(snapshot.Unavailable, "unavailable"),
+             QueueMarkers = markers,
+-            Me = snapshot.Me is SlotRef me ? new SlotId(me.Side, me.Slot) : null,
++            Me = me,
+         };
+ 
+         var session = new DraftSession(options, snapshot.Stage, snapshot.Revision);
+-        var seen = new HashSet<SlotId>();
+ 
+-        foreach (var slot in snapshot.Slots ?? Array.Empty<SlotSnapshot>())
++        foreach (var slot in slots.Values)
++        {
++            if (slot.HasObservation)
++                session._observed[slot.Id] = new SlotObservation(slot.Presence, slot.Hero, slot.Confirmation);
++
++            if (slot.SubmittedHero is { } submitted) session._pickedHeroes[slot.Id] = submitted;
++            if (slot.SubmittedRound is int round) session._submittedRound[slot.Id] = round;
++            if (slot.Revealed) session._revealed.Add(slot.Id);
++            if (slot.RevealedHero is { } revealed) session._revealedHeroes[slot.Id] = revealed;
++            if (slot.Override is { } active) session._overrides[slot.Id] = active;
++            if (slot.LastRevoked is { } revoked) session._lastRevoked[slot.Id] = revoked;
++            if (slot.ManualPosition is LanePosition manual) session._manualPositions[slot.Id] = manual;
++            if (slot.InferredPosition is LanePosition inferred) session._inferredPositions[slot.Id] = inferred;
++        }
++
++        return session;
++    }
++
++    // ------------------------------------------------------------------ restore: validation
++
++    /// <summary>A snapshot slot after parsing: the same facts, with hero ids already checked.</summary>
++    private sealed record ValidatedSlot(
++        SlotId Id,
++        bool HasObservation,
++        PresenceState Presence,
++        HeroId? Hero,
++        ConfirmationState Confirmation,
++        int? SubmittedRound,
++        HeroId? SubmittedHero,
++        bool Revealed,
++        HeroId? RevealedHero,
++        SlotOverride? Override,
++        SlotOverride? LastRevoked,
++        LanePosition? ManualPosition,
++        LanePosition? InferredPosition);
++
++    private static DraftDocumentException Invalid(string code, string message) => new(code, message);
++
++    private static void RequireDocument(DraftSnapshot snapshot)
++    {
++        if (snapshot.Kind != DraftSnapshot.DocumentKind)
++            throw Invalid("wrong_kind", $"expected kind '{DraftSnapshot.DocumentKind}', got '{snapshot.Kind}'");
++
++        if (snapshot.SchemaVersion != DraftJson.SchemaVersion)
++            throw Invalid(
++                "unsupported_schema_version",
++                $"the draft snapshot is schema_version {snapshot.SchemaVersion}; this build reads {DraftJson.SchemaVersion}");
++
++        if (!Enum.IsDefined(snapshot.Mode))
++            throw Invalid("invalid_mode", $"'{snapshot.Mode}' is not a draft mode");
++
++        if (!Enum.IsDefined(snapshot.Stage))
++            throw Invalid("invalid_stage", $"'{snapshot.Stage}' is not a draft stage");
++
++        if (snapshot.Revision < 0)
++            throw Invalid("invalid_revision", $"revision {snapshot.Revision} is negative");
++
++        // A document this build writes always lists ten slots. Zero would otherwise pass as
++        // "an empty draft", which is a different thing from a draft whose slots were lost.
++        if (snapshot.Slots is null)
++            throw Invalid("incomplete_slots", "the snapshot has no slot list at all");
++    }
++
++    private static Dictionary<SlotId, ValidatedSlot> ReadSlots(IReadOnlyList<SlotSnapshot>? list)
++    {
++        var map = new Dictionary<SlotId, ValidatedSlot>(SlotId.SlotsPerSide * 2);
++
++        foreach (var slot in list ?? Array.Empty<SlotSnapshot>())
+         {
++            if (!Enum.IsDefined(slot.Side))
++                throw Invalid("invalid_side", $"slot side '{slot.Side}' is not a side");
++
++            if (slot.Slot is < 0 or >= SlotId.SlotsPerSide)
++                throw Invalid("invalid_slot_index", $"slot index {slot.Slot} is outside 0..{SlotId.SlotsPerSide - 1}");
++
+             var id = new SlotId(slot.Side, slot.Slot);
+-            if (!seen.Add(id))
+-                throw new DraftDocumentException("duplicate_slot", $"{id} appears more than once in the snapshot");
++            if (map.ContainsKey(id))
++                throw Invalid("duplicate_slot", $"{id} appears more than once in the snapshot");
+ 
+-            if (!slot.HasObservation && slot.HeroId is not null)
+-                throw new DraftDocumentException(
+-                    "inconsistent_slot", $"{id} carries a hero but no observation to hold it");
++            if (!Enum.IsDefined(slot.Presence))
++                throw Invalid("invalid_presence", $"{id} has presence '{slot.Presence}'");
+ 
+-            if (slot.Revealed && slot.SubmittedRound is null)
+-                throw new DraftDocumentException(
+-                    "inconsistent_slot", $"{id} is marked revealed but has no submitted round");
++            if (!Enum.IsDefined(slot.Confirmation))
++                throw Invalid("invalid_confirmation", $"{id} has confirmation '{slot.Confirmation}'");
+ 
+-            if (slot.HasObservation)
++            var hero = slot.HeroId is null ? null : ReadHero(slot.HeroId, $"{id} observation");
++            var submittedHero = slot.SubmittedHero is null ? null : ReadHero(slot.SubmittedHero, $"{id} submitted hero");
++            var revealedHero = slot.RevealedHero is null ? null : ReadHero(slot.RevealedHero, $"{id} revealed hero");
++
++            map[id] = new ValidatedSlot(
++                id,
++                slot.HasObservation,
++                slot.Presence,
++                hero,
++                slot.Confirmation,
++                slot.SubmittedRound,
++                submittedHero,
++                slot.Revealed,
++                revealedHero,
++                RestoreOverride(id, slot.Override, expectedRevoked: false),
++                RestoreOverride(id, slot.LastRevoked, expectedRevoked: true),
++                ReadStoredPosition(slot.ManualPosition, id, "manual"),
++                ReadStoredPosition(slot.InferredPosition, id, "inferred"));
++        }
++
++        var expected = SlotId.SlotsPerSide * 2;
++        if (map.Count != expected)
++            throw Invalid(
++                "incomplete_slots",
++                $"the snapshot describes {map.Count} slots; a draft has {expected} (5 per side, no duplicates)");
++
++        return map;
++    }
++
++    private static void ValidateSlots(Dictionary<SlotId, ValidatedSlot> slots, SlotId? me)
++    {
++        foreach (var slot in slots.Values)
++        {
++            var id = slot.Id;
++
++            // `has_observation` is the difference between "read as empty" and "never read".
++            // A document that claims no reading but supplies presence, a hero or a
++            // confirmation is trying to have it both ways.
++            if (!slot.HasObservation)
++            {
++                if (slot.Presence != PresenceState.NotDrawn || slot.Hero is not null
++                    || slot.Confirmation != ConfirmationState.Unknown)
++                    throw Invalid(
++                        "inconsistent_slot",
++                        $"{id} has no observation, so it cannot carry presence '{slot.Presence}', a hero, or confirmation '{slot.Confirmation}'");
++            }
++            else if (slot.Hero is not null && slot.Presence != PresenceState.Occupied)
+             {
+-                session._observed[id] = new SlotObservation(
+-                    slot.Presence,
+-                    slot.HeroId is null ? null : HeroId.Parse(slot.HeroId),
+-                    slot.Confirmation);
++                throw Invalid("inconsistent_slot", $"{id} carries a hero in a slot read as {slot.Presence}");
+             }
+ 
+             if (slot.SubmittedRound is int round)
+-                session._submittedRound[id] = round;
++            {
++                if (round is < 1 or > DraftRounds.RoundsTotal)
++                    throw Invalid("invalid_submitted_round", $"{id} was submitted in round {round}; rounds are 1..{DraftRounds.RoundsTotal}");
++
++                if (slot.SubmittedHero is null)
++                    throw Invalid("inconsistent_slot", $"{id} has a submitted round but no submitted hero");
++            }
++            else if (slot.SubmittedHero is not null)
++            {
++                throw Invalid("inconsistent_slot", $"{id} carries a submitted hero but no submitted round");
++            }
++
+             if (slot.Revealed)
+-                session._revealed.Add(id);
+-            if (slot.RevealedHero is not null)
+-                session._revealedHeroes[id] = HeroId.Parse(slot.RevealedHero);
+-            if (RestoreOverride(id, slot.Override) is { } active)
+-                session._overrides[id] = active;
+-            if (RestoreOverride(id, slot.LastRevoked) is { } revoked)
+-                session._lastRevoked[id] = revoked;
+-            if (slot.ManualPosition is LanePosition manual)
+-                session._manualPositions[id] = manual;
+-            if (slot.InferredPosition is LanePosition inferred)
+-                session._inferredPositions[id] = inferred;
++            {
++                if (slot.SubmittedRound is null)
++                    throw Invalid("inconsistent_slot", $"{id} is marked revealed but has no submitted round");
++
++                if (slot.RevealedHero is null)
++                    throw Invalid("inconsistent_slot", $"{id} is revealed but names no hero");
++
++                // Reveal copies the pick record, so the two can never disagree. A document
++                // where they do was not produced by this machine.
++                if (!slot.RevealedHero.Equals(slot.SubmittedHero))
++                    throw Invalid(
++                        "inconsistent_slot",
++                        $"{id} was revealed with {slot.RevealedHero.Value} but its pick record says {slot.SubmittedHero!.Value}");
++            }
++            else if (slot.RevealedHero is not null)
++            {
++                throw Invalid("inconsistent_slot", $"{id} names a revealed hero but is not revealed");
++            }
++
++            ValidateOverride(id, slot.Override, expectedRevoked: false);
++            ValidateOverride(id, slot.LastRevoked, expectedRevoked: true);
++
++            if (slot.InferredPosition is not null && me is SlotId mine && mine.Equals(id))
++                throw Invalid(
++                    "inferred_not_allowed_for_me",
++                    $"{id} is your own slot; a snapshot cannot put an inference there (Q4)");
+         }
++    }
+ 
+-        return session;
++    /// <summary>
++    /// The only thing left to check once <see cref="RestoreOverride"/> has built the object:
++    /// which of the two correction fields it came from.
++    /// </summary>
++    private static void ValidateOverride(SlotId id, SlotOverride? over, bool expectedRevoked)
++    {
++        if (over is null) return;
++
++        if (over.Revoked != expectedRevoked)
++            throw Invalid(
++                "inconsistent_slot",
++                expectedRevoked
++                    ? $"{id} has an active correction in the 'last revoked' field"
++                    : $"{id} has a revoked correction in the active correction field");
++    }
++
++    /// <summary>
++    /// The 2-2-1 history check: a snapshot may only describe a draft that could have been
++    /// played, not one that skipped a round or bought extra picks.
++    /// </summary>
++    private static void ValidateRounds(DraftStage stage, Dictionary<SlotId, ValidatedSlot> slots)
++    {
++        var current = DraftRounds.RoundNumber(stage);
++        var complete = stage == DraftStage.Complete;
++
++        foreach (var slot in slots.Values)
++        {
++            if (slot.SubmittedRound is int round && round > current)
++                throw Invalid(
++                    "round_out_of_order",
++                    $"{slot.Id} is submitted for round {round} while the draft is in round {current}");
++        }
++
++        foreach (var side in BothSides)
++        {
++            for (var round = 1; round <= DraftRounds.RoundsTotal; round++)
++            {
++                var quota = DraftRounds.QuotaOfRound(round);
++                var closed = round < current || (complete && round == current);
++
++                var picks = slots.Values
++                    .Where(s => s.Id.Side == side && s.SubmittedRound == round)
++                    .ToList();
++
++                if (closed && picks.Count != quota)
++                    throw Invalid(
++                        "round_history_inconsistent",
++                        $"round {round} is closed, so {side.ToWire()} must hold {quota} picks in it, not {picks.Count}");
++
++                if (!closed && picks.Count > quota)
++                    throw Invalid(
++                        "round_history_inconsistent",
++                        $"{side.ToWire()} holds {picks.Count} picks in round {round}; the quota is {quota}");
++
++                var revealed = picks.Count(s => s.Revealed);
++                if (closed && revealed != picks.Count)
++                    throw Invalid(
++                        "round_history_inconsistent",
++                        $"round {round} is closed, so all {picks.Count} of its {side.ToWire()} picks must be revealed, not {revealed}");
++
++                if (!closed && revealed > 0)
++                    throw Invalid(
++                        "round_history_inconsistent",
++                        $"round {round} is still open, but {revealed} of its {side.ToWire()} picks are already revealed");
++            }
++        }
++    }
++
++    private static Dictionary<SlotId, LanePosition> ReadMarkers(
++        DraftMode mode, IReadOnlyDictionary<string, LanePosition>? markers)
++    {
++        var map = new Dictionary<SlotId, LanePosition>();
++        if (markers is null) return map;
++
++        foreach (var (key, position) in markers)
++        {
++            SlotId id;
++            try
++            {
++                id = SlotId.Parse(key);
++            }
++            catch (Exception error) when (error is FormatException or ArgumentOutOfRangeException)
++            {
++                throw Invalid("invalid_marker", $"queue marker key '{key}' is not a slot: {error.Message}");
++            }
++
++            if (!Enum.IsDefined(position) || position == LanePosition.Unknown)
++                throw Invalid("invalid_position", $"the queue marker for '{key}' is '{position}'; a marker needs a real position");
++
++            if (!map.TryAdd(id, position))
++                throw Invalid("duplicate_slot", $"two queue markers for {id}");
++        }
++
++        // The constructor would refuse this too, but a document error should read as a
++        // document error rather than as a bad argument to a constructor.
++        if (map.Count > 0 && !DraftModes.HasQueueMarkers(mode))
++            throw Invalid("markers_not_allowed", $"{mode} has no queue position markers, but the snapshot carries {map.Count}");
++
++        return map;
++    }
++
++    private static LanePosition? ReadStoredPosition(LanePosition? position, SlotId id, string layer)
++    {
++        if (position is not LanePosition value) return null;
++
++        // `Unknown` is how a layer is cleared, so it is never stored. A snapshot that stores
++        // it cannot be told apart from one where the caller forgot to null it out.
++        if (!Enum.IsDefined(value) || value == LanePosition.Unknown)
++            throw Invalid("invalid_position", $"{id} has '{value}' as its {layer} position");
++
++        return value;
++    }
++
++    private static SlotId? ReadMe(SlotRef? me)
++    {
++        if (me is null) return null;
++
++        if (!Enum.IsDefined(me.Side))
++            throw Invalid("invalid_side", $"the 'me' slot has side '{me.Side}'");
++
++        if (me.Slot is < 0 or >= SlotId.SlotsPerSide)
++            throw Invalid("invalid_slot_index", $"the 'me' slot has index {me.Slot}, outside 0..{SlotId.SlotsPerSide - 1}");
++
++        return new SlotId(me.Side, me.Slot);
++    }
++
++    private static HeroPool ReadPool(PoolSnapshot? pool)
++    {
++        if (pool is null) return HeroPool.Unknown;
++
++        if (!Enum.IsDefined(pool.State))
++            throw Invalid("invalid_pool_state", $"pool state '{pool.State}' is not a pool state");
++
++        if (pool.State == HeroPoolState.Unknown)
++        {
++            if (pool.Heroes is { Count: > 0 })
++                throw Invalid("inconsistent_pool", $"the pool is unknown but lists {pool.Heroes.Count} heroes");
++
++            return HeroPool.Unknown;
++        }
++
++        return HeroPool.Known(ReadHeroes(pool.Heroes, "pool"));
++    }
++
++    private static HeroId[] ReadHeroes(IReadOnlyList<string>? heroes, string what)
++        => (heroes ?? Array.Empty<string>()).Select(hero => ReadHero(hero, what)).ToArray();
++
++    private static HeroId ReadHero(string? text, string what)
++    {
++        try
++        {
++            return HeroId.Parse(text);
++        }
++        catch (Exception error) when (error is FormatException or ArgumentNullException)
++        {
++            throw Invalid("invalid_hero_id", $"{what}: {error.Message}");
++        }
+     }
+ 
+     private static OverrideSnapshot? ToOverrideSnapshot(SlotOverride? over) => over is null
+@@ -210,14 +515,47 @@ public sealed partial class DraftSession
+             Revoked = over.Revoked,
+         };
+ 
+-    private static SlotOverride? RestoreOverride(SlotId target, OverrideSnapshot? snapshot) => snapshot is null
+-        ? null
+-        : new SlotOverride(
++    /// <summary>
++    /// Validates a correction snapshot before building the domain object, so a bad document
++    /// is reported as a bad document rather than as an argument to a constructor.
++    /// </summary>
++    private static SlotOverride? RestoreOverride(SlotId target, OverrideSnapshot? snapshot, bool expectedRevoked)
++    {
++        if (snapshot is null) return null;
++
++        if (!string.Equals(snapshot.Source, SlotOverride.ManualSource, StringComparison.Ordinal))
++            throw Invalid(
++                "invalid_override_source",
++                $"{target} has a correction from source '{snapshot.Source}'; only '{SlotOverride.ManualSource}' exists");
++
++        if (!Enum.IsDefined(snapshot.Presence) || !Enum.IsDefined(snapshot.ObservedPresenceBefore))
++            throw Invalid("invalid_presence", $"{target} has a correction with an undefined presence state");
++
++        if (snapshot.Revision < 1)
++            throw Invalid("invalid_override_revision", $"{target} has a correction with revision {snapshot.Revision}; revisions start at 1");
++
++        if (snapshot.HeroId is not null && snapshot.Presence != PresenceState.Occupied)
++            throw Invalid("inconsistent_slot", $"{target} has a correction putting a hero in a {snapshot.Presence} slot");
++
++        if (snapshot.ObservedHeroBefore is not null && snapshot.ObservedPresenceBefore != PresenceState.Occupied)
++            throw Invalid(
++                "inconsistent_slot",
++                $"{target} has a correction whose 'before' hero sits in a {snapshot.ObservedPresenceBefore} slot");
++
++        if (snapshot.Revoked != expectedRevoked)
++            throw Invalid(
++                "inconsistent_slot",
++                expectedRevoked
++                    ? $"{target} has an active correction in the 'last revoked' field"
++                    : $"{target} has a revoked correction in the active correction field");
++
++        return new SlotOverride(
+             target,
+             snapshot.ObservedPresenceBefore,
+-            snapshot.ObservedHeroBefore is null ? null : HeroId.Parse(snapshot.ObservedHeroBefore),
++            snapshot.ObservedHeroBefore is null ? null : ReadHero(snapshot.ObservedHeroBefore, $"{target} correction 'before' hero"),
+             snapshot.Presence,
+-            snapshot.HeroId is null ? null : HeroId.Parse(snapshot.HeroId),
++            snapshot.HeroId is null ? null : ReadHero(snapshot.HeroId, $"{target} correction hero"),
+             snapshot.Revision,
+             snapshot.RecordedAt) { Revoked = snapshot.Revoked };
++    }
+ }
+diff --git a/src/DotaBpAssistant.Core/Draft/DraftSession.cs b/src/DotaBpAssistant.Core/Draft/DraftSession.cs
+index 4d52566..7623842 100644
+--- a/src/DotaBpAssistant.Core/Draft/DraftSession.cs
++++ b/src/DotaBpAssistant.Core/Draft/DraftSession.cs
+@@ -23,6 +23,8 @@ public sealed partial class DraftSession
+     private readonly DraftOptions _options;
+     private readonly HeroId[] _bannedList;
+     private readonly HeroId[] _unavailableList;
++    private readonly IReadOnlyCollection<HeroId> _bannedView;
++    private readonly IReadOnlyCollection<HeroId> _unavailableView;
+     private readonly HashSet<HeroId> _banned;
+     private readonly HashSet<HeroId> _unavailable;
+     private readonly Dictionary<SlotId, LanePosition> _markers;
+@@ -30,6 +32,13 @@ public sealed partial class DraftSession
+     /// <summary>Latest automatic reading per slot. Replaced wholesale, never mutated.</summary>
+     private readonly Dictionary<SlotId, SlotObservation> _observed = new();
+ 
++    /// <summary>
++    /// The hero each slot's pick registered. This is a record of what Core was told, not a
++    /// reading of the board, and the two are kept apart: <see cref="Submit"/> writes here and
++    /// nowhere else, so a reading can never be overwritten by a pick event (or vice versa).
++    /// </summary>
++    private readonly Dictionary<SlotId, HeroId> _pickedHeroes = new();
++
+     /// <summary>Which round each slot's pick was submitted in. A slot appears at most once.</summary>
+     private readonly Dictionary<SlotId, int> _submittedRound = new();
+ 
+@@ -68,11 +77,15 @@ public sealed partial class DraftSession
+ 
+         // Copied, sorted and kept as arrays: the session must not be affected by a caller
+         // mutating the collection it passed in, and a reader must not be able to mutate the
+-        // session through the property it gets back.
++        // session through the property it gets back. The properties expose read-only
++        // wrappers, not the arrays, so `(HeroId[])session.Banned` throws instead of writing
++        // into live state.
+         _bannedList = (options.Banned ?? Array.Empty<HeroId>())
+             .Distinct().OrderBy(h => h.Value, StringComparer.Ordinal).ToArray();
+         _unavailableList = (options.Unavailable ?? Array.Empty<HeroId>())
+             .Distinct().OrderBy(h => h.Value, StringComparer.Ordinal).ToArray();
++        _bannedView = Array.AsReadOnly(_bannedList);
++        _unavailableView = Array.AsReadOnly(_unavailableList);
+         _banned = new HashSet<HeroId>(_bannedList);
+         _unavailable = new HashSet<HeroId>(_unavailableList);
+         _markers = new Dictionary<SlotId, LanePosition>();
+@@ -81,8 +94,13 @@ public sealed partial class DraftSession
+         {
+             foreach (var (slot, position) in options.QueueMarkers)
+             {
++                if (!Enum.IsDefined(position))
++                    throw new ArgumentOutOfRangeException(
++                        nameof(options), position, $"{slot} has a queue marker with an undefined position");
++
+                 if (position == LanePosition.Unknown)
+                     throw new DraftRuleException("marker_without_position", $"{slot} has a queue marker with no position");
++
+                 _markers[slot] = position;
+             }
+         }
+@@ -154,9 +172,9 @@ public sealed partial class DraftSession
+ 
+     public SlotId? Me => _options.Me;
+ 
+-    public IReadOnlyCollection<HeroId> Banned => _bannedList;
++    public IReadOnlyCollection<HeroId> Banned => _bannedView;
+ 
+-    public IReadOnlyCollection<HeroId> Unavailable => _unavailableList;
++    public IReadOnlyCollection<HeroId> Unavailable => _unavailableView;
+ 
+     /// <summary>
+     /// What the state machine would accept right now. Reading this exercises the guards,
+@@ -179,9 +197,24 @@ public sealed partial class DraftSession
+     /// The effective state of a slot, computed from three layers.
+     /// </summary>
+     /// <remarks>
+-    /// Hero value: manual correction, else the revealed pick, else the latest observation.
+-    /// Confirmation: confirmed once the draft has revealed the slot, else whatever the
+-    /// observation says. Presence: manual correction, else the observation, else NotDrawn.
++    /// <para>
++    /// Hero value: manual correction, else the revealed pick, else the registered pick, else
++    /// the latest observation. The registered pick outranks the reading because a pick is a
++    /// commitment Core was told about and a reading is a hypothesis about a screen; putting
++    /// the reading first would also make the displayed hero jump at reveal, when the
++    /// confirmed value takes over.
++    /// </para>
++    /// <para>
++    /// Presence: manual correction, else Occupied if a pick is registered, else the reading,
++    /// else NotDrawn. A registered pick cannot be hidden by a stale "slot was empty" frame.
++    /// </para>
++    /// <para>
++    /// Confirmation: a reveal confirms; otherwise a reading that says Confirmed is never
++    /// downgraded by a later Submit; otherwise a registered pick is Tentative; otherwise the
++    /// reading's own value. Manual corrections never touch any of this (Q1). The raw reading
++    /// is still available through <see cref="ObservationOf"/> — nothing is hidden, the pick
++    /// record simply wins.
++    /// </para>
+     /// Position: manual, else queue marker, else inference — and never an inference for
+     /// your own slot.
+     /// </remarks>
+@@ -189,27 +222,44 @@ public sealed partial class DraftSession
+     {
+         _observed.TryGetValue(slot, out var observed);
+         _overrides.TryGetValue(slot, out var over);
++        var picked = _pickedHeroes.TryGetValue(slot, out var registeredHero);
+ 
+-        var presence = over?.Presence ?? observed?.Presence ?? PresenceState.NotDrawn;
++        PresenceState presence;
++        if (over is not null) presence = over.Presence;
++        else if (picked) presence = PresenceState.Occupied;
++        else if (observed is not null) presence = observed.Presence;
++        else presence = PresenceState.NotDrawn;
+ 
+         HeroId? hero;
+         if (over is not null)
+             hero = over.Hero;
+         else if (_revealedHeroes.TryGetValue(slot, out var revealedHero))
+             hero = revealedHero;
++        else if (picked)
++            hero = registeredHero;
+         else
+             hero = observed?.Hero;
+ 
+-        // A revealed slot is Confirmed regardless of what vision says afterwards. A manual
+-        // correction does not touch this: Q1 says correcting a hero is not a confirmation.
+-        var confirmation = _revealed.Contains(slot)
+-            ? ConfirmationState.Confirmed
+-            : observed?.Confirmation ?? ConfirmationState.Unknown;
++        ConfirmationState confirmation;
++        if (_revealed.Contains(slot)) confirmation = ConfirmationState.Confirmed;
++        else if (observed is { Confirmation: ConfirmationState.Confirmed }) confirmation = ConfirmationState.Confirmed;
++        else if (picked) confirmation = ConfirmationState.Tentative;
++        else confirmation = observed?.Confirmation ?? ConfirmationState.Unknown;
+ 
+         return new EffectiveSlot(
+             slot, presence, hero, confirmation, EffectivePosition(slot), over is not null, IsMe(slot));
+     }
+ 
++    /// <summary>
++    /// The latest automatic reading of a slot, or <c>null</c> if it was never read.
++    /// </summary>
++    /// <remarks>
++    /// Exposed so the two layers stay distinguishable from outside: after a pick is
++    /// registered, <see cref="Effective"/> reports the pick while this still reports what
++    /// vision last said, even when they disagree.
++    /// </remarks>
++    public SlotObservation? ObservationOf(SlotId slot) => _observed.GetValueOrDefault(slot);
++
+     public IReadOnlyList<EffectiveSlot> EffectiveSlots()
+     {
+         var all = new List<EffectiveSlot>(SlotId.SlotsPerSide * 2);
+@@ -251,13 +301,21 @@ public sealed partial class DraftSession
+     /// <summary>
+     /// Whether a hero may be picked right now, with the reason.
+     /// </summary>
++    /// <param name="hero">The hero being considered.</param>
++    /// <param name="forSlot">
++    /// The slot the question is being asked for, if any. That slot is left out of the
++    /// duplicate check: a pick cannot conflict with the seat it is being made for. This is
++    /// not a way around the check — every other slot still counts, including slots that only
++    /// carry a reading, because two heroes of the same name on the board is a contradiction
++    /// no matter how Core learned about it.
++    /// </param>
+     /// <remarks>
+     /// Explicit negative evidence is checked first: a banned hero is unavailable even when
+     /// the pool is unknown, because that fact does not depend on the pool. Only after that
+     /// does an unknown pool produce <see cref="HeroAvailability.Unknown"/> rather than a
+     /// guess in either direction.
+     /// </remarks>
+-    public AvailabilityCheck CheckAvailability(HeroId hero)
++    public AvailabilityCheck CheckAvailability(HeroId hero, SlotId? forSlot = null)
+     {
+         if (hero is null) throw new ArgumentNullException(nameof(hero));
+ 
+@@ -265,7 +323,12 @@ public sealed partial class DraftSession
+         if (_unavailable.Contains(hero)) return AvailabilityCheck.MarkedUnavailable;
+         if (_options.Catalog is { } catalog && !catalog.Contains(hero))
+             return AvailabilityCheck.NotInPool;
+-        if (IsPicked(hero)) return AvailabilityCheck.AlreadyPicked;
++
++        var taken = forSlot is SlotId target
++            ? IsTakenByAnotherSlot(target, hero)
++            : IsTakenByAnySlot(hero);
++
++        if (taken) return AvailabilityCheck.AlreadyPicked;
+ 
+         return _pool.Contains(hero) switch
+         {
+@@ -297,6 +360,13 @@ public sealed partial class DraftSession
+     /// Optional round the caller believes is open. A mismatch is refused rather than applied:
+     /// a stale event is not the same as a current one.
+     /// </param>
++    /// <remarks>
++    /// The pick is written to its own layer and nowhere else. In particular it does not
++    /// touch <see cref="ObservationOf"/>: the normal order is "vision reads the board, then
++    /// the pick is registered", and a reading the slot already holds must not make the pick
++    /// look like a duplicate of itself, be overwritten by the event, or lose a
++    /// <c>Confirmed</c> that vision reported.
++    /// </remarks>
+     public void Submit(SlotId slot, HeroId hero, int? roundIndex = null)
+     {
+         if (hero is null) throw new ArgumentNullException(nameof(hero));
+@@ -323,7 +393,7 @@ public sealed partial class DraftSession
+                 throw new DraftRuleException(
+                     "round_quota_exceeded", $"{slot.Side.ToWire()} already holds {held} of {quota} picks in round {round}");
+ 
+-            var check = CheckAvailability(hero);
++            var check = CheckAvailability(hero, slot);
+             if (check.Availability == HeroAvailability.Unavailable)
+                 throw new DraftRuleException("hero_unavailable", $"{hero.Value} cannot be picked: {check.Reason}");
+         }
+@@ -331,7 +401,7 @@ public sealed partial class DraftSession
+         var request = new PickRequest(slot, hero, round);
+         _machine.Fire(_submitTrigger, request);
+ 
+-        _observed[slot] = new SlotObservation(PresenceState.Occupied, hero, ConfirmationState.Tentative);
++        _pickedHeroes[slot] = hero;
+         _submittedRound[slot] = round;
+         _revision++;
+     }
+@@ -370,8 +440,12 @@ public sealed partial class DraftSession
+             if (submitted != round) continue;
+ 
+             _revealed.Add(slot);
+-            if (_observed.TryGetValue(slot, out var observed) && observed.Hero is not null)
+-                _revealedHeroes[slot] = observed.Hero;
++
++            // The confirmed hero is the pick record, not the latest reading. Reveal is the
++            // confirmation authority, not a second opinion on which hero was picked: if the
++            // two disagreed, taking the reading here would change the hero at reveal time.
++            if (_pickedHeroes.TryGetValue(slot, out var picked))
++                _revealedHeroes[slot] = picked;
+         }
+ 
+         _revision++;
+@@ -518,10 +592,31 @@ public sealed partial class DraftSession
+ 
+     private bool IsMe(SlotId slot) => _options.Me is SlotId me && me.Equals(slot);
+ 
+-    private bool IsPicked(HeroId hero)
++    private bool IsTakenByAnySlot(HeroId hero)
++    {
++        foreach (var slot in AllSlots())
++        {
++            if (Effective(slot).Hero is { } taken && taken.Equals(hero))
++                return true;
++        }
++
++        return false;
++    }
++
++    /// <summary>
++    /// Whether a hero is on the board somewhere other than <paramref name="except"/>.
++    /// </summary>
++    /// <remarks>
++    /// Effective values are used on purpose: a hero already picked and a hero merely read off
++    /// the board both occupy a seat. Only the slot the pick is for is skipped, because a pick
++    /// cannot be a duplicate of itself. A misread on another slot can be cleared with
++    /// <see cref="CorrectSlot"/>, which is the documented way out.
++    /// </remarks>
++    private bool IsTakenByAnotherSlot(SlotId except, HeroId hero)
+     {
+         foreach (var slot in AllSlots())
+         {
++            if (slot.Equals(except)) continue;
+             if (Effective(slot).Hero is { } taken && taken.Equals(hero))
+                 return true;
+         }
+diff --git a/src/DotaBpAssistant.Core/Draft/HeroPool.cs b/src/DotaBpAssistant.Core/Draft/HeroPool.cs
+index ee75ef7..32ef705 100644
+--- a/src/DotaBpAssistant.Core/Draft/HeroPool.cs
++++ b/src/DotaBpAssistant.Core/Draft/HeroPool.cs
+@@ -20,12 +20,18 @@ public sealed class HeroPool
+     public bool IsKnown { get; }
+ 
+     /// <summary>Pool contents, ordinal-sorted so a snapshot is byte-stable.</summary>
++    /// <remarks>
++    /// Wrapped in a <see cref="ReadOnlyCollection{T}"/>, not handed out as the underlying
++    /// array: <c>IReadOnlyList&lt;T&gt;</c> is only a promise, and a caller can cast a bare
++    /// array straight back to <c>HeroId[]</c> (or to <c>IList&lt;T&gt;</c>) and write into the
++    /// session's memory. The wrapper makes both of those throw instead.
++    /// </remarks>
+     public IReadOnlyList<HeroId> Heroes { get; }
+ 
+     private HeroPool(bool isKnown, IReadOnlyList<HeroId> heroes)
+     {
+         IsKnown = isKnown;
+-        Heroes = heroes;
++        Heroes = heroes is HeroId[] array ? Array.AsReadOnly(array) : heroes;
+         _known = new HashSet<HeroId>(heroes);
+     }
+ 
+diff --git a/src/DotaBpAssistant.Core/README.md b/src/DotaBpAssistant.Core/README.md
+index 1572787..bd6b6f3 100644
+--- a/src/DotaBpAssistant.Core/README.md
++++ b/src/DotaBpAssistant.Core/README.md
+@@ -13,7 +13,7 @@ export DOTNET_ROOT="$HOME/.dotnet"
+ D="$HOME/.dotnet/dotnet.exe"
+ 
+ "$D" build DotaBpAssistant.slnx          # 0 warning（Core 开了 TreatWarningsAsErrors）
+-"$D" test  DotaBpAssistant.slnx          # 102 passed
++"$D" test  DotaBpAssistant.slnx          # 143 passed
+ ```
+ 
+ 单独跑某一组：
+@@ -46,17 +46,18 @@ var session = DraftSession.Start(new DraftOptions
+ session.Observe(new SlotId(Side.Dire, 2),
+     SlotObservation.Occupied(HeroId.Parse("npc_dota_hero_bane"), ConfirmationState.Tentative));
+ 
+-// 选人事件：本轮提交，暂为 Tentative
++// 选人事件：本轮提交，暂为 Tentative；不写、不覆盖上面的观测层
+ session.Submit(me, HeroId.Parse("npc_dota_hero_axe"));
+ 
+ // 手动修正：任意阵营任意槽位，持续锁定
+ session.CorrectSlot(me, PresenceState.Occupied, HeroId.Parse("npc_dota_hero_axe"));
+ 
+-// 读：唯一的有效值入口
++// 读：唯一的有效值入口；观测层的原始值另有一个入口
+ EffectiveSlot slot = session.Effective(me);
++SlotObservation? lastReading = session.ObservationOf(me);   // 可为 null：从未读到
+ RosterContext context = session.BuildContext();      // 只读模型，给下游
+ 
+-// 存：完整快照（含观测层与修正），可恢复
++// 存：完整快照（含观测层与修正），可恢复；不合法的局面会被拒绝而不是修补
+ string json = DraftJson.Write(session.ToSnapshot());
+ DraftSession resumed = DraftSession.Restore(DraftJson.ReadSnapshot(json));
+ ```
+@@ -77,12 +78,12 @@ src/DotaBpAssistant.Core/            net10.0，唯一外部依赖 Stateless 5.20
+     DraftOptions.cs                  全部输入
+     DraftRounds.cs                   2-2-1、阶段与触发
+     DraftRuleException.cs            拒绝原因（Rule 码）
+-    DraftSession.cs                  状态机与命令
+-    DraftSession.Documents.cs        BuildContext / ToSnapshot / Restore
++    DraftSession.cs                  状态机与命令（选人记录与观测分层）
++    DraftSession.Documents.cs        BuildContext / ToSnapshot / Restore（含快照不变量校验）
+   Serialization/
+     DraftDocuments.cs                RosterContext / DraftSnapshot DTO
+     DraftJson.cs                     System.Text.Json 编解码与版本闸门
+-tests/DotaBpAssistant.Core.Tests/    102 项，纯内存
++tests/DotaBpAssistant.Core.Tests/    143 例，纯内存
+ ```
+ 
+ ## 领域模型
+@@ -105,9 +106,13 @@ tests/DotaBpAssistant.Core.Tests/    102 项，纯内存
+ 
+ 1. 英雄只能出现在 `Occupied` 槽位（`SlotObservation` 构造即校验）。
+ 2. `Occupied` 不是 `Confirmed`；`Confirmed` 只来自 `Reveal`（或视觉明确报告 locked）。
+-3. 同一英雄全场只能被选一次（判重看**有效值**，不是观测层）。
++3. 同一英雄全场只能被选一次：判重看**其他槽位**的有效值，**目标槽位自身不算**——否则"先看到、
++   后登记"这条正常链路会被自己判成重复。
+ 4. 一局每槽位只提交一次；每侧每轮配额 2/2/1。
+ 5. `Complete` 之后任何提交/揭示都由状态机拒绝，不是靠时间推断。
++6. **选人事件与观测是两层状态**：`Submit` 只写选人记录，不写、不覆盖观测；`Reveal` 的确认值取自
++   选人记录，不取最新观测。两层各自的当前值都能读出来（`Effective` / `ObservationOf`）。
++7. 恢复只接受**能靠打球打出来的局面**：阶段、轮次、配额、揭示记录任一处对不上即拒绝，不做修补。
+ 
+ ## 状态机
+ 
+@@ -134,11 +139,51 @@ Round2 ──(同上)──▶ Round3 ──(1 手)──▶ Complete  （无出
+ 
+ | 字段 | 优先级 |
+ |---|---|
+-| 英雄 | `ManualOverride` > 已揭示的英雄 > 最新观测 |
+-| Presence | `ManualOverride` > 最新观测 > `NotDrawn` |
+-| Confirmation | 已揭示 → `Confirmed`；否则取观测值；都没有 → `Unknown` |
++| 英雄 | `ManualOverride` > 已揭示的英雄 > **已登记的选人** > 最新观测 |
++| Presence | `ManualOverride` > 已登记选人 ⇒ `Occupied` > 最新观测 > `NotDrawn` |
++| Confirmation | 已揭示 → `Confirmed`；否则观测说 `Confirmed` 就保留；否则有登记选人 → `Tentative`；否则取观测值；都没有 → `Unknown` |
+ | 位置 | `Manual` > `QueueMarker` > `Inferred`（**自己槽位不用**）> `Unknown` |
+ 
++为什么登记选人排在观测前面：选人是**被明确告知的事实**，观测是对屏幕的**推测**。反过来排会让
++界面在 `Reveal` 那一刻突然换英雄（确认值改成选人记录），也会让一次误读永久盖住已经登记的选人。
++观测并没有丢——`ObservationOf(slot)` 仍然返回最新那一份，两层可以同时读出来。
++
++## 选人事件与观测的分工
++
++| | `Observe(slot, reading)` | `Submit(slot, hero)` |
++|---|---|---|
++| 写哪层 | `_observed` | `_pickedHeroes` + `_submittedRound` |
++| 改动 Confirmation 吗 | 提供原始值 | 不覆盖已有的 `Confirmed`；没观测时给 `Tentative` |
++| 参与轮次 / 配额 / 揭示吗 | 不参与 | 参与 |
++| 能推进阶段吗 | 不能 | 能（经状态机 guard） |
++
++因此"视觉先看到 Axe，再登记 radiant:0 选了 Axe"是可提交的；而"别的槽位已经有 Axe"仍然会被拒
++（`already_picked`），不管那个 Axe 是登记来的还是读来的——两个同名英雄同时在场是矛盾，与 Core
++怎么知道它无关。误读挡住了正常提交时，用 `CorrectSlot` 清掉那个槽位即可，这条出路写在测试里。
++
++## 快照恢复的校验
++
++`DraftSession.Restore(snapshot)` 在构造对象**之前**把整份文档当成待审数据，按"文档形状 → 枚举与
++范围 → 十个槽位 → 槽位自洽 → 轮次历史"的顺序检查，任一项不通过就抛 `DraftDocumentException`，
++**不修补、不猜测**。拒绝码是稳定字符串，便于定位：
++
++| 码 | 触发条件 |
++|---|---|
++| `wrong_kind` / `unsupported_schema_version` | 不是快照，或版本不是 3 |
++| `invalid_stage` `invalid_mode` `invalid_revision` `invalid_side` `invalid_slot_index` | 枚举越界或负数 |
++| `invalid_presence` `invalid_confirmation` `invalid_position` `invalid_pool_state` | 该位置不允许的枚举值 |
++| `incomplete_slots` / `duplicate_slot` | 不是恰好十个槽位 / 同一槽位出现两次 |
++| `inconsistent_slot` | 槽位自相矛盾（无观测却有读数、揭示却无选人记录、**揭示英雄与选人记录不一致**等） |
++| `invalid_submitted_round` / `round_out_of_order` | 轮次不在 1..3 / 提交了尚未开始的轮次 |
++| `round_history_inconsistent` | 已结束的轮次未满额、未全部揭示；未结束的轮次超额或已揭示 |
++| `inferred_not_allowed_for_me` | 自己槽位带推断位置（Q4 是状态规则，不只拦命令） |
++| `invalid_override_source` `invalid_override_revision` | 修正来源不是 `manual` / 修正版本号 < 1 |
++| `invalid_marker` `markers_not_allowed` `inconsistent_pool` `invalid_hero_id` | 其余结构错误 |
++
++"能靠打球打出来"是这套校验的判据：例如 `stage = round3` 但前两轮没有提交记录，会被
++`round_history_inconsistent` 拒绝，因为那种局面不可能出现。反过来，任何合法局面都必须能恢复，
++`A_completed_draft_round_trips_unchanged` 就是防止校验过严的那一侧。
++
+ ## Q1–Q4 的落实
+ 
+ | 裁决 | 实现 | 测试 |
+@@ -155,7 +200,7 @@ Round2 ──(同上)──▶ Round3 ──(1 手)──▶ Complete  （无出
+ 
+ 这是一次明确的语义变更（Q2），已验收的 POC 不被修改。
+ 
+-| | POC-DRAFT-001（v1） | Core（v2） |
++| | POC-DRAFT-001（v1） | Core（v3） |
+ |---|---|---|
+ | 位置来源优先级 | `queue_marker` 优先且不可覆盖 | `Manual > QueueMarker > Inferred > Unknown` |
+ | 位置来源词表 | `manual` `queue_marker` `inferred` `unknown` | **同上，逐字不变** |
+@@ -174,9 +219,10 @@ Round2 ──(同上)──▶ Round3 ──(1 手)──▶ Complete  （无出
+ 1. **字段名与枚举值不变**，旧文档可以被解析（不会因为词表不同而崩）。
+ 2. **优先级语义变了**，所以不能"读入 v1 文档后重算位置"——v1 只存了最终结果，没有分层，
+    无法反推谁压过谁。`RosterContext` 是只读模型，不提供 `context -> session` 的恢复入口。
+-3. **`DraftSnapshot` 不支持 v1**：它保存的是分层状态，与 v1 的 picks/bans 形状不同。
+-   读到 `schema_version != 2` 一律 fail closed（`DraftDocumentException: unsupported_schema_version`），
+-   不做"尽力兼容"——半读出来的局面比拒绝更危险。
++3. **`DraftSnapshot` 不支持 v1 也不支持 v2**：它保存的是分层状态，与 v1 的 picks/bans 形状不同；
++   v2 则把选人英雄借存在观测层里，没有独立记录。读到 `schema_version != 3` 一律 fail closed
++   （`DraftDocumentException: unsupported_schema_version`），不做"尽力兼容"——半读出来的局面比
++   拒绝更危险。v2 是本任务上一版自己的产物，从未验收、无外部消费者，所以直接换版而不是加兼容层。
+ 4. 未合并任何 POC 分支，也未改动其代码。
+ 
+ ## 已知限制
+@@ -186,7 +232,8 @@ Round2 ──(同上)──▶ Round3 ──(1 手)──▶ Complete  （无出
+ - **不内置英雄表**：`HeroId` 只校验 `npc_dota_hero_` 前缀与字符集；是否存在由调用方或可选的
+   `IHeroCatalog` 决定。Core 不维护主数据。
+ - **修正不校验重复英雄**：用户可以手动把某槽位改成已被选走的英雄；Core 记录事实，不代替用户
+-  判断。若要强校验，需要产品裁决。
++  判断。若要强校验，需要产品裁决。同理，快照恢复**不检查**两个槽位的英雄是否重名——那与这条
++  决定是同一条原则；恢复检查的是轮次结构这类无条件的规则。
+ - **`PermittedTriggers` 同步等待**：内部 `.GetAwaiter().GetResult()`，仅供诊断与 UI 询问；
+   Core 无同步上下文，不会死锁，但不要在高频路径上每帧调用。
+ - **未实现持久化存储**：只提供序列化。写文件、加密、版本迁移都在 Core 之外。
+diff --git a/src/DotaBpAssistant.Core/Serialization/DraftDocuments.cs b/src/DotaBpAssistant.Core/Serialization/DraftDocuments.cs
+index deee5db..0d90b2b 100644
+--- a/src/DotaBpAssistant.Core/Serialization/DraftDocuments.cs
++++ b/src/DotaBpAssistant.Core/Serialization/DraftDocuments.cs
+@@ -150,6 +150,13 @@ public sealed record SlotSnapshot
+ 
+     public int? SubmittedRound { get; init; }
+ 
++    /// <summary>
++    /// The hero this slot's pick registered, kept apart from the observation layer on
++    /// purpose. A reading describes the board; a pick is an event Core was told about. They
++    /// can disagree, and when they do the snapshot must still be able to say which is which.
++    /// </summary>
++    public string? SubmittedHero { get; init; }
++
+     public bool Revealed { get; init; }
+ 
+     public string? RevealedHero { get; init; }
+@@ -163,7 +170,7 @@ public sealed record SlotSnapshot
+     public LanePosition? InferredPosition { get; init; }
+ }
+ 
+-public sealed class OverrideSnapshot
++public sealed record OverrideSnapshot
+ {
+     public PresenceState Presence { get; init; }
+ 
+diff --git a/src/DotaBpAssistant.Core/Serialization/DraftJson.cs b/src/DotaBpAssistant.Core/Serialization/DraftJson.cs
+index fd1cdd8..74b0fcf 100644
+--- a/src/DotaBpAssistant.Core/Serialization/DraftJson.cs
++++ b/src/DotaBpAssistant.Core/Serialization/DraftJson.cs
+@@ -21,11 +21,15 @@ namespace DotaBpAssistant.Core.Serialization;
+ public static class DraftJson
+ {
+     /// <summary>
+-    /// 2 is the first version produced by Core. It is not 1 because the document is not
++    /// 3 is the first version produced by Core. It is not 1 because the document is not
+     /// DRAFT-001's v1: the observation/correction split, <c>pool_state</c> and
+-    /// <c>is_overridden</c> are new fields. See the Core README for the v1 mapping.
++    /// <c>is_overridden</c> are new fields. It is not 2 either: version 2 described a pick
++    /// only by its round, because submitting wrote the hero into the observation layer. The
++    /// pick record is now its own layer (<c>submitted_hero</c>), so a version 2 snapshot
++    /// cannot be restored without inventing what it did not store — and a half-restored
++    /// draft is worse than a refused one. See the Core README for the v1 and v2 mappings.
+     /// </summary>
+-    public const int SchemaVersion = 2;
++    public const int SchemaVersion = 3;
+ 
+     public static JsonSerializerOptions Options { get; } = CreateOptions();
+ 
+@@ -39,7 +43,12 @@ public static class DraftJson
+         // Nulls are written, not omitted: `available: null` (pool unknown) and
+         // `available: []` (known, nothing left) are different statements and both must be
+         // visible in the file.
+-        Converters = { new JsonStringEnumConverter(JsonNamingPolicy.SnakeCaseLower) },
++        //
++        // Integer enum values are refused on read (`allowIntegerValues: false`). The default
++        // accepts them, which is how `"presence_state": 9` would become an undefined enum
++        // member instead of a parse error — the sort of value that only fails much later,
++        // inside a domain type.
++        Converters = { new JsonStringEnumConverter(JsonNamingPolicy.SnakeCaseLower, allowIntegerValues: false) },
+     };
+ 
+     public static string Write(RosterContext context)
+diff --git a/tests/DotaBpAssistant.Core.Tests/ImmutabilityTests.cs b/tests/DotaBpAssistant.Core.Tests/ImmutabilityTests.cs
+new file mode 100644
+index 0000000..efbbcda
+--- /dev/null
++++ b/tests/DotaBpAssistant.Core.Tests/ImmutabilityTests.cs
+@@ -0,0 +1,84 @@
++using System.Text.RegularExpressions;
++using DotaBpAssistant.Core.Draft;
++using DotaBpAssistant.Core.Serialization;
++
++namespace DotaBpAssistant.Core.Tests;
++
++/// <summary>
++/// Core owns some collections and a static round shape. <c>IReadOnlyList&lt;T&gt;</c> is only a
++/// promise: an array handed out through it can be cast back and written to. These tests hold
++/// the properties to the stronger claim, and check the one enum input that used to accept any
++/// number.
++/// </summary>
++public class ImmutabilityTests
++{
++    [Fact]
++    public void The_pool_does_not_expose_a_writable_array()
++    {
++        var pool = HeroPool.Known(TestDrafts.Axe, TestDrafts.Bane);
++
++        Assert.Throws<InvalidCastException>(() => { _ = (HeroId[])pool.Heroes; });
++        Assert.Throws<NotSupportedException>(() => ((IList<HeroId>)pool.Heroes).Add(TestDrafts.Chen));
++        Assert.Equal(2, pool.Heroes.Count);
++    }
++
++    [Fact]
++    public void The_banned_list_does_not_expose_a_writable_array()
++    {
++        var session = DraftSession.Start(TestDrafts.Options(banned: new[] { TestDrafts.Axe }));
++
++        Assert.Throws<InvalidCastException>(() => { _ = (HeroId[])session.Banned; });
++        Assert.Throws<NotSupportedException>(() => ((IList<HeroId>)session.Banned).Clear());
++        Assert.Single(session.Banned);
++    }
++
++    [Fact]
++    public void The_unavailable_list_does_not_expose_a_writable_array()
++    {
++        var session = DraftSession.Start(TestDrafts.Options(unavailable: new[] { TestDrafts.Bane }));
++
++        Assert.Throws<InvalidCastException>(() => { _ = (HeroId[])session.Unavailable; });
++        Assert.Throws<NotSupportedException>(() => ((IList<HeroId>)session.Unavailable).Clear());
++        Assert.Single(session.Unavailable);
++    }
++
++    [Fact]
++    public void The_round_shape_cannot_be_edited_through_its_property()
++    {
++        // static readonly: a writable reference here would reshape every draft in the process.
++        Assert.Throws<InvalidCastException>(() => { _ = (int[])DraftRounds.PicksPerSidePerRound; });
++        Assert.Throws<NotSupportedException>(() => { ((IList<int>)DraftRounds.PicksPerSidePerRound)[0] = 9; });
++        Assert.Equal(new[] { 2, 2, 1 }, DraftRounds.PicksPerSidePerRound);
++    }
++
++    [Fact]
++    public void A_queue_marker_with_an_undefined_position_is_refused()
++    {
++        var error = Assert.Throws<ArgumentOutOfRangeException>(() => DraftSession.Start(TestDrafts.Options(
++            markers: new[] { new KeyValuePair<SlotId, LanePosition>(TestDrafts.Radiant0, (LanePosition)9) })));
++
++        Assert.Contains("undefined", error.Message);
++    }
++
++    [Fact]
++    public void An_enum_that_arrives_as_a_number_or_an_unknown_name_is_refused()
++    {
++        // System.Text.Json accepts numbers for string enums by default, which would turn
++        // "stage": 9 into an undefined member; an unknown name is the same hole from the
++        // other side. Both must stop at the reader, not inside a domain object later.
++        var json = DraftJson.Write(TestDrafts.Session().ToSnapshot());
++
++        // Located rather than hard-coded: the point is the refusal, not the exact token the
++        // naming policy happens to produce for DraftStage.
++        var stage = Regex.Match(json, "\"stage\": \"[a-z0-9_]+\"");
++        Assert.True(stage.Success, "the snapshot no longer carries a string 'stage' field");
++
++        var numeric = Assert.Throws<DraftDocumentException>(
++            () => DraftJson.ReadSnapshot(json.Replace(stage.Value, "\"stage\": 9")));
++        Assert.Equal("malformed_json", numeric.Code);
++
++        var unknownName = Assert.Throws<DraftDocumentException>(
++            () => DraftJson.ReadSnapshot(json.Replace(stage.Value, "\"stage\": \"round_four\"")));
++        Assert.Equal("malformed_json", unknownName.Code);
++    }
++}
+diff --git a/tests/DotaBpAssistant.Core.Tests/PickRecordTests.cs b/tests/DotaBpAssistant.Core.Tests/PickRecordTests.cs
+new file mode 100644
+index 0000000..387f019
+--- /dev/null
++++ b/tests/DotaBpAssistant.Core.Tests/PickRecordTests.cs
+@@ -0,0 +1,179 @@
++using DotaBpAssistant.Core.Draft;
++using DotaBpAssistant.Core.Serialization;
++
++namespace DotaBpAssistant.Core.Tests;
++
++/// <summary>
++/// A pick event and a reading of the board are two different facts, and the normal pipeline
++/// produces them in that order: vision sees a hero, then the pick is registered. These tests
++/// pin the separation — a pick cannot be a duplicate of the reading that preceded it, cannot
++/// erase that reading, and cannot lose a lock vision reported.
++/// </summary>
++public class PickRecordTests
++{
++    [Fact]
++    public void A_pick_can_be_registered_after_vision_has_already_seen_it()
++    {
++        var session = TestDrafts.Session();
++        session.Observe(TestDrafts.Radiant0, SlotObservation.Occupied(TestDrafts.Axe, ConfirmationState.Tentative));
++
++        // The regression: the duplicate check used to scan the target slot too, so this threw
++        // "already_picked" and the pick that vision had just seen could never be registered.
++        session.Submit(TestDrafts.Radiant0, TestDrafts.Axe);
++
++        var slot = session.Effective(TestDrafts.Radiant0);
++        Assert.Equal(TestDrafts.Axe, slot.Hero);
++        Assert.Equal(PresenceState.Occupied, slot.Presence);
++        Assert.Equal(ConfirmationState.Tentative, slot.Confirmation);
++        Assert.Equal(1, session.SubmittedThisRound(Side.Radiant));
++    }
++
++    [Fact]
++    public void A_submit_does_not_create_a_reading_of_its_own()
++    {
++        var session = TestDrafts.Session();
++
++        session.Submit(TestDrafts.Radiant0, TestDrafts.Axe);
++
++        // Nothing has been seen yet. Registering a pick must not fabricate the evidence for
++        // it — otherwise "Core saw this" and "Core was told this" become the same thing.
++        Assert.Null(session.ObservationOf(TestDrafts.Radiant0));
++        Assert.Equal(TestDrafts.Axe, session.Effective(TestDrafts.Radiant0).Hero);
++    }
++
++    [Fact]
++    public void A_submit_leaves_the_reading_it_was_made_on_top_of()
++    {
++        var session = TestDrafts.Session();
++        var reading = SlotObservation.Occupied(TestDrafts.Axe, ConfirmationState.Confirmed);
++        session.Observe(TestDrafts.Radiant0, reading);
++
++        session.Submit(TestDrafts.Radiant0, TestDrafts.Axe);
++
++        Assert.Same(reading, session.ObservationOf(TestDrafts.Radiant0));
++    }
++
++    [Fact]
++    public void A_submit_does_not_downgrade_a_reading_that_says_confirmed()
++    {
++        var session = TestDrafts.Session();
++        session.Observe(TestDrafts.Radiant0, SlotObservation.Occupied(TestDrafts.Axe, ConfirmationState.Confirmed));
++
++        session.Submit(TestDrafts.Radiant0, TestDrafts.Axe);
++
++        // Submitting used to overwrite the observation with Tentative, silently turning a
++        // locked pick into a guess.
++        Assert.Equal(ConfirmationState.Confirmed, session.Effective(TestDrafts.Radiant0).Confirmation);
++        Assert.Equal(ConfirmationState.Confirmed, session.ObservationOf(TestDrafts.Radiant0)!.Confirmation);
++    }
++
++    [Fact]
++    public void A_hero_registered_for_another_slot_is_still_refused()
++    {
++        var session = TestDrafts.Session();
++        session.Submit(TestDrafts.Radiant0, TestDrafts.Axe);
++
++        var error = Assert.Throws<DraftRuleException>(() => session.Submit(TestDrafts.Dire0, TestDrafts.Axe));
++
++        Assert.Equal("hero_unavailable", error.Rule);
++        Assert.Contains("already_picked", error.Message);
++    }
++
++    [Fact]
++    public void A_hero_seen_on_another_slot_is_still_refused()
++    {
++        var session = TestDrafts.Session();
++        session.Observe(TestDrafts.Dire1, SlotObservation.Occupied(TestDrafts.Axe, ConfirmationState.Tentative));
++
++        // Only the target slot is exempt, not the board: two of the same hero cannot coexist
++        // no matter how Core learned about them.
++        var error = Assert.Throws<DraftRuleException>(() => session.Submit(TestDrafts.Radiant0, TestDrafts.Axe));
++        Assert.Contains("already_picked", error.Message);
++
++        // And the documented way out is a correction on the slot that was misread.
++        session.CorrectSlot(TestDrafts.Dire1, PresenceState.Empty, null);
++        session.Submit(TestDrafts.Radiant0, TestDrafts.Axe);
++
++        Assert.Equal(TestDrafts.Axe, session.Effective(TestDrafts.Radiant0).Hero);
++    }
++
++    [Fact]
++    public void A_later_reading_does_not_override_a_registered_pick()
++    {
++        var session = TestDrafts.Session();
++        session.Submit(TestDrafts.Radiant0, TestDrafts.Axe);
++
++        session.Observe(TestDrafts.Radiant0, SlotObservation.Occupied(TestDrafts.Bane, ConfirmationState.Tentative));
++
++        // The pick is a commitment, the reading is a hypothesis; the commitment wins. The
++        // reading is not thrown away, it is still there and still readable.
++        Assert.Equal(TestDrafts.Axe, session.Effective(TestDrafts.Radiant0).Hero);
++        Assert.Equal(TestDrafts.Bane, session.ObservationOf(TestDrafts.Radiant0)!.Hero);
++    }
++
++    [Fact]
++    public void Reveal_confirms_the_pick_record_not_the_reading()
++    {
++        var session = TestDrafts.Session();
++        new Board(session).FillRound();
++
++        // A late misread of an already-registered pick.
++        session.Observe(TestDrafts.Radiant0, SlotObservation.Occupied(TestDrafts.Chen, ConfirmationState.Tentative));
++
++        session.Reveal();
++
++        var slot = session.Effective(TestDrafts.Radiant0);
++        Assert.Equal(TestDrafts.Axe, slot.Hero);
++        Assert.Equal(ConfirmationState.Confirmed, slot.Confirmation);
++
++        var context = session.BuildContext();
++        var confirmed = context.Sides.Single(s => s.Side == Side.Radiant).ConfirmedHeroes;
++        Assert.Contains(TestDrafts.Axe.Value, confirmed);
++        Assert.DoesNotContain(TestDrafts.Chen.Value, confirmed);
++    }
++
++    [Fact]
++    public void A_registered_pick_survives_a_correction_and_its_revocation()
++    {
++        var session = TestDrafts.Session();
++        session.Submit(TestDrafts.Radiant0, TestDrafts.Axe);
++
++        session.CorrectSlot(TestDrafts.Radiant0, PresenceState.Occupied, TestDrafts.Bane);
++        Assert.Equal(TestDrafts.Bane, session.Effective(TestDrafts.Radiant0).Hero);
++
++        session.RevokeCorrection(TestDrafts.Radiant0);
++
++        // Back to the pick record — not to "nothing", which is what a slot with no reading
++        // and no pick would show.
++        Assert.Equal(TestDrafts.Axe, session.Effective(TestDrafts.Radiant0).Hero);
++        Assert.Equal(PresenceState.Occupied, session.Effective(TestDrafts.Radiant0).Presence);
++    }
++
++    [Fact]
++    public void A_stale_empty_reading_does_not_hide_a_registered_pick()
++    {
++        var session = TestDrafts.Session();
++        session.Observe(TestDrafts.Radiant0, SlotObservation.Empty);
++
++        session.Submit(TestDrafts.Radiant0, TestDrafts.Axe);
++
++        var slot = session.Effective(TestDrafts.Radiant0);
++        Assert.Equal(PresenceState.Occupied, slot.Presence);
++        Assert.Equal(TestDrafts.Axe, slot.Hero);
++    }
++
++    [Fact]
++    public void The_pick_record_survives_a_snapshot_round_trip()
++    {
++        var session = TestDrafts.Session();
++        session.Submit(TestDrafts.Radiant0, TestDrafts.Axe);
++        session.Observe(TestDrafts.Radiant0, SlotObservation.Occupied(TestDrafts.Bane, ConfirmationState.Tentative));
++
++        var restored = DraftSession.Restore(DraftJson.ReadSnapshot(DraftJson.Write(session.ToSnapshot())));
++
++        // Both layers, each with its own value: the round trip must not collapse them.
++        Assert.Equal(TestDrafts.Axe, restored.Effective(TestDrafts.Radiant0).Hero);
++        Assert.Equal(TestDrafts.Bane, restored.ObservationOf(TestDrafts.Radiant0)!.Hero);
++        Assert.Equal(1, restored.SubmittedThisRound(Side.Radiant));
++    }
++}
+diff --git a/tests/DotaBpAssistant.Core.Tests/SerializationTests.cs b/tests/DotaBpAssistant.Core.Tests/SerializationTests.cs
+index cee886a..1e120f2 100644
+--- a/tests/DotaBpAssistant.Core.Tests/SerializationTests.cs
++++ b/tests/DotaBpAssistant.Core.Tests/SerializationTests.cs
+@@ -148,12 +148,27 @@ public class SerializationTests
+     [Fact]
+     public void A_snapshot_from_another_schema_version_is_refused()
+     {
++        var current = DraftJson.SchemaVersion;
+         var json = DraftJson.Write(TestDrafts.Session().ToSnapshot())
+-            .Replace("\"schema_version\": 2", "\"schema_version\": 1");
++            .Replace($"\"schema_version\": {current}", $"\"schema_version\": {current + 1}");
++
++        var error = Assert.Throws<DraftDocumentException>(() => DraftJson.ReadSnapshot(json));
++        Assert.Equal("unsupported_schema_version", error.Code);
++        Assert.Contains($"this build reads {current}", error.Message);
++    }
++
++    [Fact]
++    public void A_snapshot_from_the_version_that_stored_picks_as_observations_is_refused()
++    {
++        // Version 2 described a pick only by its round, because Submit wrote the hero into
++        // the observation layer. That bit of the state is gone, so the document cannot be
++        // restored faithfully. Refusing it is the point: a "best effort" read would restore
++        // a draft that looks fine and is wrong.
++        var json = DraftJson.Write(TestDrafts.Session().ToSnapshot())
++            .Replace($"\"schema_version\": {DraftJson.SchemaVersion}", "\"schema_version\": 2");
+ 
+         var error = Assert.Throws<DraftDocumentException>(() => DraftJson.ReadSnapshot(json));
+         Assert.Equal("unsupported_schema_version", error.Code);
+-        Assert.Contains("this build reads 2", error.Message);
+     }
+ 
+     [Fact]
+@@ -194,7 +209,7 @@ public class SerializationTests
+     {
+         var known = DraftJson.Write(TestDrafts.Session(DraftMode.RankedAllPick).BuildContext());
+ 
+-        Assert.Contains("\"schema_version\": 2", known);
++        Assert.Contains($"\"schema_version\": {DraftJson.SchemaVersion}", known);
+         Assert.Contains("\"mode\": \"ranked_all_pick\"", known);
+         Assert.Contains("\"mode_family\": \"all_pick\"", known);
+         Assert.Contains("\"presence_state\": \"not_drawn\"", known);
+diff --git a/tests/DotaBpAssistant.Core.Tests/SnapshotValidationTests.cs b/tests/DotaBpAssistant.Core.Tests/SnapshotValidationTests.cs
+new file mode 100644
+index 0000000..c7b2a94
+--- /dev/null
++++ b/tests/DotaBpAssistant.Core.Tests/SnapshotValidationTests.cs
+@@ -0,0 +1,296 @@
++using DotaBpAssistant.Core.Draft;
++using DotaBpAssistant.Core.Serialization;
++
++namespace DotaBpAssistant.Core.Tests;
++
++/// <summary>
++/// <see cref="DraftSession.Restore"/> is the resume path: a client that quit mid-draft comes
++/// back through it. These tests drive it directly, with hand-built snapshots, because
++/// "the JSON parses" says nothing about whether the state is a draft. Every case is a state
++/// that cannot be reached by playing 2-2-1, and every one of them must be refused rather than
++/// repaired.
++/// </summary>
++public class SnapshotValidationTests
++{
++    private static DraftSnapshot Fresh() => TestDrafts.Session().ToSnapshot();
++
++    private static SlotSnapshot Slot(DraftSnapshot snapshot, Side side, int index)
++        => snapshot.Slots.Single(s => s.Side == side && s.Slot == index);
++
++    private static DraftSnapshot Edit(DraftSnapshot snapshot, Side side, int index, Func<SlotSnapshot, SlotSnapshot> change)
++        => snapshot with
++        {
++            Slots = snapshot.Slots
++                .Select(s => s.Side == side && s.Slot == index ? change(s) : s)
++                .ToArray(),
++        };
++
++    /// <summary>A pick recorded for one slot, without any observation behind it.</summary>
++    private static SlotSnapshot Picked(SlotSnapshot slot, int round, HeroId hero)
++        => slot with { SubmittedRound = round, SubmittedHero = hero.Value };
++
++    private static DraftDocumentException Refused(DraftSnapshot snapshot)
++        => Assert.Throws<DraftDocumentException>(() => DraftSession.Restore(snapshot));
++
++    [Fact]
++    public void A_stage_that_is_not_a_stage_is_refused()
++    {
++        var error = Refused(Fresh() with { Stage = (DraftStage)9 });
++
++        Assert.Equal("invalid_stage", error.Code);
++    }
++
++    [Fact]
++    public void A_negative_revision_is_refused()
++    {
++        var error = Refused(Fresh() with { Revision = -1 });
++
++        Assert.Equal("invalid_revision", error.Code);
++    }
++
++    [Fact]
++    public void A_snapshot_that_skips_to_the_final_round_is_refused()
++    {
++        // The reviewer's case: Round 3, nothing submitted. Accepting it would let two picks
++        // per side reveal through to Complete, skipping four picks that were never made.
++        var error = Refused(Fresh() with { Stage = DraftStage.Round3 });
++
++        Assert.Equal("round_history_inconsistent", error.Code);
++    }
++
++    [Fact]
++    public void A_snapshot_that_claims_round_two_without_finishing_round_one_is_refused()
++    {
++        var error = Refused(Fresh() with { Stage = DraftStage.Round2 });
++
++        Assert.Equal("round_history_inconsistent", error.Code);
++    }
++
++    [Fact]
++    public void A_pick_in_a_round_that_has_not_started_is_refused()
++    {
++        var error = Refused(Edit(Fresh(), Side.Radiant, 0, slot => Picked(slot, 2, TestDrafts.Axe)));
++
++        Assert.Equal("round_out_of_order", error.Code);
++    }
++
++    [Fact]
++    public void A_submitted_round_outside_one_to_three_is_refused()
++    {
++        var error = Refused(Edit(Fresh(), Side.Radiant, 0, slot => Picked(slot, 4, TestDrafts.Axe)));
++
++        Assert.Equal("invalid_submitted_round", error.Code);
++    }
++
++    [Fact]
++    public void A_pick_record_without_a_hero_is_refused()
++    {
++        var error = Refused(Edit(Fresh(), Side.Radiant, 0, slot => slot with { SubmittedRound = 1, SubmittedHero = null }));
++
++        Assert.Equal("inconsistent_slot", error.Code);
++    }
++
++    [Fact]
++    public void A_revealed_slot_without_a_pick_record_is_refused()
++    {
++        var error = Refused(Edit(Fresh(), Side.Radiant, 0, slot => slot with { Revealed = true, SubmittedRound = null }));
++
++        Assert.Equal("inconsistent_slot", error.Code);
++    }
++
++    [Fact]
++    public void A_revealed_hero_that_disagrees_with_the_pick_record_is_refused()
++    {
++        var snapshot = Fresh() with { Stage = DraftStage.Round2 };
++        snapshot = Edit(snapshot, Side.Radiant, 0, slot => Picked(slot, 1, TestDrafts.Axe) with { Revealed = true, RevealedHero = TestDrafts.Bane.Value });
++
++        var error = Refused(snapshot);
++
++        Assert.Equal("inconsistent_slot", error.Code);
++        Assert.Contains("pick record", error.Message);
++    }
++
++    [Fact]
++    public void A_snapshot_that_drops_a_slot_is_refused()
++    {
++        var snapshot = Fresh();
++        var missing = snapshot with { Slots = snapshot.Slots.Take(9).ToArray() };
++
++        var error = Refused(missing);
++
++        Assert.Equal("incomplete_slots", error.Code);
++    }
++
++    [Fact]
++    public void A_snapshot_with_a_duplicate_slot_is_refused()
++    {
++        var snapshot = Fresh();
++        var doubled = snapshot with { Slots = snapshot.Slots.Append(Slot(snapshot, Side.Radiant, 0)).ToArray() };
++
++        var error = Refused(doubled);
++
++        Assert.Equal("duplicate_slot", error.Code);
++    }
++
++    [Fact]
++    public void A_side_that_holds_more_picks_than_the_round_allows_is_refused()
++    {
++        var snapshot = Fresh();
++        for (var index = 0; index < 3; index++)
++            snapshot = Edit(snapshot, Side.Radiant, index, slot => Picked(slot, 1, TestDrafts.Roster[index]));
++
++        var error = Refused(snapshot);
++
++        Assert.Equal("round_history_inconsistent", error.Code);
++    }
++
++    [Fact]
++    public void A_closed_round_that_is_not_fully_revealed_is_refused()
++    {
++        // Round 1 is closed by moving to Round 2, but only one of the two picks was revealed.
++        var snapshot = Fresh() with { Stage = DraftStage.Round2 };
++        snapshot = Edit(snapshot, Side.Radiant, 0, slot => Picked(slot, 1, TestDrafts.Axe) with { Revealed = true, RevealedHero = TestDrafts.Axe.Value });
++        snapshot = Edit(snapshot, Side.Radiant, 1, slot => Picked(slot, 1, TestDrafts.Bane));
++        snapshot = Edit(snapshot, Side.Dire, 0, slot => Picked(slot, 1, TestDrafts.Chen) with { Revealed = true, RevealedHero = TestDrafts.Chen.Value });
++        snapshot = Edit(snapshot, Side.Dire, 1, slot => Picked(slot, 1, TestDrafts.Drow) with { Revealed = true, RevealedHero = TestDrafts.Drow.Value });
++
++        var error = Refused(snapshot);
++
++        Assert.Equal("round_history_inconsistent", error.Code);
++    }
++
++    [Fact]
++    public void An_undefined_presence_state_is_refused()
++    {
++        var error = Refused(Edit(Fresh(), Side.Dire, 0, slot => slot with { HasObservation = true, Presence = (PresenceState)9 }));
++
++        Assert.Equal("invalid_presence", error.Code);
++    }
++
++    [Fact]
++    public void A_slot_that_says_it_was_never_read_cannot_carry_a_reading()
++    {
++        var error = Refused(Edit(Fresh(), Side.Dire, 0, slot => slot with { HasObservation = false, Presence = PresenceState.Occupied }));
++
++        Assert.Equal("inconsistent_slot", error.Code);
++    }
++
++    [Fact]
++    public void A_marker_that_is_not_a_position_is_refused()
++    {
++        var snapshot = Fresh() with
++        {
++            QueueMarkers = new Dictionary<string, LanePosition> { ["radiant:0"] = (LanePosition)9 },
++        };
++
++        var error = Refused(snapshot);
++
++        Assert.Equal("invalid_position", error.Code);
++    }
++
++    [Fact]
++    public void A_marker_key_that_is_not_a_slot_is_refused()
++    {
++        var snapshot = Fresh() with
++        {
++            QueueMarkers = new Dictionary<string, LanePosition> { ["blue:0"] = LanePosition.Pos1 },
++        };
++
++        var error = Refused(snapshot);
++
++        Assert.Equal("invalid_marker", error.Code);
++    }
++
++    [Fact]
++    public void An_unknown_pool_that_lists_heroes_is_refused()
++    {
++        var snapshot = Fresh() with
++        {
++            Pool = new PoolSnapshot { State = HeroPoolState.Unknown, Heroes = new[] { TestDrafts.Axe.Value } },
++        };
++
++        var error = Refused(snapshot);
++
++        Assert.Equal("inconsistent_pool", error.Code);
++    }
++
++    [Fact]
++    public void An_inferred_position_on_your_own_slot_is_refused()
++    {
++        var session = DraftSession.Start(TestDrafts.Options(me: TestDrafts.Radiant0));
++        var snapshot = Edit(session.ToSnapshot(), Side.Radiant, 0, slot => slot with { InferredPosition = LanePosition.Pos1 });
++
++        var error = Refused(snapshot);
++
++        // Q4 is a rule about the state, not about one command: a snapshot cannot smuggle in
++        // what SetPosition refuses.
++        Assert.Equal("inferred_not_allowed_for_me", error.Code);
++    }
++
++    [Fact]
++    public void A_correction_with_an_unknown_source_is_refused()
++    {
++        var session = TestDrafts.Session();
++        session.Observe(TestDrafts.Radiant0, SlotObservation.Occupied(TestDrafts.Axe, ConfirmationState.Tentative));
++        session.CorrectSlot(TestDrafts.Radiant0, PresenceState.Occupied, TestDrafts.Bane);
++
++        var snapshot = Edit(session.ToSnapshot(), Side.Radiant, 0, slot => slot with
++        {
++            Override = slot.Override! with { Source = "vision" },
++        });
++
++        var error = Refused(snapshot);
++
++        Assert.Equal("invalid_override_source", error.Code);
++    }
++
++    [Fact]
++    public void An_active_correction_in_the_revoked_field_is_refused()
++    {
++        var session = TestDrafts.Session();
++        session.CorrectSlot(TestDrafts.Radiant0, PresenceState.Occupied, TestDrafts.Bane);
++
++        var snapshot = Edit(session.ToSnapshot(), Side.Radiant, 0, slot => slot with
++        {
++            LastRevoked = slot.Override! with { Revoked = false },
++        });
++
++        var error = Refused(snapshot);
++
++        Assert.Equal("inconsistent_slot", error.Code);
++    }
++
++    [Fact]
++    public void A_restored_round_two_snapshot_still_finishes_two_two_one()
++    {
++        // The positive case the negatives are there to protect: a legal snapshot resumes and
++        // the machine keeps its shape, so the validator is not simply refusing everything.
++        var board = new Board(TestDrafts.Session());
++        board.PlayRound();
++
++        var restored = DraftSession.Restore(DraftJson.ReadSnapshot(DraftJson.Write(board.Session.ToSnapshot())));
++        new Board(restored, TestDrafts.Roster.Skip(4).ToArray()).PlayToCompletion();
++
++        Assert.True(restored.IsComplete);
++        Assert.Equal(5, restored.TotalSubmitted(Side.Radiant));
++        Assert.Equal(5, restored.TotalSubmitted(Side.Dire));
++        Assert.Equal(2, DraftRounds.QuotaOfRound(1));
++        Assert.Equal(1, DraftRounds.QuotaOfRound(3));
++    }
++
++    [Fact]
++    public void A_completed_draft_round_trips_unchanged()
++    {
++        // Every state the machine can reach must be restorable, or the validator is too
++        // strict in a way the negative tests would never show.
++        var board = new Board(TestDrafts.Session());
++        board.PlayToCompletion();
++
++        var restored = DraftSession.Restore(DraftJson.ReadSnapshot(DraftJson.Write(board.Session.ToSnapshot())));
++
++        Assert.Equal(DraftStage.Complete, restored.Stage);
++        Assert.Equal(
++            DraftJson.Write(board.Session.BuildContext()),
++            DraftJson.Write(restored.BuildContext()));
++    }
++}

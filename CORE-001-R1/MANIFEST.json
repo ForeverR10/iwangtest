@@ -1,0 +1,151 @@
+{
+  "package": "CORE-001-R1",
+  "task": "CORE-001",
+  "what": "Read-only mirror of a revision commit on branch task/CORE-001, produced after the independent review of d7c1b08 did not accept it. Not a product commit, not a merge, not an acceptance. Supersedes CORE-001/ for review; CORE-001/ is left byte-identical because it is what was reviewed.",
+  "product_repo": {
+    "forgejo": "ssh://git@106.54.204.9:2222/iwang/DotaBpAssistant.git",
+    "base": {
+      "branch": "main",
+      "commit": "c659a9bcf767c9ee9f2b3334ecbbd1998c02222d",
+      "tree": "c1079b3af1e5ded88f1247a0b1dc144804de0902"
+    },
+    "reviewed": {
+      "commit": "d7c1b08fc73badf462463b5194d83f3f9c4376a9",
+      "tree": "d6ca8343dc2806b2109e0e582ce77915263d6346",
+      "verdict": "not accepted (two P1 findings)"
+    },
+    "head": {
+      "branch": "task/CORE-001",
+      "commit": "cfce376be79cd7c3126ff8fd963dd7cf6873b805",
+      "tree": "200d2a89b159ced216ca9a6d2ce7da7667003919"
+    },
+    "main_untouched": "c659a9bcf767c9ee9f2b3334ecbbd1998c02222d",
+    "earlier_branches_untouched": {
+      "task/REC-001-FIX-003": "d764855d88074b05531198f64b7fbb87b8719c92",
+      "task/REC-001-FIX-001": "b178482b25a6c262cbba795aa44fe9f55a9b505f",
+      "task/DATA-003": "86d4f47ff7cbea9e5bdcc46492c0a344b65df4b6"
+    },
+    "path_in_repo": "repository root"
+  },
+  "diffs": [
+    {
+      "path": "revision.patch",
+      "from": "d7c1b08",
+      "to": "cfce376",
+      "files": 11,
+      "insertions": 1178,
+      "deletions": 96,
+      "bytes": 79099,
+      "cr_bytes": 0,
+      "sha256": "e61c63216604f4153a19c6a905c261ae95d2a3ee9bcd919bedd619b9ca774d2d"
+    },
+    {
+      "path": "changes.patch",
+      "from": "c659a9b",
+      "to": "cfce376",
+      "files": 35,
+      "insertions": 4437,
+      "deletions": 0,
+      "bytes": 191778,
+      "cr_bytes": 47,
+      "sha256": "0b753ed54e0865d05455f762baf4093123cf74bb82d16ba3e6ee921198f1b3f8"
+    }
+  ],
+  "tree_identity": {
+    "claim_1": "base tree + changes.patch reproduces the head tree byte for byte, for the whole repository",
+    "claim_2": "reviewed tree + revision.patch reproduces the same head tree",
+    "claim_3": "both patches apply backwards to the tree they started from",
+    "claim_4": "each file in files/ is the head copy of that path; files/ holds exactly the paths revision.patch touches",
+    "how": "verify.py exports each commit with git archive, applies the patch with -p1 and core.autocrlf=false, hashes the result with git write-tree, and compares per-file sha256 against an independent export of head",
+    "caveat": "files/ holds only the 11 paths this revision touches, so its own tree hash is not the repository tree; the per-file comparison and the two patch round trips are the evidence",
+    "evidence": [
+      "verify-output.txt",
+      "verify.py"
+    ]
+  },
+  "tests": {
+    "framework": "xUnit on net10.0",
+    "command": "dotnet build DotaBpAssistant.slnx ; dotnet test DotaBpAssistant.slnx",
+    "result": "143 passed, 0 failed, 0 skipped; build 0 warnings, 0 errors",
+    "before_this_revision": 102,
+    "new_files": {
+      "PickRecordTests.cs": 11,
+      "SnapshotValidationTests.cs": 23,
+      "ImmutabilityTests.cs": 6
+    },
+    "changed_file_SerializationTests.cs": "10 -> 14 (version assertions follow DraftJson.SchemaVersion; one case refuses schema version 2)",
+    "negative_evidence": "negative-output.txt, produced by mutations.py (both shipped); three mutations, each restored afterwards, each caught by the intended tests",
+    "document_version": 3
+  },
+  "dependencies": [
+    {
+      "id": "Stateless",
+      "version": "5.20.1",
+      "license": "Apache-2.0",
+      "transitive": "none"
+    }
+  ],
+  "not_included": {
+    "hero_roster": "Core validates the shape of npc_dota_hero_* only; no hero list ships",
+    "state_graph_export": "not implemented; the machine is documented as ASCII in the Core README",
+    "recommendation_capture_ocr_persistence": "out of task scope, absent by design"
+  },
+  "checksums": "CHECKSUMS.sha256 lists every file here except itself, with root-relative paths; it was computed after README/REVIEW-NOTES/test-output were written, so it binds the bytes that are published",
+  "files": [
+    {
+      "path": "src/DotaBpAssistant.Core/Draft/DraftRounds.cs",
+      "sha256": "efefa45e3ae8f3c325a5935561bda961f8056a9bc2239c5f5e3e7a889189d5bd",
+      "bytes": 2337
+    },
+    {
+      "path": "src/DotaBpAssistant.Core/Draft/DraftSession.Documents.cs",
+      "sha256": "7222043b9f69576d0aed8a052b88d3b01ecf5d8474c8249dd2546c6963122c65",
+      "bytes": 24841
+    },
+    {
+      "path": "src/DotaBpAssistant.Core/Draft/DraftSession.cs",
+      "sha256": "9308550f472673d58df8b315f52a127db33654521e26d04ba75d57d5079396d3",
+      "bytes": 26780
+    },
+    {
+      "path": "src/DotaBpAssistant.Core/Draft/HeroPool.cs",
+      "sha256": "8b7565ec3de2c12abb0c25687438c4713349f66847e709279a27d142b1d106c8",
+      "bytes": 3784
+    },
+    {
+      "path": "src/DotaBpAssistant.Core/README.md",
+      "sha256": "d70e580a0e45af56f8ec4a11bace5e63b6db46d531dba779753da01497c44f85",
+      "bytes": 15188
+    },
+    {
+      "path": "src/DotaBpAssistant.Core/Serialization/DraftDocuments.cs",
+      "sha256": "76648233394b8536f1ee052eb073be79d662d42781a302d7cc15af555e2d611e",
+      "bytes": 5886
+    },
+    {
+      "path": "src/DotaBpAssistant.Core/Serialization/DraftJson.cs",
+      "sha256": "aa09bcd420d21d160e61ebb3fa40fc684162723116b73b8c93abed481246262f",
+      "bytes": 4557
+    },
+    {
+      "path": "tests/DotaBpAssistant.Core.Tests/ImmutabilityTests.cs",
+      "sha256": "383c5dc18ef4fe4041a550f39e98f3c5f044413ba3feb03eab012154129ba0aa",
+      "bytes": 3768
+    },
+    {
+      "path": "tests/DotaBpAssistant.Core.Tests/PickRecordTests.cs",
+      "sha256": "9332b71295552baac77b36d270da768aa8f8fe4cc56dfa8cb9020a399c31a3b5",
+      "bytes": 7662
+    },
+    {
+      "path": "tests/DotaBpAssistant.Core.Tests/SerializationTests.cs",
+      "sha256": "fe4e6a46a2b9c0d4eebeff7c81c67a02107b03da2dbc73222babf3fb61480692",
+      "bytes": 10037
+    },
+    {
+      "path": "tests/DotaBpAssistant.Core.Tests/SnapshotValidationTests.cs",
+      "sha256": "06f09c3f3b1b3cfe3d6e5ac96c87a205a153d4b613e0f6f42e8afdc505a699b7",
+      "bytes": 10768
+    }
+  ]
+}
