@@ -1,0 +1,15 @@
+=== product commit under test ===
+37bc2cb5880ea507e53ddbf1f8e676927080f114
+
+=== python tools/test_recommend.py (last 8 lines) ===
+ok   semantics   restoring the old claim is caught by the semantic guard, and by nothing else
+ok   semantics   deleting the corrected conclusion is not a way to pass
+ok   semantics   moving the conclusion out of section 1 is not a way to pass either
+ok   semantics   a stale figure inside the conclusion is caught by the semantic check
+ok   semantics   the condition is computed from the intervals, not asserted in prose
+ok   semantics   the guard bans the affirmative claim, not the words
+
+35/35 passed
+
+=== python tools/recheck.py ===
+100/100 figures recomputed from out/

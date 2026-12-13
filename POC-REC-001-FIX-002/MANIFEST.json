@@ -1,0 +1,106 @@
+{
+  "package": "POC-REC-001-FIX-002",
+  "task": "REC-001-FIX-002",
+  "what": "Review-mirror copy of an existing product commit. Not a product commit, not a merge, not an acceptance. Published so the corrected conclusion and the new semantic guard can be read over HTTPS without the private repository.",
+  "generated_utc": "2026-12-13T15:41:59Z",
+  "product_repo": {
+    "forgejo": "ssh://git@106.54.204.9:2222/iwang/DotaBpAssistant.git",
+    "base": {
+      "branch": "task/REC-001-FIX-001",
+      "commit": "b178482b25a6c262cbba795aa44fe9f55a9b505f",
+      "subtree": "1a30211739fd21645a2559fa5c884d7b8ef71f9b"
+    },
+    "head": {
+      "branch": "task/REC-001-FIX-002",
+      "commit": "37bc2cb5880ea507e53ddbf1f8e676927080f114",
+      "subtree": "4eed3666e144bcc7c89c39d8eb46449592da3c12"
+    },
+    "main_untouched": "c659a9bcf767c9ee9f2b3334ecbbd1998c02222d",
+    "earlier_branches_untouched": {
+      "task/REC-001": "5ce2eae70200555a27224b84f06b186bfeb7719c",
+      "task/REC-001-FIX-001": "b178482b25a6c262cbba795aa44fe9f55a9b505f"
+    },
+    "path_in_repo": "poc/POC-REC-001"
+  },
+  "diff": {
+    "path": "changes.patch",
+    "base": "b178482",
+    "head": "37bc2cb",
+    "files": 5,
+    "insertions": 322,
+    "deletions": 25,
+    "bytes": 31661,
+    "cr_bytes": 0,
+    "sha256": "b98fab46e0c7576c867f3043610685f7c60e1d0cfde524f75f8dd843362eccc9"
+  },
+  "files": [
+    {
+      "path": "poc/POC-REC-001/README.md",
+      "mirror_path": "files/README.md",
+      "status": "modified",
+      "bytes": 14805,
+      "cr_bytes": 0,
+      "sha256_base": "c38b99380c103c765ab16ac5df395d3b7e261520b1915512c8997e80d4d468d8",
+      "sha256_head": "aaed4f00e9d28e59d8351cf821bbda22100a364a358fc48693d80567ab8f6b60",
+      "git_blob_sha1_head": "f59c18b8ea953e912662ad878628db191387cd25"
+    },
+    {
+      "path": "poc/POC-REC-001/out/summary.json",
+      "mirror_path": "files/out/summary.json",
+      "status": "modified",
+      "bytes": 23893,
+      "cr_bytes": 0,
+      "sha256_base": "a160dfcc315f1613eafa6b2263f281e7bcdabd275f1c1a0a2be7165ba84354f1",
+      "sha256_head": "04fe8aa974b11c56727d9637b4716e283e540020c8ca33c9b5b495c9c366be07",
+      "git_blob_sha1_head": "a1f95ad0adccb16f1bdf3b109457b744d8b7537d"
+    },
+    {
+      "path": "poc/POC-REC-001/tools/build_out.py",
+      "mirror_path": "files/tools/build_out.py",
+      "status": "modified",
+      "bytes": 6845,
+      "cr_bytes": 0,
+      "sha256_base": "3ba06dc3d47c8e10804d869aad509fb25a8f0f414a15ee9f6aaddccb398a960c",
+      "sha256_head": "fe998bc3969994ab84fe8619b8c1134c8023b328d97a5703c96fe55c8e4947c2",
+      "git_blob_sha1_head": "a35e8ec03e735e59e677484e79aca0c8779cf783"
+    },
+    {
+      "path": "poc/POC-REC-001/tools/recheck.py",
+      "mirror_path": "files/tools/recheck.py",
+      "status": "modified",
+      "bytes": 20813,
+      "cr_bytes": 0,
+      "sha256_base": "11446c8aae4bfcdfcbbf930b2f2e1f4f9860d0586c43b305fe72258b1adbd650",
+      "sha256_head": "ed26a1b2da5d827756d8daf65577f7a3d7dfc48dad644d82705d2ad24f755e32",
+      "git_blob_sha1_head": "d7b3e8544211cdda7d531361547edbea5364cba9"
+    },
+    {
+      "path": "poc/POC-REC-001/tools/test_recommend.py",
+      "mirror_path": "files/tools/test_recommend.py",
+      "status": "modified",
+      "bytes": 28538,
+      "cr_bytes": 0,
+      "sha256_base": "5ebe9fb13d87af034dfaefc74f40cbec76911af0b0dd344ca0a01b579f23484d",
+      "sha256_head": "7e334d7ce535489de3a1329452ac45f03a9038c4a8f90e5c23223016c26eb1b8",
+      "git_blob_sha1_head": "6a62ee06f18d8c6ae57a51c47e07e92d7ec9527c"
+    }
+  ],
+  "files_not_in_this_package": "the other eight files of poc/POC-REC-001 are unchanged by this commit; read them in POC-REC-001-FIX-001/files/, or rebuild the 13-file tree as in verify-output.txt",
+  "tree_identity": {
+    "claim": "base tree + changes.patch reproduces the head tree, byte for byte",
+    "how": "export poc/POC-REC-001 at b178482, git add, read the subtree hash (1a30211...), apply changes.patch with -p1, git add, read it again (4eed366...). Both hashes were also read back from the Forgejo remote refs.",
+    "also": "applying the patch backwards to this package's files/ reproduces the five files in POC-REC-001-FIX-001/files/, so the patch is the actual difference between the two rounds and not a restatement of it",
+    "evidence": "verify-output.txt"
+  },
+  "semantic_guard": {
+    "where": "files/tools/recheck.py, checks named with the `semantic:` prefix",
+    "condition": "computed from out/summary.json: for each position, do the top five rows' credible intervals separate any adjacent pair? On this data no position does (20 of 20 adjacent pairs overlap), so the branch that forbids affirmative separation claims is the one that runs",
+    "evidence": "semantic-negative.txt"
+  },
+  "not_included": {
+    "s0/": "vendored reference tools; unchanged by this commit",
+    "product history": "only the five files this commit touches",
+    "secrets": "none; this mirror is public"
+  },
+  "checksums": "CHECKSUMS.sha256 lists every file here except itself, with root-relative paths"
+}

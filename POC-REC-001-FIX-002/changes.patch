@@ -1,0 +1,493 @@
+diff --git a/poc/POC-REC-001/README.md b/poc/POC-REC-001/README.md
+index 2572543..f59c18b 100644
+--- a/poc/POC-REC-001/README.md
++++ b/poc/POC-REC-001/README.md
+@@ -10,24 +10,26 @@
+ 
+ ## 一、这轮真正的结论
+ 
+-三个位置能给出有统计意义的短名单，两个位置（1、5）连第 1 名和第 2 名都分不开。
++**五个位置都能给出满足证据门槛的候选集合，但没有一个位置的头部候选之间存在统计上站得住的区分。TOP5 是一组候选，不是一个次序。**
+ 
+-| 位置 | 有数据英雄 | 中位样本 | moderate+ 候选 | **首档行数** | TOP5 与第 6 名分差 |
+-|---|---|---|---|---|---|
+-| 1 | 127 | 99 | 65 | **63** | 0.02pp |
+-| 2 | 127 | 390 | 104 | **104** | 0.33pp |
+-| 3 | 127 | 268 | 82 | **1** | 0.06pp |
+-| 4 | 127 | 463 | 88 | **1** | 0.34pp |
+-| 5 | 127 | 243 | 75 | **73** | 0.33pp |
++| 位置 | 有数据英雄 | 中位样本 | moderate+ 候选 | **首档行数** | TOP5 内部不重叠相邻对 | TOP5 与第 6 名分差 |
++|---|---|---|---|---|---|---|
++| 1 | 127 | 99 | 65 | **63** | 0 / 4 | 0.02pp |
++| 2 | 127 | 390 | 104 | **104** | 0 / 4 | 0.33pp |
++| 3 | 127 | 268 | 82 | **1** | 0 / 4 | 0.06pp |
++| 4 | 127 | 463 | 88 | **1** | 0 / 4 | 0.34pp |
++| 5 | 127 | 243 | 75 | **73** | 0 / 4 | 0.33pp |
++
++**首档行数** = 从第 1 名起，相邻两行在排序键上的差距连续小于 1pp 的行数。它是一个**展示分档**指标，不是统计结论：五个位置合计 409 个相邻对，其中 408 对 95% 可信区间互相重叠。1pp 只决定表格该在哪里断开，不决定谁更强。字段名因此叫 `bands` / `leading_band_size`，输出里显式写着 `is_statistical_test: false`。
+ 
+-**首档行数** = 从第 1 名起，相邻两行在排序键上的差距连续小于 1pp 的行数。它是一个**展示分档**指标，不是统计结论：五个位置合计 409 个相邻对，其中 408 对的 95% 可信区间互相重叠。1pp 只决定表格该在哪里断开，不决定谁更强。字段名因此叫 `bands` / `leading_band_size`，输出里显式写着 `is_statistical_test: false`。
++**展示断点不等于统计区分。** 位置 3、4 的首档行数是 1，第 1 名与第 2 名之间确实有一个 ≥1pp 的断点（1.06pp、1.49pp）；但这两处的相邻可信区间仍然重叠——位置 3 是 81/81 对重叠，位置 4 是 87/87 对。位置 2 的 **104 个合格候选全在一档之内**（表里根本没有断点），位置 1 的前 63 名、位置 5 的前 73 名同理。
+ 
+-这张表读出来是：位置 2 的 **104 个合格候选全在一档之内**（表里根本没有断点），位置 1 的前 63 名、位置 5 的前 73 名同理；只有位置 3、4 的第 1 名与第 2 名之间有一个 ≥1pp 的断点，其余仍连成一片。**五个位置的 TOP5 出口与第 6 名全部相差不到 0.35pp。**
++**把范围收进 TOP5 内部**：五个位置合计 20 个 TOP5 内部相邻对，20 对区间重叠。整份名单里唯一一对不重叠的是位置 1 的第 64、65 名（`lina` 0.3949 vs `gyrocopter` 0.3910），在名单尾部，与头部无关。**五个位置的 TOP5 出口与第 6 名全部相差不到 0.35pp。**
+ 
+ 这意味着：
+ 
+-- **能回答**：「这个英雄比位置中位数强吗」——差距 2.3–6.8pp，远大于区间宽度。
+-- **不能回答**：「第 1 名比第 3 名好在哪」——差 0.5pp 上下，落在区间里。
++- **能回答**：「这个英雄比位置中位数强吗」——第 1 名的收缩胜率比该位置中位英雄高 3.9–6.9pp；改用区间下界比，仍然高 2.3–5.1pp，五个位置全为正。
++- **不能回答**：「第 1 名比第 3 名好在哪」——点估计差 0.4–1.9pp，两个区间却互相覆盖，这个差落在噪声里。
+ - **TOP5 的真实语义是一组候选，不是一个次序。** 第 5 名和第 6 名在统计上没有分别，把它们排成前后只是为了让输出有个截断。
+ 
+ 程序自己会说这件事：`[reading]` 一行给出首档行数与相邻区间重叠数，`note` 一行在出口并列时报「cut is arbitrary」。
+@@ -113,13 +115,15 @@ python tools/recommend_cli.py --position 2 --json --out out/     # 写 JSON + TX
+ `--picked` / `--banned` / `--exclude` 接受 id 或内部名（`8` 或 `juggernaut`），逗号分隔。位置可写 `2` 或 `POSITION_2`。
+ 
+ ```
+-python tools/test_recommend.py     # 28/28
++python tools/test_recommend.py     # 35/35
+ python tools/build_out.py          # 重建 out/，README 的全部数字来自它
+-python tools/recheck.py            # 81/81：README 引用的数字与 out/ 逐项比对
++python tools/recheck.py            # 100/100：README 引用的数字与 out/ 逐项比对
+ ```
+ 
+ 后两行的数字由脚本自己核对：`recheck.py` 会读回本页写的 `N/N`，与本次实际检查数比对，对不上就 FAIL；测试项数则由 `recheck.py` 直接数 `test_recommend.py` 源码里的 `@check(` 个数，不看运行输出。手写数字漂移不再可能悄悄通过。
+ 
++`recheck.py` 里另有一组 `semantic:` 开头的检查，管的是句子而不是数字：它先从 `out/summary.json` 现算"到底有没有哪个位置的头部候选被可信区间分开"，再按这个条件判断本节第一段的结论。数字全对、结论写反的那种错，只有这一组能拦住。`--readme PATH` 可以把它指向另一份文档，负向测试就是靠这个在不碰本页的前提下，把旧结论塞回去看它是否报错。
++
+ ## 八、文件
+ 
+ ```
+@@ -127,9 +131,9 @@ POC-REC-001/
+ ├── tools/
+ │   ├── recommend.py        # 候选、证据、排序、排除、展示分档、参数校验
+ │   ├── recommend_cli.py    # 命令行与终端渲染
+-│   ├── test_recommend.py   # 28 项
++│   ├── test_recommend.py   # 35 项
+ │   ├── build_out.py        # 生成 out/ 与 summary.json
+-│   └── recheck.py          # README 数字回查（含本页数字自检）
++│   └── recheck.py          # README 数字回查 + 结论语义守卫
+ ├── out/
+ │   ├── summary.json        # 五个位置 + 对照 + 限制
+ │   ├── recommend-position_{1..5}.json
+@@ -156,3 +160,16 @@ POC-REC-001/
+ | 参数边界 | 只在命令行校验 | 计算入口拒绝 NaN / Inf / 0 / 负数 / 非整数；命令行只负责把消息印成一行 |
+ | `withheld` 排序 | 恒按 `shrunk` | 跟随 `rank_by` 的键与方向，无值行沉底 |
+ | 回查数字 | README 写 `48/48`，实测 `55/55` | 全部由实测派生，且脚本回读本页数字自检 |
++
++## 十一、本轮修正记录（REC-001-FIX-002）
++
++FIX-001 把数字全改对了，第一节的开篇断言没改——它还是 `distinguishable_prefix` 时代的结论：三个位置的短名单被说成具备统计区分能力，两个位置分不开。而同一页两段之后写着位置 2 的 104 个候选全在一档。81/81 全绿，因为所有检查都在读数字，没有一条在读结论。本轮补的就是这一层（旧句原文不在此复述：语义守卫会把它判为错误断言，这是设计使然）。
++
++| 修正 | 之前 | 现在 |
++|---|---|---|
++| 开篇结论 | 断言三个位置的短名单具备统计区分能力、位置 1 与 5 分不开——与同页表格相反 | 五位置都能给出候选集合，但**没有一个位置的头部候选之间存在统计上站得住的区分**；展示断点与统计区分分开说 |
++| 位置 3、4 | 只说「有断点」，容易被读成「这两个位置能分」 | 明确：断点存在（1.06pp、1.49pp），但相邻区间 81/81、87/87 全部重叠 |
++| 「能回答」的量 | `2.3–6.8pp`——低端取自区间下界口径、高端取自点估计对 0.5 的口径，没有单一定义能复算 | 点估计 3.9–6.9pp、下界 2.3–5.1pp，两个口径分别写明，均由 `out/` 派生 |
++| 语义层守卫 | 无。数字全对、结论写反可以全绿 | `recheck.py` 新增 14 条 `semantic:` 检查：先算数据条件，再判句子；双向（既禁旧断言，也要求新结论在） |
++| TOP5 内部重叠数 | 只在散文里 | `summary.json` 增 `top_internal_pairs` / `top_internal_ci_overlaps`，表格列、守卫、JSON 三处同源，且回查从行数据独立重算一遍 |
++| 测试 | 28 项 | 35 项（新增 7 项语义组：正向、恢复旧句、删掉结论、把结论挪走、改数字、条件独立复算、词表不误伤） |
+diff --git a/poc/POC-REC-001/out/summary.json b/poc/POC-REC-001/out/summary.json
+index 5966725..a1f95ad 100644
+--- a/poc/POC-REC-001/out/summary.json
++++ b/poc/POC-REC-001/out/summary.json
+@@ -94,7 +94,9 @@
+    "display_threshold_pp": 1.0,
+    "is_statistical_test": false,
+    "leading_band_size": 63,
+-   "separation_note": "the top 63 rows sit within 1pp of one another on ci_lo: one display band, not an order. 63 of 64 adjacent pairs in the eligible list have overlapping 95% credible intervals, so a band marks where the table breaks, not where the data does"
++   "separation_note": "the top 63 rows sit within 1pp of one another on ci_lo: one display band, not an order. 63 of 64 adjacent pairs in the eligible list have overlapping 95% credible intervals, so a band marks where the table breaks, not where the data does",
++   "top_internal_ci_overlaps": 4,
++   "top_internal_pairs": 4
+   },
+   "POSITION_2": {
+    "adjacent_ci_overlaps": 103,
+@@ -227,7 +229,9 @@
+    "display_threshold_pp": 1.0,
+    "is_statistical_test": false,
+    "leading_band_size": 104,
+-   "separation_note": "the top 104 rows sit within 1pp of one another on ci_lo: one display band, not an order. 103 of 103 adjacent pairs in the eligible list have overlapping 95% credible intervals, so a band marks where the table breaks, not where the data does"
++   "separation_note": "the top 104 rows sit within 1pp of one another on ci_lo: one display band, not an order. 103 of 103 adjacent pairs in the eligible list have overlapping 95% credible intervals, so a band marks where the table breaks, not where the data does",
++   "top_internal_ci_overlaps": 4,
++   "top_internal_pairs": 4
+   },
+   "POSITION_3": {
+    "adjacent_ci_overlaps": 81,
+@@ -339,7 +343,9 @@
+    "display_threshold_pp": 1.0,
+    "is_statistical_test": false,
+    "leading_band_size": 1,
+-   "separation_note": "row 1 sits at least 1pp clear of row 2 on ci_lo, and the next 81 rows form one display band; 81 of 81 adjacent pairs still have overlapping 95% credible intervals"
++   "separation_note": "row 1 sits at least 1pp clear of row 2 on ci_lo, and the next 81 rows form one display band; 81 of 81 adjacent pairs still have overlapping 95% credible intervals",
++   "top_internal_ci_overlaps": 4,
++   "top_internal_pairs": 4
+   },
+   "POSITION_4": {
+    "adjacent_ci_overlaps": 87,
+@@ -458,7 +464,9 @@
+    "display_threshold_pp": 1.0,
+    "is_statistical_test": false,
+    "leading_band_size": 1,
+-   "separation_note": "row 1 sits at least 1pp clear of row 2 on ci_lo, and the next 84 rows form one display band; 87 of 87 adjacent pairs still have overlapping 95% credible intervals"
++   "separation_note": "row 1 sits at least 1pp clear of row 2 on ci_lo, and the next 84 rows form one display band; 87 of 87 adjacent pairs still have overlapping 95% credible intervals",
++   "top_internal_ci_overlaps": 4,
++   "top_internal_pairs": 4
+   },
+   "POSITION_5": {
+    "adjacent_ci_overlaps": 74,
+@@ -563,7 +571,9 @@
+    "display_threshold_pp": 1.0,
+    "is_statistical_test": false,
+    "leading_band_size": 73,
+-   "separation_note": "the top 73 rows sit within 1pp of one another on ci_lo: one display band, not an order. 74 of 74 adjacent pairs in the eligible list have overlapping 95% credible intervals, so a band marks where the table breaks, not where the data does"
++   "separation_note": "the top 73 rows sit within 1pp of one another on ci_lo: one display band, not an order. 74 of 74 adjacent pairs in the eligible list have overlapping 95% credible intervals, so a band marks where the table breaks, not where the data does",
++   "top_internal_ci_overlaps": 4,
++   "top_internal_pairs": 4
+   }
+  },
+  "example_draft": {
+diff --git a/poc/POC-REC-001/tools/build_out.py b/poc/POC-REC-001/tools/build_out.py
+index 9754e97..a35e8ec 100644
+--- a/poc/POC-REC-001/tools/build_out.py
++++ b/poc/POC-REC-001/tools/build_out.py
+@@ -102,6 +102,13 @@ def main():
+             "is_statistical_test": res["separation"]["is_statistical_test"],
+             "adjacent_ci_overlaps": res["separation"]["adjacent_ci_overlaps"],
+             "adjacent_pairs": res["separation"]["adjacent_pairs"],
++            # The same question asked about the five rows a reader actually sees. The
++            # full-list overlap count above answers "is this column separable"; this one
++            # answers "is the shortlist separable", which is the claim section 1 makes.
++            "top_internal_pairs": max(len(res["picks"]) - 1, 0),
++            "top_internal_ci_overlaps": sum(
++                1 for i in range(len(res["picks"]) - 1)
++                if res["picks"][i]["ci_lo"] <= res["picks"][i + 1]["ci_hi"]),
+             "separation_note": res["separation"]["note"],
+         }
+ 
+diff --git a/poc/POC-REC-001/tools/recheck.py b/poc/POC-REC-001/tools/recheck.py
+index 646a43b..d7b3e85 100644
+--- a/poc/POC-REC-001/tools/recheck.py
++++ b/poc/POC-REC-001/tools/recheck.py
+@@ -8,7 +8,17 @@ So this script does not contain expected values. It derives each line from summa
+ in the same shape the README writes it, then asserts that line is present verbatim. A
+ stale or invented figure fails here instead of in review.
+ 
+-Run: python tools/recheck.py [--json out.json]
++Figures are not the whole problem, though. The FIX-001 round corrected every number in
++section 1 and left its opening sentence claiming that three positions produced a
++statistically meaningful shortlist -- a claim the same page contradicted two paragraphs
++later, and a claim no numeric check can catch. So there is a second kind of check here:
++the `semantic:` block first computes what the data supports (whether any position
++separates its own top rows by credible interval) and only then judges the prose, in the
++branch that condition selects. Delete the corrected conclusion and the required-line
++checks fail; restore the old claim and the banned-claim check fails; change a derived
++figure and the line checks fail. No single fixed sentence is the arbiter.
++
++Run: python tools/recheck.py [--json out.json] [--readme PATH]
+ """
+ from __future__ import annotations
+ 
+@@ -48,21 +58,57 @@ def pct1(x):
+     return "%.1f" % (100.0 * x)
+ 
+ 
++def section_lead(text, heading="## 一、"):
++    """The first non-empty line after a heading -- the position of a document's claim.
++
++    Presence is not enough for a conclusion. A phrase duplicated in a changelog two
++    screens later would satisfy a substring check while the section that a reader reads
++    first says nothing, or says the opposite. So the conclusion is checked where it sits.
++    """
++    lines = text.splitlines()
++    try:
++        start = next(k for k, line in enumerate(lines) if line.startswith(heading))
++    except StopIteration:
++        return None
++    for line in lines[start + 1:]:
++        if line.strip():
++            return line.strip()
++    return None
++
++
+ def main():
++    # ck_in() reads this global on every call, so pointing it elsewhere is enough to make
++    # the whole script judge a different document without a second code path.
++    global README
++
+     ap = argparse.ArgumentParser()
+     ap.add_argument("--json")
++    ap.add_argument("--readme", default=README,
++                    help="document to check; the negative tests point this at a mutated copy")
+     a = ap.parse_args()
+ 
++    README = os.path.abspath(a.readme)
++
+     s = json.load(io.open(SUMMARY, encoding="utf-8"))
+     txt = io.open(README, encoding="utf-8").read()
+ 
+-    # --- table 1: coverage, median sample, eligible count, leading band, cut margin
++    # --- table 1: coverage, median sample, eligible count, leading band, then how many of
++    #     the four TOP5-internal adjacent pairs have overlapping credible intervals, then
++    #     the cut margin. The overlap column is the one that makes the opening claim
++    #     checkable: "0 / 4" is a fact about the data, not a phrase about it.
+     for i, pos in enumerate(R.POSITIONS, start=1):
+         d = s["positions"][pos]
+         ct = s["contrasts"][pos]
+-        line = "| %d | %d | %d | %d | **%d** | %.2fpp |" % (
++        pairs, overl = ct["top_internal_pairs"], ct["top_internal_ci_overlaps"]
++        # two independent paths to the same count: the field build_out published, and a
++        # recount from the top rows it published beside it. A wrong field cannot hide
++        # behind a sentence that quotes it.
++        recount = sum(1 for k in range(len(d["top"]) - 1)
++                      if d["top"][k]["ci_lo"] <= d["top"][k + 1]["ci_hi"])
++        ck("position %s: TOP5 overlap count matches its own rows" % pos, recount, overl)
++        line = "| %d | %d | %d | %d | **%d** | %d / %d | %.2fpp |" % (
+             i, d["heroes_with_a_cell"], d["median_cell_n"], d["counts"]["eligible"],
+-            ct["leading_band_size"], abs(ct["cut_margin_pp"]))
++            ct["leading_band_size"], pairs - overl, pairs, abs(ct["cut_margin_pp"]))
+         ck_in("table 1 row, position %d" % i, line)
+ 
+     # --- the band split has to be internally consistent: sizes rebuilt from the gaps must
+@@ -97,6 +143,107 @@ def main():
+     ck_in("position 2 one-band sentence is quoted",
+           "位置 2 的 **%d 个合格候选全在一档之内**" % e2)
+ 
++    # --- semantic guard, part 1: what does this data actually support? The question is
++    #     "does any position separate its own top rows", answered from the credible
++    #     intervals, not from the 1pp display threshold. A pair is separated only when the
++    #     upper row's lower bound clears the lower row's upper bound; a >=1pp gap is a
++    #     print decision and is deliberately not used here.
++    head = {}
++    for pos in R.POSITIONS:
++        t = s["positions"][pos]["top"]
++        n_pairs = len(t) - 1
++        n_ov = sum(1 for k in range(n_pairs) if t[k]["ci_lo"] <= t[k + 1]["ci_hi"])
++        head[pos] = (n_pairs, n_ov)
++    head_sep = [pos for pos in R.POSITIONS if head[pos][1] < head[pos][0]]
++    ck("semantic: no position separates its own top rows by credible interval", [], head_sep)
++    ck("semantic: every position calls its banding a display device, not a test",
++       [False] * len(R.POSITIONS),
++       [s["contrasts"][pos]["is_statistical_test"] for pos in R.POSITIONS])
++
++    # --- semantic guard, part 2: the prose, judged in the branch the condition selects.
++    #     These are the phrasings a reader would take as "these rows are statistically
++    #     distinguishable". They are pinned at zero only while no head pair is separated;
++    #     once the data separates one, the branch flips instead of the rule going stale.
++    AFFIRMATIVE = ("有统计意义的短名单", "有统计意义的名单", "统计上可以区分",
++                   "统计上可分", "能区分名次", "显著优于")
++    if head_sep:
++        ck("semantic: the data separates at least one head pair, so the README must say so",
++           True, any(k in txt for k in AFFIRMATIVE))
++    else:
++        ck("semantic: README makes no affirmative head-separation claim",
++           {}, {k: txt.count(k) for k in AFFIRMATIVE if txt.count(k)})
++
++        # presence, not just absence, and *where* it is present: deleting the conclusion
++        # must not be a way to pass, and neither must moving the words into a footnote.
++        ck("semantic: section 1 opens with the corrected conclusion",
++           "**五个位置都能给出满足证据门槛的候选集合，但没有一个位置的头部候选之间"
++           "存在统计上站得住的区分。TOP5 是一组候选，不是一个次序。**",
++           section_lead(txt))
++        ck_in("semantic: the TOP5-as-a-set sentence survives",
++              "**TOP5 的真实语义是一组候选，不是一个次序。**")
++        npair = sum(v[0] for v in head.values())
++        nov = sum(v[1] for v in head.values())
++        ck_in("semantic: the TOP5-internal overlap count is quoted",
++              "五个位置合计 %d 个 TOP5 内部相邻对，%d 对区间重叠" % (npair, nov))
++
++        # the one pair that does not overlap, found rather than typed -- if the data ever
++        # moves it, this check moves with it and the old sentence fails.
++        odd = []
++        for pos in R.POSITIONS:
++            rows = [r for r in R.cell_rows(pos)
++                    if r["tier_rank"] >= R.TIER_ORDER["moderate"]]
++            rows.sort(key=lambda r: R._sort_key(r, "ci_lo"))
++            for k in range(len(rows) - 1):
++                if rows[k]["ci_lo"] > rows[k + 1]["ci_hi"]:
++                    odd.append((pos, k + 1, rows[k], k + 2, rows[k + 1]))
++        ck("semantic: exactly one adjacent pair in the whole eligible set does not overlap",
++           1, len(odd))
++        if len(odd) == 1:
++            pos, ra, hi_row, rb, lo_row = odd[0]
++            # the two numbers that make the pair non-overlapping: the upper row's lower
++            # bound and the lower row's upper bound. Quoting each row's lower bound instead
++            # would look like the same sentence and compare the wrong ends.
++            ck_in("semantic: the one non-overlapping pair is named where it sits",
++                  "唯一一对不重叠的是位置 %d 的第 %d、%d 名（`%s` %.4f vs `%s` %.4f）"
++                  % (R.POSITIONS.index(pos) + 1, ra, rb, hi_row["name"], hi_row["ci_lo"],
++                     lo_row["name"], lo_row["ci_hi"]))
++
++        # the 3/4 case is the one a reader is most likely to get backwards: a display break
++        # exists, and the intervals still overlap. Both halves are derived, so the sentence
++        # cannot survive a data change that makes either half false.
++        c3, c4 = s["contrasts"]["POSITION_3"], s["contrasts"]["POSITION_4"]
++        ck("semantic: positions 3 and 4 both break after the first row",
++           [1, 1], [c3["leading_band_size"], c4["leading_band_size"]])
++        ck_in("semantic: the 3/4 break is called a display break, with both halves derived",
++              "位置 3、4 的首档行数是 %d，第 1 名与第 2 名之间确实有一个 ≥%gpp 的断点"
++              "（%.2fpp、%.2fpp）；但这两处的相邻可信区间仍然重叠——位置 3 是 %d/%d 对重叠，"
++              "位置 4 是 %d/%d 对。"
++              % (c3["leading_band_size"], c3["display_threshold_pp"],
++                 c3["adjacent_gaps_pp"][0], c4["adjacent_gaps_pp"][0],
++                 c3["adjacent_ci_overlaps"], c3["adjacent_pairs"],
++                 c4["adjacent_ci_overlaps"], c4["adjacent_pairs"]))
++
++        # what the data can and cannot answer, as ranges derived from out/ -- the previous
++        # "2.3-6.8pp" was the low end of one definition and the high end of another, so no
++        # single recomputation could ever agree with it.
++        pt = [(s["positions"][p]["top"][0]["shrunk"] - s["positions"][p]["median_shrunk"]) * 100
++              for p in R.POSITIONS]
++        lb = [(s["positions"][p]["top"][0]["ci_lo"] - s["positions"][p]["median_shrunk"]) * 100
++              for p in R.POSITIONS]
++        ck("semantic: the lower-bound gap to the position median is positive everywhere",
++           True, min(lb) > 0)
++        ck_in("semantic: the gap-to-median range is quoted with its conservative version",
++              "第 1 名的收缩胜率比该位置中位英雄高 %.1f–%.1fpp；改用区间下界比，仍然高 "
++              "%.1f–%.1fpp，五个位置全为正。"
++              % (min(pt), max(pt), min(lb), max(lb)))
++        t13 = [(s["positions"][p]["top"][0]["shrunk"] - s["positions"][p]["top"][2]["shrunk"]) * 100
++               for p in R.POSITIONS]
++        ov13 = all(s["positions"][p]["top"][0]["ci_lo"] <= s["positions"][p]["top"][2]["ci_hi"]
++                   for p in R.POSITIONS)
++        ck("semantic: the first and third rows' intervals overlap at every position", True, ov13)
++        ck_in("semantic: the 1st-vs-3rd answer is quoted with its range",
++              "点估计差 %.1f–%.1fpp，两个区间却互相覆盖" % (min(t13), max(t13)))
++
+     # --- table 2: the five names per position, with shrunk / lo / n
+     for i, pos in enumerate(R.POSITIONS, start=1):
+         d = s["positions"][pos]
+diff --git a/poc/POC-REC-001/tools/test_recommend.py b/poc/POC-REC-001/tools/test_recommend.py
+index c1e8729..6a62ee0 100644
+--- a/poc/POC-REC-001/tools/test_recommend.py
++++ b/poc/POC-REC-001/tools/test_recommend.py
+@@ -9,6 +9,8 @@ The groups defend different claims:
+   ranking     the printed order is the stated key's order, at both keys
+   exclusion   removing a hero removes exactly that hero -- no pair term can move the rest
+   evidence    a thin sample is reported, never ranked, and never pads the list to five
++  semantics   the README's conclusion matches what the intervals support, and the guard
++              that says so fails when the conclusion is wrong -- in both directions
+   contract    reproducible files, parseable JSON, and errors on impossible arguments
+ """
+ from __future__ import annotations
+@@ -469,6 +471,120 @@ def _():
+     return {"normalised": [C.normalise_position("1"), C.normalise_position("POSITION_3")]}
+ 
+ 
++# --------------------------------------------------------------------------- semantics
++# The FIX-001 round fixed every number in section 1 and left its opening sentence claiming
++# that three positions produced a statistically meaningful shortlist. 81/81 checks passed,
++# because all of them read figures and none read the claim. These tests are about the
++# claim: they mutate a copy of the README, run the real recheck against it, and require
++# the *semantic* checks to be the ones that fail.
++OLD_CLAIM = "三个位置能给出有统计意义的短名单，两个位置（1、5）连第 1 名和第 2 名都分不开。"
++NEW_CLAIM = ("**五个位置都能给出满足证据门槛的候选集合，但没有一个位置的头部候选之间"
++             "存在统计上站得住的区分。TOP5 是一组候选，不是一个次序。**")
++OVERLAP_LINE = "20 个 TOP5 内部相邻对，20 对区间重叠"
++
++
++def _recheck_on(mutate, change=True):
++    """Judge a mutated copy of the README with the real recheck; never write the real one.
++
++    Returns (returncode, failing check names, all checks, stdout). The mutation lives in a
++    temporary directory, so a failing assertion here cannot leave the repository damaged.
++    """
++    src = open(os.path.join(os.path.dirname(HERE), "README.md"), encoding="utf-8").read()
++    text = mutate(src)
++    if change:
++        assert text != src, "the mutation matched nothing, so this test would prove nothing"
++    with tempfile.TemporaryDirectory() as tmp:
++        rm = os.path.join(tmp, "README.md")
++        jo = os.path.join(tmp, "recheck.json")
++        with open(rm, "w", encoding="utf-8", newline="\n") as f:
++            f.write(text)
++        p = subprocess.run([sys.executable, os.path.join(HERE, "recheck.py"),
++                            "--readme", rm, "--json", jo], capture_output=True, text=True)
++        checks = json.load(open(jo, encoding="utf-8"))["checks"]
++        return p.returncode, [c["name"] for c in checks if not c["ok"]], checks, p.stdout
++
++
++@check("semantics", "the shipped README passes the semantic guard it is guarded by")
++def _():
++    rc, bad, checks, out = _recheck_on(lambda t: t, change=False)
++    assert rc == 0, (bad, out[-400:])
++    assert bad == [], bad
++    n_sem = sum(1 for c in checks if c["name"].startswith("semantic:"))
++    assert n_sem >= 10, n_sem                       # the guard is not one token check
++    return {"checks": len(checks), "semantic_checks": n_sem}
++
++
++@check("semantics", "restoring the old claim is caught by the semantic guard, and by nothing else")
++def _():
++    rc, bad, checks, _ = _recheck_on(lambda t: t.replace(NEW_CLAIM, OLD_CLAIM))
++    assert rc != 0, "recheck passed a README that contradicts its own table"
++    assert "semantic: README makes no affirmative head-separation claim" in bad, bad
++    # attribution matters: if a numeric check failed first, this would prove nothing about
++    # whether the semantic guard works.
++    assert bad and all(b.startswith("semantic:") for b in bad), bad
++    got = [c for c in checks
++           if c["name"] == "semantic: README makes no affirmative head-separation claim"][0]["got"]
++    assert "有统计意义的短名单" in json.dumps(got, ensure_ascii=False), got
++    return {"failing": bad}
++
++
++@check("semantics", "deleting the corrected conclusion is not a way to pass")
++def _():
++    rc, bad, _, _ = _recheck_on(lambda t: t.replace(NEW_CLAIM + "\n\n", ""))
++    assert rc != 0, "an absent conclusion passed, so the guard is one-directional"
++    assert "semantic: section 1 opens with the corrected conclusion" in bad, bad
++    return {"failing": bad}
++
++
++@check("semantics", "moving the conclusion out of section 1 is not a way to pass either")
++def _():
++    # A substring check would pass this: the words are still in the file. The conclusion is
++    # checked where it sits, so a version that only exists in a footnote fails.
++    rc, bad, _, _ = _recheck_on(lambda t: t.replace(NEW_CLAIM + "\n\n", "") + "\n" + NEW_CLAIM + "\n")
++    assert rc != 0, "the conclusion passed while sitting at the end of the document"
++    assert "semantic: section 1 opens with the corrected conclusion" in bad, bad
++    return {"failing": bad}
++
++
++@check("semantics", "a stale figure inside the conclusion is caught by the semantic check")
++def _():
++    rc, bad, _, _ = _recheck_on(lambda t: t.replace(OVERLAP_LINE, OVERLAP_LINE.replace("20 对", "19 对")))
++    assert rc != 0, "the overlap count is typed, not derived"
++    assert "semantic: the TOP5-internal overlap count is quoted" in bad, bad
++    return {"failing": bad}
++
++
++@check("semantics", "the condition is computed from the intervals, not asserted in prose")
++def _():
++    pairs = overlaps = 0
++    seps = []
++    for pos in R.POSITIONS:
++        t = R.recommend(pos, top=5, rank_by="ci_lo")["picks"]
++        for k in range(len(t) - 1):
++            pairs += 1
++            if t[k]["ci_lo"] <= t[k + 1]["ci_hi"]:
++                overlaps += 1
++            else:
++                seps.append((pos, k + 1))
++    assert (pairs, overlaps) == (20, 20), (pairs, overlaps)
++    assert seps == [], seps
++    # the 1pp display threshold answers a different question: two positions do break there
++    breaks = [pos for pos in R.POSITIONS
++              if R.recommend(pos, top=5)["separation"]["adjacent_gaps_pp"][0] >= 1.0]
++    assert breaks == ["POSITION_3", "POSITION_4"], breaks
++    return {"top5_pairs": pairs, "overlaps": overlaps, "display_breaks_at": breaks}
++
++
++@check("semantics", "the guard bans the affirmative claim, not the words")
++def _():
++    txt = open(os.path.join(os.path.dirname(HERE), "README.md"), encoding="utf-8").read()
++    assert "统计上没有分别" in txt, "a legitimate negation was removed to satisfy the guard"
++    for phrase in ("有统计意义的短名单", "能区分名次", "显著优于"):
++        assert phrase not in txt, phrase
++    return {"negation_kept": "统计上没有分别"}
++
++
++
+ def main():
+     ap = argparse.ArgumentParser()
+     ap.add_argument("--json")

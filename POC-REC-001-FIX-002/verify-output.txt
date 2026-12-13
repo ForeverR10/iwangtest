@@ -1,0 +1,60 @@
+=== what this transcript proves ===
+
+1. This package's files/ is exactly the FIX-001 head: reversing changes.patch on it
+   reproduces the 13 files in POC-REC-001-FIX-001/files/ byte for byte (checked on the
+   five files this round touches; the other eight are untouched by the patch).
+2. In the product repo, that base + changes.patch is the head tree, at git object level:
+
+     1a30211739fd21645a2559fa5c884d7b8ef71f9b   b178482:poc/POC-REC-001
+   ->4eed3666e144bcc7c89c39d8eb46449592da3c12   37bc2cb:poc/POC-REC-001
+
+   Both were read from the Forgejo remote refs, not from a local branch, which is why
+   this step is written as a transcript rather than shipped as a script: it needs access
+   to the private repository.
+
+=== reproduce steps 1 (no private repo needed) ===
+
+$ mkdir -p work/POC-REC-001 && cp -r <this package>/files/. work/POC-REC-001/
+$ cp <this package>/changes.patch work/ && cd work && git init -q .
+$ git apply -R -p2 changes.patch        # head -> base
+
+=== 1a. reversed files vs POC-REC-001-FIX-001/files/ ===
+
+   OK   README.md                c38b99380c10
+   OK   out/summary.json         a160dfcc315f
+   OK   tools/build_out.py      3ba06dc3d47c
+   OK   tools/recheck.py         11446c8aae4b
+   OK   tools/test_recommend.py  5ebe9fb13d87
+   reversed vs FIX-001 package: 5 agree / 0 disagree
+
+=== 1b. re-applied forward, vs this package's files/ ===
+
+$ git apply -p2 changes.patch           # base -> head
+
+   OK   README.md                aaed4f00e9d2
+   OK   out/summary.json         04fe8aa974b1
+   OK   tools/build_out.py       fe998bc39699
+   OK   tools/recheck.py         ed26a1b2da5d
+   OK   tools/test_recommend.py  7e334d7ce535
+   re-applied vs this package: 5 agree / 0 disagree
+
+So the patch is not a summary of the change: applying it forward gives this package's
+files/, applying it backward gives the previous package's files/.
+
+=== reproduce step 2 (author side, needs the product repo) ===
+
+$ git archive b178482 poc/POC-REC-001 | tar -x -C clean
+$ cd clean && git init -q . && git add -A && git write-tree
+   base subtree      : 1a30211739fd21645a2559fa5c884d7b8ef71f9b
+$ git apply -p1 <this package>/changes.patch && git add -A && git write-tree
+   base + patch      : 4eed3666e144bcc7c89c39d8eb46449592da3c12
+$ git rev-parse 37bc2cb:poc/POC-REC-001
+   product head tree : 4eed3666e144bcc7c89c39d8eb46449592da3c12
+
+=== why a directory-wide hash of files/ is not the number above ===
+
+poc/POC-REC-001 in the product repo holds 13 tracked files. This package ships the five
+this commit touches; the other eight are unchanged and already readable in
+POC-REC-001-FIX-001/files/. Hashing files/ therefore gives a tree of five files, not the
+subtree hash of the directory. Compare per-file sha256 against MANIFEST.json, or rebuild
+the 13-file tree first, as in step 2.

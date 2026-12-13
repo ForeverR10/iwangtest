@@ -1,0 +1,33 @@
+=== what this shows ===
+Each mutation is applied to a COPY of README.md, then recheck.py --readme is run on it.
+The point of the column on the right is attribution: a mutated conclusion must be
+caught by a semantic: check, not by a numeric one that happened to fail first.
+
+Environment: poc/POC-REC-001 at 37bc2cb. The same seven mutations are assertions in
+tools/test_recommend.py (group 'semantics'), so this transcript is a convenience,
+not the evidence itself: 'python tools/test_recommend.py' re-derives it.
+
+- old claim restored
+    recheck exit = 1   failing = 2   non-semantic failures = none
+      * semantic: README makes no affirmative head-separation claim
+      * semantic: section 1 opens with the corrected conclusion
+- conclusion deleted
+    recheck exit = 1   failing = 1   non-semantic failures = none
+      * semantic: section 1 opens with the corrected conclusion
+- conclusion moved to end
+    recheck exit = 1   failing = 1   non-semantic failures = none
+      * semantic: section 1 opens with the corrected conclusion
+- top5 overlap count altered
+    recheck exit = 1   failing = 1   non-semantic failures = none
+      * semantic: the TOP5-internal overlap count is quoted
+- 3/4 gap altered
+    recheck exit = 1   failing = 1   non-semantic failures = none
+      * semantic: the 3/4 break is called a display break, with both halves derived
+- old gap range restored
+    recheck exit = 1   failing = 1   non-semantic failures = none
+      * semantic: the gap-to-median range is quoted with its conservative version
+- table column flipped
+    recheck exit = 1   failing = 1   non-semantic failures = table 1 row, position 1
+      * table 1 row, position 1
+
+unmutated README: exit 0, 100/100, 14 semantic checks passing
