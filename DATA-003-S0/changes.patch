@@ -4979,10 +4979,10 @@ index 0000000..ea10c93
 +    sys.exit(main())
 diff --git a/poc/POC-DATA-003/tools/pairs_model.py b/poc/POC-DATA-003/tools/pairs_model.py
 new file mode 100644
-index 0000000..ed4c896
+index 0000000..174f342
 --- /dev/null
 +++ b/poc/POC-DATA-003/tools/pairs_model.py
-@@ -0,0 +1,604 @@
+@@ -0,0 +1,625 @@
 +"""DATA-003-S0: position-level counter and synergy usability, observed vs projected.
 +
 +The free API exposes hero-by-position-by-week marginals. It does not expose pair
@@ -5025,7 +5025,28 @@ index 0000000..ed4c896
 +HERE = os.path.dirname(os.path.abspath(__file__))
 +ROOT = os.path.dirname(HERE)                            # .../poc/POC-DATA-003
 +REPO = os.path.dirname(os.path.dirname(ROOT))           # .../DotaBpAssistant
-+S0_TOOLS = os.path.join(REPO, "poc", "POC-DATA-002-S0", "tools")
++
++
++def _s0_tools():
++    """Locate the DATA-002 modules this file reuses instead of reimplementing.
++
++    Three layouts have to work: the product repo, the review bundle (which carries
++    `s0/tools` beside `tools/` so a reviewer can run it without the private repo), and
++    an explicit override. Reusing DATA-002's loader is the point -- a second parser of
++    the same samples is how two reports start disagreeing.
++    """
++    candidates = [os.environ.get("DATA002_TOOLS"),
++                  os.path.join(REPO, "poc", "POC-DATA-002-S0", "tools"),
++                  os.path.join(os.path.dirname(ROOT), "s0", "tools"),
++                  os.path.join(ROOT, "s0", "tools")]
++    for path in candidates:
++        if path and os.path.isfile(os.path.join(path, "s0_report.py")):
++            return path
++    raise SystemExit("s0_report.py not found; set DATA002_TOOLS to the "
++                     "poc/POC-DATA-002-S0/tools directory")
++
++
++S0_TOOLS = _s0_tools()
 +if S0_TOOLS not in sys.path:
 +    sys.path.insert(0, S0_TOOLS)
 +

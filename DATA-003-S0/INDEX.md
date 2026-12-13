@@ -6,8 +6,19 @@ build the model that proves the boundary instead of asserting it.
 **Verdict**: awaiting code review. This is **not an acceptance**: product `main` is
 untouched (`c659a9b`), no `accepted` tag exists for DATA-003, and nothing is merged.
 
-Product repo: `iwang/DotaBpAssistant`, branch `task/DATA-003` = `b01978d`
+Product repo: `iwang/DotaBpAssistant`, branch `task/DATA-003` = `e46dbc6`
 (parent `0cf85f1`; `main` = `c659a9b`).
+
+## Bundle revision
+
+rev 2, 2026-12-13. rev 1 (`7aa7028`) shipped a `changes.patch` generated from `b01978d`
+while `tools/pairs_model.py` already carried the review-bundle path resolution committed
+afterwards, so the patch could not rebuild the file it shipped with. That commit
+(`e46dbc6`) is included here and `git apply --reverse --check changes.patch` now
+reproduces `HEAD` exactly. No number, test result or conclusion changed.
+
+rev 1 is superseded in place; this bundle has not been accepted, so it is still the same
+delivery, corrected.
 
 ## What is in here
 
@@ -22,7 +33,7 @@ Product repo: `iwang/DotaBpAssistant`, branch `task/DATA-003` = `b01978d`
 | `out/summary.json` | observed and projected kept in separate nodes, each row carrying its `basis` |
 | `out/pairs-observed.csv` | 1,125 pairs with n >= 2: raw, prior, shrunk, interval, tier, current-patch posterior |
 | `out/coverage.csv` | 2,375 projected rows: 5 shares x 5 horizons x 5 floors x 19 position combinations |
-| `changes.patch` | the full diff against `0cf85f1` (8 files, +6,164) |
+| `changes.patch` | the full diff against `0cf85f1` (8 files, +6,185); reverse-applies cleanly against `HEAD` |
 | `cli-output.txt` | what the CLI actually prints |
 | `test-output.txt` | `test_pairs.py` 20/20 and `recheck.py` 64/64, as run in this directory |
 | `s0/tools`, `s0/samples` | the DATA-002 modules and the 108 sample files this bundle reads, copied so the bundle runs without the private repo |

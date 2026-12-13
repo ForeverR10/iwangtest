@@ -11,17 +11,18 @@
    "[projected] model estimate of future counts, not a measurement of the sample"
   ]
  },
- "commit": "b01978d7840205dd3079ef0dbf204358229ff544",
+ "commit": "e46dbc68959f108debc4903485e6b192bb4997ec",
  "commits_in_range": [
   "1a6e93318fde98283c8b3066ae1f83e02bbc94ad",
-  "b01978d7840205dd3079ef0dbf204358229ff544"
+  "b01978d7840205dd3079ef0dbf204358229ff544",
+  "e46dbc68959f108debc4903485e6b192bb4997ec"
  ],
  "file_count": 124,
  "files": {
-  "INDEX.md": "57f38f4be16f5abf5fc7c641c49c7f7da0aa374c55d29cd22e4f5d8a53ab9e6f",
+  "INDEX.md": "eafe899b312f8b3096a824fdc78dda2c62166264a2c6f10b5b9bb194a4642b79",
   "POC-README.md": "aca0ea37d710175a0177253ad2cf0ccbd123289a31dce8cf044843b598b31169",
   "REVIEW-NOTES.md": "3da5971c3c903ac5dc78399647675b68649f855d92acf5d4d6198cd4b7545453",
-  "changes.patch": "887483d0bd75d9ee716bf6c0ec1dee69f6b9dda4f9feddf8a199dc3278041680",
+  "changes.patch": "1314868e67aab6bf239751f3ac3565132b4c32936074d0cbf8cc5ca074ee9a32",
   "cli-output.txt": "c70c6f593e953a9608f9fd38037ebcb034180ce6ec429fa39e649e036963db86",
   "out/coverage.csv": "b0199b7a3776b13c586c6f7f27f929e151062c6a4fbb59bd921c0f663967071b",
   "out/pairs-observed.csv": "3964e71d22a09b519749ccd6cca41d8517705cb7b0d2b8eb27288aace0b0409f",
@@ -144,6 +145,11 @@
  },
  "main_untouched": "c659a9bcf767c9ee9f2b3334ecbbd1998c02222d",
  "product_repo": "iwang/DotaBpAssistant",
+ "revision": {
+  "reason": "rev 1 patch was generated before the s0 path-resolution commit and could not rebuild tools/pairs_model.py",
+  "rev": 2,
+  "superseded": "7aa7028"
+ },
  "task": "DATA-003-S0",
  "tests": {
   "recheck.py": "64/64 figures recomputed",
