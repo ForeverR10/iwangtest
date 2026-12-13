@@ -1,0 +1,91 @@
+== python tools/test_pairs.py ==
+ok   statistics  beta cdf and ppf agree with known values
+ok   statistics  posterior shrinks toward the prior and tightens with n
+ok   statistics  the floor refuses small samples and strong needs more than n
+ok   statistics  an 8-0 pair is not a recommendation
+ok   statistics  a hero win rate is smoothed on its own scale, not the pick scale
+ok   statistics  the real marginals are smoothed before they become a baseline
+ok   statistics  a missing marginal is labelled, not quietly replaced
+ok   statistics  the current-patch tier uses the current-patch posterior
+ok   observed    one complete match yields 9 facing and 20 synergy observations
+ok   observed    facing is directional and swaps with the sides
+ok   observed    synergy keeps the role assignment and does not double count
+ok   observed    an unreadable roster is refused, not silently dropped
+ok   observed    current-patch counts stay separate from all-patch counts
+ok   observed    the real sample is 303 matches and no pair clears the floor
+ok   projection  pick probabilities are the ones DATA-002 uses
+ok   projection  per-match mass is 9 meetings and 20 same-team pairs
+ok   projection  the published DATA-002 shares come back out
+ok   projection  coverage moves the way the parameters say it should
+ok   contract    the CLI writes byte-identical files on a second run
+ok   contract    the parameters change the answer, and the basis label travels
+
+20/20 passed
+
+== python tools/recheck.py ==
+ok   counter pairs usable                           want=0 got=0
+ok   synergy pairs usable                           want=0 got=0
+ok   facing pairs seen                              want=2429 got=2429
+ok   facing largest n                               want=4 got=4
+ok   synergy pairs seen                             want=4912 got=4912
+ok   synergy largest n                              want=6 got=6
+ok   facing observations                            want=2727 got=2727
+ok   synergy observations                           want=6060 got=6060
+ok   match count                                    want=303 got=303
+ok   pairs seen in the sample                       want=7341 got=7341
+ok   pairs written to the CSV (n >= 2)              want=1125 got=1125
+ok   no anomalies                                   want=0 got=0
+ok   tiers are all insufficient                     want={'strong': 0, 'moderate': 0, 'weak': 0, 'insufficient': 7341} got={'strong': 0, 'moderate': 0, 'weak': 0, 'insufficient': 7341}
+ok   current patch facing max n_cur                 want=2 got=2
+ok   current patch synergy max n_cur                want=4 got=4
+ok   current patch usable pairs                     want=0 got=0
+ok   positions with evidence at the floor           want=0 got=0
+ok   the sample spans six patches                   want={192, 191, 178, 189, 190, 175} got={192, 175, 178, 189, 190, 191}
+ok   current patch 192 holds 70 matches             want=70 got=70
+ok   nine facing combinations, each max n in {3,4}  want=(9, {3, 4}) got=(9, {3, 4})
+ok   example row P2/P3 106+98 exists                want=True got=True
+ok     its n / k                                    want=(5, 5) got=(5, 5)
+ok     its prior mean 45.1%                         want=0.451 got=0.451
+ok     its shrunk 53.0%                             want=0.53 got=0.53
+ok     its interval 36.6-69.0%                      want=(0.366, 0.69) got=(0.366, 0.69)
+ok     its tier                                     want=insufficient got=insufficient
+ok     its basis                                    want=logit_additive_from_hero_win_rates got=logit_additive_from_hero_win_rates
+ok   example row P5/P4 83+119 exists                want=True got=True
+ok     its n / k                                    want=(4, 0) got=(4, 0)
+ok     its shrunk 44.1%                             want=0.441 got=0.441
+ok     its interval 28.1-60.8%                      want=(0.281, 0.608) got=(0.281, 0.608)
+ok     its basis                                    want=exchangeable_sides got=exchangeable_sides
+ok   5of5 under Beta(15,15) = 57.1%                 want=0.571 got=0.571
+ok   5of5 under Beta(15,15) interval                want=(0.407, 0.728) got=(0.407, 0.728)
+ok   hero-position cells                            want=640 got=640
+ok   cells with games                               want=635 got=635
+ok   thin cells below 100 games                     want=231 got=231
+ok   missing marginals are hero 150 x5              want={150} got={150}
+ok   raw win rate range                             want=(0.0, 1.0) got=(0.0, 1.0)
+ok   shrunk win rate range                          want=(0.368, 0.568) got=(0.368, 0.568)
+ok   5of5 hero rate under WIN_PRIOR                 want=0.512 got=0.512
+ok   5of5 hero rate under ALPHA                     want=0.955 got=0.955
+ok   no pair used the 0.5 fallback                  want=0 got=0
+ok   projection basis label                         want=projected_from_population_marginals got=projected_from_population_marginals
+ok   projection note leads with 'projected from'    want=True got=True
+ok   facing 19.2% of pairs at s=.85/12w/n30         want=0.1918 got=0.1918
+ok   facing 94.9% of observations                   want=0.9493 got=0.9493
+ok   synergy 26.2% of pairs                         want=0.2616 got=0.2616
+ok   synergy 97.1% of observations                  want=0.971 got=0.971
+ok   coverage rows                                  want=2375 got=2375
+ok   every coverage row is labelled projected       want={'projected_from_population_marginals'} got={'projected_from_population_marginals'}
+ok   week-1 facing pair share 4.2%                  want=0.042 got=0.042
+ok   week-12 synergy pair share 26.2%               want=0.262 got=0.262
+ok   floor-10 facing pair share 29.6%               want=0.296 got=0.296
+ok   floor-100 facing pair share 10.8%              want=0.108 got=0.108
+ok   s=1.00 facing pair share 20.5%                 want=0.205 got=0.205
+ok   s=0.25 facing pair share 10.7%                 want=0.107 got=0.107
+ok   s is monotone in the pair share                want=True got=True
+ok   facing lowest combination P1vP3 16.3%          want=('POSITION_1', 'POSITION_3', 0.163) got=('POSITION_1', 'POSITION_3', 0.163)
+ok   facing highest combination P2vP2 23.8%         want=('POSITION_2', 'POSITION_2', 0.238) got=('POSITION_2', 'POSITION_2', 0.238)
+ok   mean observations per facing pair 59.7         want=59.7 got=59.7
+ok   share reaching the floor is not the mean 19.2% want=0.1918 got=0.1918
+ok   facing mass per match = 9.0                    want=9.0 got=9.0
+ok   synergy mass per match 19.0-20.0               want=True got=True
+
+64/64 figures recomputed from the shipped files

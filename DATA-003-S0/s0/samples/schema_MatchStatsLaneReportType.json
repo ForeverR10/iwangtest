@@ -1,0 +1,37 @@
+{
+ "data": {
+  "__type": {
+   "name": "MatchStatsLaneReportType",
+   "kind": "OBJECT",
+   "inputFields": null,
+   "fields": [
+    {
+     "name": "radiant",
+     "args": [],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "MatchStatsLaneReportFactionObjectType",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "dire",
+     "args": [],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "MatchStatsLaneReportFactionObjectType",
+       "ofType": null
+      }
+     }
+    }
+   ]
+  }
+ }
+}

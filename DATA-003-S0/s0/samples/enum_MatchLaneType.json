@@ -1,0 +1,28 @@
+{
+ "data": {
+  "__type": {
+   "name": "MatchLaneType",
+   "kind": "ENUM",
+   "enumValues": [
+    {
+     "name": "ROAMING"
+    },
+    {
+     "name": "SAFE_LANE"
+    },
+    {
+     "name": "MID_LANE"
+    },
+    {
+     "name": "OFF_LANE"
+    },
+    {
+     "name": "JUNGLE"
+    },
+    {
+     "name": "UNKNOWN"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,567 @@
+{
+ "data": {
+  "__type": {
+   "name": "MatchType",
+   "kind": "OBJECT",
+   "inputFields": null,
+   "fields": [
+    {
+     "name": "id",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Long",
+      "ofType": null
+     }
+    },
+    {
+     "name": "didRadiantWin",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Boolean",
+      "ofType": null
+     }
+    },
+    {
+     "name": "durationSeconds",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "startDateTime",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Long",
+      "ofType": null
+     }
+    },
+    {
+     "name": "endDateTime",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Long",
+      "ofType": null
+     }
+    },
+    {
+     "name": "towerStatusRadiant",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "towerStatusDire",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "barracksStatusRadiant",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "barracksStatusDire",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "clusterId",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "firstBloodTime",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "lobbyType",
+     "args": [],
+     "type": {
+      "kind": "ENUM",
+      "name": "LobbyTypeEnum",
+      "ofType": null
+     }
+    },
+    {
+     "name": "numHumanPlayers",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "gameMode",
+     "args": [],
+     "type": {
+      "kind": "ENUM",
+      "name": "GameModeEnumType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "replaySalt",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Long",
+      "ofType": null
+     }
+    },
+    {
+     "name": "isStats",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Boolean",
+      "ofType": null
+     }
+    },
+    {
+     "name": "tournamentId",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "tournamentRound",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "actualRank",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "averageRank",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "averageImp",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "parsedDateTime",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Long",
+      "ofType": null
+     }
+    },
+    {
+     "name": "statsDateTime",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Long",
+      "ofType": null
+     }
+    },
+    {
+     "name": "leagueId",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "league",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "LeagueType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "radiantTeamId",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "radiantTeam",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "TeamType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "direTeamId",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "direTeam",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "TeamType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "seriesId",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Long",
+      "ofType": null
+     }
+    },
+    {
+     "name": "series",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "SeriesType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "gameVersionId",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "regionId",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Byte",
+      "ofType": null
+     }
+    },
+    {
+     "name": "sequenceNum",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Long",
+      "ofType": null
+     }
+    },
+    {
+     "name": "rank",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "bracket",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Byte",
+      "ofType": null
+     }
+    },
+    {
+     "name": "analysisOutcome",
+     "args": [],
+     "type": {
+      "kind": "ENUM",
+      "name": "MatchAnalysisOutcomeType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "predictedOutcomeWeight",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Byte",
+      "ofType": null
+     }
+    },
+    {
+     "name": "players",
+     "args": [
+      {
+       "name": "steamAccountId"
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "MatchPlayerType",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "radiantNetworthLeads",
+     "args": [],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "SCALAR",
+       "name": "Int",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "radiantExperienceLeads",
+     "args": [],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "SCALAR",
+       "name": "Int",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "radiantKills",
+     "args": [],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "SCALAR",
+       "name": "Int",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "direKills",
+     "args": [],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "SCALAR",
+       "name": "Int",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "pickBans",
+     "args": [],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "MatchStatsPickBanType",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "towerStatus",
+     "args": [],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "MatchStatsTowerReportType",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "laneReport",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "MatchStatsLaneReportType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "winRates",
+     "args": [],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "SCALAR",
+       "name": "Decimal",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "predictedWinRates",
+     "args": [],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "SCALAR",
+       "name": "Decimal",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "chatEvents",
+     "args": [],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "MatchStatsChatEventType",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "towerDeaths",
+     "args": [],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "MatchStatsTowerDeathType",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "playbackData",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "MatchPlaybackDataType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "spectators",
+     "args": [],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "MatchPlayerSpectatorType",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "bottomLaneOutcome",
+     "args": [],
+     "type": {
+      "kind": "ENUM",
+      "name": "LaneOutcomeEnums",
+      "ofType": null
+     }
+    },
+    {
+     "name": "midLaneOutcome",
+     "args": [],
+     "type": {
+      "kind": "ENUM",
+      "name": "LaneOutcomeEnums",
+      "ofType": null
+     }
+    },
+    {
+     "name": "topLaneOutcome",
+     "args": [],
+     "type": {
+      "kind": "ENUM",
+      "name": "LaneOutcomeEnums",
+      "ofType": null
+     }
+    },
+    {
+     "name": "didRequestDownload",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Boolean",
+      "ofType": null
+     }
+    }
+   ]
+  }
+ }
+}

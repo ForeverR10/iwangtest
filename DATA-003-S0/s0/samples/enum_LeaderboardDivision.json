@@ -1,0 +1,22 @@
+{
+ "data": {
+  "__type": {
+   "name": "LeaderboardDivision",
+   "kind": "ENUM",
+   "enumValues": [
+    {
+     "name": "AMERICAS"
+    },
+    {
+     "name": "SE_ASIA"
+    },
+    {
+     "name": "EUROPE"
+    },
+    {
+     "name": "CHINA"
+    }
+   ]
+  }
+ }
+}

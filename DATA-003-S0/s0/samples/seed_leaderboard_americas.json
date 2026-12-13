@@ -1,0 +1,61 @@
+{
+ "data": {
+  "leaderboard": {
+   "season": {
+    "playerCount": 16908,
+    "players": [
+     {
+      "steamAccountId": 905826735,
+      "rank": 1,
+      "divisionId": "AMERICAS"
+     },
+     {
+      "steamAccountId": 1058110150,
+      "rank": 1,
+      "divisionId": "AMERICAS"
+     },
+     {
+      "steamAccountId": 283629288,
+      "rank": 1,
+      "divisionId": "AMERICAS"
+     },
+     {
+      "steamAccountId": 124051329,
+      "rank": 1,
+      "divisionId": "AMERICAS"
+     },
+     {
+      "steamAccountId": 150982730,
+      "rank": 1,
+      "divisionId": "AMERICAS"
+     },
+     {
+      "steamAccountId": 169267678,
+      "rank": 1,
+      "divisionId": "AMERICAS"
+     },
+     {
+      "steamAccountId": 366208401,
+      "rank": 1,
+      "divisionId": "AMERICAS"
+     },
+     {
+      "steamAccountId": 850854679,
+      "rank": 1,
+      "divisionId": "AMERICAS"
+     },
+     {
+      "steamAccountId": 367060739,
+      "rank": 2,
+      "divisionId": "AMERICAS"
+     },
+     {
+      "steamAccountId": 249545185,
+      "rank": 2,
+      "divisionId": "AMERICAS"
+     }
+    ]
+   }
+  }
+ }
+}

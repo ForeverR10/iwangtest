@@ -1,0 +1,61 @@
+{
+ "data": {
+  "leaderboard": {
+   "season": {
+    "playerCount": 7741,
+    "players": [
+     {
+      "steamAccountId": 176135170,
+      "rank": 1,
+      "divisionId": "CHINA"
+     },
+     {
+      "steamAccountId": 260765084,
+      "rank": 2,
+      "divisionId": "CHINA"
+     },
+     {
+      "steamAccountId": 227657377,
+      "rank": 2,
+      "divisionId": "CHINA"
+     },
+     {
+      "steamAccountId": 145121690,
+      "rank": 2,
+      "divisionId": "CHINA"
+     },
+     {
+      "steamAccountId": 149240068,
+      "rank": 3,
+      "divisionId": "CHINA"
+     },
+     {
+      "steamAccountId": 136178375,
+      "rank": 5,
+      "divisionId": "CHINA"
+     },
+     {
+      "steamAccountId": 326815964,
+      "rank": 6,
+      "divisionId": "CHINA"
+     },
+     {
+      "steamAccountId": 302425972,
+      "rank": 6,
+      "divisionId": "CHINA"
+     },
+     {
+      "steamAccountId": 134711350,
+      "rank": 11,
+      "divisionId": "CHINA"
+     },
+     {
+      "steamAccountId": 490598998,
+      "rank": 12,
+      "divisionId": "CHINA"
+     }
+    ]
+   }
+  }
+ }
+}

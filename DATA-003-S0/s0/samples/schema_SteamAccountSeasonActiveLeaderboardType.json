@@ -1,0 +1,92 @@
+{
+ "data": {
+  "__type": {
+   "name": "SteamAccountSeasonActiveLeaderboardType",
+   "kind": "OBJECT",
+   "inputFields": null,
+   "fields": [
+    {
+     "name": "playerCount",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "players",
+     "args": [
+      {
+       "name": "skip"
+      },
+      {
+       "name": "take"
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "SteamAccountSeasonActiveLeaderboardRankType",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "countryData",
+     "args": [],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "SteamAccountSeasonActiveLeaderboardCountryDataType",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "positionData",
+     "args": [],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "SteamAccountSeasonActiveLeaderboardPositionDataType",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "teamData",
+     "args": [],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "TeamType",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "teamIdData",
+     "args": [],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "SCALAR",
+       "name": "Int",
+       "ofType": null
+      }
+     }
+    }
+   ]
+  }
+ }
+}
