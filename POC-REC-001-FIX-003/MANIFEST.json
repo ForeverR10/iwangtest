@@ -1,0 +1,125 @@
+{
+  "package": "POC-REC-001-FIX-003",
+  "task": "REC-001-FIX-003",
+  "what": "Review-mirror copy of an existing product commit. Not a product commit, not a merge, not an acceptance. Published so the pairwise separation fix, its generated conclusion and its guard can be read over HTTPS without the private repository.",
+  "generated_utc": "2026-12-13T16:15:00Z",
+  "product_repo": {
+    "forgejo": "ssh://git@106.54.204.9:2222/iwang/DotaBpAssistant.git",
+    "base": {
+      "branch": "task/REC-001-FIX-002",
+      "commit": "37bc2cb5880ea507e53ddbf1f8e676927080f114",
+      "subtree": "4eed3666e144bcc7c89c39d8eb46449592da3c12"
+    },
+    "head": {
+      "branch": "task/REC-001-FIX-003",
+      "commit": "d764855d88074b05531198f64b7fbb87b8719c92",
+      "subtree": "030d43bcc2d6b6698ef655d976bbe05782615494"
+    },
+    "main_untouched": "c659a9bcf767c9ee9f2b3334ecbbd1998c02222d",
+    "earlier_branches_untouched": {
+      "task/REC-001": "5ce2eae70200555a27224b84f06b186bfeb7719c",
+      "task/REC-001-FIX-001": "b178482b25a6c262cbba795aa44fe9f55a9b505f",
+      "task/REC-001-FIX-002": "37bc2cb5880ea507e53ddbf1f8e676927080f114"
+    },
+    "path_in_repo": "poc/POC-REC-001"
+  },
+  "diff": {
+    "path": "changes.patch",
+    "base": "37bc2cb",
+    "head": "d764855",
+    "files": 6,
+    "insertions": 628,
+    "deletions": 179,
+    "bytes": 62355,
+    "cr_bytes": 0,
+    "sha256": "824eb765ad8de5dc3725b90dd5da3d753a571392102fff286ef4fff49387392d"
+  },
+  "files": [
+    {
+      "path": "poc/POC-REC-001/README.md",
+      "mirror_path": "files/README.md",
+      "status": "modified",
+      "bytes": 17893,
+      "cr_bytes": 0,
+      "sha256_base": "aaed4f00e9d28e59d8351cf821bbda22100a364a358fc48693d80567ab8f6b60",
+      "sha256_head": "be92133dc8d752abc60ae1b2acd2130b924e5ff2cbee2af4d5c637c417de3b9e",
+      "git_blob_sha1_head": "c82bd54ba78028c4e43a937dfbc9c94c4e4a09c9"
+    },
+    {
+      "path": "poc/POC-REC-001/out/summary.json",
+      "mirror_path": "files/out/summary.json",
+      "status": "modified",
+      "bytes": 25518,
+      "cr_bytes": 0,
+      "sha256_base": "04fe8aa974b11c56727d9637b4716e283e540020c8ca33c9b5b495c9c366be07",
+      "sha256_head": "c338a8060ac9986b84f7f0c56206de5160f3586664de452a30bf4b6f3e085ea7",
+      "git_blob_sha1_head": "62e8c2ca473a8a9e224e8363916d2b9beae6e9a6"
+    },
+    {
+      "path": "poc/POC-REC-001/tools/build_out.py",
+      "mirror_path": "files/tools/build_out.py",
+      "status": "modified",
+      "bytes": 8466,
+      "cr_bytes": 0,
+      "sha256_base": "fe998bc3969994ab84fe8619b8c1134c8023b328d97a5703c96fe55c8e4947c2",
+      "sha256_head": "b5b2341934cc4d6c4bcdede9362d277f9ba6c36706b87492a81bcda92c35ac67",
+      "git_blob_sha1_head": "bd09bc3f723e8439938915ed257eb1fb6600a1fb"
+    },
+    {
+      "path": "poc/POC-REC-001/tools/recheck.py",
+      "mirror_path": "files/tools/recheck.py",
+      "status": "modified",
+      "bytes": 28889,
+      "cr_bytes": 0,
+      "sha256_base": "ed26a1b2da5d827756d8daf65577f7a3d7dfc48dad644d82705d2ad24f755e32",
+      "sha256_head": "13348b12f4c88a5c27849190675af7829af8541820be59b8f2efc8c9e934e687",
+      "git_blob_sha1_head": "ef04e38280dde2b9ea77953dc10adb57936066fe"
+    },
+    {
+      "path": "poc/POC-REC-001/tools/recommend.py",
+      "mirror_path": "files/tools/recommend.py",
+      "status": "modified",
+      "bytes": 24307,
+      "cr_bytes": 0,
+      "sha256_base": "510a2b9a8c104c879fd181c5cb639e1758b4aa5828ccc6697f7d4717581d5364",
+      "sha256_head": "60f83ae5091c5f6a1c5d1f322969a603e6cff3bfc21fabc298a08052f3555e7f",
+      "git_blob_sha1_head": "10fd8ea5d9710739589231bb5fe7ef5612f4f696"
+    },
+    {
+      "path": "poc/POC-REC-001/tools/test_recommend.py",
+      "mirror_path": "files/tools/test_recommend.py",
+      "status": "modified",
+      "bytes": 36266,
+      "cr_bytes": 0,
+      "sha256_base": "7e334d7ce535489de3a1329452ac45f03a9038c4a8f90e5c23223016c26eb1b8",
+      "sha256_head": "81d700dda4dbc49fd390059d2c25cf4448ffa7b079d798a1f92e7942cbf147e4",
+      "git_blob_sha1_head": "0b10ccf4c2e73aa9cd9c8bed799d3985595f7b47"
+    }
+  ],
+  "files_not_in_this_package": "the other seven files of poc/POC-REC-001 are unchanged by this commit; read them in POC-REC-001-FIX-002/files/ (five) and POC-REC-001-FIX-001/files/ (all thirteen at b178482)",
+  "tree_identity": {
+    "claim": "base tree + changes.patch reproduces the head tree, byte for byte",
+    "how": "export poc/POC-REC-001 at 37bc2cb, git add, read the subtree hash (4eed366...), apply changes.patch with -p3 inside that export, git add, read it again (030d43b...). Both hashes were also read back from the Forgejo remote refs.",
+    "second_claim": "each of the six files in files/ is the head commit's copy of that path, and applying the patch backwards to files/ returns the base commit's copy",
+    "caveat": "files/ holds 6 of the 13 files, so its own tree hash does not equal a tree hash of poc/POC-REC-001; the per-file comparison is the one offered",
+    "evidence": "verify-output.txt"
+  },
+  "semantic_guard": {
+    "where": "files/tools/recheck.py, checks named with the `semantic:` prefix",
+    "condition": "recounted from out/summary.json: for each position, every unordered pair inside its TOP5 rows, counting the pairs whose 95% credible intervals do not intersect. On this data 50 pairs, 1 disjoint: POSITION_4 ranks 1 and 5",
+    "branches": "recheck.lead_sentence() generates the section-1 conclusion in three forms (no pair separates / one / several) and the README must contain that exact line where section 1 opens; a universal claim in the direction the data contradicts is banned by count",
+    "per_pair": "recheck.pair_figures() checks position, ranks, both names, the shrunk rate and all four interval ends of every separated pair",
+    "evidence": "semantic-negative.txt"
+  },
+  "tests": {
+    "test_recommend": "44/44",
+    "recheck": "114/114",
+    "regressions": "DATA-003 24/24 + 88/88, DATA-002 61/61 + 81/81, DATA-001 60/60"
+  },
+  "not_included": {
+    "s0/": "vendored reference tools; unchanged by this commit",
+    "product history": "only the six files this commit touches",
+    "secrets": "none; this mirror is public"
+  },
+  "checksums": "CHECKSUMS.sha256 lists every file here except itself, with root-relative paths"
+}

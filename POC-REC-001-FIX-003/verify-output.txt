@@ -1,0 +1,56 @@
+# POC-REC-001-FIX-003 — how the package was checked
+
+Everything below ran in the product repository or in a throwaway directory;
+no local absolute path appears in this file.
+
+0. subtree hashes read from the product repository
+   $ git rev-parse 37bc2cb:poc/POC-REC-001
+   4eed3666e144bcc7c89c39d8eb46449592da3c12
+   $ git rev-parse d764855:poc/POC-REC-001
+   030d43bcc2d6b6698ef655d976bbe05782615494
+
+1. the patch reproduces the head commit from the base commit, whole tree
+   $ cp -r base/poc/POC-REC-001 fwd ; cd fwd
+   $ git -c core.autocrlf=false apply -p3 changes.patch
+     -p3 strips a/poc/POC-REC-001, so the patch lands in the export root.
+     core.autocrlf=false is not optional here: a plain apply on this machine
+     rewrites every added line to CRLF, changing the hash without changing
+     a character of content.
+   export hashes to the base subtree: 4eed3666e144bcc7c89c39d8eb46449592da3c12
+   after applying: 030d43bcc2d6b6698ef655d976bbe05782615494
+   MATCH the head subtree: base + patch is d764855 byte for byte
+
+2. the six files in files/ are the head commit's copies of those six paths
+   identical: README.md
+   identical: out/summary.json
+   identical: tools/build_out.py
+   identical: tools/recheck.py
+   identical: tools/recommend.py
+   identical: tools/test_recommend.py
+   6/6 identical
+
+3. applying the patch backwards to files/ returns the base commit's copies
+   $ git -c core.autocrlf=false apply -R -p3 changes.patch
+   identical: README.md
+   identical: out/summary.json
+   identical: tools/build_out.py
+   identical: tools/recheck.py
+   identical: tools/recommend.py
+   identical: tools/test_recommend.py
+   6/6: the reverse apply lands exactly on 37bc2cb for every file it touches
+
+4. the reversed recommend.py has no pairwise counter, so the patch is the change
+   and not a restatement of the head file
+   $ grep -c pairwise_disjoint rev/tools/recommend.py
+   0
+   $ grep -c pairwise_disjoint files/tools/recommend.py
+   1
+
+5. why files/ holds six files and not thirteen
+   The commit touches 6 of the 13 files under poc/POC-REC-001. The other seven
+   are unchanged and are not copied here, so a tree hash of files/ does not
+   equal a tree hash of poc/POC-REC-001 and is not offered as one. The
+   equivalence worth checking is per file: steps 2 and 3 above.
+
+RESULT: base + patch = head (tree hash and diff -r), files/ = head's six copies,
+reverse(files/) = base's six copies. All three hold.

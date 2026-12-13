@@ -1,0 +1,1027 @@
+diff --git a/poc/POC-REC-001/README.md b/poc/POC-REC-001/README.md
+index f59c18b..c82bd54 100644
+--- a/poc/POC-REC-001/README.md
++++ b/poc/POC-REC-001/README.md
+@@ -10,27 +10,31 @@
+ 
+ ## 一、这轮真正的结论
+ 
+-**五个位置都能给出满足证据门槛的候选集合，但没有一个位置的头部候选之间存在统计上站得住的区分。TOP5 是一组候选，不是一个次序。**
++**五个位置都能给出满足证据门槛的候选集合。TOP5 不是一份完整、可靠的严格排序：50 个两两组合里 49 对重叠、1 对不重叠，不重叠的是位置 4 的第 1 名 `nyx_assassin` 与第 5 名 `bounty_hunter`，且这一对不相邻——只看相邻对不会发现。**
+ 
+-| 位置 | 有数据英雄 | 中位样本 | moderate+ 候选 | **首档行数** | TOP5 内部不重叠相邻对 | TOP5 与第 6 名分差 |
+-|---|---|---|---|---|---|---|
+-| 1 | 127 | 99 | 65 | **63** | 0 / 4 | 0.02pp |
+-| 2 | 127 | 390 | 104 | **104** | 0 / 4 | 0.33pp |
+-| 3 | 127 | 268 | 82 | **1** | 0 / 4 | 0.06pp |
+-| 4 | 127 | 463 | 88 | **1** | 0 / 4 | 0.34pp |
+-| 5 | 127 | 243 | 75 | **73** | 0 / 4 | 0.33pp |
++| 位置 | 有数据英雄 | 中位样本 | moderate+ 候选 | **首档行数** | TOP5 内部不重叠相邻对 | TOP5 内部不重叠两两对 | TOP5 与第 6 名分差 |
++|---|---|---|---|---|---|---|---|
++| 1 | 127 | 99 | 65 | **63** | 0 / 4 | 0 / 10 | 0.02pp |
++| 2 | 127 | 390 | 104 | **104** | 0 / 4 | 0 / 10 | 0.33pp |
++| 3 | 127 | 268 | 82 | **1** | 0 / 4 | 0 / 10 | 0.06pp |
++| 4 | 127 | 463 | 88 | **1** | 0 / 4 | 1 / 10 | 0.34pp |
++| 5 | 127 | 243 | 75 | **73** | 0 / 4 | 0 / 10 | 0.33pp |
+ 
+ **首档行数** = 从第 1 名起，相邻两行在排序键上的差距连续小于 1pp 的行数。它是一个**展示分档**指标，不是统计结论：五个位置合计 409 个相邻对，其中 408 对 95% 可信区间互相重叠。1pp 只决定表格该在哪里断开，不决定谁更强。字段名因此叫 `bands` / `leading_band_size`，输出里显式写着 `is_statistical_test: false`。
+ 
+ **展示断点不等于统计区分。** 位置 3、4 的首档行数是 1，第 1 名与第 2 名之间确实有一个 ≥1pp 的断点（1.06pp、1.49pp）；但这两处的相邻可信区间仍然重叠——位置 3 是 81/81 对重叠，位置 4 是 87/87 对。位置 2 的 **104 个合格候选全在一档之内**（表里根本没有断点），位置 1 的前 63 名、位置 5 的前 73 名同理。
+ 
+-**把范围收进 TOP5 内部**：五个位置合计 20 个 TOP5 内部相邻对，20 对区间重叠。整份名单里唯一一对不重叠的是位置 1 的第 64、65 名（`lina` 0.3949 vs `gyrocopter` 0.3910），在名单尾部，与头部无关。**五个位置的 TOP5 出口与第 6 名全部相差不到 0.35pp。**
++**两种口径必须分开数。** 相邻对口径：五个位置合计 20 个相邻对，20 对区间重叠，按这个口径头部没有任何分离；全部两两口径：每个位置 10 对、五个位置合计 50 对，49 对重叠、1 对不重叠。两者的差别不是算法，是问法：不重叠的 1 对全部不相邻，只数相邻对看不到它们。
++
++位置 4 的第 1 名 `nyx_assassin`（收缩 55.1% / 区间 54.1–56.1，n=9,378）与第 5 名 `bounty_hunter`（52.3% / 51.2–53.4，n=7,842），前者的下界比后者的上界高 0.75pp。
++
++另一个口径下也有一对不重叠：整份合格名单的相邻对里，唯一不重叠的是位置 1 的第 64、65 名（`lina` 0.3949 vs `gyrocopter` 0.3910），仍在名单尾部，与头部无关——那是第三种口径（全名单相邻），不要与 TOP5 两两混起来。**五个位置的 TOP5 出口与第 6 名全部相差不到 0.35pp。**
+ 
+ 这意味着：
+ 
+ - **能回答**：「这个英雄比位置中位数强吗」——第 1 名的收缩胜率比该位置中位英雄高 3.9–6.9pp；改用区间下界比，仍然高 2.3–5.1pp，五个位置全为正。
+ - **不能回答**：「第 1 名比第 3 名好在哪」——点估计差 0.4–1.9pp，两个区间却互相覆盖，这个差落在噪声里。
+-- **TOP5 的真实语义是一组候选，不是一个次序。** 第 5 名和第 6 名在统计上没有分别，把它们排成前后只是为了让输出有个截断。
++- **TOP5 的真实语义仍然是一组候选，不是一个次序**：50 个两两组合里只有 1 对分得开，其余 49 对分不开。第 5 名和第 6 名在统计上没有分别，把它们排成前后只是为了让输出有个截断。
+ 
+ 程序自己会说这件事：`[reading]` 一行给出首档行数与相邻区间重叠数，`note` 一行在出口并列时报「cut is arbitrary」。
+ 
+@@ -115,14 +119,14 @@ python tools/recommend_cli.py --position 2 --json --out out/     # 写 JSON + TX
+ `--picked` / `--banned` / `--exclude` 接受 id 或内部名（`8` 或 `juggernaut`），逗号分隔。位置可写 `2` 或 `POSITION_2`。
+ 
+ ```
+-python tools/test_recommend.py     # 35/35
++python tools/test_recommend.py     # 44/44
+ python tools/build_out.py          # 重建 out/，README 的全部数字来自它
+-python tools/recheck.py            # 100/100：README 引用的数字与 out/ 逐项比对
++python tools/recheck.py            # 114/114：README 引用的数字与 out/ 逐项比对
+ ```
+ 
+ 后两行的数字由脚本自己核对：`recheck.py` 会读回本页写的 `N/N`，与本次实际检查数比对，对不上就 FAIL；测试项数则由 `recheck.py` 直接数 `test_recommend.py` 源码里的 `@check(` 个数，不看运行输出。手写数字漂移不再可能悄悄通过。
+ 
+-`recheck.py` 里另有一组 `semantic:` 开头的检查，管的是句子而不是数字：它先从 `out/summary.json` 现算"到底有没有哪个位置的头部候选被可信区间分开"，再按这个条件判断本节第一段的结论。数字全对、结论写反的那种错，只有这一组能拦住。`--readme PATH` 可以把它指向另一份文档，负向测试就是靠这个在不碰本页的前提下，把旧结论塞回去看它是否报错。
++`recheck.py` 里另有一组 `semantic:` 开头的检查，管的是句子而不是数字。它先从 `out/summary.json` 现算每个位置 TOP5 的**全部无序两两组合**里有多少对的可信区间不重叠，再据此生成第一节那句结论——0 对、1 对、多对是三种分支，句子随数据变——然后把本页第一节第一段与生成的句子做等值比对，并把每一对分离候选的位置、名次、英雄、区间端点逐个核对。数字全对、结论写反的那种错，只有这一组能拦住；只数相邻对得出的那种错，也只有把口径换成两两才能拦住。`--readme PATH` 可以把它指向另一份文档，负向测试就是靠这个在不碰本页的前提下，把旧结论塞回去看它是否报错。
+ 
+ ## 八、文件
+ 
+@@ -131,7 +135,7 @@ POC-REC-001/
+ ├── tools/
+ │   ├── recommend.py        # 候选、证据、排序、排除、展示分档、参数校验
+ │   ├── recommend_cli.py    # 命令行与终端渲染
+-│   ├── test_recommend.py   # 35 项
++│   ├── test_recommend.py   # 44 项
+ │   ├── build_out.py        # 生成 out/ 与 summary.json
+ │   └── recheck.py          # README 数字回查 + 结论语义守卫
+ ├── out/
+@@ -167,9 +171,22 @@ FIX-001 把数字全改对了，第一节的开篇断言没改——它还是 `d
+ 
+ | 修正 | 之前 | 现在 |
+ |---|---|---|
+-| 开篇结论 | 断言三个位置的短名单具备统计区分能力、位置 1 与 5 分不开——与同页表格相反 | 五位置都能给出候选集合，但**没有一个位置的头部候选之间存在统计上站得住的区分**；展示断点与统计区分分开说 |
++| 开篇结论 | 断言三个位置的短名单具备统计区分能力、位置 1 与 5 分不开——与同页表格相反 | 五位置都能给出候选集合，头部候选之间没有站得住的区分；展示断点与统计区分分开说 |
+ | 位置 3、4 | 只说「有断点」，容易被读成「这两个位置能分」 | 明确：断点存在（1.06pp、1.49pp），但相邻区间 81/81、87/87 全部重叠 |
+ | 「能回答」的量 | `2.3–6.8pp`——低端取自区间下界口径、高端取自点估计对 0.5 的口径，没有单一定义能复算 | 点估计 3.9–6.9pp、下界 2.3–5.1pp，两个口径分别写明，均由 `out/` 派生 |
+ | 语义层守卫 | 无。数字全对、结论写反可以全绿 | `recheck.py` 新增 14 条 `semantic:` 检查：先算数据条件，再判句子；双向（既禁旧断言，也要求新结论在） |
+ | TOP5 内部重叠数 | 只在散文里 | `summary.json` 增 `top_internal_pairs` / `top_internal_ci_overlaps`，表格列、守卫、JSON 三处同源，且回查从行数据独立重算一遍 |
+ | 测试 | 28 项 | 35 项（新增 7 项语义组：正向、恢复旧句、删掉结论、把结论挪走、改数字、条件独立复算、词表不误伤） |
++
++## 十二、本轮修正记录（REC-001-FIX-003）
++
++FIX-002 的守卫问的是「相邻两行分不分得开」，而它要证明的结论是「头部候选之间分不分得开」。这是两个问题：相邻对全部重叠，并不排除第 1 名与第 5 名分离。位置 4 正好是这种情况——四个相邻对的区间全部重叠，第 1 名与第 5 名的区间却不重叠。于是全称否定由一个正确执行了错误口径的守卫签发，数字全绿，结论是错的。
++
++| 修正 | 之前 | 现在 |
++|---|---|---|
++| 分离判定口径 | 只数 TOP5 内部 4 个相邻对 | 数全部 10 个无序对；相邻对与两两两个口径并列输出、分别命名，不互相代入 |
++| 统计字段 | `top_internal_pairs` / `top_internal_ci_overlaps` | 另加 `top_pairwise_pairs` / `top_pairwise_disjoint` / `top_pairwise_disjoint_pairs`，并在 `summary.json` 顶层汇总为 `top_pairwise`（含全部组合数、不重叠数、每一对的位置与名次） |
++| 第一节结论 | 全称否定：把相邻对的结论外推到整个头部 | 由 `out/` 生成：50 个两两组合里 49 对重叠、1 对不重叠，点名位置 4 的第 1 与第 5 名，并说明这一对不相邻、相邻口径看不到它 |
++| 语义守卫 | 条件建立在相邻对上，只有「有 / 无」两支 | 条件建立在两两组合上；结论句由 `recheck.lead_sentence()` 按 0 / 1 / 多 三种分支生成，与本页第一节首段等值比对 |
++| 具体分离对 | 只在一处散文里提过名单尾部的那一对 | `recheck.pair_figures()` 校验位置、名次、两个英雄、收缩值、四个区间端点与间距，全部由 `out/` 现算；改名、改数、删句都单独有负向测试 |
++| 测试 | 35 项 | 44 项（新增：位置 4 非相邻分离、50/1 全量计数、零对/单对/多对合成数据、结论三分支、六种负向变异、表格单元格改数故意由数字检查拦） |
+diff --git a/poc/POC-REC-001/out/summary.json b/poc/POC-REC-001/out/summary.json
+index a1f95ad..62e8c2c 100644
+--- a/poc/POC-REC-001/out/summary.json
++++ b/poc/POC-REC-001/out/summary.json
+@@ -96,7 +96,10 @@
+    "leading_band_size": 63,
+    "separation_note": "the top 63 rows sit within 1pp of one another on ci_lo: one display band, not an order. 63 of 64 adjacent pairs in the eligible list have overlapping 95% credible intervals, so a band marks where the table breaks, not where the data does",
+    "top_internal_ci_overlaps": 4,
+-   "top_internal_pairs": 4
++   "top_internal_pairs": 4,
++   "top_pairwise_disjoint": 0,
++   "top_pairwise_disjoint_pairs": [],
++   "top_pairwise_pairs": 10
+   },
+   "POSITION_2": {
+    "adjacent_ci_overlaps": 103,
+@@ -231,7 +234,10 @@
+    "leading_band_size": 104,
+    "separation_note": "the top 104 rows sit within 1pp of one another on ci_lo: one display band, not an order. 103 of 103 adjacent pairs in the eligible list have overlapping 95% credible intervals, so a band marks where the table breaks, not where the data does",
+    "top_internal_ci_overlaps": 4,
+-   "top_internal_pairs": 4
++   "top_internal_pairs": 4,
++   "top_pairwise_disjoint": 0,
++   "top_pairwise_disjoint_pairs": [],
++   "top_pairwise_pairs": 10
+   },
+   "POSITION_3": {
+    "adjacent_ci_overlaps": 81,
+@@ -345,7 +351,10 @@
+    "leading_band_size": 1,
+    "separation_note": "row 1 sits at least 1pp clear of row 2 on ci_lo, and the next 81 rows form one display band; 81 of 81 adjacent pairs still have overlapping 95% credible intervals",
+    "top_internal_ci_overlaps": 4,
+-   "top_internal_pairs": 4
++   "top_internal_pairs": 4,
++   "top_pairwise_disjoint": 0,
++   "top_pairwise_disjoint_pairs": [],
++   "top_pairwise_pairs": 10
+   },
+   "POSITION_4": {
+    "adjacent_ci_overlaps": 87,
+@@ -466,7 +475,25 @@
+    "leading_band_size": 1,
+    "separation_note": "row 1 sits at least 1pp clear of row 2 on ci_lo, and the next 84 rows form one display band; 87 of 87 adjacent pairs still have overlapping 95% credible intervals",
+    "top_internal_ci_overlaps": 4,
+-   "top_internal_pairs": 4
++   "top_internal_pairs": 4,
++   "top_pairwise_disjoint": 1,
++   "top_pairwise_disjoint_pairs": [
++    {
++     "adjacent": false,
++     "ci_hi_hi": 0.5611088720906992,
++     "ci_hi_lo": 0.5336657685402315,
++     "ci_lo_hi": 0.5411887033551466,
++     "ci_lo_lo": 0.5118345780356321,
++     "gap_pp": 0.7522934814915061,
++     "hero_hi": 88,
++     "hero_lo": 62,
++     "name_hi": "nyx_assassin",
++     "name_lo": "bounty_hunter",
++     "rank_hi": 1,
++     "rank_lo": 5
++    }
++   ],
++   "top_pairwise_pairs": 10
+   },
+   "POSITION_5": {
+    "adjacent_ci_overlaps": 74,
+@@ -573,7 +600,10 @@
+    "leading_band_size": 73,
+    "separation_note": "the top 73 rows sit within 1pp of one another on ci_lo: one display band, not an order. 74 of 74 adjacent pairs in the eligible list have overlapping 95% credible intervals, so a band marks where the table breaks, not where the data does",
+    "top_internal_ci_overlaps": 4,
+-   "top_internal_pairs": 4
++   "top_internal_pairs": 4,
++   "top_pairwise_disjoint": 0,
++   "top_pairwise_disjoint_pairs": [],
++   "top_pairwise_pairs": 10
+   }
+  },
+  "example_draft": {
+@@ -1154,6 +1184,31 @@
+   }
+  },
+  "task": "POC-REC-001",
++ "top_pairwise": {
++  "adjacent_overlaps_total": 20,
++  "adjacent_pairs_total": 20,
++  "caliber": "unordered pairs inside each position's TOP5; disjoint means the two 95% credible intervals do not intersect. The adjacent count answers a different question and cannot see a non-adjacent separation.",
++  "disjoint": [
++   {
++    "adjacent": false,
++    "ci_hi_hi": 0.5611088720906992,
++    "ci_hi_lo": 0.5336657685402315,
++    "ci_lo_hi": 0.5411887033551466,
++    "ci_lo_lo": 0.5118345780356321,
++    "gap_pp": 0.7522934814915061,
++    "hero_hi": 88,
++    "hero_lo": 62,
++    "name_hi": "nyx_assassin",
++    "name_lo": "bounty_hunter",
++    "position": "POSITION_4",
++    "rank_hi": 1,
++    "rank_lo": 5
++   }
++  ],
++  "disjoint_total": 1,
++  "pairs_per_position": 10,
++  "pairs_total": 50
++ },
+  "what_it_is": "one position ranked by that hero's own win rate in that position, settled week, shrunk toward 0.5 by an uncalibrated prior",
+  "what_it_is_not": "a counter or synergy model; see uses_counter_or_synergy=false on every result and DATA-003 for the 0-of-7341 measurement"
+ }
+diff --git a/poc/POC-REC-001/tools/build_out.py b/poc/POC-REC-001/tools/build_out.py
+index a35e8ec..bd09bc3 100644
+--- a/poc/POC-REC-001/tools/build_out.py
++++ b/poc/POC-REC-001/tools/build_out.py
+@@ -88,6 +88,7 @@ def main():
+ 
+         # the same position under the other ranking key, to show what the choice buys
+         alt = R.recommend(pos, top=TOP, min_tier=MIN_TIER, rank_by="shrunk")
++        disjoint = R.pairwise_disjoint(res["picks"])
+ 
+         summary["contrasts"][pos] = {
+             "by_ci_lo": [p["name"] for p in res["picks"]],
+@@ -109,9 +110,31 @@ def main():
+             "top_internal_ci_overlaps": sum(
+                 1 for i in range(len(res["picks"]) - 1)
+                 if res["picks"][i]["ci_lo"] <= res["picks"][i + 1]["ci_hi"]),
++            # The adjacent count above answers "is the column separable"; it is not a claim
++            # about the shortlist, because two rows that are not neighbours can still be
++            # separated. The pairwise caliber is the one that can carry a statement about
++            # the list as a whole, so both are published and named apart.
++            "top_pairwise_pairs": len(res["picks"]) * (len(res["picks"]) - 1) // 2,
++            "top_pairwise_disjoint": len(disjoint),
++            "top_pairwise_disjoint_pairs": disjoint,
+             "separation_note": res["separation"]["note"],
+         }
+ 
++    # the same count in one place, so a reader does not have to add five fields up
++    summary["top_pairwise"] = {
++        "pairs_per_position": TOP * (TOP - 1) // 2,
++        "pairs_total": sum(c["top_pairwise_pairs"] for c in summary["contrasts"].values()),
++        "disjoint_total": sum(c["top_pairwise_disjoint"] for c in summary["contrasts"].values()),
++        "adjacent_pairs_total": sum(c["top_internal_pairs"] for c in summary["contrasts"].values()),
++        "adjacent_overlaps_total": sum(c["top_internal_ci_overlaps"]
++                                       for c in summary["contrasts"].values()),
++        "disjoint": [dict(p, position=pos) for pos in R.POSITIONS
++                     for p in summary["contrasts"][pos]["top_pairwise_disjoint_pairs"]],
++        "caliber": "unordered pairs inside each position's TOP5; disjoint means the two 95% "
++                   "credible intervals do not intersect. The adjacent count answers a "
++                   "different question and cannot see a non-adjacent separation.",
++    }
++
+     # one worked draft: two allies already picked, one ban, so the file shows exclusion
+     draft = R.recommend("POSITION_2",
+                         exclude=[R.resolve_token("visage"), R.resolve_token("pudge"),
+diff --git a/poc/POC-REC-001/tools/recheck.py b/poc/POC-REC-001/tools/recheck.py
+index d7b3e85..ef04e38 100644
+--- a/poc/POC-REC-001/tools/recheck.py
++++ b/poc/POC-REC-001/tools/recheck.py
+@@ -11,12 +11,19 @@ stale or invented figure fails here instead of in review.
+ Figures are not the whole problem, though. The FIX-001 round corrected every number in
+ section 1 and left its opening sentence claiming that three positions produced a
+ statistically meaningful shortlist -- a claim the same page contradicted two paragraphs
+-later, and a claim no numeric check can catch. So there is a second kind of check here:
+-the `semantic:` block first computes what the data supports (whether any position
+-separates its own top rows by credible interval) and only then judges the prose, in the
+-branch that condition selects. Delete the corrected conclusion and the required-line
+-checks fail; restore the old claim and the banned-claim check fails; change a derived
+-figure and the line checks fail. No single fixed sentence is the arbiter.
++later, and a claim no numeric check can catch. The FIX-002 round then over-corrected in
++the other direction: it counted only *adjacent* TOP5 pairs, all twenty of which overlap,
++and concluded that no head candidate anywhere separates -- while POSITION_4's first and
++fifth rows do not overlap at all. Adjacent and pairwise are different questions, and a
++guard built on the wrong one certifies the wrong conclusion.
++
++So there is a second kind of check here. `top_pairwise()` recounts every unordered TOP5
++pair from the published rows; `lead_sentence()` builds the conclusion that count supports,
++including the pairs that separate and their interval ends; and the prose is judged against
++that sentence, in the branch the data selects. Delete the conclusion and the required-line
++checks fail; restore a universal claim the data contradicts and the banned-claim check
++fails; change a derived figure and the line checks fail. No single fixed sentence is the
++arbiter.
+ 
+ Run: python tools/recheck.py [--json out.json] [--readme PATH]
+ """
+@@ -76,6 +83,129 @@ def section_lead(text, heading="## 一、"):
+     return None
+ 
+ 
++def top_pairwise(s):
++    """Every unordered TOP5 pair, per position, whose 95% credible intervals do not meet.
++
++    Recounted from `positions[].top` -- the rows the table prints -- rather than read from
++    the field that claims the same thing. A count that only agrees with itself agrees with
++    nothing; POSITION_4 is where the two calibers disagree, and it is the whole reason this
++    function exists. Adjacency is carried along so that "the adjacent count cannot see this
++    pair" is a fact about the data rather than a sentence about it.
++    """
++    out = []
++    for pos in R.POSITIONS:
++        t = s["positions"][pos]["top"]
++        for i in range(len(t)):
++            for j in range(i + 1, len(t)):
++                a, b = t[i], t[j]
++                if a["ci_lo"] > b["ci_hi"]:
++                    gap, hi, lo = a["ci_lo"] - b["ci_hi"], a, b
++                elif b["ci_lo"] > a["ci_hi"]:
++                    gap, hi, lo = b["ci_lo"] - a["ci_hi"], b, a
++                else:
++                    continue
++                out.append({
++                    "position": pos, "rank_hi": i + 1, "rank_lo": j + 1,
++                    "name_hi": hi["name"], "name_lo": lo["name"],
++                    "ci_lo_hi": hi["ci_lo"], "ci_hi_hi": hi["ci_hi"],
++                    "ci_lo_lo": lo["ci_lo"], "ci_hi_lo": lo["ci_hi"],
++                    "shrunk_hi": hi["shrunk"], "shrunk_lo": lo["shrunk"],
++                    "n_hi": hi["n"], "n_lo": lo["n"],
++                    "gap_pp": gap * 100.0, "adjacent": (j - i) == 1,
++                })
++    return out
++
++
++def _total_pairs(s):
++    return sum(len(s["positions"][p]["top"]) * (len(s["positions"][p]["top"]) - 1) // 2
++               for p in R.POSITIONS)
++
++
++def lead_sentence(s):
++    """The section-1 claim the intervals support, in the branch this data selects.
++
++    Three branches, so the sentence cannot go stale in either direction: no separated pair
++    (the old universal claim is true again), one, or several. Every figure in it is
++    recomputed here, and the README must contain this exact line at the position a reader
++    reads first -- presence somewhere in the file would be satisfied by a footnote.
++    """
++    d = top_pairwise(s)
++    total = _total_pairs(s)
++    head = "**五个位置都能给出满足证据门槛的候选集合。"
++    if not d:
++        return (head + "TOP5 内部 %d 个两两组合的 95%% 可信区间全部互相重叠，没有一个位置的"
++                "头部候选之间存在统计上站得住的区分；TOP5 是一组候选，不是一个次序。**"
++                % total)
++    names = "、".join("位置 %d 的第 %d 名 `%s` 与第 %d 名 `%s`"
++                     % (R.POSITIONS.index(x["position"]) + 1, x["rank_hi"], x["name_hi"],
++                        x["rank_lo"], x["name_lo"]) for x in d)
++    # only claim the adjacent caliber misses this when it actually does: an adjacent pair
++    # can separate too, and then the two calibers agree.
++    tail = ("，且%s不相邻——只看相邻对不会发现"
++            % ("这一对" if len(d) == 1 else "这些对")) if all(not x["adjacent"] for x in d) else ""
++    return (head + "TOP5 不是一份完整、可靠的严格排序：%d 个两两组合里 %d 对重叠、%d 对不重叠，"
++            "不重叠的是%s%s。**" % (total, total - len(d), len(d), names, tail))
++
++
++def caliber_sentence(s):
++    """Both counts, adjacent and pairwise, in one line and named apart.
++
++    Mixing them is the error this round fixes: the adjacent count is a fact about the
++    column, the pairwise count is a fact about the shortlist, and at POSITION_4 they
++    disagree. Quoting one while concluding from the other is how a true number produced a
++    false claim.
++    """
++    d = top_pairwise(s)
++    total = _total_pairs(s)
++    adj_p = s["top_pairwise"]["adjacent_pairs_total"]
++    adj_o = s["top_pairwise"]["adjacent_overlaps_total"]
++    if not d:
++        tail = "两种口径结论一致：这个截断里没有分离。"
++    elif all(not x["adjacent"] for x in d):
++        tail = ("两者的差别不是算法，是问法：不重叠的 %d 对全部不相邻，只数相邻对看不到它们。"
++                % len(d))
++    else:
++        tail = "两种口径各有分离对，相邻与不相邻的都要数。"
++    return ("**两种口径必须分开数。** 相邻对口径：五个位置合计 %d 个相邻对，%d 对区间重叠%s；"
++            "全部两两口径：每个位置 %d 对、五个位置合计 %d 对，%d 对重叠、%d 对不重叠。%s"
++            % (adj_p, adj_o,
++               "，按这个口径头部没有任何分离" if adj_p == adj_o else "",
++               s["top_pairwise"]["pairs_per_position"], total, total - len(d), len(d), tail))
++
++
++def pair_figures(s):
++    """Every separated pair with the four interval ends that separate it.
++
++    Naming the heroes is not enough: a pair becomes separated because one row's lower
++    bound clears the other's upper bound, so those two ends -- not the point estimates,
++    which the README quotes elsewhere -- are the numbers that carry the claim.
++    """
++    d = top_pairwise(s)
++    if not d:
++        return None
++    parts = []
++    for x in d:
++        parts.append(
++            "位置 %d 的第 %d 名 `%s`（收缩 %s / 区间 %s–%s，n=%s）与第 %d 名 `%s`"
++            "（%s / %s–%s，n=%s），前者的下界比后者的上界高 %.2fpp"
++            % (R.POSITIONS.index(x["position"]) + 1, x["rank_hi"], x["name_hi"],
++               pct1(x["shrunk_hi"]) + "%", pct1(x["ci_lo_hi"]), pct1(x["ci_hi_hi"]),
++               format(x["n_hi"], ","), x["rank_lo"], x["name_lo"],
++               pct1(x["shrunk_lo"]) + "%", pct1(x["ci_lo_lo"]), pct1(x["ci_hi_lo"]),
++               format(x["n_lo"], ","), x["gap_pp"]))
++    return "；".join(parts) + "。"
++
++
++def set_sentence(s):
++    """TOP5 is still a set, and the exceptions are counted rather than denied."""
++    d = top_pairwise(s)
++    total = _total_pairs(s)
++    if not d:
++        return "**TOP5 的真实语义是一组候选，不是一个次序。**"
++    return ("**TOP5 的真实语义仍然是一组候选，不是一个次序**：%d 个两两组合里只有 %d 对分得开，"
++            "其余 %d 对分不开。" % (total, len(d), total - len(d)))
++
++
+ def main():
+     # ck_in() reads this global on every call, so pointing it elsewhere is enough to make
+     # the whole script judge a different document without a second code path.
+@@ -93,9 +223,10 @@ def main():
+     txt = io.open(README, encoding="utf-8").read()
+ 
+     # --- table 1: coverage, median sample, eligible count, leading band, then how many of
+-    #     the four TOP5-internal adjacent pairs have overlapping credible intervals, then
+-    #     the cut margin. The overlap column is the one that makes the opening claim
+-    #     checkable: "0 / 4" is a fact about the data, not a phrase about it.
++    #     the four TOP5-internal *adjacent* pairs have overlapping credible intervals, then
++    #     the same question over all ten *unordered* pairs, then the cut margin. Two
++    #     overlap columns, because one of them alone can be true while the other is not:
++    #     at POSITION_4 all four adjacent pairs overlap and one of the ten pairs does not.
+     for i, pos in enumerate(R.POSITIONS, start=1):
+         d = s["positions"][pos]
+         ct = s["contrasts"][pos]
+@@ -105,10 +236,17 @@ def main():
+         # behind a sentence that quotes it.
+         recount = sum(1 for k in range(len(d["top"]) - 1)
+                       if d["top"][k]["ci_lo"] <= d["top"][k + 1]["ci_hi"])
+-        ck("position %s: TOP5 overlap count matches its own rows" % pos, recount, overl)
+-        line = "| %d | %d | %d | %d | **%d** | %d / %d | %.2fpp |" % (
++        ck("position %s: TOP5 adjacent overlap count matches its own rows" % pos, recount, overl)
++        rp = R.pairwise_disjoint(d["top"])
++        ck("position %s: TOP5 pairwise disjoint count matches its own rows" % pos,
++           len(rp), ct["top_pairwise_disjoint"])
++        ck("position %s: the pairwise caliber covers every unordered pair" % pos,
++           len(d["top"]) * (len(d["top"]) - 1) // 2, ct["top_pairwise_pairs"])
++        line = "| %d | %d | %d | %d | **%d** | %d / %d | %d / %d | %.2fpp |" % (
+             i, d["heroes_with_a_cell"], d["median_cell_n"], d["counts"]["eligible"],
+-            ct["leading_band_size"], pairs - overl, pairs, abs(ct["cut_margin_pp"]))
++            ct["leading_band_size"], pairs - overl, pairs,
++            ct["top_pairwise_disjoint"], ct["top_pairwise_pairs"],
++            abs(ct["cut_margin_pp"]))
+         ck_in("table 1 row, position %d" % i, line)
+ 
+     # --- the band split has to be internally consistent: sizes rebuilt from the gaps must
+@@ -143,106 +281,118 @@ def main():
+     ck_in("position 2 one-band sentence is quoted",
+           "位置 2 的 **%d 个合格候选全在一档之内**" % e2)
+ 
+-    # --- semantic guard, part 1: what does this data actually support? The question is
+-    #     "does any position separate its own top rows", answered from the credible
+-    #     intervals, not from the 1pp display threshold. A pair is separated only when the
+-    #     upper row's lower bound clears the lower row's upper bound; a >=1pp gap is a
+-    #     print decision and is deliberately not used here.
+-    head = {}
+-    for pos in R.POSITIONS:
+-        t = s["positions"][pos]["top"]
+-        n_pairs = len(t) - 1
+-        n_ov = sum(1 for k in range(n_pairs) if t[k]["ci_lo"] <= t[k + 1]["ci_hi"])
+-        head[pos] = (n_pairs, n_ov)
+-    head_sep = [pos for pos in R.POSITIONS if head[pos][1] < head[pos][0]]
+-    ck("semantic: no position separates its own top rows by credible interval", [], head_sep)
++    # --- semantic guard, part 1: what does this data support? Two calibers, both computed
++    #     from the same rows, and they do not agree. A pair is separated when one row's
++    #     lower bound clears the other row's upper bound; the 1pp display threshold is a
++    #     print decision and is deliberately not consulted here. The published list of
++    #     separated pairs has to be the recount, pair for pair -- a count that only agrees
++    #     with itself proves nothing.
++    disj = top_pairwise(s)
++    ck("semantic: the published disjoint list is the recount, pair for pair",
++       [(x["position"], x["rank_hi"], x["rank_lo"], x["name_hi"], x["name_lo"],
++         round(x["ci_lo_hi"], 12), round(x["ci_hi_lo"], 12),
++         round(x["gap_pp"], 9)) for x in disj],
++       [(x["position"], x["rank_hi"], x["rank_lo"], x["name_hi"], x["name_lo"],
++         round(x["ci_lo_hi"], 12), round(x["ci_hi_lo"], 12),
++         round(x["gap_pp"], 9)) for x in s["top_pairwise"]["disjoint"]])
++    ck("semantic: the published totals are the sums of the per-position fields",
++       [sum(c["top_pairwise_pairs"] for c in s["contrasts"].values()),
++        sum(c["top_pairwise_disjoint"] for c in s["contrasts"].values()),
++        sum(c["top_internal_pairs"] for c in s["contrasts"].values()),
++        sum(c["top_internal_ci_overlaps"] for c in s["contrasts"].values())],
++       [s["top_pairwise"]["pairs_total"], s["top_pairwise"]["disjoint_total"],
++        s["top_pairwise"]["adjacent_pairs_total"],
++        s["top_pairwise"]["adjacent_overlaps_total"]])
+     ck("semantic: every position calls its banding a display device, not a test",
+        [False] * len(R.POSITIONS),
+        [s["contrasts"][pos]["is_statistical_test"] for pos in R.POSITIONS])
+ 
+-    # --- semantic guard, part 2: the prose, judged in the branch the condition selects.
+-    #     These are the phrasings a reader would take as "these rows are statistically
+-    #     distinguishable". They are pinned at zero only while no head pair is separated;
+-    #     once the data separates one, the branch flips instead of the rule going stale.
+-    AFFIRMATIVE = ("有统计意义的短名单", "有统计意义的名单", "统计上可以区分",
+-                   "统计上可分", "能区分名次", "显著优于")
+-    if head_sep:
+-        ck("semantic: the data separates at least one head pair, so the README must say so",
+-           True, any(k in txt for k in AFFIRMATIVE))
+-    else:
+-        ck("semantic: README makes no affirmative head-separation claim",
+-           {}, {k: txt.count(k) for k in AFFIRMATIVE if txt.count(k)})
+-
+-        # presence, not just absence, and *where* it is present: deleting the conclusion
+-        # must not be a way to pass, and neither must moving the words into a footnote.
+-        ck("semantic: section 1 opens with the corrected conclusion",
+-           "**五个位置都能给出满足证据门槛的候选集合，但没有一个位置的头部候选之间"
+-           "存在统计上站得住的区分。TOP5 是一组候选，不是一个次序。**",
+-           section_lead(txt))
+-        ck_in("semantic: the TOP5-as-a-set sentence survives",
+-              "**TOP5 的真实语义是一组候选，不是一个次序。**")
+-        npair = sum(v[0] for v in head.values())
+-        nov = sum(v[1] for v in head.values())
+-        ck_in("semantic: the TOP5-internal overlap count is quoted",
+-              "五个位置合计 %d 个 TOP5 内部相邻对，%d 对区间重叠" % (npair, nov))
+-
+-        # the one pair that does not overlap, found rather than typed -- if the data ever
+-        # moves it, this check moves with it and the old sentence fails.
+-        odd = []
+-        for pos in R.POSITIONS:
+-            rows = [r for r in R.cell_rows(pos)
+-                    if r["tier_rank"] >= R.TIER_ORDER["moderate"]]
+-            rows.sort(key=lambda r: R._sort_key(r, "ci_lo"))
+-            for k in range(len(rows) - 1):
+-                if rows[k]["ci_lo"] > rows[k + 1]["ci_hi"]:
+-                    odd.append((pos, k + 1, rows[k], k + 2, rows[k + 1]))
+-        ck("semantic: exactly one adjacent pair in the whole eligible set does not overlap",
+-           1, len(odd))
+-        if len(odd) == 1:
+-            pos, ra, hi_row, rb, lo_row = odd[0]
+-            # the two numbers that make the pair non-overlapping: the upper row's lower
+-            # bound and the lower row's upper bound. Quoting each row's lower bound instead
+-            # would look like the same sentence and compare the wrong ends.
+-            ck_in("semantic: the one non-overlapping pair is named where it sits",
+-                  "唯一一对不重叠的是位置 %d 的第 %d、%d 名（`%s` %.4f vs `%s` %.4f）"
+-                  % (R.POSITIONS.index(pos) + 1, ra, rb, hi_row["name"], hi_row["ci_lo"],
+-                     lo_row["name"], lo_row["ci_hi"]))
+-
+-        # the 3/4 case is the one a reader is most likely to get backwards: a display break
+-        # exists, and the intervals still overlap. Both halves are derived, so the sentence
+-        # cannot survive a data change that makes either half false.
+-        c3, c4 = s["contrasts"]["POSITION_3"], s["contrasts"]["POSITION_4"]
+-        ck("semantic: positions 3 and 4 both break after the first row",
+-           [1, 1], [c3["leading_band_size"], c4["leading_band_size"]])
+-        ck_in("semantic: the 3/4 break is called a display break, with both halves derived",
+-              "位置 3、4 的首档行数是 %d，第 1 名与第 2 名之间确实有一个 ≥%gpp 的断点"
+-              "（%.2fpp、%.2fpp）；但这两处的相邻可信区间仍然重叠——位置 3 是 %d/%d 对重叠，"
+-              "位置 4 是 %d/%d 对。"
+-              % (c3["leading_band_size"], c3["display_threshold_pp"],
+-                 c3["adjacent_gaps_pp"][0], c4["adjacent_gaps_pp"][0],
+-                 c3["adjacent_ci_overlaps"], c3["adjacent_pairs"],
+-                 c4["adjacent_ci_overlaps"], c4["adjacent_pairs"]))
+-
+-        # what the data can and cannot answer, as ranges derived from out/ -- the previous
+-        # "2.3-6.8pp" was the low end of one definition and the high end of another, so no
+-        # single recomputation could ever agree with it.
+-        pt = [(s["positions"][p]["top"][0]["shrunk"] - s["positions"][p]["median_shrunk"]) * 100
+-              for p in R.POSITIONS]
+-        lb = [(s["positions"][p]["top"][0]["ci_lo"] - s["positions"][p]["median_shrunk"]) * 100
+-              for p in R.POSITIONS]
+-        ck("semantic: the lower-bound gap to the position median is positive everywhere",
+-           True, min(lb) > 0)
+-        ck_in("semantic: the gap-to-median range is quoted with its conservative version",
+-              "第 1 名的收缩胜率比该位置中位英雄高 %.1f–%.1fpp；改用区间下界比，仍然高 "
+-              "%.1f–%.1fpp，五个位置全为正。"
+-              % (min(pt), max(pt), min(lb), max(lb)))
+-        t13 = [(s["positions"][p]["top"][0]["shrunk"] - s["positions"][p]["top"][2]["shrunk"]) * 100
+-               for p in R.POSITIONS]
+-        ov13 = all(s["positions"][p]["top"][0]["ci_lo"] <= s["positions"][p]["top"][2]["ci_hi"]
+-                   for p in R.POSITIONS)
+-        ck("semantic: the first and third rows' intervals overlap at every position", True, ov13)
+-        ck_in("semantic: the 1st-vs-3rd answer is quoted with its range",
+-              "点估计差 %.1f–%.1fpp，两个区间却互相覆盖" % (min(t13), max(t13)))
++    # --- semantic guard, part 2: the prose, judged against the sentence the data
++    #     supports. A keyword check is not a guard: "存在区分" can sit in a sentence that
++    #     draws the opposite conclusion, so the claim is compared where it sits, and each
++    #     separated pair is checked by the four interval ends that make it separated.
++    #
++    #     AFFIRMATIVE is banned in both branches. A shortlist whose ten pairs are nine
++    #     overlaps and one separation is not "a statistically meaningful list" at any
++    #     position; at most individual pairs separate, and that is what the lead says.
++    AFFIRMATIVE = ("有统计意义的短名单", "有统计意义的名单", "能区分名次", "显著优于")
++    UNIVERSAL_NONE = ("没有一个位置的头部候选之间", "全部无法区分", "都分不开",
++                      "均无法区分", "没有任何一个位置")
++    ck("semantic: README makes no shortlist-level separation claim",
++       {}, {k: txt.count(k) for k in AFFIRMATIVE if txt.count(k)})
++    ck("semantic: section 1 opens with the conclusion the intervals support",
++       lead_sentence(s), section_lead(txt))
++    ck_in("semantic: the two calibers are counted apart", caliber_sentence(s))
++    if disj:
++        # only false while the data has a separation in it; when it has none the universal
++        # claim is the lead, and this branch would ban the correct sentence.
++        ck("semantic: README does not claim the whole shortlist is inseparable",
++           {}, {k: txt.count(k) for k in UNIVERSAL_NONE if txt.count(k)})
++        ck_in("semantic: every separated pair is named with both interval ends",
++              pair_figures(s))
++    ck_in("semantic: the TOP5-as-a-set sentence counts its exceptions", set_sentence(s))
++    ck("semantic: the adjacent caliber is reported beside the pairwise one, not instead",
++       True, "相邻对口径" in txt and "两两口径" in txt)
++
++    # the one pair that does not overlap anywhere in the eligible list -- a different
++    # caliber from the TOP5 pairwise count, found rather than typed. If the data moves it,
++    # this check moves with it and the old sentence fails.
++    odd = []
++    for pos in R.POSITIONS:
++        rows = [r for r in R.cell_rows(pos)
++                if r["tier_rank"] >= R.TIER_ORDER["moderate"]]
++        rows.sort(key=lambda r: R._sort_key(r, "ci_lo"))
++        for k in range(len(rows) - 1):
++            if rows[k]["ci_lo"] > rows[k + 1]["ci_hi"]:
++                odd.append((pos, k + 1, rows[k], k + 2, rows[k + 1]))
++    ck("semantic: exactly one adjacent pair in the whole eligible set does not overlap",
++       1, len(odd))
++    if len(odd) == 1:
++        pos, ra, hi_row, rb, lo_row = odd[0]
++        # the two numbers that make the pair non-overlapping: the upper row's lower
++        # bound and the lower row's upper bound. Quoting each row's lower bound instead
++        # would look like the same sentence and compare the wrong ends.
++        ck_in("semantic: the one non-overlapping adjacent pair is named where it sits",
++              "整份合格名单的相邻对里，唯一不重叠的是位置 %d 的第 %d、%d 名"
++              "（`%s` %.4f vs `%s` %.4f）"
++              % (R.POSITIONS.index(pos) + 1, ra, rb, hi_row["name"], hi_row["ci_lo"],
++                 lo_row["name"], lo_row["ci_hi"]))
++
++    # the 3/4 case is the one a reader is most likely to get backwards: a display break
++    # exists, and the intervals still overlap. Both halves are derived, so the sentence
++    # cannot survive a data change that makes either half false.
++    c3, c4 = s["contrasts"]["POSITION_3"], s["contrasts"]["POSITION_4"]
++    ck("semantic: positions 3 and 4 both break after the first row",
++       [1, 1], [c3["leading_band_size"], c4["leading_band_size"]])
++    ck_in("semantic: the 3/4 break is called a display break, with both halves derived",
++          "位置 3、4 的首档行数是 %d，第 1 名与第 2 名之间确实有一个 ≥%gpp 的断点"
++          "（%.2fpp、%.2fpp）；但这两处的相邻可信区间仍然重叠——位置 3 是 %d/%d 对重叠，"
++          "位置 4 是 %d/%d 对。"
++          % (c3["leading_band_size"], c3["display_threshold_pp"],
++             c3["adjacent_gaps_pp"][0], c4["adjacent_gaps_pp"][0],
++             c3["adjacent_ci_overlaps"], c3["adjacent_pairs"],
++             c4["adjacent_ci_overlaps"], c4["adjacent_pairs"]))
++
++    # what the data can and cannot answer, as ranges derived from out/ -- the previous
++    # "2.3-6.8pp" was the low end of one definition and the high end of another, so no
++    # single recomputation could ever agree with it.
++    pt = [(s["positions"][p]["top"][0]["shrunk"] - s["positions"][p]["median_shrunk"]) * 100
++          for p in R.POSITIONS]
++    lb = [(s["positions"][p]["top"][0]["ci_lo"] - s["positions"][p]["median_shrunk"]) * 100
++          for p in R.POSITIONS]
++    ck("semantic: the lower-bound gap to the position median is positive everywhere",
++       True, min(lb) > 0)
++    ck_in("semantic: the gap-to-median range is quoted with its conservative version",
++          "第 1 名的收缩胜率比该位置中位英雄高 %.1f–%.1fpp；改用区间下界比，仍然高 "
++          "%.1f–%.1fpp，五个位置全为正。"
++          % (min(pt), max(pt), min(lb), max(lb)))
++    t13 = [(s["positions"][p]["top"][0]["shrunk"] - s["positions"][p]["top"][2]["shrunk"]) * 100
++           for p in R.POSITIONS]
++    ov13 = all(s["positions"][p]["top"][0]["ci_lo"] <= s["positions"][p]["top"][2]["ci_hi"]
++               for p in R.POSITIONS)
++    ck("semantic: the first and third rows' intervals overlap at every position", True, ov13)
++    ck_in("semantic: the 1st-vs-3rd answer is quoted with its range",
++          "点估计差 %.1f–%.1fpp，两个区间却互相覆盖" % (min(t13), max(t13)))
+ 
+     # --- table 2: the five names per position, with shrunk / lo / n
+     for i, pos in enumerate(R.POSITIONS, start=1):
+diff --git a/poc/POC-REC-001/tools/recommend.py b/poc/POC-REC-001/tools/recommend.py
+index 15778ad..10fd8ea 100644
+--- a/poc/POC-REC-001/tools/recommend.py
++++ b/poc/POC-REC-001/tools/recommend.py
+@@ -233,6 +233,49 @@ def _sort_key(row, rank_by):
+     raise ValueError("rank_by must be 'shrunk' or 'ci_lo', not %r" % (rank_by,))
+ 
+ 
++def pairwise_disjoint(picks):
++    """Every unordered pair of rows whose 95% credible intervals do not meet.
++
++    Two different questions live here, and answering the wrong one changes the conclusion.
++    "Are neighbouring rows separable" counts adjacent pairs; at POSITION_4 all four
++    adjacent pairs overlap, yet the first and the fifth row do not meet each other. A
++    shortlist judged only adjacently therefore reports "no separation" for the one
++    position that has a separation in it, which is what the previous round did.
++
++    `picks` are assumed to be in print order. The result carries rank positions, names and
++    the two interval ends that make the pair disjoint -- the numbers a reader would have to
++    recompute by hand otherwise.
++    """
++    out = []
++    for i in range(len(picks)):
++        for j in range(i + 1, len(picks)):
++            a, b = picks[i], picks[j]
++            if a["ci_lo"] > b["ci_hi"]:
++                gap, hi, lo = a["ci_lo"] - b["ci_hi"], a, b
++            elif b["ci_lo"] > a["ci_hi"]:
++                gap, hi, lo = b["ci_lo"] - a["ci_hi"], b, a
++            else:
++                continue
++            out.append({
++                "rank_hi": hi.get("rank", i + 1),
++                "rank_lo": lo.get("rank", j + 1),
++                "hero_hi": hi.get("hero"),
++                "name_hi": hi["name"],
++                "hero_lo": lo.get("hero"),
++                "name_lo": lo["name"],
++                "ci_lo_hi": hi["ci_lo"],
++                "ci_hi_hi": hi["ci_hi"],
++                "ci_lo_lo": lo["ci_lo"],
++                "ci_hi_lo": lo["ci_hi"],
++                "gap_pp": gap * 100.0,
++                # adjacency is about where the rows sit, not about the intervals: a pair
++                # can separate and still be adjacent, in which case the adjacent count
++                # would have seen it. The two calibers only diverge on non-adjacent pairs.
++                "adjacent": (j - i) == 1,
++            })
++    return out
++
++
+ def _withheld_key(row, rank_by):
+     """The same key and direction as the ranked list, with no-cell rows kept last.
+ 
+diff --git a/poc/POC-REC-001/tools/test_recommend.py b/poc/POC-REC-001/tools/test_recommend.py
+index 6a62ee0..0b10ccf 100644
+--- a/poc/POC-REC-001/tools/test_recommend.py
++++ b/poc/POC-REC-001/tools/test_recommend.py
+@@ -472,15 +472,58 @@ def _():
+ 
+ 
+ # --------------------------------------------------------------------------- semantics
+-# The FIX-001 round fixed every number in section 1 and left its opening sentence claiming
+-# that three positions produced a statistically meaningful shortlist. 81/81 checks passed,
+-# because all of them read figures and none read the claim. These tests are about the
+-# claim: they mutate a copy of the README, run the real recheck against it, and require
+-# the *semantic* checks to be the ones that fail.
+-OLD_CLAIM = "三个位置能给出有统计意义的短名单，两个位置（1、5）连第 1 名和第 2 名都分不开。"
+-NEW_CLAIM = ("**五个位置都能给出满足证据门槛的候选集合，但没有一个位置的头部候选之间"
+-             "存在统计上站得住的区分。TOP5 是一组候选，不是一个次序。**")
+-OVERLAP_LINE = "20 个 TOP5 内部相邻对，20 对区间重叠"
++# Three rounds of the same failure, each one level deeper. FIX-001 fixed every number in
++# section 1 and left its opening sentence claiming that three positions produced a
++# statistically meaningful shortlist: 81/81 checks passed because all of them read figures
++# and none read the claim. FIX-002 added a semantic guard but built it on *adjacent* pairs,
++# so it certified "no head candidate separates" while POSITION_4's first and fifth rows do
++# not overlap at all. These tests are about the claim and about the caliber behind it: they
++# mutate a copy of the README, run the real recheck against it, and require the *semantic*
++# checks to be the ones that fail -- plus synthetic interval sets for the branches this
++# data happens to land in only one of.
++import recheck as C                                          # noqa: E402
++
++SUMMARY = os.path.join(os.path.dirname(HERE), "out", "summary.json")
++
++
++def _summary():
++    return json.load(open(SUMMARY, encoding="utf-8"))
++
++
++def _lead():
++    return C.lead_sentence(_summary())
++
++
++def _rows(spec):
++    """Minimal published-row shape: name, interval, and the fields the printers read."""
++    out = []
++    for i, (name, lo, hi) in enumerate(spec):
++        out.append({"rank": i + 1, "hero": i + 1, "name": name, "shrunk": (lo + hi) / 2.0,
++                    "raw": (lo + hi) / 2.0, "n": 1000 + i, "ci_lo": lo, "ci_hi": hi})
++    return out
++
++
++def _fake(specs):
++    """A summary-shaped object with five TOP5 lists, for the lead's branches."""
++    return {"positions": {pos: {"top": _rows(specs[i])} for i, pos in enumerate(R.POSITIONS)}}
++
++
++def _mutate_line(text, marker, fn):
++    """Rewrite the one line containing `marker`.
++
++    Targeted on purpose: a name quoted in the conclusion and again in the paragraph that
++    carries its numbers has to be mutated in the paragraph alone, or the test cannot tell
++    which check caught it.
++    """
++    lines = text.splitlines(keepends=True)
++    hit = [k for k, line in enumerate(lines) if marker in line]
++    assert len(hit) == 1, "marker %r matched %d lines" % (marker, len(hit))
++    lines[hit[0]] = fn(lines[hit[0]])
++    return "".join(lines)
++
++
++OLD_UNIVERSAL = ("**五个位置都能给出满足证据门槛的候选集合，但没有一个位置的头部候选之间"
++                 "存在统计上站得住的区分。TOP5 是一组候选，不是一个次序。**")
+ 
+ 
+ def _recheck_on(mutate, change=True):
+@@ -510,29 +553,119 @@ def _():
+     assert rc == 0, (bad, out[-400:])
+     assert bad == [], bad
+     n_sem = sum(1 for c in checks if c["name"].startswith("semantic:"))
+-    assert n_sem >= 10, n_sem                       # the guard is not one token check
++    assert n_sem >= 15, n_sem                       # the guard is not one token check
+     return {"checks": len(checks), "semantic_checks": n_sem}
+ 
+ 
+-@check("semantics", "restoring the old claim is caught by the semantic guard, and by nothing else")
++@check("semantics", "position 4 separates a non-adjacent pair, which the adjacent count cannot see")
++def _():
++    # The exact pair the previous round's caliber reported as "no separation anywhere".
++    # Both halves matter: the pair exists, and all four adjacent pairs at that position
++    # overlap, so an adjacent-only guard is not merely imprecise here, it is inverted.
++    res = R.recommend("POSITION_4", top=5, rank_by="ci_lo")
++    d = R.pairwise_disjoint(res["picks"])
++    assert [(x["rank_hi"], x["rank_lo"]) for x in d] == [(1, 5)], d
++    assert (d[0]["name_hi"], d[0]["name_lo"]) == ("nyx_assassin", "bounty_hunter"), d[0]
++    assert d[0]["ci_lo_hi"] > d[0]["ci_hi_lo"], d[0]
++    assert d[0]["adjacent"] is False, d[0]
++    adj_ov = sum(1 for k in range(len(res["picks"]) - 1)
++                 if res["picks"][k]["ci_lo"] <= res["picks"][k + 1]["ci_hi"])
++    assert adj_ov == len(res["picks"]) - 1, adj_ov
++    return {"pair": "%s>%s" % (d[0]["name_hi"], d[0]["name_lo"]),
++            "adjacent_overlaps": "%d/%d" % (adj_ov, len(res["picks"]) - 1),
++            "gap_pp": round(d[0]["gap_pp"], 3)}
++
++
++@check("semantics", "all fifty TOP5 pairs are counted, and exactly one of them separates")
+ def _():
+-    rc, bad, checks, _ = _recheck_on(lambda t: t.replace(NEW_CLAIM, OLD_CLAIM))
+-    assert rc != 0, "recheck passed a README that contradicts its own table"
+-    assert "semantic: README makes no affirmative head-separation claim" in bad, bad
+-    # attribution matters: if a numeric check failed first, this would prove nothing about
+-    # whether the semantic guard works.
++    pairs = disjoint = 0
++    where = []
++    for pos in R.POSITIONS:
++        picks = R.recommend(pos, top=5, rank_by="ci_lo")["picks"]
++        pairs += len(picks) * (len(picks) - 1) // 2
++        d = R.pairwise_disjoint(picks)
++        disjoint += len(d)
++        where += [(pos, x["rank_hi"], x["rank_lo"]) for x in d]
++    assert (pairs, disjoint) == (50, 1), (pairs, disjoint)
++    assert where == [("POSITION_4", 1, 5)], where
++    # and the same rows under the adjacent caliber: twenty pairs, all overlapping
++    adj = sum(1 for pos in R.POSITIONS for k in range(4)
++              if R.recommend(pos, top=5)["picks"][k]["ci_lo"]
++              <= R.recommend(pos, top=5)["picks"][k + 1]["ci_hi"])
++    assert adj == 20, adj
++    return {"pairs": pairs, "disjoint": disjoint, "adjacent_overlaps": adj}
++
++
++@check("semantics", "the pairwise counter reports nothing when no pair separates")
++def _():
++    picks = _rows([("a", 0.50, 0.60), ("b", 0.50, 0.60), ("c", 0.50, 0.60),
++                   ("d", 0.50, 0.60), ("e", 0.50, 0.60)])
++    assert R.pairwise_disjoint(picks) == []
++    # touching ends are an overlap, not a separation: the intervals share a point
++    touch = _rows([("a", 0.50, 0.60), ("b", 0.40, 0.50)])
++    assert R.pairwise_disjoint(touch) == []
++    return {"pairs": 10, "disjoint": 0}
++
++
++@check("semantics", "the pairwise counter reports one pair, at any distance, and keeps its ends")
++def _():
++    picks = _rows([("a", 0.60, 0.70), ("b", 0.50, 0.60), ("c", 0.50, 0.60),
++                   ("d", 0.50, 0.60), ("e", 0.40, 0.50)])
++    d = R.pairwise_disjoint(picks)
++    assert len(d) == 1, d
++    assert (d[0]["name_hi"], d[0]["name_lo"]) == ("a", "e"), d
++    assert d[0]["adjacent"] is False, d[0]
++    assert close(d[0]["gap_pp"], 10.0), d[0]["gap_pp"]
++    # adjacent but separated: the calibers agree here, and the flag has to say so
++    near = _rows([("a", 0.60, 0.70), ("b", 0.40, 0.50)])
++    dn = R.pairwise_disjoint(near)
++    assert len(dn) == 1 and dn[0]["adjacent"] is True, dn
++    return {"gap_pp": round(d[0]["gap_pp"], 3), "adjacent_flag": dn[0]["adjacent"]}
++
++
++@check("semantics", "the pairwise counter reports every separated pair when there are several")
++def _():
++    picks = _rows([("a", 0.70, 0.80), ("b", 0.52, 0.62), ("c", 0.50, 0.60),
++                   ("d", 0.30, 0.40), ("e", 0.28, 0.38)])
++    d = R.pairwise_disjoint(picks)
++    got = sorted((x["rank_hi"], x["rank_lo"]) for x in d)
++    assert got == [(1, 2), (1, 3), (1, 4), (1, 5), (2, 4), (2, 5), (3, 4), (3, 5)], got
++    return {"disjoint": len(d), "pairs": 10}
++
++
++@check("semantics", "the conclusion sentence follows the data through its three branches")
++def _():
++    none = _fake([[("a", 0.50, 0.60)] * 5 for _ in range(5)])
++    one = _fake([[("a", 0.60, 0.70), ("b", 0.50, 0.60), ("c", 0.50, 0.60),
++                  ("d", 0.50, 0.60), ("e", 0.40, 0.50)]] +
++                [[("a", 0.50, 0.60)] * 5 for _ in range(4)])
++    many = _fake([[("a", 0.70, 0.80), ("b", 0.52, 0.62), ("c", 0.50, 0.60),
++                   ("d", 0.30, 0.40), ("e", 0.28, 0.38)]] +
++                 [[("a", 0.50, 0.60)] * 5 for _ in range(4)])
++    l0, l1, l2 = C.lead_sentence(none), C.lead_sentence(one), C.lead_sentence(many)
++    assert len({l0, l1, l2}) == 3, (l0, l1, l2)
++    assert "全部互相重叠" in l0 and "没有一个位置" in l0, l0
++    assert "1 对不重叠" in l1 and "`a`" in l1 and "`e`" in l1, l1
++    assert "不相邻" in l1, l1                       # the a/e pair is 4 rows apart
++    assert "8 对不重叠" in l2, l2
++    return {"none": l0[-40:], "one": l1[:60], "many_disjoint": 8}
++
++
++@check("semantics", "restoring the previous round's universal claim is caught, and semantically")
++def _():
++    rc, bad, _, _ = _recheck_on(lambda t: t.replace(_lead(), OLD_UNIVERSAL))
++    assert rc != 0, "recheck passed a README that contradicts its own pairwise count"
++    assert "semantic: section 1 opens with the conclusion the intervals support" in bad, bad
++    assert "semantic: README does not claim the whole shortlist is inseparable" in bad, bad
+     assert bad and all(b.startswith("semantic:") for b in bad), bad
+-    got = [c for c in checks
+-           if c["name"] == "semantic: README makes no affirmative head-separation claim"][0]["got"]
+-    assert "有统计意义的短名单" in json.dumps(got, ensure_ascii=False), got
+     return {"failing": bad}
+ 
+ 
+-@check("semantics", "deleting the corrected conclusion is not a way to pass")
++@check("semantics", "deleting the conclusion is not a way to pass")
+ def _():
+-    rc, bad, _, _ = _recheck_on(lambda t: t.replace(NEW_CLAIM + "\n\n", ""))
++    rc, bad, _, _ = _recheck_on(lambda t: t.replace(_lead() + "\n\n", ""))
+     assert rc != 0, "an absent conclusion passed, so the guard is one-directional"
+-    assert "semantic: section 1 opens with the corrected conclusion" in bad, bad
++    assert "semantic: section 1 opens with the conclusion the intervals support" in bad, bad
+     return {"failing": bad}
+ 
+ 
+@@ -540,48 +673,76 @@ def _():
+ def _():
+     # A substring check would pass this: the words are still in the file. The conclusion is
+     # checked where it sits, so a version that only exists in a footnote fails.
+-    rc, bad, _, _ = _recheck_on(lambda t: t.replace(NEW_CLAIM + "\n\n", "") + "\n" + NEW_CLAIM + "\n")
++    rc, bad, _, _ = _recheck_on(lambda t: t.replace(_lead() + "\n\n", "") + "\n" + _lead() + "\n")
+     assert rc != 0, "the conclusion passed while sitting at the end of the document"
+-    assert "semantic: section 1 opens with the corrected conclusion" in bad, bad
++    assert "semantic: section 1 opens with the conclusion the intervals support" in bad, bad
+     return {"failing": bad}
+ 
+ 
+-@check("semantics", "a stale figure inside the conclusion is caught by the semantic check")
++@check("semantics", "omitting the separated pair's figures is caught by the pair check")
+ def _():
+-    rc, bad, _, _ = _recheck_on(lambda t: t.replace(OVERLAP_LINE, OVERLAP_LINE.replace("20 对", "19 对")))
+-    assert rc != 0, "the overlap count is typed, not derived"
+-    assert "semantic: the TOP5-internal overlap count is quoted" in bad, bad
++    rc, bad, _, _ = _recheck_on(
++        lambda t: _mutate_line(t, "前者的下界比后者的上界高",
++                               lambda line: "位置 4 有一对候选的区间不重叠。\n"))
++    assert rc != 0, "a paragraph without the interval ends passed"
++    assert "semantic: every separated pair is named with both interval ends" in bad, bad
+     return {"failing": bad}
+ 
+ 
+-@check("semantics", "the condition is computed from the intervals, not asserted in prose")
++@check("semantics", "a fabricated hero name in the pair paragraph is caught")
+ def _():
+-    pairs = overlaps = 0
+-    seps = []
+-    for pos in R.POSITIONS:
+-        t = R.recommend(pos, top=5, rank_by="ci_lo")["picks"]
+-        for k in range(len(t) - 1):
+-            pairs += 1
+-            if t[k]["ci_lo"] <= t[k + 1]["ci_hi"]:
+-                overlaps += 1
+-            else:
+-                seps.append((pos, k + 1))
+-    assert (pairs, overlaps) == (20, 20), (pairs, overlaps)
+-    assert seps == [], seps
+-    # the 1pp display threshold answers a different question: two positions do break there
+-    breaks = [pos for pos in R.POSITIONS
+-              if R.recommend(pos, top=5)["separation"]["adjacent_gaps_pp"][0] >= 1.0]
+-    assert breaks == ["POSITION_3", "POSITION_4"], breaks
+-    return {"top5_pairs": pairs, "overlaps": overlaps, "display_breaks_at": breaks}
+-
+-
+-@check("semantics", "the guard bans the affirmative claim, not the words")
++    rc, bad, _, _ = _recheck_on(
++        lambda t: _mutate_line(t, "前者的下界比后者的上界高",
++                               lambda line: line.replace("`nyx_assassin`", "`nyx`")))
++    assert rc != 0, "a hero name that is not in the data passed"
++    assert "semantic: every separated pair is named with both interval ends" in bad, bad
++    return {"failing": bad}
++
++
++@check("semantics", "a fabricated interval end in the pair paragraph is caught")
++def _():
++    rc, bad, _, _ = _recheck_on(
++        lambda t: _mutate_line(t, "前者的下界比后者的上界高",
++                               lambda line: line.replace("54.1–56.1", "54.9–56.9")))
++    assert rc != 0, "an interval end that is not in the data passed"
++    assert "semantic: every separated pair is named with both interval ends" in bad, bad
++    return {"failing": bad}
++
++
++@check("semantics", "a stale pairwise count in the caliber sentence is caught")
++def _():
++    rc, bad, _, _ = _recheck_on(
++        lambda t: _mutate_line(t, "**两种口径必须分开数。**",
++                               lambda line: line.replace("49 对重叠、1 对不重叠",
++                                                         "48 对重叠、2 对不重叠")))
++    assert rc != 0, "the pairwise count is typed, not derived"
++    assert "semantic: the two calibers are counted apart" in bad, bad
++    return {"failing": bad}
++
++
++@check("semantics", "a table cell that contradicts the recount fails the numeric check, not a semantic one")
++def _():
++    # Deliberately the other direction: this mutation is a figure, and the figure check is
++    # the one that must catch it. If a semantic check caught it too, the attribution would
++    # be uninformative about which layer sees what.
++    rc, bad, _, _ = _recheck_on(
++        lambda t: t.replace("| 4 | 127 | 463 | 88 | **1** | 0 / 4 | 1 / 10 | 0.34pp |",
++                            "| 4 | 127 | 463 | 88 | **1** | 0 / 4 | 0 / 10 | 0.34pp |"))
++    assert rc != 0, "a table cell contradicting its own rows passed"
++    assert "table 1 row, position 4" in bad, bad
++    assert not any(b.startswith("semantic:") for b in bad), bad
++    return {"failing": bad}
++
++
++@check("semantics", "the guard bans the claim, not the words")
+ def _():
+     txt = open(os.path.join(os.path.dirname(HERE), "README.md"), encoding="utf-8").read()
+     assert "统计上没有分别" in txt, "a legitimate negation was removed to satisfy the guard"
+-    for phrase in ("有统计意义的短名单", "能区分名次", "显著优于"):
++    assert "相邻对口径" in txt and "两两口径" in txt, "the two calibers are not both named"
++    for phrase in ("有统计意义的短名单", "能区分名次", "显著优于",
++                   "没有一个位置的头部候选之间"):
+         assert phrase not in txt, phrase
+-    return {"negation_kept": "统计上没有分别"}
++    return {"negation_kept": "统计上没有分别", "calibers_named": 2}
+ 
+ 
+ 

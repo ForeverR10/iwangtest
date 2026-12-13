@@ -16,7 +16,8 @@
 
 | 交付 | 基线 → 头部 | 状态 |
 |---|---|---|
-| `POC-REC-001-FIX-002/` | `b178482` → `37bc2cb` | **待第三轮审查**（修正第一节结论 + 语义守卫；镜像副本，非产品提交） |
+| `POC-REC-001-FIX-003/` | `37bc2cb` → `d764855` | **待审查**（TOP5 两两区间分离 + 由数据生成结论；镜像副本，非产品提交） |
+| `POC-REC-001-FIX-002/` | `b178482` → `37bc2cb` | 第三轮审查未通过（只数相邻对，漏掉位置 4 的非相邻分离），作为基线原样保留 |
 | `POC-REC-001-FIX-001/` | `5ce2eae` → `b178482` | 第二轮审查未通过（第一节结论与表格矛盾），作为基线原样保留 |
 | `POC-REC-001/` | `86d4f47` → `5ce2eae` | 已被 FIX-001 取代，作为基线原样保留（一个字节未改） |
 | `DATA-003-S0-R2/` | `0cf85f1` → `86d4f47` | 审查通过，研究阶段收束 |
@@ -28,14 +29,15 @@
 
 ## 怎么读
 
-最新交付 `POC-REC-001-FIX-002/`（修正提交 `37bc2cb` 的只读副本，只含本轮改动的 5 个文件）：
+最新交付 `POC-REC-001-FIX-003/`（修正提交 `d764855` 的只读副本，只含本轮改动的 6 个文件）：
 
-1. `POC-REC-001-FIX-002/files/README.md` 第 11–33 行 —— 新结论，表格多一列「TOP5 内部不重叠相邻对」
-2. `POC-REC-001-FIX-002/files/tools/recheck.py` —— 搜 `semantic:`，14 条，先算数据条件再判句子
-3. `POC-REC-001-FIX-002/REVIEW-NOTES.md` —— 为什么上一轮没拦住、`2.3–6.8pp` 为什么不可复算、守卫怎么算
-4. `POC-REC-001-FIX-002/semantic-negative.txt` —— 七种变异各自被哪条检查拦下（含一条"故意由数字检查拦"）
-5. `POC-REC-001-FIX-002/verify-output.txt` —— 补丁反向/正向都落在正确一侧（`1a30211` ↔ `4eed366`）
-6. `POC-REC-001-FIX-002/test-output.txt` —— 35/35 与 100/100
+1. `POC-REC-001-FIX-003/files/README.md` 第 11–41 行 —— 结论由数据生成；表格两列重叠数（相邻 `0 / 4`、两两 `0 或 1 / 10`）；位置 4 那一对的四个区间端点
+2. `POC-REC-001-FIX-003/files/tools/recheck.py` —— 搜 `def top_pairwise` / `def lead_sentence` / `def pair_figures`：判定口径、结论生成、逐端点校验
+3. `POC-REC-001-FIX-003/files/out/summary.json` —— 搜 `top_pairwise`：50 对、1 对不重叠、具体候选与名次
+4. `POC-REC-001-FIX-003/REVIEW-NOTES.md` —— 上一轮的错在哪、两种口径差在哪、守卫怎么随数据变
+5. `POC-REC-001-FIX-003/semantic-negative.txt` —— 8 种变异各自被哪条检查拦下（含一条"故意由数字检查拦"）
+6. `POC-REC-001-FIX-003/verify-output.txt` —— 补丁正向/反向与逐文件比对（`4eed366` ↔ `030d43b`）
+7. `POC-REC-001-FIX-003/test-output.txt` —— 44/44 与 114/114
 
 上一轮 `POC-REC-001-FIX-001/`（修正提交 `b178482` 的只读副本，13 个文件全在里面）：
 

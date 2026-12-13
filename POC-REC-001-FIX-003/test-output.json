@@ -1,0 +1,530 @@
+{
+ "task": "POC-REC-001",
+ "summary": {
+  "passed": 44,
+  "total": 44
+ },
+ "results": [
+  {
+   "group": "statistics",
+   "name": "the shrunk rate equals DATA-003's hero_win_rates, cell for cell",
+   "ok": true,
+   "detail": {
+    "cells_compared": 635
+   }
+  },
+  {
+   "group": "statistics",
+   "name": "a 5-of-5 cell shrinks to 51.2% and is refused, not ranked",
+   "ok": true,
+   "detail": {
+    "shrunk": 0.5122,
+    "tier": "insufficient"
+   }
+  },
+  {
+   "group": "statistics",
+   "name": "the raw pick-weighted mean is 0.5 by construction (up to record completeness)",
+   "ok": true,
+   "detail": {
+    "POSITION_1": 0.500023,
+    "POSITION_2": 0.499956,
+    "POSITION_3": 0.500047,
+    "POSITION_4": 0.500198,
+    "POSITION_5": 0.499945
+   }
+  },
+  {
+   "group": "statistics",
+   "name": "the shrunk pick-weighted mean is a statistic, not an identity",
+   "ok": true,
+   "detail": {
+    "POSITION_1": {
+     "raw": 0.500023,
+     "shrunk": 0.500655,
+     "drift_pp": 0.0631
+    },
+    "POSITION_2": {
+     "raw": 0.499956,
+     "shrunk": 0.500681,
+     "drift_pp": 0.0725
+    },
+    "POSITION_3": {
+     "raw": 0.500047,
+     "shrunk": 0.500992,
+     "drift_pp": 0.0945
+    },
+    "POSITION_4": {
+     "raw": 0.500198,
+     "shrunk": 0.501506,
+     "drift_pp": 0.1308
+    },
+    "POSITION_5": {
+     "raw": 0.499945,
+     "shrunk": 0.501289,
+     "drift_pp": 0.1343
+    }
+   }
+  },
+  {
+   "group": "universe",
+   "name": "128 heroes, max id 155, every id present in constants.heroes",
+   "ok": true,
+   "detail": {
+    "heroes": 128,
+    "max_id": 155,
+    "gaps": 27
+   }
+  },
+  {
+   "group": "universe",
+   "name": "hero 150 (bex) has no cell anywhere and is reported, not dropped",
+   "ok": true,
+   "detail": {
+    "positions_without_a_cell": [
+     "POSITION_1",
+     "POSITION_2",
+     "POSITION_3",
+     "POSITION_4",
+     "POSITION_5"
+    ]
+   }
+  },
+  {
+   "group": "universe",
+   "name": "every position returns the full universe, not just the heroes seen",
+   "ok": true,
+   "detail": {
+    "POSITION_1": 128,
+    "POSITION_2": 128,
+    "POSITION_3": 128,
+    "POSITION_4": 128,
+    "POSITION_5": 128
+   }
+  },
+  {
+   "group": "ranking",
+   "name": "the returned order is the stated key's order (both keys)",
+   "ok": true,
+   "detail": {
+    "ci_lo": [
+     0.5386,
+     0.5293,
+     0.5255,
+     0.5223,
+     0.519,
+     0.5157,
+     0.509,
+     0.5085,
+     0.5079,
+     0.5068
+    ],
+    "shrunk": [
+     0.5682,
+     0.5498,
+     0.5497,
+     0.543,
+     0.5358,
+     0.5357,
+     0.5357,
+     0.5356,
+     0.5354,
+     0.5337
+    ]
+   }
+  },
+  {
+   "group": "ranking",
+   "name": "the ranking key is the number the row prints",
+   "ok": true,
+   "detail": {
+    "point_estimate_inversions": [
+     [
+      2,
+      "marci",
+      0.558,
+      0.5295
+     ],
+     [
+      4,
+      "beastmaster",
+      0.5372,
+      0.5259
+     ],
+     [
+      5,
+      "faceless_void",
+      0.563,
+      0.5203
+     ]
+    ]
+   }
+  },
+  {
+   "group": "ranking",
+   "name": "min_tier=strong returns only strong rows, and strong implies n>=300",
+   "ok": true,
+   "detail": {
+    "rows": 8,
+    "min_n_seen": 877
+   }
+  },
+  {
+   "group": "ranking",
+   "name": "the band split is labelled a display device and rebuilds from its own gaps",
+   "ok": true,
+   "detail": {
+    "bands": [
+     104
+    ],
+    "leading": 104,
+    "overlaps": "103/103"
+   }
+  },
+  {
+   "group": "ranking",
+   "name": "a position whose rows all sit inside one band says so, instead of implying an order",
+   "ok": true,
+   "detail": {
+    "eligible": 104,
+    "note": "the top 104 rows sit within 1pp of one another on ci_lo: one display b"
+   }
+  },
+  {
+   "group": "ranking",
+   "name": "the cut between #top and #top+1 is reported, and ties are called ties",
+   "ok": true,
+   "detail": {
+    "margin_pp": 0.328,
+    "tied": true
+   }
+  },
+  {
+   "group": "exclusion",
+   "name": "excluding the top hero removes exactly that hero",
+   "ok": true,
+   "detail": {
+    "excluded": "visage"
+   }
+  },
+  {
+   "group": "exclusion",
+   "name": "excluding a hero moves no other hero's score (there is no pair term)",
+   "ok": true,
+   "detail": {
+    "unchanged": 103
+   }
+  },
+  {
+   "group": "exclusion",
+   "name": "exclusion preserves the relative order of the survivors",
+   "ok": true,
+   "detail": {
+    "checked": 19,
+    "refilled_tail": 19
+   }
+  },
+  {
+   "group": "exclusion",
+   "name": "unknown hero references are refused with a readable message",
+   "ok": true,
+   "detail": {
+    "messages": [
+     "no hero named 'not_a_hero'; pass the id or the internal name (e.g. antimage)",
+     "hero id 99999 is not in constants.heroes (128 heroes, ids up to 155 with gaps)",
+     "empty hero reference"
+    ]
+   }
+  },
+  {
+   "group": "evidence",
+   "name": "an impossible floor returns zero rows and says why, instead of padding",
+   "ok": true,
+   "detail": {
+    "shortfall": "only 0 of the requested 5 rows reach 'moderate' at this position; the list is sh",
+    "withheld": 128
+   }
+  },
+  {
+   "group": "evidence",
+   "name": "every withheld row carries a machine and a human reason",
+   "ok": true,
+   "detail": {
+    "whys": [
+     "below_floor",
+     "below_tier"
+    ],
+    "bex_listed": false
+   }
+  },
+  {
+   "group": "evidence",
+   "name": "no hero is lost: eligible + not returned + withheld + excluded == 128",
+   "ok": true,
+   "detail": {
+    "POSITION_1": 128,
+    "POSITION_2": 128,
+    "POSITION_3": 128,
+    "POSITION_4": 128,
+    "POSITION_5": 128
+   }
+  },
+  {
+   "group": "evidence",
+   "name": "withheld follows the same key and direction as the ranked list",
+   "ok": true,
+   "detail": {
+    "ci_lo": {
+     "rows": 10,
+     "head": [
+      "skeleton_king",
+      "broodmother",
+      "sven"
+     ],
+     "no_value_rows": 0
+    },
+    "shrunk": {
+     "rows": 10,
+     "head": [
+      "broodmother",
+      "omniknight",
+      "meepo"
+     ],
+     "no_value_rows": 0
+    },
+    "orders_differ": true
+   }
+  },
+  {
+   "group": "evidence",
+   "name": "the output states that no pair term was used",
+   "ok": true,
+   "detail": {
+    "win_prior": 200.0,
+    "calibrated": false
+   }
+  },
+  {
+   "group": "contract",
+   "name": "the same arguments produce the same bytes twice",
+   "ok": true,
+   "detail": {
+    "bytes": 10500
+   }
+  },
+  {
+   "group": "contract",
+   "name": "the CLI writes a JSON file identical to its --json stdout",
+   "ok": true,
+   "detail": {
+    "picks": [
+     "visage",
+     "marci",
+     "omniknight"
+    ]
+   }
+  },
+  {
+   "group": "contract",
+   "name": "impossible arguments exit non-zero with a named reason, not a traceback",
+   "ok": true,
+   "detail": {
+    "--position 6": "position must be 1-5 or POSITION_1-...POSITION_5, got '6'",
+    "--position mid": "position must be 1-5 or POSITION_1-...POSITION_5, got 'mid'",
+    "--position 2 --top 0": "invalid argument: top must be a positive integer, got 0",
+    "--position 2 --picked not_a_hero": "--picked/--banned/--exclude not_a_hero: no hero named 'not_a_hero'; pass the id or the internal name (e.g. ant",
+    "--position 2 --min-tier insufficient": "recommend_cli.py: error: argument --min-tier: invalid choice: 'insufficient' (choose from 'weak', 'moderate', ",
+    "--position 2 --min-n 0": "invalid argument: min_n must be a positive integer, got 0",
+    "--position 2 --min-n -30": "invalid argument: min_n must be a positive integer, got -30",
+    "--position 2 --strength 0": "invalid argument: strength must be > 0, got 0.0",
+    "--position 2 --strength -1": "invalid argument: strength must be > 0, got -1.0",
+    "--position 2 --strength nan": "invalid argument: strength must be finite, got nan",
+    "--position 2 --strength inf": "invalid argument: strength must be finite, got inf"
+   }
+  },
+  {
+   "group": "contract",
+   "name": "the range checks live on the computation entry, not only on the CLI",
+   "ok": true,
+   "detail": {
+    "refused": 17,
+    "legal_strength_50_ok": true
+   }
+  },
+  {
+   "group": "contract",
+   "name": "the terminal output says credible interval, never confidence interval",
+   "ok": true,
+   "detail": {
+    "credible_mentions": 6
+   }
+  },
+  {
+   "group": "contract",
+   "name": "position may be written as 2 or POSITION_2, and both agree",
+   "ok": true,
+   "detail": {
+    "normalised": [
+     "POSITION_1",
+     "POSITION_3"
+    ]
+   }
+  },
+  {
+   "group": "semantics",
+   "name": "the shipped README passes the semantic guard it is guarded by",
+   "ok": true,
+   "detail": {
+    "checks": 114,
+    "semantic_checks": 18
+   }
+  },
+  {
+   "group": "semantics",
+   "name": "position 4 separates a non-adjacent pair, which the adjacent count cannot see",
+   "ok": true,
+   "detail": {
+    "pair": "nyx_assassin>bounty_hunter",
+    "adjacent_overlaps": "4/4",
+    "gap_pp": 0.752
+   }
+  },
+  {
+   "group": "semantics",
+   "name": "all fifty TOP5 pairs are counted, and exactly one of them separates",
+   "ok": true,
+   "detail": {
+    "pairs": 50,
+    "disjoint": 1,
+    "adjacent_overlaps": 20
+   }
+  },
+  {
+   "group": "semantics",
+   "name": "the pairwise counter reports nothing when no pair separates",
+   "ok": true,
+   "detail": {
+    "pairs": 10,
+    "disjoint": 0
+   }
+  },
+  {
+   "group": "semantics",
+   "name": "the pairwise counter reports one pair, at any distance, and keeps its ends",
+   "ok": true,
+   "detail": {
+    "gap_pp": 10.0,
+    "adjacent_flag": true
+   }
+  },
+  {
+   "group": "semantics",
+   "name": "the pairwise counter reports every separated pair when there are several",
+   "ok": true,
+   "detail": {
+    "disjoint": 8,
+    "pairs": 10
+   }
+  },
+  {
+   "group": "semantics",
+   "name": "the conclusion sentence follows the data through its three branches",
+   "ok": true,
+   "detail": {
+    "none": "置的头部候选之间存在统计上站得住的区分；TOP5 是一组候选，不是一个次序。**",
+    "one": "**五个位置都能给出满足证据门槛的候选集合。TOP5 不是一份完整、可靠的严格排序：50 个两两组合里 49 对重叠、1",
+    "many_disjoint": 8
+   }
+  },
+  {
+   "group": "semantics",
+   "name": "restoring the previous round's universal claim is caught, and semantically",
+   "ok": true,
+   "detail": {
+    "failing": [
+     "semantic: section 1 opens with the conclusion the intervals support",
+     "semantic: README does not claim the whole shortlist is inseparable"
+    ]
+   }
+  },
+  {
+   "group": "semantics",
+   "name": "deleting the conclusion is not a way to pass",
+   "ok": true,
+   "detail": {
+    "failing": [
+     "semantic: section 1 opens with the conclusion the intervals support"
+    ]
+   }
+  },
+  {
+   "group": "semantics",
+   "name": "moving the conclusion out of section 1 is not a way to pass either",
+   "ok": true,
+   "detail": {
+    "failing": [
+     "semantic: section 1 opens with the conclusion the intervals support"
+    ]
+   }
+  },
+  {
+   "group": "semantics",
+   "name": "omitting the separated pair's figures is caught by the pair check",
+   "ok": true,
+   "detail": {
+    "failing": [
+     "semantic: every separated pair is named with both interval ends"
+    ]
+   }
+  },
+  {
+   "group": "semantics",
+   "name": "a fabricated hero name in the pair paragraph is caught",
+   "ok": true,
+   "detail": {
+    "failing": [
+     "semantic: every separated pair is named with both interval ends"
+    ]
+   }
+  },
+  {
+   "group": "semantics",
+   "name": "a fabricated interval end in the pair paragraph is caught",
+   "ok": true,
+   "detail": {
+    "failing": [
+     "semantic: every separated pair is named with both interval ends"
+    ]
+   }
+  },
+  {
+   "group": "semantics",
+   "name": "a stale pairwise count in the caliber sentence is caught",
+   "ok": true,
+   "detail": {
+    "failing": [
+     "semantic: the two calibers are counted apart"
+    ]
+   }
+  },
+  {
+   "group": "semantics",
+   "name": "a table cell that contradicts the recount fails the numeric check, not a semantic one",
+   "ok": true,
+   "detail": {
+    "failing": [
+     "table 1 row, position 4"
+    ]
+   }
+  },
+  {
+   "group": "semantics",
+   "name": "the guard bans the claim, not the words",
+   "ok": true,
+   "detail": {
+    "negation_kept": "统计上没有分别",
+    "calibers_named": 2
+   }
+  }
+ ]
+}

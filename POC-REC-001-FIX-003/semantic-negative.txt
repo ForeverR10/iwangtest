@@ -1,0 +1,50 @@
+# POC-REC-001-FIX-003 — negative tests, and which check caught each one
+
+Every row below is one mutation of README.md applied to a temporary copy; the
+shipped file is never written. `recheck.py --readme <copy>` runs the real
+guard against that copy, and the test asserts that the named check is among
+the failures. Derived from test-output.json, so this list is what the run
+printed, not a hand-kept table.
+
+## restoring the previous round's universal claim is caught, and semantically
+
+  FAILED  semantic: section 1 opens with the conclusion the intervals support
+  FAILED  semantic: README does not claim the whole shortlist is inseparable
+
+## deleting the conclusion is not a way to pass
+
+  FAILED  semantic: section 1 opens with the conclusion the intervals support
+
+## moving the conclusion out of section 1 is not a way to pass either
+
+  FAILED  semantic: section 1 opens with the conclusion the intervals support
+
+## omitting the separated pair's figures is caught by the pair check
+
+  FAILED  semantic: every separated pair is named with both interval ends
+
+## a fabricated hero name in the pair paragraph is caught
+
+  FAILED  semantic: every separated pair is named with both interval ends
+
+## a fabricated interval end in the pair paragraph is caught
+
+  FAILED  semantic: every separated pair is named with both interval ends
+
+## a stale pairwise count in the caliber sentence is caught
+
+  FAILED  semantic: the two calibers are counted apart
+
+## a table cell that contradicts the recount fails the numeric check, not a semantic one
+
+  FAILED  table 1 row, position 4
+
+Attribution summary
+
+  7 of 8 mutations were caught by semantic checks alone.
+  1 exception(s), by design: a table cell that contradicts the recount fails the numeric check, not a semantic one
+    the mutation changes a table cell, which is a figure; it is caught by
+    the numeric check for that row and by no semantic check. That is the
+    point: the two layers see different things, and a semantic check
+    catching a wrong digit would say nothing about whether it reads prose.
+
