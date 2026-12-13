@@ -14,7 +14,8 @@
 
 | 交付 | 基线 → 头部 | 状态 |
 |---|---|---|
-| `DATA-003-S0-R2/` | `0cf85f1` → `86d4f47` | 待代码复审（替代 `DATA-003-S0`） |
+| `POC-REC-001/` | `86d4f47` → `5ce2eae` | 待复审（首个产品形态：位置级短名单） |
+| `DATA-003-S0-R2/` | `0cf85f1` → `86d4f47` | 审查通过，研究阶段收束 |
 | `DATA-003-S0/` | `0cf85f1` → `e46dbc6` | 已被 R2 替代（rev 3 只改一处文档笔误） |
 | `DATA-002-S0-R1/` | `7e36166` → `913c2d6` | 验收关闭，**PARTIAL GO** |
 | `POC-DRAFT-001-R1/` | `268009f` → `6f2a019` | 待复审 |
@@ -23,13 +24,14 @@
 
 ## 怎么读
 
-最新交付 `DATA-003-S0-R2/`（样本模式口径 + 平滑参数复核，只改口径不改模型）：
+最新交付 `POC-REC-001/`（位置级英雄短名单，第一个产品形态）：
 
-1. `DATA-003-S0-R2/INDEX.md` —— 四项修正一张表、没变的东西、复现命令
-2. `DATA-003-S0-R2/REVIEW-NOTES.md` —— 游戏模式审计（1,442 → 365 → 303 → 62）、字段改名、WIN_PRIOR 四档敏感性
-3. `DATA-003-S0-R2/changes.patch` —— 本轮增量 `e46dbc6..86d4f47`（6 文件 +480/−29）
-4. `DATA-003-S0-R2/changes-from-baseline.patch` —— 相对 `0cf85f1` 的累积差异
-5. `DATA-003-S0-R2/tools/` —— `pairs_model.py`、`pairs_cli.py`、`test_pairs.py`、`recheck.py`
+1. `POC-REC-001/INDEX.md` —— 五个位置的结论表、复现命令、没改动的东西
+2. `POC-REC-001/REVIEW-NOTES.md` —— 三个设计决策（下界排序、可区分名次、证据不足是返回值）
+3. `POC-REC-001/README.md` —— 口径表、五个位置名单、真实陷阱、限制
+4. `POC-REC-001/changes.patch` —— `86d4f47..5ce2eae`（13 文件 +5,007）
+5. `POC-REC-001/tools/` —— 六个模块，含 `pairs_model.py`；`s0/` 自带样本，可脱离私有仓库运行
+6. `POC-REC-001/cli-output.txt`、`test-output.txt` —— 实跑输出（24/24、55/55）
 6. `DATA-003-S0-R2/out/` —— `summary.json`、`pairs-observed.csv`、`coverage.csv`
 7. `DATA-003-S0-R2/test-output.txt` —— 24/24 与 88/88 的实跑输出
 
