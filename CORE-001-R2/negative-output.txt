@@ -1,0 +1,54 @@
+==============================================================================
+A: the duplicate check stops exempting the target slot  [R1]
+  file: src/DotaBpAssistant.Core/Draft/DraftSession.cs
+  suite exit: 1   red tests: 3
+    - PickRecordTests.A_pick_can_be_registered_after_vision_has_already_seen_it
+    - PickRecordTests.A_submit_does_not_downgrade_a_reading_that_says_confirmed
+    - PickRecordTests.A_submit_leaves_the_reading_it_was_made_on_top_of
+  caught by the intended test(s)
+==============================================================================
+B: the 2-2-1 history check is dropped from Restore  [R1]
+  file: src/DotaBpAssistant.Core/Draft/DraftSession.Documents.cs
+  suite exit: 1   red tests: 5
+    - SnapshotValidationTests.A_closed_round_that_is_not_fully_revealed_is_refused
+    - SnapshotValidationTests.A_pick_in_a_round_that_has_not_started_is_refused
+    - SnapshotValidationTests.A_side_that_holds_more_picks_than_the_round_allows_is_refused
+    - SnapshotValidationTests.A_snapshot_that_claims_round_two_without_finishing_round_one_is_refused
+    - SnapshotValidationTests.A_snapshot_that_skips_to_the_final_round_is_refused
+  caught by the intended test(s)
+==============================================================================
+C: Reveal confirms the latest reading instead of the pick record  [R1]
+  file: src/DotaBpAssistant.Core/Draft/DraftSession.cs
+  suite exit: 1   red tests: 6
+    - ConfirmationBindingTests.A_revealed_seat_stays_confirmed_even_if_a_late_reading_names_someone_else
+    - PickRecordTests.Reveal_confirms_the_pick_record_not_the_reading
+    - SerializationTests.A_restored_session_produces_an_identical_context
+    - SerializationTests.A_snapshot_restores_the_stage_and_the_picks
+    - SnapshotValidationTests.A_completed_draft_round_trips_unchanged
+    - SnapshotValidationTests.A_restored_round_two_snapshot_still_finishes_two_two_one
+  caught by the intended test(s)
+==============================================================================
+D: a reading's Confirmed no longer has to name the effective hero  [R2]
+  file: src/DotaBpAssistant.Core/Draft/DraftSession.cs
+  suite exit: 1   red tests: 4
+    - ConfirmationBindingTests.A_pick_whose_reading_disagrees_survives_a_snapshot_round_trip
+    - ConfirmationBindingTests.A_reading_of_another_hero_does_not_confirm_the_registered_pick
+    - ConfirmationBindingTests.A_reading_of_another_hero_keeps_the_wrong_hero_out_of_the_confirmed_list
+    - ConfirmationBindingTests.The_confirmation_returns_once_the_reading_agrees_again
+  caught by the intended test(s)
+==============================================================================
+E: a seat corrected to empty keeps the departed hero's confirmation  [R2]
+  file: src/DotaBpAssistant.Core/Draft/DraftSession.cs
+  suite exit: 1   red tests: 1
+    - ConfirmationBindingTests.A_correction_that_empties_a_seat_leaves_nothing_confirmed
+  caught by the intended test(s)
+==============================================================================
+F: a null entry in the slot list is dereferenced instead of refused  [R2]
+  file: src/DotaBpAssistant.Core/Draft/DraftSession.Documents.cs
+  suite exit: 1   red tests: 3
+    - SnapshotValidationTests.A_null_entry_in_the_slot_list_is_a_document_error_when_built_in_memory
+    - SnapshotValidationTests.A_null_entry_later_in_the_slot_list_names_its_position
+    - SnapshotValidationTests.A_null_entry_that_came_from_json_is_refused_with_the_same_code
+  caught by the intended test(s)
+==============================================================================
+ALL MUTATIONS CAUGHT

@@ -1,0 +1,450 @@
+diff --git a/src/DotaBpAssistant.Core/Draft/DraftSession.Documents.cs b/src/DotaBpAssistant.Core/Draft/DraftSession.Documents.cs
+index ef132f0..21c3af5 100644
+--- a/src/DotaBpAssistant.Core/Draft/DraftSession.Documents.cs
++++ b/src/DotaBpAssistant.Core/Draft/DraftSession.Documents.cs
+@@ -230,8 +230,19 @@ public sealed partial class DraftSession
+     {
+         var map = new Dictionary<SlotId, ValidatedSlot>(SlotId.SlotsPerSide * 2);
+ 
+-        foreach (var slot in list ?? Array.Empty<SlotSnapshot>())
++        var entries = list ?? Array.Empty<SlotSnapshot>();
++        for (var index = 0; index < entries.Count; index++)
+         {
++            var slot = entries[index];
++
++            // A JSON array can carry null where an object was expected and the deserialiser
++            // will hand it over as-is. This is a document this build never wrote, so it is a
++            // document error — not a null reference two lines later.
++            if (slot is null)
++                throw Invalid(
++                    "null_slot",
++                    $"the snapshot's slot list has a null entry at position {index}; every entry must describe a slot");
++
+             if (!Enum.IsDefined(slot.Side))
+                 throw Invalid("invalid_side", $"slot side '{slot.Side}' is not a side");
+ 
+diff --git a/src/DotaBpAssistant.Core/Draft/DraftSession.cs b/src/DotaBpAssistant.Core/Draft/DraftSession.cs
+index 7623842..a7c15f4 100644
+--- a/src/DotaBpAssistant.Core/Draft/DraftSession.cs
++++ b/src/DotaBpAssistant.Core/Draft/DraftSession.cs
+@@ -209,11 +209,27 @@ public sealed partial class DraftSession
+     /// else NotDrawn. A registered pick cannot be hidden by a stale "slot was empty" frame.
+     /// </para>
+     /// <para>
+-    /// Confirmation: a reveal confirms; otherwise a reading that says Confirmed is never
+-    /// downgraded by a later Submit; otherwise a registered pick is Tentative; otherwise the
+-    /// reading's own value. Manual corrections never touch any of this (Q1). The raw reading
+-    /// is still available through <see cref="ObservationOf"/> — nothing is hidden, the pick
+-    /// record simply wins.
++    /// Confirmation is bound to a hero, never to a slot. It is only ever reported for the
++    /// hero the evidence actually named: a reading that says Confirmed confers that state on
++    /// the hero it saw, so a pick record for a <em>different</em> hero does not inherit it.
++    /// Without that rule, "vision saw Bane locked" would be reported as "Axe is confirmed",
++    /// and the confirmed list downstream would name the wrong hero.
++    /// </para>
++    /// <para>
++    /// In order: no effective hero means nothing to confirm (Unknown); a reveal confirms
++    /// (see below); a manual correction carries the seat's standing confirmation over to the
++    /// hero it names; a reading that says Confirmed confers it when it names the effective
++    /// hero; a registered pick is Tentative; otherwise the reading's own value, which is
++    /// about the hero being reported.
++    /// </para>
++    /// <para>
++    /// Two deliberate asymmetries. A reveal stays Confirmed through a correction, and a
++    /// correction carries the confirmation it replaced: both are Q1 — a correction decides
++    /// <em>which hero</em> occupies the seat and never re-decides whether the seat's contents
++    /// are settled, and the user is the authority on their own board. An automatic reading
++    /// gets no such authority, so its Confirmed never transfers to another hero. The raw
++    /// reading is still available through <see cref="ObservationOf"/> — nothing is hidden,
++    /// the pick record simply wins.
+     /// </para>
+     /// Position: manual, else queue marker, else inference — and never an inference for
+     /// your own slot.
+@@ -241,10 +257,44 @@ public sealed partial class DraftSession
+             hero = observed?.Hero;
+ 
+         ConfirmationState confirmation;
+-        if (_revealed.Contains(slot)) confirmation = ConfirmationState.Confirmed;
+-        else if (observed is { Confirmation: ConfirmationState.Confirmed }) confirmation = ConfirmationState.Confirmed;
+-        else if (picked) confirmation = ConfirmationState.Tentative;
+-        else confirmation = observed?.Confirmation ?? ConfirmationState.Unknown;
++        if (hero is null)
++        {
++            // Nothing is there, so nothing there can be confirmed. A correction that empties a
++            // seat drops whatever confirmation used to belong to the hero that left it.
++            confirmation = ConfirmationState.Unknown;
++        }
++        else if (_revealed.Contains(slot))
++        {
++            // A reveal is Core's own record that this seat has been picked and locked in: a
++            // fact about the seat, not about one portrait. Correcting which hero that is does
++            // not withdraw it, and a later reading cannot downgrade it.
++            confirmation = ConfirmationState.Confirmed;
++        }
++        else if (over is not null)
++        {
++            // Q1: the correction decides which hero occupies the seat; it does not re-decide
++            // whether the seat's contents are settled. Hence no hero comparison here — the
++            // confirmation standing for the seat moves to the hero the user named.
++            confirmation = observed?.Confirmation
++                           ?? (picked ? ConfirmationState.Tentative : ConfirmationState.Unknown);
++        }
++        else if (observed is not null && observed.Hero == hero
++                 && observed.Confirmation == ConfirmationState.Confirmed)
++        {
++            // The identity check is the point: a reading of some other hero says nothing
++            // about this one, so its Confirmed must not be reported as this hero's.
++            confirmation = ConfirmationState.Confirmed;
++        }
++        else if (picked)
++        {
++            confirmation = ConfirmationState.Tentative;
++        }
++        else
++        {
++            // No correction, no pick: the effective hero is the observed hero, so the value
++            // describes the hero being reported.
++            confirmation = observed?.Confirmation ?? ConfirmationState.Unknown;
++        }
+ 
+         return new EffectiveSlot(
+             slot, presence, hero, confirmation, EffectivePosition(slot), over is not null, IsMe(slot));
+diff --git a/src/DotaBpAssistant.Core/README.md b/src/DotaBpAssistant.Core/README.md
+index bd6b6f3..4125917 100644
+--- a/src/DotaBpAssistant.Core/README.md
++++ b/src/DotaBpAssistant.Core/README.md
+@@ -13,7 +13,7 @@ export DOTNET_ROOT="$HOME/.dotnet"
+ D="$HOME/.dotnet/dotnet.exe"
+ 
+ "$D" build DotaBpAssistant.slnx          # 0 warning（Core 开了 TreatWarningsAsErrors）
+-"$D" test  DotaBpAssistant.slnx          # 143 passed
++"$D" test  DotaBpAssistant.slnx          # 157 passed
+ ```
+ 
+ 单独跑某一组：
+@@ -83,7 +83,7 @@ src/DotaBpAssistant.Core/            net10.0，唯一外部依赖 Stateless 5.20
+   Serialization/
+     DraftDocuments.cs                RosterContext / DraftSnapshot DTO
+     DraftJson.cs                     System.Text.Json 编解码与版本闸门
+-tests/DotaBpAssistant.Core.Tests/    143 例，纯内存
++tests/DotaBpAssistant.Core.Tests/    157 例，纯内存
+ ```
+ 
+ ## 领域模型
+@@ -105,7 +105,8 @@ tests/DotaBpAssistant.Core.Tests/    143 例，纯内存
+ 不变式（由代码强制、测试锁定）：
+ 
+ 1. 英雄只能出现在 `Occupied` 槽位（`SlotObservation` 构造即校验）。
+-2. `Occupied` 不是 `Confirmed`；`Confirmed` 只来自 `Reveal`（或视觉明确报告 locked）。
++2. `Occupied` 不是 `Confirmed`。`Confirmed` 只来自 `Reveal`，或来自**点名了这个英雄**的观测；
++   没有有效英雄时不可能 `Confirmed`（**确认状态绑定英雄，不绑定槽位**）。
+ 3. 同一英雄全场只能被选一次：判重看**其他槽位**的有效值，**目标槽位自身不算**——否则"先看到、
+    后登记"这条正常链路会被自己判成重复。
+ 4. 一局每槽位只提交一次；每侧每轮配额 2/2/1。
+@@ -141,19 +142,32 @@ Round2 ──(同上)──▶ Round3 ──(1 手)──▶ Complete  （无出
+ |---|---|
+ | 英雄 | `ManualOverride` > 已揭示的英雄 > **已登记的选人** > 最新观测 |
+ | Presence | `ManualOverride` > 已登记选人 ⇒ `Occupied` > 最新观测 > `NotDrawn` |
+-| Confirmation | 已揭示 → `Confirmed`；否则观测说 `Confirmed` 就保留；否则有登记选人 → `Tentative`；否则取观测值；都没有 → `Unknown` |
++| Confirmation | 无有效英雄 → `Unknown`；已揭示 → `Confirmed`；有手动修正 → 沿用该槽位原有的确认值；观测为 `Confirmed` **且点名同一英雄** → `Confirmed`；有登记选人 → `Tentative`；否则取观测值 |
+ | 位置 | `Manual` > `QueueMarker` > `Inferred`（**自己槽位不用**）> `Unknown` |
+ 
+ 为什么登记选人排在观测前面：选人是**被明确告知的事实**，观测是对屏幕的**推测**。反过来排会让
+ 界面在 `Reveal` 那一刻突然换英雄（确认值改成选人记录），也会让一次误读永久盖住已经登记的选人。
+ 观测并没有丢——`ObservationOf(slot)` 仍然返回最新那一份，两层可以同时读出来。
+ 
++**确认状态绑定英雄，不绑定槽位。** 一条写着 `Confirmed` 的观测只证明**它看到的那个英雄**被锁定，
++所以它只在观测英雄 == 有效英雄时才作为有效确认：
++
++- `Submit(radiant:0, Axe)` + `Observe(radiant:0, Bane/Confirmed)` → 英雄 `Axe`、确认 `Tentative`。
++  Bane 的锁定是 Bane 的，不能记到 Axe 名下；否则 `RosterContext.ConfirmedHeroes` 会写下
++  "Axe 已确认"，而屏幕上没有任何人确认过 Axe。
++- `Submit(radiant:0, Axe)` + `Observe(radiant:0, Axe/Confirmed)` → `Confirmed`（身份一致才生效）。
++- 有效英雄为 `null`（修正成空槽）时一律 `Unknown`：没有英雄，就没有"谁的确认"。
++
++两个不要求身份一致的地方，都是 **Q1**：`Reveal` 是 Core 自己记下"这个座位已选并锁定"的事实，
++修正改的是**谁**坐在这里，不改这个事实，所以保持 `Confirmed`；手动修正沿用它替换掉的那份确认值
++——用户对自己这盘棋有最终解释权。自动读数没有这种权威性，所以它的 `Confirmed` 永不转手。
++
+ ## 选人事件与观测的分工
+ 
+ | | `Observe(slot, reading)` | `Submit(slot, hero)` |
+ |---|---|---|
+ | 写哪层 | `_observed` | `_pickedHeroes` + `_submittedRound` |
+-| 改动 Confirmation 吗 | 提供原始值 | 不覆盖已有的 `Confirmed`；没观测时给 `Tentative` |
++| 改动 Confirmation 吗 | 提供原始值，**只对它点名的英雄有效** | 不写观测；选人本身是 `Tentative`，除非观测点名了同一英雄并说 `Confirmed` |
+ | 参与轮次 / 配额 / 揭示吗 | 不参与 | 参与 |
+ | 能推进阶段吗 | 不能 | 能（经状态机 guard） |
+ 
+@@ -172,7 +186,7 @@ Round2 ──(同上)──▶ Round3 ──(1 手)──▶ Complete  （无出
+ | `wrong_kind` / `unsupported_schema_version` | 不是快照，或版本不是 3 |
+ | `invalid_stage` `invalid_mode` `invalid_revision` `invalid_side` `invalid_slot_index` | 枚举越界或负数 |
+ | `invalid_presence` `invalid_confirmation` `invalid_position` `invalid_pool_state` | 该位置不允许的枚举值 |
+-| `incomplete_slots` / `duplicate_slot` | 不是恰好十个槽位 / 同一槽位出现两次 |
++| `incomplete_slots` / `duplicate_slot` / `null_slot` | 不是恰好十个槽位 / 同一槽位出现两次 / 槽位数组里有 `null` 元素（含位置） |
+ | `inconsistent_slot` | 槽位自相矛盾（无观测却有读数、揭示却无选人记录、**揭示英雄与选人记录不一致**等） |
+ | `invalid_submitted_round` / `round_out_of_order` | 轮次不在 1..3 / 提交了尚未开始的轮次 |
+ | `round_history_inconsistent` | 已结束的轮次未满额、未全部揭示；未结束的轮次超额或已揭示 |
+@@ -188,7 +202,7 @@ Round2 ──(同上)──▶ Round3 ──(1 手)──▶ Complete  （无出
+ 
+ | 裁决 | 实现 | 测试 |
+ |---|---|---|
+-| **Q1** 已确认槽位也允许修正，且修正不改确认状态 | 修正只写 `_overrides`，`Confirmation` 只由 `_revealed` 与观测决定 | `A_correction_on_a_confirmed_slot_keeps_it_confirmed`、`A_correction_does_not_change_confirmation` |
++| **Q1** 已确认槽位也允许修正，且修正不改确认状态 | 修正只写 `_overrides`，`Confirmation` 只由 `_revealed` / 观测 / 选人记录推出；修正改的是"谁"，不是"是否已定" | `A_correction_on_a_confirmed_slot_keeps_it_confirmed`、`A_correction_does_not_change_confirmation`、`A_correction_that_renames_a_confirmed_seat_reports_the_new_hero_as_confirmed` |
+ | **Q2** `Manual > QueueMarker > Inferred > Unknown` | `EffectivePosition()` 按序取；`PositionSources.Priority` 单点编码 | `Manual_beats_a_queue_marker`、`A_queue_marker_beats_an_inference`、`The_source_priority_is_the_documented_one` |
+ | **Q3** `HeroPool.Unknown` 允许提交，可用性返回 `Unknown` | `Submit` 不因池未知而拒绝；`CheckAvailability` 返回三值；`RosterContext.available = null` | `A_pick_is_allowed_while_the_pool_is_unknown`、`An_unknown_pool_answers_unknown_rather_than_empty`、`Supplying_the_pool_later_re_answers_availability` |
+ | **Q4** 自己的槽位不用 `Inferred` | `SetPosition` 直接拒绝（不静默过滤），`EffectivePosition` 也不取 | `Your_own_slot_refuses_an_inference`、`Your_own_slot_stays_unknown_without_a_marker` |
+diff --git a/tests/DotaBpAssistant.Core.Tests/ConfirmationBindingTests.cs b/tests/DotaBpAssistant.Core.Tests/ConfirmationBindingTests.cs
+new file mode 100644
+index 0000000..8566ca0
+--- /dev/null
++++ b/tests/DotaBpAssistant.Core.Tests/ConfirmationBindingTests.cs
+@@ -0,0 +1,199 @@
++using DotaBpAssistant.Core.Draft;
++using DotaBpAssistant.Core.Serialization;
++
++namespace DotaBpAssistant.Core.Tests;
++
++/// <summary>
++/// Confirmation belongs to a hero, not to a seat. A reading that says "locked" names the hero
++/// it saw locked; Core must not report that state for a different hero — otherwise the
++/// confirmed list it hands downstream names someone who was never confirmed.
++/// </summary>
++public class ConfirmationBindingTests
++{
++    private static IReadOnlyList<string> ConfirmedOn(DraftSession session, Side side)
++        => session.BuildContext().Sides.Single(s => s.Side == side).ConfirmedHeroes;
++
++    [Fact]
++    public void A_reading_of_another_hero_does_not_confirm_the_registered_pick()
++    {
++        var session = TestDrafts.Session();
++        session.Submit(TestDrafts.Radiant0, TestDrafts.Axe);
++
++        // Vision now reports a completely different hero, and says it is locked.
++        session.Observe(TestDrafts.Radiant0, SlotObservation.Occupied(TestDrafts.Bane, ConfirmationState.Confirmed));
++
++        var slot = session.Effective(TestDrafts.Radiant0);
++
++        // The pick still decides who is in the seat...
++        Assert.Equal(TestDrafts.Axe, slot.Hero);
++
++        // ...but Bane's lock is Bane's, so the pick is only the commitment it always was.
++        Assert.Equal(ConfirmationState.Tentative, slot.Confirmation);
++        Assert.Equal(TestDrafts.Bane, session.ObservationOf(TestDrafts.Radiant0)!.Hero);
++        Assert.Equal(ConfirmationState.Confirmed, session.ObservationOf(TestDrafts.Radiant0)!.Confirmation);
++    }
++
++    [Fact]
++    public void A_reading_of_another_hero_keeps_the_wrong_hero_out_of_the_confirmed_list()
++    {
++        var session = TestDrafts.Session();
++        session.Submit(TestDrafts.Radiant0, TestDrafts.Axe);
++        session.Observe(TestDrafts.Radiant0, SlotObservation.Occupied(TestDrafts.Bane, ConfirmationState.Confirmed));
++
++        // This is the harm the rule prevents: a consumer reading ConfirmedHeroes would field
++        // Axe as a locked pick on the strength of a lock vision reported for Bane.
++        var confirmed = ConfirmedOn(session, Side.Radiant);
++        Assert.DoesNotContain(TestDrafts.Axe.Value, confirmed);
++        Assert.DoesNotContain(TestDrafts.Bane.Value, confirmed);
++
++        var slot = session.BuildContext().Sides.Single(s => s.Side == Side.Radiant).Slots[0];
++        Assert.Equal(TestDrafts.Axe.Value, slot.HeroId);
++        Assert.Equal(ConfirmationState.Tentative, slot.SelectionConfirmation);
++    }
++
++    [Fact]
++    public void A_reading_that_names_the_registered_pick_still_confirms_it()
++    {
++        var session = TestDrafts.Session();
++        session.Submit(TestDrafts.Radiant0, TestDrafts.Axe);
++        session.Observe(TestDrafts.Radiant0, SlotObservation.Occupied(TestDrafts.Axe, ConfirmationState.Confirmed));
++
++        // The identity rule must not turn into "a pick is never confirmed".
++        var slot = session.Effective(TestDrafts.Radiant0);
++        Assert.Equal(TestDrafts.Axe, slot.Hero);
++        Assert.Equal(ConfirmationState.Confirmed, slot.Confirmation);
++        Assert.Contains(TestDrafts.Axe.Value, ConfirmedOn(session, Side.Radiant));
++    }
++
++    [Fact]
++    public void A_conflicting_tentative_reading_leaves_the_pick_tentative()
++    {
++        var session = TestDrafts.Session();
++        session.Submit(TestDrafts.Radiant0, TestDrafts.Axe);
++        session.Observe(TestDrafts.Radiant0, SlotObservation.Occupied(TestDrafts.Bane, ConfirmationState.Tentative));
++
++        var slot = session.Effective(TestDrafts.Radiant0);
++        Assert.Equal(TestDrafts.Axe, slot.Hero);
++        Assert.Equal(ConfirmationState.Tentative, slot.Confirmation);
++        Assert.Empty(ConfirmedOn(session, Side.Radiant));
++    }
++
++    [Fact]
++    public void The_confirmation_returns_once_the_reading_agrees_again()
++    {
++        var session = TestDrafts.Session();
++        session.Submit(TestDrafts.Radiant0, TestDrafts.Axe);
++        session.Observe(TestDrafts.Radiant0, SlotObservation.Occupied(TestDrafts.Bane, ConfirmationState.Confirmed));
++        Assert.Equal(ConfirmationState.Tentative, session.Effective(TestDrafts.Radiant0).Confirmation);
++
++        session.Observe(TestDrafts.Radiant0, SlotObservation.Occupied(TestDrafts.Axe, ConfirmationState.Confirmed));
++
++        // A reading replaces the previous one wholesale, so the conflict does not linger.
++        Assert.Equal(ConfirmationState.Confirmed, session.Effective(TestDrafts.Radiant0).Confirmation);
++        Assert.Contains(TestDrafts.Axe.Value, ConfirmedOn(session, Side.Radiant));
++    }
++
++    [Fact]
++    public void An_unregistered_reading_confirms_the_hero_it_names()
++    {
++        var session = TestDrafts.Session();
++        var seat = new SlotId(Side.Dire, 3);
++        session.Observe(seat, SlotObservation.Occupied(TestDrafts.Chen, ConfirmationState.Confirmed));
++
++        // No pick, no correction: the reading is the only evidence and it does confirm.
++        var slot = session.Effective(seat);
++        Assert.Equal(TestDrafts.Chen, slot.Hero);
++        Assert.Equal(ConfirmationState.Confirmed, slot.Confirmation);
++        Assert.Contains(TestDrafts.Chen.Value, ConfirmedOn(session, Side.Dire));
++    }
++
++    [Fact]
++    public void A_correction_that_empties_a_seat_leaves_nothing_confirmed()
++    {
++        var session = TestDrafts.Session();
++        session.Observe(TestDrafts.Radiant0, SlotObservation.Occupied(TestDrafts.Axe, ConfirmationState.Confirmed));
++
++        session.CorrectSlot(TestDrafts.Radiant0, PresenceState.Empty, null);
++
++        // Q1 keeps a correction from re-deciding confirmation, but "confirmed" needs a hero
++        // to be about, and the seat is now claimed empty.
++        var slot = session.Effective(TestDrafts.Radiant0);
++        Assert.Null(slot.Hero);
++        Assert.Equal(ConfirmationState.Unknown, slot.Confirmation);
++        Assert.Empty(ConfirmedOn(session, Side.Radiant));
++    }
++
++    [Fact]
++    public void A_correction_that_renames_a_confirmed_seat_reports_the_new_hero_as_confirmed()
++    {
++        var session = TestDrafts.Session();
++        session.Observe(TestDrafts.Radiant0, SlotObservation.Occupied(TestDrafts.Axe, ConfirmationState.Confirmed));
++
++        session.CorrectSlot(TestDrafts.Radiant0, PresenceState.Occupied, TestDrafts.Bane);
++
++        // Q1, the other half: the user correcting a misread hero is not re-deciding whether
++        // the seat is settled — they are saying which hero is settled in it.
++        var slot = session.Effective(TestDrafts.Radiant0);
++        Assert.Equal(TestDrafts.Bane, slot.Hero);
++        Assert.Equal(ConfirmationState.Confirmed, slot.Confirmation);
++        Assert.Contains(TestDrafts.Bane.Value, ConfirmedOn(session, Side.Radiant));
++    }
++
++    [Fact]
++    public void A_pick_whose_reading_disagrees_survives_a_snapshot_round_trip()
++    {
++        var session = TestDrafts.Session();
++        session.Submit(TestDrafts.Radiant0, TestDrafts.Axe);
++        session.Observe(TestDrafts.Radiant0, SlotObservation.Occupied(TestDrafts.Bane, ConfirmationState.Confirmed));
++
++        var restored = DraftSession.Restore(DraftJson.ReadSnapshot(DraftJson.Write(session.ToSnapshot())));
++
++        // Both layers, both values, and the same binding verdict: the round trip must not be
++        // where the conflict gets resolved "accidentally".
++        var slot = restored.Effective(TestDrafts.Radiant0);
++        Assert.Equal(TestDrafts.Axe, slot.Hero);
++        Assert.Equal(ConfirmationState.Tentative, slot.Confirmation);
++        Assert.Equal(TestDrafts.Bane, restored.ObservationOf(TestDrafts.Radiant0)!.Hero);
++        Assert.Equal(ConfirmationState.Confirmed, restored.ObservationOf(TestDrafts.Radiant0)!.Confirmation);
++        Assert.DoesNotContain(TestDrafts.Axe.Value, ConfirmedOn(restored, Side.Radiant));
++    }
++
++    [Fact]
++    public void A_pick_whose_reading_agrees_survives_a_snapshot_round_trip()
++    {
++        var session = TestDrafts.Session();
++        session.Submit(TestDrafts.Radiant0, TestDrafts.Axe);
++        session.Observe(TestDrafts.Radiant0, SlotObservation.Occupied(TestDrafts.Axe, ConfirmationState.Confirmed));
++
++        var restored = DraftSession.Restore(DraftJson.ReadSnapshot(DraftJson.Write(session.ToSnapshot())));
++
++        Assert.Equal(ConfirmationState.Confirmed, restored.Effective(TestDrafts.Radiant0).Confirmation);
++        Assert.Contains(TestDrafts.Axe.Value, ConfirmedOn(restored, Side.Radiant));
++    }
++
++    [Fact]
++    public void A_revealed_seat_stays_confirmed_even_if_a_late_reading_names_someone_else()
++    {
++        var session = TestDrafts.Session();
++        var board = new Board(session);
++        board.FillRound();
++
++        var revealedHero = session.Effective(TestDrafts.Radiant0).Hero;
++        Assert.NotNull(revealedHero);
++
++        // Not one of the four heroes this round picked, so it cannot appear in the confirmed
++        // list for any other reason.
++        var other = TestDrafts.Hood;
++
++        session.Observe(TestDrafts.Radiant0, SlotObservation.Occupied(other, ConfirmationState.Confirmed));
++        session.Reveal();
++
++        // A reveal is Core's own record that this seat is locked in, so it survives both a
++        // misread and the reveal itself; the hero named is the pick record's.
++        var slot = session.Effective(TestDrafts.Radiant0);
++        Assert.Equal(revealedHero, slot.Hero);
++        Assert.Equal(ConfirmationState.Confirmed, slot.Confirmation);
++        Assert.Contains(revealedHero.Value, ConfirmedOn(session, Side.Radiant));
++        Assert.DoesNotContain(other.Value, ConfirmedOn(session, Side.Radiant));
++    }
++}
+diff --git a/tests/DotaBpAssistant.Core.Tests/SnapshotValidationTests.cs b/tests/DotaBpAssistant.Core.Tests/SnapshotValidationTests.cs
+index c7b2a94..9ac8838 100644
+--- a/tests/DotaBpAssistant.Core.Tests/SnapshotValidationTests.cs
++++ b/tests/DotaBpAssistant.Core.Tests/SnapshotValidationTests.cs
+@@ -293,4 +293,44 @@ public class SnapshotValidationTests
+             DraftJson.Write(board.Session.BuildContext()),
+             DraftJson.Write(restored.BuildContext()));
+     }
++
++    [Fact]
++    public void A_null_entry_in_the_slot_list_is_a_document_error_when_built_in_memory()
++    {
++        // Restore is the entry point for documents Core did not write. A null entry must come
++        // back as a refusal, not as a null reference escaping from the middle of a loop.
++        var broken = Fresh() with { Slots = new SlotSnapshot[] { null!, Slot(Fresh(), Side.Radiant, 1) } };
++
++        var error = Refused(broken);
++
++        Assert.Equal("null_slot", error.Code);
++        Assert.Contains("position 0", error.Message);
++    }
++
++    [Fact]
++    public void A_null_entry_later_in_the_slot_list_names_its_position()
++    {
++        var fresh = Fresh();
++        var entries = fresh.Slots.ToArray();
++        entries[^1] = null!;
++
++        var error = Refused(fresh with { Slots = entries });
++
++        Assert.Equal("null_slot", error.Code);
++        Assert.Contains($"position {entries.Length - 1}", error.Message);
++    }
++
++    [Fact]
++    public void A_null_entry_that_came_from_json_is_refused_with_the_same_code()
++    {
++        // The deserialiser hands null array elements over as-is, so this is the path a real
++        // malformed file takes. Parsing must not be where it turns into a crash.
++        var json = DraftJson.Write(Fresh()).Replace("\"slots\": [", "\"slots\": [ null,", StringComparison.Ordinal);
++        Assert.Contains("\"slots\": [ null,", json);
++
++        var parsed = DraftJson.ReadSnapshot(json);
++        var error = Refused(parsed);
++
++        Assert.Equal("null_slot", error.Code);
++    }
+ }

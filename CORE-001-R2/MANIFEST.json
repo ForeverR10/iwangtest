@@ -1,0 +1,130 @@
+{
+  "package": "CORE-001-R2",
+  "task": "CORE-001",
+  "what": "Read-only mirror of the second revision commit on branch task/CORE-001, produced after the R2 review of cfce376 did not accept it. Not a product commit, not a merge, not an acceptance. Supersedes CORE-001-R1/ for review; CORE-001/ and CORE-001-R1/ are left byte-identical because they are the artifacts that were actually read.",
+  "product_repo": {
+    "forgejo": "ssh://git@106.54.204.9:2222/iwang/DotaBpAssistant.git",
+    "base": {
+      "branch": "main",
+      "commit": "c659a9bcf767c9ee9f2b3334ecbbd1998c02222d",
+      "tree": "c1079b3af1e5ded88f1247a0b1dc144804de0902"
+    },
+    "previous_review": {
+      "commit": "cfce376be79cd7c3126ff8fd963dd7cf6873b805",
+      "tree": "200d2a89b159ced216ca9a6d2ce7da7667003919",
+      "verdict": "not accepted (one new P1 about confirmation identity, one boundary about null slot entries)"
+    },
+    "head": {
+      "branch": "task/CORE-001",
+      "commit": "2d3871b035f7a70b8bde67121b3b74e7e5c4a9d4",
+      "tree": "15d5d734534b6d5d494114912ccc597d06253f3a"
+    },
+    "main_untouched": "c659a9bcf767c9ee9f2b3334ecbbd1998c02222d",
+    "earlier_branches_untouched": {
+      "task/REC-001-FIX-003": "d764855d88074b05531198f64b7fbb87b8719c92",
+      "task/REC-001-FIX-001": "b178482b25a6c262cbba795aa44fe9f55a9b505f",
+      "task/DATA-003": "86d4f47ff7cbea9e5bdcc46492c0a344b65df4b6"
+    },
+    "path_in_repo": "repository root"
+  },
+  "diffs": [
+    {
+      "path": "revision.patch",
+      "from": "cfce376",
+      "to": "2d3871b",
+      "files": 5,
+      "insertions": 331,
+      "deletions": 17,
+      "bytes": 25657,
+      "cr_bytes": 0,
+      "sha256": "cc7b18620ae048de86191429102113ab42b42fec428f1330f3da5f3ff336375c"
+    },
+    {
+      "path": "changes.patch",
+      "from": "c659a9b",
+      "to": "2d3871b",
+      "files": 36,
+      "insertions": 4751,
+      "deletions": 0,
+      "bytes": 208164,
+      "cr_bytes": 47,
+      "sha256": "52e15b782c34dbd2e4653ed6947d677bd775db0f249be308a2e9f80e9feed0ec"
+    }
+  ],
+  "changes_in_this_round": {
+    "confirmation_binding": "Effective() now requires a reading that says Confirmed to name the effective hero before that state is reported. Reveal and manual correction deliberately keep their existing carry-over behaviour; both are Q1. An effective hero of null reports Unknown.",
+    "null_slot": "ReadSlots() checks every entry of the slot array by position and refuses null with DraftDocumentException: null_slot instead of dereferencing it."
+  },
+  "schema_version": {
+    "value": 3,
+    "changed_this_round": false,
+    "why": "The document shape did not change: no field added or removed, no enum altered. What changed is how a snapshot of that shape is read. Bumping the version would reject documents that now read correctly."
+  },
+  "tree_identity": {
+    "claim_1": "base tree + changes.patch reproduces the head tree byte for byte, for the whole repository",
+    "claim_2": "reviewed tree + revision.patch reproduces the same head tree",
+    "claim_3": "both patches apply backwards to the tree they started from",
+    "claim_4": "each file in files/ is the head copy of that path; files/ holds exactly the paths revision.patch touches",
+    "how": "verify.py exports each commit with git archive, applies the patch with -p1 and core.autocrlf=false, hashes the result with git write-tree, and compares per-file sha256 against an independent export of head",
+    "caveat": "files/ holds only the 5 paths this revision touches, so its own tree hash is not the repository tree; the per-file comparison and the two patch round trips are the evidence",
+    "evidence": [
+      "verify-output.txt",
+      "verify.py"
+    ]
+  },
+  "tests": {
+    "framework": "xUnit on net10.0",
+    "command": "dotnet build DotaBpAssistant.slnx ; dotnet test DotaBpAssistant.slnx",
+    "result": "157 passed, 0 failed, 0 skipped; build 0 warnings, 0 errors",
+    "before_this_revision": 143,
+    "new_files": {
+      "ConfirmationBindingTests.cs": 11,
+      "SnapshotValidationTests.cs": "23 -> 26"
+    },
+    "no_existing_test_removed_or_relaxed": true,
+    "q1_assertions_unchanged": "the four confirmation assertions in OverrideTests.cs are untouched and still green, which is the direct evidence that binding confirmation to a hero did not break Q1",
+    "negative_evidence": "negative-output.txt, produced by mutations.py (both shipped); six mutations, each restored afterwards, each caught by the intended tests",
+    "document_version": 3
+  },
+  "dependencies": [
+    {
+      "id": "Stateless",
+      "version": "5.20.1",
+      "license": "Apache-2.0",
+      "transitive": "none"
+    }
+  ],
+  "not_included": {
+    "hero_roster": "Core validates the shape of npc_dota_hero_* only; no hero list ships",
+    "state_graph_export": "not implemented; the machine is documented as ASCII in the Core README",
+    "recommendation_capture_ocr_persistence": "out of task scope, absent by design"
+  },
+  "checksums": "CHECKSUMS.sha256 lists every file here except itself, with root-relative paths; it was computed after every other file was written, so it binds the bytes that are published",
+  "files": [
+    {
+      "path": "src/DotaBpAssistant.Core/Draft/DraftSession.Documents.cs",
+      "sha256": "8aef814e5f16662a1caab0ce40384da6ccf96106fee50ea55abaa5fbf1549e67",
+      "bytes": 25409
+    },
+    {
+      "path": "src/DotaBpAssistant.Core/Draft/DraftSession.cs",
+      "sha256": "12b779c22168a70e60937e18051e1345d37209de95cc7d3f4a56a388703c7ef1",
+      "bytes": 29410
+    },
+    {
+      "path": "src/DotaBpAssistant.Core/README.md",
+      "sha256": "66dad71346d96a443416db01e99610c506789c13bb2b7649d8c666d47bc93a56",
+      "bytes": 16755
+    },
+    {
+      "path": "tests/DotaBpAssistant.Core.Tests/ConfirmationBindingTests.cs",
+      "sha256": "2bb5f96d47c198f7349461217763989e9d7d7b7a23e6653973db4a1244d03626",
+      "bytes": 9510
+    },
+    {
+      "path": "tests/DotaBpAssistant.Core.Tests/SnapshotValidationTests.cs",
+      "sha256": "b21194951b1fdc8f63adeea9648ae1eb12d5e7dca781270f75b67107f08a141c",
+      "bytes": 12285
+    }
+  ]
+}

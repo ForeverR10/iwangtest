@@ -16,7 +16,8 @@
 
 | 交付 | 基线 → 头部 | 状态 |
 |---|---|---|
-| `CORE-001-R1/` | `c659a9b` → `cfce376` | **待复审**（修两个 P1：选人/观测分层、快照恢复全量校验；143 例） |
+| `CORE-001-R2/` | `c659a9b` → `2d3871b` | **待复审**（修 R2 新 P1：确认状态绑定英雄；`slots` 里的 null 元素改为文档错误；157 例） |
+| `CORE-001-R1/` | `c659a9b` → `cfce376` | 审查**未通过**（一个新 P1 + 一个边界），原样保留——被审的就是这一份 |
 | `CORE-001/` | `c659a9b` → `d7c1b08` | 审查**未通过**（两个 P1），原样保留——被审的就是这一份 |
 | `POC-REC-001-FIX-003/` | `37bc2cb` → `d764855` | **待审查**（TOP5 两两区间分离 + 由数据生成结论；镜像副本，非产品提交） |
 | `POC-REC-001-FIX-002/` | `b178482` → `37bc2cb` | 第三轮审查未通过（只数相邻对，漏掉位置 4 的非相邻分离），作为基线原样保留 |
@@ -31,24 +32,23 @@
 
 ## 怎么读
 
-最新交付 `CORE-001-R1/`（产品提交 `cfce376` 的只读副本；基线与 `main` 同为 `c659a9b`，
-上一版 `d7c1b08` 被独立审查判为不通过）——**如果只想看这轮改了什么，从 `revision.patch` 开始**：
+最新交付 `CORE-001-R2/`（产品提交 `2d3871b` 的只读副本；基线 `main` 仍是 `c659a9b`，
+上一版 `cfce376` 被独立审查判为不通过）——**如果只想看这轮改了什么，从 `revision.patch` 开始**：
 
-1. `CORE-001-R1/revision.patch` —— `d7c1b08..cfce376`，11 个文件，这一轮的全部改动，没有别的
-2. `CORE-001-R1/files/src/DotaBpAssistant.Core/Draft/DraftSession.cs` —— `Submit` / `Reveal` / `Effective` / `CheckAvailability` / `ObservationOf`：选人事件不再与观测相撞
-3. `CORE-001-R1/files/src/DotaBpAssistant.Core/Draft/DraftSession.Documents.cs` —— `Restore` 与 `ReadSlots` / `ValidateSlots` / `ValidateRounds`：先校验整份文档再构造对象
-4. `CORE-001-R1/files/tests/DotaBpAssistant.Core.Tests/PickRecordTests.cs` —— 11 例，钉死选人/观测分层
-5. `CORE-001-R1/files/tests/DotaBpAssistant.Core.Tests/SnapshotValidationTests.cs` —— 23 例，每个拒绝码一条反例，外加两条"合法快照必须能恢复"
-6. `CORE-001-R1/REVIEW-NOTES.md` —— 两个 P1 的成因、改法、以及审查没裁定而由我决定的 5 处
-7. `CORE-001-R1/negative-output.txt` —— 把两个缺陷分别放回去，看哪些测试变红（3 / 5 / 5 条）
-8. `CORE-001-R1/verify-output.txt` —— 两个补丁各自往返、整树哈希、逐文件比对
-9. `CORE-001-R1/test-output.txt` —— 实跑构建与测试（143 通过）
+1. `CORE-001-R2/revision.patch` —— `cfce376..2d3871b`，5 个文件 +331/−17，这一轮的全部改动
+2. `CORE-001-R2/files/src/DotaBpAssistant.Core/Draft/DraftSession.cs` 第 212 行起 —— 确认状态**绑定英雄**的规则：先是一段散文，再是五个分支；注意哪两处**故意**不比对英雄身份，以及为什么那是 Q1
+3. `CORE-001-R2/files/tests/DotaBpAssistant.Core.Tests/ConfirmationBindingTests.cs` —— 11 例；`A_reading_of_another_hero_keeps_the_wrong_hero_out_of_the_confirmed_list` 直接把 `ConfirmedHeroes` 读出来验，错误原先就是从那里外溢的
+4. `CORE-001-R2/files/src/DotaBpAssistant.Core/Draft/DraftSession.Documents.cs` 第 229 行起 —— `ReadSlots` 的 null 检查（`null_slot`，带下标），以及 `Restore` 其余部分
+5. `CORE-001-R2/REVIEW-NOTES.md` —— 两个发现的成因与改法、schema 仍为 3 的理由、我自行决定的 3 处
+6. `CORE-001-R2/negative-output.txt` —— 六条反向变异（A–C 是 R1 的，重跑以证明旧修复仍在；D–F 是本轮的）
+7. `CORE-001-R2/verify-output.txt` —— 两个补丁各自往返、整树哈希、逐文件比对
+8. `CORE-001-R2/test-output.txt` —— 实跑构建与测试（157 通过）
 
-上一版 `CORE-001/` 原样保留：它记录的是被审的那一份，连同两个缺陷。要对照读旧代码就进那里，
-但它已经不代表当前实现。
+上一版 `CORE-001-R1/` 与最早 `CORE-001/` 都原样保留：它们记录的是被审的那两份，各带当时的缺陷。
+要对照读旧代码就进那里，但它们都已不代表当前实现。
 
 这一份和前面几份的运行条件不同：需要 **.NET 10 SDK**（`dotnet test DotaBpAssistant.slnx`），
-前面都是纯 Python。
+前面都是纯 Python。`verify.py` 与 `mutations.py` 都用参数传路径，不含本机信息。
 
 再往前 `POC-REC-001-FIX-003/`（修正提交 `d764855` 的只读副本，只含本轮改动的 6 个文件）：
 
@@ -90,8 +90,8 @@
 ## 地址
 
 ```
-https://github.com/ForeverR10/iwangtest/blob/main/CORE-001-R1/REVIEW-NOTES.md
-https://raw.githubusercontent.com/ForeverR10/iwangtest/main/CORE-001-R1/files/src/DotaBpAssistant.Core/Draft/DraftSession.cs
+https://github.com/ForeverR10/iwangtest/blob/main/CORE-001-R2/REVIEW-NOTES.md
+https://raw.githubusercontent.com/ForeverR10/iwangtest/main/CORE-001-R2/files/src/DotaBpAssistant.Core/Draft/DraftSession.cs
 ```
 
 要按某个固定版本读（避免 `main` 前进后内容变化），把 `main` 换成该次提交的 SHA 即可。
