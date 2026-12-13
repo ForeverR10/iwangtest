@@ -1,0 +1,348 @@
+{
+ "data": {
+  "__type": {
+   "name": "PlayerType",
+   "kind": "OBJECT",
+   "inputFields": null,
+   "fields": [
+    {
+     "name": "steamAccountId",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Long",
+      "ofType": null
+     }
+    },
+    {
+     "name": "identity",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "CaptainJackIdentityPublicProfileType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "steamAccount",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "SteamAccountType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "matchCount",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "winCount",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "imp",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "firstMatchDate",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Long",
+      "ofType": null
+     }
+    },
+    {
+     "name": "lastMatchDate",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Long",
+      "ofType": null
+     }
+    },
+    {
+     "name": "lastMatchRegionId",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Byte",
+      "ofType": null
+     }
+    },
+    {
+     "name": "ranks",
+     "args": [
+      {
+       "name": "seasonRankIds"
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "SteamAccountSeasonRankType",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "leaderboardRanks",
+     "args": [
+      {
+       "name": "skip"
+      },
+      {
+       "name": "take"
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "SteamAccountSeasonLeaderBoardRankType",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "badges",
+     "args": [],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "PlayerBadgeType",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "names",
+     "args": [
+      {
+       "name": "skip"
+      },
+      {
+       "name": "take"
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "SteamAccountNameType",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "behaviorScore",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "team",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "SteamAccountTeamMemberType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "guildMember",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "GuildMemberType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "activity",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "PlayerActivitySummaryType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "isFollowed",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Boolean",
+      "ofType": null
+     }
+    },
+    {
+     "name": "simpleSummary",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "PlayerCardHoverType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "performance",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "PlayerPerformanceType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "heroPerformance",
+     "args": [
+      {
+       "name": "heroId"
+      },
+      {
+       "name": "request"
+      }
+     ],
+     "type": {
+      "kind": "OBJECT",
+      "name": "PlayerPerformanceType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "heroesPerformance",
+     "args": [
+      {
+       "name": "request"
+      },
+      {
+       "name": "take"
+      },
+      {
+       "name": "skip"
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "PlayerHeroesPerformanceType",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "matches",
+     "args": [
+      {
+       "name": "request"
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "MatchType",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "matchesGroupBy",
+     "args": [
+      {
+       "name": "request"
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "UNION",
+       "name": "MatchGroupByType",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "dotaPlus",
+     "args": [],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "HeroDotaPlusLeaderboardRankType",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "heroStreaks",
+     "args": [
+      {
+       "name": "request"
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "PlayerHeroPerformanceLongestStreakType",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "feats",
+     "args": [
+      {
+       "name": "take"
+      },
+      {
+       "name": "skip"
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "FeatType",
+       "ofType": null
+      }
+     }
+    }
+   ]
+  }
+ }
+}

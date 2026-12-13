@@ -21,7 +21,7 @@
  "files": {
   "INDEX.md": "eafe899b312f8b3096a824fdc78dda2c62166264a2c6f10b5b9bb194a4642b79",
   "POC-README.md": "aca0ea37d710175a0177253ad2cf0ccbd123289a31dce8cf044843b598b31169",
-  "REVIEW-NOTES.md": "3da5971c3c903ac5dc78399647675b68649f855d92acf5d4d6198cd4b7545453",
+  "REVIEW-NOTES.md": "bc97ba1c9164618a56fc4a2b557360403f19a95d40faa3d668ae8726db250c52",
   "changes.patch": "1314868e67aab6bf239751f3ac3565132b4c32936074d0cbf8cc5ca074ee9a32",
   "cli-output.txt": "c70c6f593e953a9608f9fd38037ebcb034180ce6ec429fa39e649e036963db86",
   "out/coverage.csv": "b0199b7a3776b13c586c6f7f27f929e151062c6a4fbb59bd921c0f663967071b",
@@ -146,9 +146,9 @@
  "main_untouched": "c659a9bcf767c9ee9f2b3334ecbbd1998c02222d",
  "product_repo": "iwang/DotaBpAssistant",
  "revision": {
-  "reason": "rev 1 patch was generated before the s0 path-resolution commit and could not rebuild tools/pairs_model.py",
-  "rev": 2,
-  "superseded": "7aa7028"
+  "reason": "documentation only: one worked-example row read '5000 of 2400' where it meant 2400 wins of 5000 games. No source, output or test result changed; the corrected code and numbers are in ../DATA-003-S0-R2.",
+  "rev": 3,
+  "superseded": "42b5f34"
  },
  "task": "DATA-003-S0",
  "tests": {

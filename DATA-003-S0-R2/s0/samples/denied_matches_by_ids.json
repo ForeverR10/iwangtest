@@ -1,0 +1,10 @@
+{
+ "errors": [
+  {
+   "message": "User is not an admin."
+  }
+ ],
+ "data": {
+  "matches": null
+ }
+}

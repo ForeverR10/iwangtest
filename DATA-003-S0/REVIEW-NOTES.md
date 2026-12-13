@@ -45,7 +45,7 @@ shrinks by 10% and leaves 0.955 standing:
 |---|---|---|---|
 | 5 of 5 | 1.000 | 0.955 | 0.512 |
 | 19 of 20 | 0.950 | 0.939 | 0.541 |
-| 5000 of 2400 | 0.480 | 0.480 | 0.481 |
+| 2400 of 5000 | 0.480 | 0.480 | 0.481 |
 
 231 of the 640 hero-position cells hold fewer than 100 games, and their raw win rates run
 from 0.000 to 1.000. Those numbers were entering the synergy baseline as if they were

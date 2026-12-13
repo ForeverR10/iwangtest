@@ -1,0 +1,7 @@
+[sample]    union 1442 -> eligible 365 -> target mode 365 -> complete 303 (incomplete 62, dropped by mode 0)
+[sample]    counted modes: {'ALL_PICK_RANKED': 303}; union modes: 8
+[observed]  7341 pairs, 8787 observations, largest n=6 (floor 30)
+[observed]  usable as evidence: counter 0 pairs, synergy 0 pairs
+[projected] s=0.85, 12 weeks -> facing 19.2% of pairs (94.9% of observations), synergy 26.2% (97.1%)
+[projected] model estimate of future counts, not a measurement of the sample
+wrote out, coverage rows 2375, observed pairs written 1125

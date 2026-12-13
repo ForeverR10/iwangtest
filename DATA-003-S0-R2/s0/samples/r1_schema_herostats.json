@@ -1,0 +1,1359 @@
+{
+ "data": {
+  "__type": {
+   "name": "HeroStatsQuery",
+   "kind": "OBJECT",
+   "fields": [
+    {
+     "name": "stats",
+     "args": [
+      {
+       "name": "heroIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "Short"
+        }
+       }
+      },
+      {
+       "name": "week",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Long",
+        "ofType": null
+       }
+      },
+      {
+       "name": "bracketBasicIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "RankBracketBasicEnum"
+        }
+       }
+      },
+      {
+       "name": "positionIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "MatchPlayerPositionType"
+        }
+       }
+      },
+      {
+       "name": "groupByTime",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Boolean",
+        "ofType": null
+       }
+      },
+      {
+       "name": "groupByPosition",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Boolean",
+        "ofType": null
+       }
+      },
+      {
+       "name": "groupByBracket",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Boolean",
+        "ofType": null
+       }
+      },
+      {
+       "name": "minTime",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      },
+      {
+       "name": "maxTime",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "HeroPositionTimeDetailType"
+      }
+     }
+    },
+    {
+     "name": "matchUp",
+     "args": [
+      {
+       "name": "heroId",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Short",
+        "ofType": null
+       }
+      },
+      {
+       "name": "heroIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "Short"
+        }
+       }
+      },
+      {
+       "name": "week",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Long",
+        "ofType": null
+       }
+      },
+      {
+       "name": "bracketBasicIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "RankBracketBasicEnum"
+        }
+       }
+      },
+      {
+       "name": "orderBy",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Byte",
+        "ofType": null
+       }
+      },
+      {
+       "name": "matchLimit",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      },
+      {
+       "name": "skip",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      },
+      {
+       "name": "take",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "HeroDryadType"
+      }
+     }
+    },
+    {
+     "name": "itemFullPurchase",
+     "args": [
+      {
+       "name": "heroId",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "Short"
+        }
+       }
+      },
+      {
+       "name": "week",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Long",
+        "ofType": null
+       }
+      },
+      {
+       "name": "bracketBasicIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "RankBracketBasicEnum"
+        }
+       }
+      },
+      {
+       "name": "positionIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "MatchPlayerPositionType"
+        }
+       }
+      },
+      {
+       "name": "minTime",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      },
+      {
+       "name": "maxTime",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      },
+      {
+       "name": "matchLimit",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "HeroItemPurchaseType"
+      }
+     }
+    },
+    {
+     "name": "itemStartingPurchase",
+     "args": [
+      {
+       "name": "heroId",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "Short"
+        }
+       }
+      },
+      {
+       "name": "week",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Long",
+        "ofType": null
+       }
+      },
+      {
+       "name": "bracketBasicIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "RankBracketBasicEnum"
+        }
+       }
+      },
+      {
+       "name": "positionIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "MatchPlayerPositionType"
+        }
+       }
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "HeroItemStartingPurchaseType"
+      }
+     }
+    },
+    {
+     "name": "itemBootPurchase",
+     "args": [
+      {
+       "name": "heroId",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "Short"
+        }
+       }
+      },
+      {
+       "name": "week",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Long",
+        "ofType": null
+       }
+      },
+      {
+       "name": "bracketBasicIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "RankBracketBasicEnum"
+        }
+       }
+      },
+      {
+       "name": "positionIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "MatchPlayerPositionType"
+        }
+       }
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "HeroItemBootPurchaseType"
+      }
+     }
+    },
+    {
+     "name": "itemNeutral",
+     "args": [
+      {
+       "name": "heroId",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "Short"
+        }
+       }
+      },
+      {
+       "name": "week",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Long",
+        "ofType": null
+       }
+      },
+      {
+       "name": "bracketBasicIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "RankBracketBasicEnum"
+        }
+       }
+      },
+      {
+       "name": "positionIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "MatchPlayerPositionType"
+        }
+       }
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "HeroNeutralItemType"
+      }
+     }
+    },
+    {
+     "name": "laneOutcome",
+     "args": [
+      {
+       "name": "heroId",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Short",
+        "ofType": null
+       }
+      },
+      {
+       "name": "isWith",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "Boolean"
+        }
+       }
+      },
+      {
+       "name": "week",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Long",
+        "ofType": null
+       }
+      },
+      {
+       "name": "bracketBasicIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "RankBracketBasicEnum"
+        }
+       }
+      },
+      {
+       "name": "positionIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "MatchPlayerPositionType"
+        }
+       }
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "HeroLaneOutcomeType"
+      }
+     }
+    },
+    {
+     "name": "heroVsHeroMatchup",
+     "args": [
+      {
+       "name": "heroId",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "Short"
+        }
+       }
+      },
+      {
+       "name": "week",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Long",
+        "ofType": null
+       }
+      },
+      {
+       "name": "bracketBasicIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "RankBracketBasicEnum"
+        }
+       }
+      },
+      {
+       "name": "matchLimit",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      },
+      {
+       "name": "skip",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      },
+      {
+       "name": "take",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      }
+     ],
+     "type": {
+      "kind": "OBJECT",
+      "name": "HeroMatchupType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "talent",
+     "args": [
+      {
+       "name": "heroId",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "Short"
+        }
+       }
+      },
+      {
+       "name": "week",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Long",
+        "ofType": null
+       }
+      },
+      {
+       "name": "bracketBasicIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "RankBracketBasicEnum"
+        }
+       }
+      },
+      {
+       "name": "positionIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "MatchPlayerPositionType"
+        }
+       }
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "HeroAbilityTalentType"
+      }
+     }
+    },
+    {
+     "name": "winHour",
+     "args": [
+      {
+       "name": "heroIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "Short"
+        }
+       }
+      },
+      {
+       "name": "take",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      },
+      {
+       "name": "skip",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      },
+      {
+       "name": "bracketIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "RankBracket"
+        }
+       }
+      },
+      {
+       "name": "positionIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "MatchPlayerPositionType"
+        }
+       }
+      },
+      {
+       "name": "regionIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "BasicRegionType"
+        }
+       }
+      },
+      {
+       "name": "gameModeIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "GameModeEnumType"
+        }
+       }
+      },
+      {
+       "name": "groupBy",
+       "type": {
+        "kind": "ENUM",
+        "name": "FilterHeroWinRequestGroupBy",
+        "ofType": null
+       }
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "HeroWinHourType"
+      }
+     }
+    },
+    {
+     "name": "winDay",
+     "args": [
+      {
+       "name": "heroIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "Short"
+        }
+       }
+      },
+      {
+       "name": "take",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      },
+      {
+       "name": "skip",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      },
+      {
+       "name": "bracketIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "RankBracket"
+        }
+       }
+      },
+      {
+       "name": "positionIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "MatchPlayerPositionType"
+        }
+       }
+      },
+      {
+       "name": "regionIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "BasicRegionType"
+        }
+       }
+      },
+      {
+       "name": "gameModeIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "GameModeEnumType"
+        }
+       }
+      },
+      {
+       "name": "groupBy",
+       "type": {
+        "kind": "ENUM",
+        "name": "FilterHeroWinRequestGroupBy",
+        "ofType": null
+       }
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "HeroWinDayType"
+      }
+     }
+    },
+    {
+     "name": "winWeek",
+     "args": [
+      {
+       "name": "heroIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "Short"
+        }
+       }
+      },
+      {
+       "name": "take",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      },
+      {
+       "name": "skip",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      },
+      {
+       "name": "bracketIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "RankBracket"
+        }
+       }
+      },
+      {
+       "name": "positionIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "MatchPlayerPositionType"
+        }
+       }
+      },
+      {
+       "name": "regionIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "BasicRegionType"
+        }
+       }
+      },
+      {
+       "name": "gameModeIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "GameModeEnumType"
+        }
+       }
+      },
+      {
+       "name": "groupBy",
+       "type": {
+        "kind": "ENUM",
+        "name": "FilterHeroWinRequestGroupBy",
+        "ofType": null
+       }
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "HeroWinWeekType"
+      }
+     }
+    },
+    {
+     "name": "winMonth",
+     "args": [
+      {
+       "name": "heroIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "Short"
+        }
+       }
+      },
+      {
+       "name": "take",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      },
+      {
+       "name": "skip",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      },
+      {
+       "name": "bracketIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "RankBracket"
+        }
+       }
+      },
+      {
+       "name": "positionIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "MatchPlayerPositionType"
+        }
+       }
+      },
+      {
+       "name": "regionIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "BasicRegionType"
+        }
+       }
+      },
+      {
+       "name": "gameModeIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "GameModeEnumType"
+        }
+       }
+      },
+      {
+       "name": "groupBy",
+       "type": {
+        "kind": "ENUM",
+        "name": "FilterHeroWinRequestGroupBy",
+        "ofType": null
+       }
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "HeroWinMonthType"
+      }
+     }
+    },
+    {
+     "name": "winGameVersion",
+     "args": [
+      {
+       "name": "heroIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "Short"
+        }
+       }
+      },
+      {
+       "name": "take",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      },
+      {
+       "name": "skip",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      },
+      {
+       "name": "bracketIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "RankBracket"
+        }
+       }
+      },
+      {
+       "name": "positionIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "MatchPlayerPositionType"
+        }
+       }
+      },
+      {
+       "name": "regionIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "BasicRegionType"
+        }
+       }
+      },
+      {
+       "name": "gameModeIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "GameModeEnumType"
+        }
+       }
+      },
+      {
+       "name": "groupBy",
+       "type": {
+        "kind": "ENUM",
+        "name": "FilterHeroWinRequestGroupBy",
+        "ofType": null
+       }
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "HeroWinGameVersionType"
+      }
+     }
+    },
+    {
+     "name": "guide",
+     "args": [
+      {
+       "name": "heroId",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Short",
+        "ofType": null
+       }
+      },
+      {
+       "name": "withHeroId",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Short",
+        "ofType": null
+       }
+      },
+      {
+       "name": "againstHeroId",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Short",
+        "ofType": null
+       }
+      },
+      {
+       "name": "isPro",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Boolean",
+        "ofType": null
+       }
+      },
+      {
+       "name": "positionId",
+       "type": {
+        "kind": "ENUM",
+        "name": "MatchPlayerPositionType",
+        "ofType": null
+       }
+      },
+      {
+       "name": "itemId",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Short",
+        "ofType": null
+       }
+      },
+      {
+       "name": "neutralItemId",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Short",
+        "ofType": null
+       }
+      },
+      {
+       "name": "take",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      },
+      {
+       "name": "skip",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "HeroGuideListType"
+      }
+     }
+    },
+    {
+     "name": "rampages",
+     "args": [
+      {
+       "name": "request",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "INPUT_OBJECT",
+         "name": "FilterHeroRampageType"
+        }
+       }
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "HeroRampageObjectType"
+      }
+     }
+    },
+    {
+     "name": "abilityMinLevel",
+     "args": [
+      {
+       "name": "heroId",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "Short"
+        }
+       }
+      },
+      {
+       "name": "week",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Long",
+        "ofType": null
+       }
+      },
+      {
+       "name": "bracketBasicIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "RankBracketBasicEnum"
+        }
+       }
+      },
+      {
+       "name": "positionIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "MatchPlayerPositionType"
+        }
+       }
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "HeroAbilityMinType"
+      }
+     }
+    },
+    {
+     "name": "abilityMaxLevel",
+     "args": [
+      {
+       "name": "heroId",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "Short"
+        }
+       }
+      },
+      {
+       "name": "week",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Long",
+        "ofType": null
+       }
+      },
+      {
+       "name": "bracketBasicIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "RankBracketBasicEnum"
+        }
+       }
+      },
+      {
+       "name": "positionIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "MatchPlayerPositionType"
+        }
+       }
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "HeroAbilityMaxType"
+      }
+     }
+    },
+    {
+     "name": "banDay",
+     "args": [
+      {
+       "name": "heroId",
+       "type": {
+        "kind": "NON_NULL",
+        "name": null,
+        "ofType": {
+         "kind": "SCALAR",
+         "name": "Short"
+        }
+       }
+      },
+      {
+       "name": "day",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      },
+      {
+       "name": "bracketBasicIds",
+       "type": {
+        "kind": "LIST",
+        "name": null,
+        "ofType": {
+         "kind": "ENUM",
+         "name": "RankBracketBasicEnum"
+        }
+       }
+      },
+      {
+       "name": "take",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      },
+      {
+       "name": "skip",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Int",
+        "ofType": null
+       }
+      },
+      {
+       "name": "groupByDay",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Boolean",
+        "ofType": null
+       }
+      },
+      {
+       "name": "groupByRank",
+       "type": {
+        "kind": "SCALAR",
+        "name": "Boolean",
+        "ofType": null
+       }
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "HeroBanType"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

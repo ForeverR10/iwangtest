@@ -1,0 +1,518 @@
+{
+ "data": {
+  "__type": {
+   "name": "MatchPlayerType",
+   "kind": "OBJECT",
+   "inputFields": null,
+   "fields": [
+    {
+     "name": "matchId",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Long",
+      "ofType": null
+     }
+    },
+    {
+     "name": "match",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "MatchType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "playerSlot",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Byte",
+      "ofType": null
+     }
+    },
+    {
+     "name": "steamAccountId",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Long",
+      "ofType": null
+     }
+    },
+    {
+     "name": "steamAccount",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "SteamAccountType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "isRadiant",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Boolean",
+      "ofType": null
+     }
+    },
+    {
+     "name": "isVictory",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Boolean",
+      "ofType": null
+     }
+    },
+    {
+     "name": "heroId",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "gameVersionId",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "hero",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "HeroType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "kills",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Byte",
+      "ofType": null
+     }
+    },
+    {
+     "name": "deaths",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Byte",
+      "ofType": null
+     }
+    },
+    {
+     "name": "assists",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Byte",
+      "ofType": null
+     }
+    },
+    {
+     "name": "leaverStatus",
+     "args": [],
+     "type": {
+      "kind": "ENUM",
+      "name": "LeaverStatusEnum",
+      "ofType": null
+     }
+    },
+    {
+     "name": "numLastHits",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "numDenies",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "goldPerMinute",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "networth",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "experiencePerMinute",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "level",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Byte",
+      "ofType": null
+     }
+    },
+    {
+     "name": "gold",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "goldSpent",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "heroDamage",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "towerDamage",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "heroHealing",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "partyId",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Byte",
+      "ofType": null
+     }
+    },
+    {
+     "name": "isRandom",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Boolean",
+      "ofType": null
+     }
+    },
+    {
+     "name": "lane",
+     "args": [],
+     "type": {
+      "kind": "ENUM",
+      "name": "MatchLaneType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "position",
+     "args": [],
+     "type": {
+      "kind": "ENUM",
+      "name": "MatchPlayerPositionType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "streakPrediction",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "intentionalFeeding",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Boolean",
+      "ofType": null
+     }
+    },
+    {
+     "name": "role",
+     "args": [],
+     "type": {
+      "kind": "ENUM",
+      "name": "MatchPlayerRoleType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "roleBasic",
+     "args": [],
+     "type": {
+      "kind": "ENUM",
+      "name": "MatchPlayerRoleType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "imp",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "award",
+     "args": [],
+     "type": {
+      "kind": "ENUM",
+      "name": "MatchPlayerAward",
+      "ofType": null
+     }
+    },
+    {
+     "name": "item0Id",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "item1Id",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "item2Id",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "item3Id",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "item4Id",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "item5Id",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "backpack0Id",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "backpack1Id",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "backpack2Id",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "neutral0Id",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "behavior",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Short",
+      "ofType": null
+     }
+    },
+    {
+     "name": "stats",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "MatchPlayerStatsType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "playbackData",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "MatchPlayerPlaybackDataType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "heroAverage",
+     "args": [],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "HeroPositionTimeDetailType",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "additionalUnit",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "MatchPlayerAdditionalUnitType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "dotaPlus",
+     "args": [],
+     "type": {
+      "kind": "OBJECT",
+      "name": "HeroDotaPlusLeaderboardRankType",
+      "ofType": null
+     }
+    },
+    {
+     "name": "abilities",
+     "args": [
+      {
+       "name": "gameVerionId"
+      }
+     ],
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "OBJECT",
+       "name": "PlayerAbilityType",
+       "ofType": null
+      }
+     }
+    },
+    {
+     "name": "invisibleSeconds",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "dotaPlusHeroXp",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "variant",
+     "args": [],
+     "type": {
+      "kind": "SCALAR",
+      "name": "Byte",
+      "ofType": null
+     }
+    }
+   ]
+  }
+ }
+}

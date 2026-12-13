@@ -1,0 +1,374 @@
+{
+ "data": {
+  "__type": {
+   "name": "PlayerMatchesRequestType",
+   "kind": "INPUT_OBJECT",
+   "inputFields": [
+    {
+     "name": "matchIds",
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "SCALAR",
+       "name": "Long"
+      }
+     }
+    },
+    {
+     "name": "leagueId",
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "leagueIds",
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "SCALAR",
+       "name": "Int"
+      }
+     }
+    },
+    {
+     "name": "seriesId",
+     "type": {
+      "kind": "SCALAR",
+      "name": "Long",
+      "ofType": null
+     }
+    },
+    {
+     "name": "teamId",
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "teamIdSteamAccount",
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "isParsed",
+     "type": {
+      "kind": "SCALAR",
+      "name": "Boolean",
+      "ofType": null
+     }
+    },
+    {
+     "name": "startDateTime",
+     "type": {
+      "kind": "SCALAR",
+      "name": "Long",
+      "ofType": null
+     }
+    },
+    {
+     "name": "endDateTime",
+     "type": {
+      "kind": "SCALAR",
+      "name": "Long",
+      "ofType": null
+     }
+    },
+    {
+     "name": "gameModeIds",
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "SCALAR",
+       "name": "Byte"
+      }
+     }
+    },
+    {
+     "name": "lobbyTypeIds",
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "SCALAR",
+       "name": "Byte"
+      }
+     }
+    },
+    {
+     "name": "gameVersionIds",
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "SCALAR",
+       "name": "Int"
+      }
+     }
+    },
+    {
+     "name": "regionIds",
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "SCALAR",
+       "name": "Int"
+      }
+     }
+    },
+    {
+     "name": "rankIds",
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "SCALAR",
+       "name": "Int"
+      }
+     }
+    },
+    {
+     "name": "bracketIds",
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "SCALAR",
+       "name": "Int"
+      }
+     }
+    },
+    {
+     "name": "isStats",
+     "type": {
+      "kind": "SCALAR",
+      "name": "Boolean",
+      "ofType": null
+     }
+    },
+    {
+     "name": "heroIds",
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "SCALAR",
+       "name": "Short"
+      }
+     }
+    },
+    {
+     "name": "laneIds",
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "SCALAR",
+       "name": "Int"
+      }
+     }
+    },
+    {
+     "name": "roleIds",
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "SCALAR",
+       "name": "Int"
+      }
+     }
+    },
+    {
+     "name": "positionIds",
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "ENUM",
+       "name": "MatchPlayerPositionType"
+      }
+     }
+    },
+    {
+     "name": "awardIds",
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "SCALAR",
+       "name": "Int"
+      }
+     }
+    },
+    {
+     "name": "isParty",
+     "type": {
+      "kind": "SCALAR",
+      "name": "Boolean",
+      "ofType": null
+     }
+    },
+    {
+     "name": "hasAward",
+     "type": {
+      "kind": "SCALAR",
+      "name": "Boolean",
+      "ofType": null
+     }
+    },
+    {
+     "name": "withFriendSteamAccountIds",
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "SCALAR",
+       "name": "Long"
+      }
+     }
+    },
+    {
+     "name": "withEnemySteamAccountIds",
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "SCALAR",
+       "name": "Long"
+      }
+     }
+    },
+    {
+     "name": "withFriendHeroIds",
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "SCALAR",
+       "name": "Int"
+      }
+     }
+    },
+    {
+     "name": "withEnemyHeroIds",
+     "type": {
+      "kind": "LIST",
+      "name": null,
+      "ofType": {
+       "kind": "SCALAR",
+       "name": "Int"
+      }
+     }
+    },
+    {
+     "name": "isVictory",
+     "type": {
+      "kind": "SCALAR",
+      "name": "Boolean",
+      "ofType": null
+     }
+    },
+    {
+     "name": "isRadiant",
+     "type": {
+      "kind": "SCALAR",
+      "name": "Boolean",
+      "ofType": null
+     }
+    },
+    {
+     "name": "minGameVersionId",
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "maxGameVersionId",
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "minImp",
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "maxImp",
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "playerList",
+     "type": {
+      "kind": "ENUM",
+      "name": "FindMatchPlayerList",
+      "ofType": null
+     }
+    },
+    {
+     "name": "take",
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "skip",
+     "type": {
+      "kind": "SCALAR",
+      "name": "Int",
+      "ofType": null
+     }
+    },
+    {
+     "name": "after",
+     "type": {
+      "kind": "SCALAR",
+      "name": "Long",
+      "ofType": null
+     }
+    },
+    {
+     "name": "before",
+     "type": {
+      "kind": "SCALAR",
+      "name": "Long",
+      "ofType": null
+     }
+    },
+    {
+     "name": "orderBy",
+     "type": {
+      "kind": "ENUM",
+      "name": "FindMatchPlayerOrderBy",
+      "ofType": null
+     }
+    }
+   ],
+   "fields": null
+  }
+ }
+}

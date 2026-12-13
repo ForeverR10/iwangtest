@@ -1,0 +1,1099 @@
+{
+  "task": "DATA-003-S0",
+  "basis_legend": {
+    "observed_in_complete_matches": "counted in the 303 complete matches of the DATA-002 sample",
+    "projected_from_population_marginals": "expected counts from the settled week's position marginals, independent picks, at a stated ranked share"
+  },
+  "sample": {
+    "target_mode": "ALL_PICK_RANKED",
+    "union_matches": 1442,
+    "eligible_matches": 365,
+    "target_mode_matches": 365,
+    "complete_matches_used": 303,
+    "incomplete_matches": 62,
+    "dropped_by_game_mode": 0,
+    "eligible_game_modes": {
+      "ALL_PICK_RANKED": 365
+    },
+    "complete_game_modes": {
+      "ALL_PICK_RANKED": 303
+    },
+    "union_game_modes": {
+      "ALL_PICK_RANKED": 886,
+      "CAPTAINS_MODE": 379,
+      "EVENT": 93,
+      "RANDOM_DRAFT": 52,
+      "TURBO": 21,
+      "SINGLE_DRAFT": 9,
+      "ALL_PICK": 1,
+      "ALL_RANDOM": 1
+    },
+    "filter": "lobbyType==RANKED and bracket==8 and isStats==True, then gameMode==ALL_PICK_RANKED; completeness needs every player's position and a lane other than UNKNOWN",
+    "note": "only complete_matches_used enters the pair counts; eligible_matches is what the filters admitted, not what was counted"
+  },
+  "parameters": {
+    "s": 0.85,
+    "weeks": 12,
+    "min_n": 30,
+    "prior_strength": 30.0,
+    "win_prior": 200.0,
+    "win_prior_calibrated": false,
+    "m_alp": 95940.0,
+    "hero_universe": 128,
+    "facing_cells": 9,
+    "synergy_position_pairs": 10,
+    "current_patch": 192,
+    "settled_week_epoch": 1795651200
+  },
+  "observed": {
+    "eligible_matches": 365,
+    "complete_matches_used": 303,
+    "incomplete_matches": 62,
+    "anomalies": [],
+    "min_n": 30,
+    "tiers": {
+      "strong": 0,
+      "moderate": 0,
+      "weak": 0,
+      "insufficient": 7341
+    },
+    "tiers_current_patch": {
+      "strong": 0,
+      "moderate": 0,
+      "weak": 0,
+      "insufficient": 7341
+    },
+    "pairs_at_or_above_min_n": 0,
+    "largest_pairs": [
+      {
+        "kind": "synergy",
+        "position_a": "POSITION_1",
+        "position_b": "POSITION_2",
+        "hero_a": 54,
+        "hero_b": 13,
+        "n": 6,
+        "k": 1,
+        "raw": 0.166667,
+        "prior_mean": 0.508363,
+        "shrunk": 0.451414,
+        "ci_lo": 0.294636,
+        "ci_hi": 0.613309,
+        "tier": "insufficient",
+        "tier_reason": "n=6 is below the 30-observation floor"
+      },
+      {
+        "kind": "synergy",
+        "position_a": "POSITION_1",
+        "position_b": "POSITION_2",
+        "hero_a": 114,
+        "hero_b": 106,
+        "n": 6,
+        "k": 1,
+        "raw": 0.166667,
+        "prior_mean": 0.525654,
+        "shrunk": 0.465823,
+        "ci_lo": 0.307896,
+        "ci_hi": 0.62735,
+        "tier": "insufficient",
+        "tier_reason": "n=6 is below the 30-observation floor"
+      },
+      {
+        "kind": "synergy",
+        "position_a": "POSITION_1",
+        "position_b": "POSITION_4",
+        "hero_a": 8,
+        "hero_b": 86,
+        "n": 6,
+        "k": 1,
+        "raw": 0.166667,
+        "prior_mean": 0.487812,
+        "shrunk": 0.434288,
+        "ci_lo": 0.279054,
+        "ci_hi": 0.596442,
+        "tier": "insufficient",
+        "tier_reason": "n=6 is below the 30-observation floor"
+      },
+      {
+        "kind": "synergy",
+        "position_a": "POSITION_2",
+        "position_b": "POSITION_4",
+        "hero_a": 17,
+        "hero_b": 86,
+        "n": 6,
+        "k": 4,
+        "raw": 0.666667,
+        "prior_mean": 0.517017,
+        "shrunk": 0.541959,
+        "ci_lo": 0.380216,
+        "ci_hi": 0.699282,
+        "tier": "insufficient",
+        "tier_reason": "n=6 is below the 30-observation floor"
+      },
+      {
+        "kind": "synergy",
+        "position_a": "POSITION_1",
+        "position_b": "POSITION_2",
+        "hero_a": 8,
+        "hero_b": 106,
+        "n": 5,
+        "k": 2,
+        "raw": 0.4,
+        "prior_mean": 0.482444,
+        "shrunk": 0.470666,
+        "ci_lo": 0.310254,
+        "ci_hi": 0.634257,
+        "tier": "insufficient",
+        "tier_reason": "n=5 is below the 30-observation floor"
+      }
+    ],
+    "raw_rates_that_would_mislead": [
+      {
+        "kind": "synergy",
+        "position_a": "POSITION_2",
+        "position_b": "POSITION_3",
+        "hero_a": 106,
+        "hero_b": 98,
+        "n": 5,
+        "k": 5,
+        "raw": 1.0,
+        "shrunk": 0.529831,
+        "ci_lo": 0.366223,
+        "ci_hi": 0.690207
+      },
+      {
+        "kind": "synergy",
+        "position_a": "POSITION_1",
+        "position_b": "POSITION_4",
+        "hero_a": 8,
+        "hero_b": 119,
+        "n": 4,
+        "k": 4,
+        "raw": 1.0,
+        "shrunk": 0.546041,
+        "ci_lo": 0.379631,
+        "ci_hi": 0.707316
+      },
+      {
+        "kind": "synergy",
+        "position_a": "POSITION_1",
+        "position_b": "POSITION_2",
+        "hero_a": 93,
+        "hero_b": 106,
+        "n": 3,
+        "k": 3,
+        "raw": 1.0,
+        "shrunk": 0.556075,
+        "ci_lo": 0.387005,
+        "ci_hi": 0.718702
+      },
+      {
+        "kind": "synergy",
+        "position_a": "POSITION_1",
+        "position_b": "POSITION_2",
+        "hero_a": 138,
+        "hero_b": 74,
+        "n": 3,
+        "k": 3,
+        "raw": 1.0,
+        "shrunk": 0.564538,
+        "ci_lo": 0.395333,
+        "ci_hi": 0.726329
+      },
+      {
+        "kind": "synergy",
+        "position_a": "POSITION_1",
+        "position_b": "POSITION_3",
+        "hero_a": 8,
+        "hero_b": 2,
+        "n": 3,
+        "k": 3,
+        "raw": 1.0,
+        "shrunk": 0.504279,
+        "ci_lo": 0.337117,
+        "ci_hi": 0.670949
+      }
+    ],
+    "facing": {
+      "pairs_seen": 2429,
+      "observations": 2727,
+      "max_n": 4,
+      "tiers": {
+        "strong": 0,
+        "moderate": 0,
+        "weak": 0,
+        "insufficient": 2429
+      },
+      "tiers_current_patch": {
+        "strong": 0,
+        "moderate": 0,
+        "weak": 0,
+        "insufficient": 2429
+      },
+      "pairs_at_or_above_min_n": 0
+    },
+    "synergy": {
+      "pairs_seen": 4912,
+      "observations": 6060,
+      "max_n": 6,
+      "tiers": {
+        "strong": 0,
+        "moderate": 0,
+        "weak": 0,
+        "insufficient": 4912
+      },
+      "tiers_current_patch": {
+        "strong": 0,
+        "moderate": 0,
+        "weak": 0,
+        "insufficient": 4912
+      },
+      "pairs_at_or_above_min_n": 0
+    },
+    "note": "outcomes are team wins, not lane results: the per-match records carry no per-lane outcome, and DATA-002 measured that no field supplies one"
+  },
+  "marginal_win_rates": {
+    "cells": 640,
+    "cells_with_games": 635,
+    "cells_without_games": [
+      {
+        "position": "POSITION_1",
+        "hero": 150
+      },
+      {
+        "position": "POSITION_2",
+        "hero": 150
+      },
+      {
+        "position": "POSITION_3",
+        "hero": 150
+      },
+      {
+        "position": "POSITION_4",
+        "hero": 150
+      },
+      {
+        "position": "POSITION_5",
+        "hero": 150
+      }
+    ],
+    "smoothing": {
+      "pseudo_observations": 200.0,
+      "prior_mean": 0.5,
+      "calibrated": false,
+      "note": "win-rate smoothing is separate from the pick-share smoothing DATA-002 uses (ALPHA=0.5); the strength is a declared assumption, see win_prior_sensitivity"
+    },
+    "thin_cells_below_100_games": 231,
+    "raw_range": [
+      0.0,
+      1.0
+    ],
+    "shrunk_range": [
+      0.367726,
+      0.568245
+    ],
+    "widest_shrink": [
+      {
+        "position": "POSITION_1",
+        "hero": 3,
+        "n": 1,
+        "w": 0,
+        "raw": 0.0,
+        "shrunk": 0.497512
+      },
+      {
+        "position": "POSITION_4",
+        "hero": 12,
+        "n": 4,
+        "w": 0,
+        "raw": 0.0,
+        "shrunk": 0.490196
+      },
+      {
+        "position": "POSITION_1",
+        "hero": 33,
+        "n": 5,
+        "w": 5,
+        "raw": 1.0,
+        "shrunk": 0.512195
+      },
+      {
+        "position": "POSITION_1",
+        "hero": 68,
+        "n": 8,
+        "w": 7,
+        "raw": 0.875,
+        "shrunk": 0.514423
+      },
+      {
+        "position": "POSITION_1",
+        "hero": 79,
+        "n": 6,
+        "w": 1,
+        "raw": 0.166667,
+        "shrunk": 0.490291
+      }
+    ]
+  },
+  "win_prior_sensitivity": [
+    {
+      "win_prior": 50.0,
+      "calibrated": false,
+      "marginal_shrunk_range": [
+        0.354647,
+        0.588652
+      ],
+      "marginal_raw_range": [
+        0.0,
+        1.0
+      ],
+      "five_of_five_hero_rate": 0.545455,
+      "synergy_prior_mean_range": [
+        0.277811,
+        0.610858
+      ],
+      "usable_pairs_at_min_n": {
+        "facing": 0,
+        "synergy": 0
+      },
+      "max_n": {
+        "facing": 4,
+        "synergy": 6
+      }
+    },
+    {
+      "win_prior": 100.0,
+      "calibrated": false,
+      "marginal_shrunk_range": [
+        0.359285,
+        0.57783
+      ],
+      "marginal_raw_range": [
+        0.0,
+        1.0
+      ],
+      "five_of_five_hero_rate": 0.52381,
+      "synergy_prior_mean_range": [
+        0.302578,
+        0.606862
+      ],
+      "usable_pairs_at_min_n": {
+        "facing": 0,
+        "synergy": 0
+      },
+      "max_n": {
+        "facing": 4,
+        "synergy": 6
+      }
+    },
+    {
+      "win_prior": 200.0,
+      "calibrated": false,
+      "marginal_shrunk_range": [
+        0.367726,
+        0.568245
+      ],
+      "marginal_raw_range": [
+        0.0,
+        1.0
+      ],
+      "five_of_five_hero_rate": 0.512195,
+      "synergy_prior_mean_range": [
+        0.312464,
+        0.600134
+      ],
+      "usable_pairs_at_min_n": {
+        "facing": 0,
+        "synergy": 0
+      },
+      "max_n": {
+        "facing": 4,
+        "synergy": 6
+      }
+    },
+    {
+      "win_prior": 400.0,
+      "calibrated": false,
+      "marginal_shrunk_range": [
+        0.381896,
+        0.557557
+      ],
+      "marginal_raw_range": [
+        0.0,
+        1.0
+      ],
+      "five_of_five_hero_rate": 0.506173,
+      "synergy_prior_mean_range": [
+        0.329505,
+        0.590117
+      ],
+      "usable_pairs_at_min_n": {
+        "facing": 0,
+        "synergy": 0
+      },
+      "max_n": {
+        "facing": 4,
+        "synergy": 6
+      }
+    }
+  ],
+  "projected": {
+    "facing": {
+      "totals": {
+        "position_combinations": 9,
+        "pairs": 147456,
+        "reaching": 28282,
+        "share_of_pairs": 0.1918,
+        "share_of_observations": 0.949288,
+        "expected_observations_per_week": 733941.0
+      },
+      "position_combinations": [
+        {
+          "position_a": "POSITION_1",
+          "position_b": "POSITION_3",
+          "pairs": 16384,
+          "reaching": 2670,
+          "share_of_pairs": 0.162964,
+          "share_of_observations": 0.955539,
+          "mean_observations_per_pair": 59.728271,
+          "head_median_weeks": 1.314839
+        },
+        {
+          "position_a": "POSITION_1",
+          "position_b": "POSITION_4",
+          "pairs": 16384,
+          "reaching": 2903,
+          "share_of_pairs": 0.177185,
+          "share_of_observations": 0.954915,
+          "mean_observations_per_pair": 59.728271,
+          "head_median_weeks": 1.477787
+        },
+        {
+          "position_a": "POSITION_5",
+          "position_b": "POSITION_3",
+          "pairs": 16384,
+          "reaching": 3194,
+          "share_of_pairs": 0.194946,
+          "share_of_observations": 0.949698,
+          "mean_observations_per_pair": 59.728271,
+          "head_median_weeks": 1.587506
+        },
+        {
+          "position_a": "POSITION_5",
+          "position_b": "POSITION_4",
+          "pairs": 16384,
+          "reaching": 3424,
+          "share_of_pairs": 0.208984,
+          "share_of_observations": 0.947107,
+          "mean_observations_per_pair": 59.728271,
+          "head_median_weeks": 1.820586
+        },
+        {
+          "position_a": "POSITION_3",
+          "position_b": "POSITION_1",
+          "pairs": 16384,
+          "reaching": 2670,
+          "share_of_pairs": 0.162964,
+          "share_of_observations": 0.955539,
+          "mean_observations_per_pair": 59.728271,
+          "head_median_weeks": 1.314839
+        },
+        {
+          "position_a": "POSITION_4",
+          "position_b": "POSITION_1",
+          "pairs": 16384,
+          "reaching": 2903,
+          "share_of_pairs": 0.177185,
+          "share_of_observations": 0.954915,
+          "mean_observations_per_pair": 59.728271,
+          "head_median_weeks": 1.477787
+        },
+        {
+          "position_a": "POSITION_3",
+          "position_b": "POSITION_5",
+          "pairs": 16384,
+          "reaching": 3194,
+          "share_of_pairs": 0.194946,
+          "share_of_observations": 0.949698,
+          "mean_observations_per_pair": 59.728271,
+          "head_median_weeks": 1.587506
+        },
+        {
+          "position_a": "POSITION_4",
+          "position_b": "POSITION_5",
+          "pairs": 16384,
+          "reaching": 3424,
+          "share_of_pairs": 0.208984,
+          "share_of_observations": 0.947107,
+          "mean_observations_per_pair": 59.728271,
+          "head_median_weeks": 1.820586
+        },
+        {
+          "position_a": "POSITION_2",
+          "position_b": "POSITION_2",
+          "pairs": 16384,
+          "reaching": 3900,
+          "share_of_pairs": 0.238037,
+          "share_of_observations": 0.929075,
+          "mean_observations_per_pair": 59.728271,
+          "head_median_weeks": 2.751544
+        }
+      ]
+    },
+    "synergy": {
+      "totals": {
+        "position_combinations": 10,
+        "pairs": 162560,
+        "reaching": 42528,
+        "share_of_pairs": 0.261614,
+        "share_of_observations": 0.970997,
+        "expected_observations_per_week": 1620728.527368
+      },
+      "position_combinations": [
+        {
+          "position_a": "POSITION_1",
+          "position_b": "POSITION_2",
+          "pairs": 16256,
+          "reaching": 3998,
+          "share_of_pairs": 0.24594,
+          "share_of_observations": 0.97325,
+          "mean_observations_per_pair": 119.752752,
+          "head_median_weeks": 0.822392
+        },
+        {
+          "position_a": "POSITION_1",
+          "position_b": "POSITION_3",
+          "pairs": 16256,
+          "reaching": 3510,
+          "share_of_pairs": 0.21592,
+          "share_of_observations": 0.974725,
+          "mean_observations_per_pair": 119.951388,
+          "head_median_weeks": 0.655701
+        },
+        {
+          "position_a": "POSITION_1",
+          "position_b": "POSITION_4",
+          "pairs": 16256,
+          "reaching": 3767,
+          "share_of_pairs": 0.23173,
+          "share_of_observations": 0.974268,
+          "mean_observations_per_pair": 120.12574,
+          "head_median_weeks": 0.73676
+        },
+        {
+          "position_a": "POSITION_1",
+          "position_b": "POSITION_5",
+          "pairs": 16256,
+          "reaching": 3451,
+          "share_of_pairs": 0.212291,
+          "share_of_observations": 0.975239,
+          "mean_observations_per_pair": 120.266667,
+          "head_median_weeks": 0.620748
+        },
+        {
+          "position_a": "POSITION_2",
+          "position_b": "POSITION_3",
+          "pairs": 16256,
+          "reaching": 4817,
+          "share_of_pairs": 0.296321,
+          "share_of_observations": 0.967591,
+          "mean_observations_per_pair": 119.089005,
+          "head_median_weeks": 1.074949
+        },
+        {
+          "position_a": "POSITION_2",
+          "position_b": "POSITION_4",
+          "pairs": 16256,
+          "reaching": 5150,
+          "share_of_pairs": 0.316806,
+          "share_of_observations": 0.965942,
+          "mean_observations_per_pair": 119.435252,
+          "head_median_weeks": 1.21238
+        },
+        {
+          "position_a": "POSITION_2",
+          "position_b": "POSITION_5",
+          "pairs": 16256,
+          "reaching": 4802,
+          "share_of_pairs": 0.295399,
+          "share_of_observations": 0.969502,
+          "mean_observations_per_pair": 119.960757,
+          "head_median_weeks": 1.010841
+        },
+        {
+          "position_a": "POSITION_3",
+          "position_b": "POSITION_4",
+          "pairs": 16256,
+          "reaching": 4498,
+          "share_of_pairs": 0.276698,
+          "share_of_observations": 0.969175,
+          "mean_observations_per_pair": 119.74073,
+          "head_median_weeks": 0.952125
+        },
+        {
+          "position_a": "POSITION_3",
+          "position_b": "POSITION_5",
+          "pairs": 16256,
+          "reaching": 4129,
+          "share_of_pairs": 0.253999,
+          "share_of_observations": 0.970795,
+          "mean_observations_per_pair": 119.939738,
+          "head_median_weeks": 0.790529
+        },
+        {
+          "position_a": "POSITION_4",
+          "position_b": "POSITION_5",
+          "pairs": 16256,
+          "reaching": 4406,
+          "share_of_pairs": 0.271038,
+          "share_of_observations": 0.969402,
+          "mean_observations_per_pair": 118.141904,
+          "head_median_weeks": 0.93188
+        }
+      ]
+    },
+    "weeks_curve": [
+      {
+        "weeks": 1,
+        "facing": {
+          "position_combinations": 9,
+          "pairs": 147456,
+          "reaching": 6178,
+          "share_of_pairs": 0.041897,
+          "share_of_observations": 0.655985,
+          "expected_observations_per_week": 733941.0
+        },
+        "synergy": {
+          "position_combinations": 10,
+          "pairs": 162560,
+          "reaching": 12077,
+          "share_of_pairs": 0.074293,
+          "share_of_observations": 0.786166,
+          "expected_observations_per_week": 1620728.527368
+        }
+      },
+      {
+        "weeks": 2,
+        "facing": {
+          "position_combinations": 9,
+          "pairs": 147456,
+          "reaching": 10919,
+          "share_of_pairs": 0.074049,
+          "share_of_observations": 0.793131,
+          "expected_observations_per_week": 733941.0
+        },
+        "synergy": {
+          "position_combinations": 10,
+          "pairs": 162560,
+          "reaching": 18797,
+          "share_of_pairs": 0.115631,
+          "share_of_observations": 0.875039,
+          "expected_observations_per_week": 1620728.527368
+        }
+      },
+      {
+        "weeks": 4,
+        "facing": {
+          "position_combinations": 9,
+          "pairs": 147456,
+          "reaching": 16871,
+          "share_of_pairs": 0.114414,
+          "share_of_observations": 0.880026,
+          "expected_observations_per_week": 733941.0
+        },
+        "synergy": {
+          "position_combinations": 10,
+          "pairs": 162560,
+          "reaching": 26756,
+          "share_of_pairs": 0.164592,
+          "share_of_observations": 0.92767,
+          "expected_observations_per_week": 1620728.527368
+        }
+      },
+      {
+        "weeks": 8,
+        "facing": {
+          "position_combinations": 9,
+          "pairs": 147456,
+          "reaching": 23748,
+          "share_of_pairs": 0.161051,
+          "share_of_observations": 0.930252,
+          "expected_observations_per_week": 733941.0
+        },
+        "synergy": {
+          "position_combinations": 10,
+          "pairs": 162560,
+          "reaching": 36191,
+          "share_of_pairs": 0.222632,
+          "share_of_observations": 0.958996,
+          "expected_observations_per_week": 1620728.527368
+        }
+      },
+      {
+        "weeks": 12,
+        "facing": {
+          "position_combinations": 9,
+          "pairs": 147456,
+          "reaching": 28282,
+          "share_of_pairs": 0.1918,
+          "share_of_observations": 0.949288,
+          "expected_observations_per_week": 733941.0
+        },
+        "synergy": {
+          "position_combinations": 10,
+          "pairs": 162560,
+          "reaching": 42528,
+          "share_of_pairs": 0.261614,
+          "share_of_observations": 0.970997,
+          "expected_observations_per_week": 1620728.527368
+        }
+      }
+    ],
+    "floor_curve": [
+      {
+        "min_n": 10,
+        "facing": {
+          "position_combinations": 9,
+          "pairs": 147456,
+          "reaching": 43629,
+          "share_of_pairs": 0.295878,
+          "share_of_observations": 0.979987,
+          "expected_observations_per_week": 733941.0
+        },
+        "synergy": {
+          "position_combinations": 10,
+          "pairs": 162560,
+          "reaching": 62858,
+          "share_of_pairs": 0.386676,
+          "share_of_observations": 0.989638,
+          "expected_observations_per_week": 1620728.527368
+        }
+      },
+      {
+        "min_n": 20,
+        "facing": {
+          "position_combinations": 9,
+          "pairs": 147456,
+          "reaching": 33319,
+          "share_of_pairs": 0.225959,
+          "share_of_observations": 0.963337,
+          "expected_observations_per_week": 733941.0
+        },
+        "synergy": {
+          "position_combinations": 10,
+          "pairs": 162560,
+          "reaching": 49532,
+          "share_of_pairs": 0.3047,
+          "share_of_observations": 0.979821,
+          "expected_observations_per_week": 1620728.527368
+        }
+      },
+      {
+        "min_n": 30,
+        "facing": {
+          "position_combinations": 9,
+          "pairs": 147456,
+          "reaching": 28282,
+          "share_of_pairs": 0.1918,
+          "share_of_observations": 0.949288,
+          "expected_observations_per_week": 733941.0
+        },
+        "synergy": {
+          "position_combinations": 10,
+          "pairs": 162560,
+          "reaching": 42528,
+          "share_of_pairs": 0.261614,
+          "share_of_observations": 0.970997,
+          "expected_observations_per_week": 1620728.527368
+        }
+      },
+      {
+        "min_n": 50,
+        "facing": {
+          "position_combinations": 9,
+          "pairs": 147456,
+          "reaching": 22600,
+          "share_of_pairs": 0.153266,
+          "share_of_observations": 0.924063,
+          "expected_observations_per_week": 733941.0
+        },
+        "synergy": {
+          "position_combinations": 10,
+          "pairs": 162560,
+          "reaching": 34688,
+          "share_of_pairs": 0.213386,
+          "share_of_observations": 0.955328,
+          "expected_observations_per_week": 1620728.527368
+        }
+      },
+      {
+        "min_n": 100,
+        "facing": {
+          "position_combinations": 9,
+          "pairs": 147456,
+          "reaching": 15912,
+          "share_of_pairs": 0.10791,
+          "share_of_observations": 0.869697,
+          "expected_observations_per_week": 733941.0
+        },
+        "synergy": {
+          "position_combinations": 10,
+          "pairs": 162560,
+          "reaching": 25476,
+          "share_of_pairs": 0.156718,
+          "share_of_observations": 0.921419,
+          "expected_observations_per_week": 1620728.527368
+        }
+      }
+    ],
+    "s_curve": [
+      {
+        "s": 1.0,
+        "facing": {
+          "position_combinations": 9,
+          "pairs": 147456,
+          "reaching": 30230,
+          "share_of_pairs": 0.20501,
+          "share_of_observations": 0.955403,
+          "expected_observations_per_week": 863460.0
+        },
+        "synergy": {
+          "position_combinations": 10,
+          "pairs": 162560,
+          "reaching": 45164,
+          "share_of_pairs": 0.27783,
+          "share_of_observations": 0.974748,
+          "expected_observations_per_week": 1906739.443963
+        }
+      },
+      {
+        "s": 0.85,
+        "facing": {
+          "position_combinations": 9,
+          "pairs": 147456,
+          "reaching": 28282,
+          "share_of_pairs": 0.1918,
+          "share_of_observations": 0.949288,
+          "expected_observations_per_week": 733941.0
+        },
+        "synergy": {
+          "position_combinations": 10,
+          "pairs": 162560,
+          "reaching": 42528,
+          "share_of_pairs": 0.261614,
+          "share_of_observations": 0.970997,
+          "expected_observations_per_week": 1620728.527368
+        }
+      },
+      {
+        "s": 0.7,
+        "facing": {
+          "position_combinations": 9,
+          "pairs": 147456,
+          "reaching": 26111,
+          "share_of_pairs": 0.177077,
+          "share_of_observations": 0.941145,
+          "expected_observations_per_week": 604422.0
+        },
+        "synergy": {
+          "position_combinations": 10,
+          "pairs": 162560,
+          "reaching": 39388,
+          "share_of_pairs": 0.242298,
+          "share_of_observations": 0.965661,
+          "expected_observations_per_week": 1334717.610774
+        }
+      },
+      {
+        "s": 0.5,
+        "facing": {
+          "position_combinations": 9,
+          "pairs": 147456,
+          "reaching": 22403,
+          "share_of_pairs": 0.15193,
+          "share_of_observations": 0.922933,
+          "expected_observations_per_week": 431730.0
+        },
+        "synergy": {
+          "position_combinations": 10,
+          "pairs": 162560,
+          "reaching": 34410,
+          "share_of_pairs": 0.211676,
+          "share_of_observations": 0.954606,
+          "expected_observations_per_week": 953369.721981
+        }
+      },
+      {
+        "s": 0.25,
+        "facing": {
+          "position_combinations": 9,
+          "pairs": 147456,
+          "reaching": 15714,
+          "share_of_pairs": 0.106567,
+          "share_of_observations": 0.867425,
+          "expected_observations_per_week": 215865.0
+        },
+        "synergy": {
+          "position_combinations": 10,
+          "pairs": 162560,
+          "reaching": 25239,
+          "share_of_pairs": 0.15526,
+          "share_of_observations": 0.920189,
+          "expected_observations_per_week": 476684.860991
+        }
+      }
+    ],
+    "parameters": {
+      "s": 0.85,
+      "weeks": 12,
+      "min_n": 30
+    },
+    "note": "projected from the settled week's population marginals under independent picks; these are model estimates of future counts, not observations"
+  },
+  "answers": {
+    "counter_pairs_usable_from_observations": 0,
+    "counter_pairs_usable_from_observations_basis": "observed_in_complete_matches",
+    "synergy_pairs_usable_from_observations": 0,
+    "synergy_pairs_usable_from_observations_basis": "observed_in_complete_matches",
+    "observed_pairs_total": 7341,
+    "observed_observations": {
+      "facing": 2727,
+      "synergy": 6060
+    },
+    "observed_tiers": {
+      "strong": 0,
+      "moderate": 0,
+      "weak": 0,
+      "insufficient": 7341
+    },
+    "observed_low_confidence_share": 1.0,
+    "observed_pairs_current_patch_at_min_n": 0,
+    "position_combinations_with_observed_evidence_at_min_n": [],
+    "projected_pairs_reaching_min_n": {
+      "facing": {
+        "pairs": 28282,
+        "share_of_pairs": 0.1918,
+        "share_of_observations": 0.949288
+      },
+      "synergy": {
+        "pairs": 42528,
+        "share_of_pairs": 0.261614,
+        "share_of_observations": 0.970997
+      }
+    },
+    "projected_position_combinations_covering_half_the_observations": {
+      "facing": [
+        {
+          "position_a": "POSITION_1",
+          "position_b": "POSITION_3",
+          "share_of_observations": 0.955539
+        },
+        {
+          "position_a": "POSITION_1",
+          "position_b": "POSITION_4",
+          "share_of_observations": 0.954915
+        },
+        {
+          "position_a": "POSITION_5",
+          "position_b": "POSITION_3",
+          "share_of_observations": 0.949698
+        },
+        {
+          "position_a": "POSITION_5",
+          "position_b": "POSITION_4",
+          "share_of_observations": 0.947107
+        },
+        {
+          "position_a": "POSITION_3",
+          "position_b": "POSITION_1",
+          "share_of_observations": 0.955539
+        },
+        {
+          "position_a": "POSITION_4",
+          "position_b": "POSITION_1",
+          "share_of_observations": 0.954915
+        },
+        {
+          "position_a": "POSITION_3",
+          "position_b": "POSITION_5",
+          "share_of_observations": 0.949698
+        },
+        {
+          "position_a": "POSITION_4",
+          "position_b": "POSITION_5",
+          "share_of_observations": 0.947107
+        },
+        {
+          "position_a": "POSITION_2",
+          "position_b": "POSITION_2",
+          "share_of_observations": 0.929075
+        }
+      ],
+      "synergy": [
+        {
+          "position_a": "POSITION_1",
+          "position_b": "POSITION_2",
+          "share_of_observations": 0.97325
+        },
+        {
+          "position_a": "POSITION_1",
+          "position_b": "POSITION_3",
+          "share_of_observations": 0.974725
+        },
+        {
+          "position_a": "POSITION_1",
+          "position_b": "POSITION_4",
+          "share_of_observations": 0.974268
+        },
+        {
+          "position_a": "POSITION_1",
+          "position_b": "POSITION_5",
+          "share_of_observations": 0.975239
+        },
+        {
+          "position_a": "POSITION_2",
+          "position_b": "POSITION_3",
+          "share_of_observations": 0.967591
+        },
+        {
+          "position_a": "POSITION_2",
+          "position_b": "POSITION_4",
+          "share_of_observations": 0.965942
+        },
+        {
+          "position_a": "POSITION_2",
+          "position_b": "POSITION_5",
+          "share_of_observations": 0.969502
+        },
+        {
+          "position_a": "POSITION_3",
+          "position_b": "POSITION_4",
+          "share_of_observations": 0.969175
+        },
+        {
+          "position_a": "POSITION_3",
+          "position_b": "POSITION_5",
+          "share_of_observations": 0.970795
+        },
+        {
+          "position_a": "POSITION_4",
+          "position_b": "POSITION_5",
+          "share_of_observations": 0.969402
+        }
+      ]
+    },
+    "verdict": "no position-level pair has enough observed support to be called a counter or a synergy today: 7341 observed pairs, largest n=6, floor n=30. The projection says where the data would come from -- 19.2% of facing pairs and 26.2% of synergy pairs reach the floor within 12 weeks at s=0.85 -- but that is a plan, not an estimate. A V1 recommendation must therefore rest on hero-position marginals plus shrunk pair estimates carried at low confidence, and must be allowed to answer 'not enough evidence'."
+  },
+  "limits": [
+    "team win is the outcome, not a lane result: no per-lane result exists in this data",
+    "the pair counts come from 303 complete matches out of 365 eligible records; eligible_matches is what the filters admitted, not what was counted, and the 62 unmatched records were dropped for missing position or lane, not for quality",
+    "the sample is drawn from 9 leaderboard seeds, and DATA-002 measured it is not a random draw of the population, so its pair counts describe the sample only",
+    "every count here is ALL_PICK_RANKED; the eligibility filter (RANKED, Immortal, isStats) does not name a game mode, so the mode is applied explicitly and the funnel records how many records it dropped (0 in this sample)",
+    "the synergy baseline is the settled week's population marginals, while the observed pairs span several patches: same positions, not the same window, and no free table supplies pair-era marginals, so this is a stated mismatch rather than a match",
+    "a hero-position cell with no games falls back to a 0.5 baseline and is labelled fallback_0.5 in the prior_basis column; how many pairs took that route is countable in marginal_win_rates.cells_without_games",
+    "win_prior=200 is a declared strength, not a calibrated one: no free table says how far a thin cell should be pulled toward 0.5, win_prior_sensitivity reports 50/100/200/400, and no pair verdict moves with it while the largest n is 6",
+    "the projection assumes picks are independent across sides; real drafts are not, so anti-correlated pairs are overestimated",
+    "s is an assumption, not a measurement; every projected count scales with it",
+    "current-patch support is a calendar argument: the aggregates carry no current-patch rows, so the settled week stands in for the patch",
+    "the 12-week horizon is longer than a patch cycle, so a live collector re-learns rather than converging"
+  ]
+}
