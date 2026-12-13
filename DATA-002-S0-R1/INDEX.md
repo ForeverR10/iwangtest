@@ -42,24 +42,24 @@ questions and answers them separately:
 
 ## Pinned paths
 
-- [INDEX.md](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-006/DATA-002-S0-R1/INDEX.md)
-- [browse the directory](https://github.com/ForeverR10/iwangtest/tree/data-002-s0-r1-fix-006/DATA-002-S0-R1)
-- [REVIEW-NOTES.md](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-006/DATA-002-S0-R1/REVIEW-NOTES.md)
-- [evidence/denominator.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-006/DATA-002-S0-R1/evidence/denominator.txt)
-- [evidence/version.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-006/DATA-002-S0-R1/evidence/version.txt)
-- [evidence/lane-capability.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-006/DATA-002-S0-R1/evidence/lane-capability.txt)
-- [evidence/representativeness.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-006/DATA-002-S0-R1/evidence/representativeness.txt)
-- [evidence/pair-sufficiency.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-006/DATA-002-S0-R1/evidence/pair-sufficiency.txt)
-- [evidence/s0-correction.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-006/DATA-002-S0-R1/evidence/s0-correction.txt)
-- [evidence/questions.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-006/DATA-002-S0-R1/evidence/questions.txt)
-- [evidence/mutation-probes.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-006/DATA-002-S0-R1/evidence/mutation-probes.txt)
-- [evidence/claims-and-limits.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-006/DATA-002-S0-R1/evidence/claims-and-limits.txt)
-- [reports/report.json](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-006/DATA-002-S0-R1/reports/report.json)
-- [reports/tests.json](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-006/DATA-002-S0-R1/reports/tests.json)
-- [reports/tests-run.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-006/DATA-002-S0-R1/reports/tests-run.txt)
-- [reports/probe-matrix.json](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-006/DATA-002-S0-R1/reports/probe-matrix.json)
-- [changes-source.patch](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-006/DATA-002-S0-R1/changes-source.patch)
-- [samples-blob-shas.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-006/DATA-002-S0-R1/samples-blob-shas.txt)
+- [INDEX.md](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-007/DATA-002-S0-R1/INDEX.md)
+- [browse the directory](https://github.com/ForeverR10/iwangtest/tree/data-002-s0-r1-fix-007/DATA-002-S0-R1)
+- [REVIEW-NOTES.md](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-007/DATA-002-S0-R1/REVIEW-NOTES.md)
+- [evidence/denominator.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-007/DATA-002-S0-R1/evidence/denominator.txt)
+- [evidence/version.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-007/DATA-002-S0-R1/evidence/version.txt)
+- [evidence/lane-capability.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-007/DATA-002-S0-R1/evidence/lane-capability.txt)
+- [evidence/representativeness.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-007/DATA-002-S0-R1/evidence/representativeness.txt)
+- [evidence/pair-sufficiency.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-007/DATA-002-S0-R1/evidence/pair-sufficiency.txt)
+- [evidence/s0-correction.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-007/DATA-002-S0-R1/evidence/s0-correction.txt)
+- [evidence/questions.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-007/DATA-002-S0-R1/evidence/questions.txt)
+- [evidence/mutation-probes.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-007/DATA-002-S0-R1/evidence/mutation-probes.txt)
+- [evidence/claims-and-limits.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-007/DATA-002-S0-R1/evidence/claims-and-limits.txt)
+- [reports/report.json](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-007/DATA-002-S0-R1/reports/report.json)
+- [reports/tests.json](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-007/DATA-002-S0-R1/reports/tests.json)
+- [reports/tests-run.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-007/DATA-002-S0-R1/reports/tests-run.txt)
+- [reports/probe-matrix.json](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-007/DATA-002-S0-R1/reports/probe-matrix.json)
+- [changes-source.patch](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-007/DATA-002-S0-R1/changes-source.patch)
+- [samples-blob-shas.txt](https://raw.githubusercontent.com/ForeverR10/iwangtest/data-002-s0-r1-fix-007/DATA-002-S0-R1/samples-blob-shas.txt)
 
 ## Reproduce without a token
 
@@ -100,20 +100,28 @@ and `worktree_dirty` fields, protected by `CHECKSUMS.sha256`.
 | the Laplace prior's own implied figure | 545 weeks | `evidence/s0-correction.txt` |
 
 Every value above equals, byte for byte, a string recomputed from `reports/report.json` at
-build time -- not "contains", equals. Outside this table every digit is attributed **where it
-stands**, not merely somewhere: an inline-code span the audit can name by kind (commit id,
-path, tag, field name), a prose line whose digit slots it fills from the report, or a
-constant whose occurrence count is pinned. A number that exists somewhere allowed does not
-pass; an earlier version of this audit asked that weaker question and reported every token
-"accounted for", which was true and meant much less than it sounded. `evidence/index-number-audit.txt`
-shows each of those decisions with the value it was checked against, and
-`build/audit-selftest.py` runs ten deliberate corruptions of this file -- a scaled cell, an
-extra row, a duplicated row, a changed label, an altered and a repeated prose value, a number
-hidden in inline code, a repeated constant, an orphaned rule -- and requires each to be caught
-by the check meant to catch it. The build stops before it writes `CHECKSUMS.sha256` if the
-audit or that self-test fails, so this bundle cannot ship a number it did not account for. No
-value in this table is typed by hand, and the script that does the checking ships as
-`build/bundle-builder.py`, copied from the running file before the checksums were computed.
+build time -- not "contains", equals. So does every `Where` pointer, and each one must name a
+file the bundle actually ships: a row that points at the wrong evidence file is a number a
+reader cannot check, and leaving that column out of the comparison was a gap in the previous
+cut. Outside this table every digit is attributed **where it stands**, not merely somewhere:
+an inline-code span that is a name by construction -- a git object id, a file that resolves
+inside this bundle, or a declared string with a pinned count -- a prose line whose digit slots
+it fills from the report, or a constant whose occurrence count is pinned. A number that exists
+somewhere allowed does not pass, and neither does a span that merely looks like a name: an
+earlier cut accepted any run of letters, digits, dots and slashes as a "path", so a digit-bearing
+string that is not a file at all was waved through as one.
+`evidence/index-number-audit.txt` shows each of those decisions with the value it was checked
+against, and `build/audit-selftest.py` runs sixteen deliberate corruptions of this file -- a
+scaled cell, a swapped `Where` pointer (it names the wrong but existing evidence file), a
+`Where` cell with digits appended, an extra row, a duplicated row, a missing row, a changed
+label, an altered and a repeated prose value, a number hidden in inline code, three spans that
+only look like names (a file-shaped string that does not exist, a bare path-shaped string, an
+identifier), a repeated constant, a repeated declared name, an orphaned rule -- and requires
+each to be caught by the check meant to catch it. The build stops before it writes
+`CHECKSUMS.sha256` if the audit or that self-test fails, so this bundle cannot ship a number it
+did not account for. No value in this table is typed by hand, and the script that does the
+checking ships as `build/bundle-builder.py`, copied from the running file before the checksums
+were computed.
 
 ## The three findings that should survive this round
 

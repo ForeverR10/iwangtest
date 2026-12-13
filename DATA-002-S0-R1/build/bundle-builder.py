@@ -32,8 +32,8 @@ SSH_KEY = os.environ.get("DOTA_BP_GIT_SSH_KEY", "").strip()
 POC_REL = "poc/POC-DATA-002-S0"
 POC = os.path.join(PRODUCT or ".", POC_REL)
 DELIV = "DATA-002-S0-R1"
-TAG = "data-002-s0-r1-fix-006"
-PREV_TAG = ("data-002-s0-r1-fix-005", "5a0f1cb")
+TAG = "data-002-s0-r1-fix-007"
+PREV_TAG = ("data-002-s0-r1-fix-006", "fe96028")
 S0_COMMIT = "7e36166"
 REMOTE = os.environ.get("DOTA_BP_REMOTE", "ssh://git@github.com/ForeverR10/iwangtest.git")
 ENV = dict(os.environ, GIT_SSH_COMMAND=(
@@ -90,26 +90,49 @@ def w(out, name, lines):
 
 
 NUM_RE = re.compile(r"\d[\d,]*(?:\.\d+)?")
-# `S0`, `R1`, `sha256`: letters followed by digits name a thing, they do not measure
-# one. Applied to prose only; inside a backtick span the span rules below decide.
-IDENT_RE = re.compile(r"\b[A-Za-z]+\d+\b")
-# `tools/s0_report.py`, `reports/report.json`: a file name is a name, and the
-# reproduce block is built out of them. A number with no extension attached is not.
-FILE_RE = re.compile(r"\b(?=[\w.-]*[A-Za-z])[\w.-]*\.(?:py|json|txt|md|patch|sha256)\b")
+
+# Letters followed by digits can name a thing rather than measure one -- `S0`, `L1`.
+# The list is closed and each entry has to appear, because a loose `[A-Za-z]+\d+` also
+# accepts `unreviewed192` and would wave its digits through. A designator the document
+# stopped using is a failure too: an unused permission is one nobody reviewed.
+PROSE_IDENTIFIERS = ("S0", "R1", "L1", "L2", "L3")
+IDENT_RE = re.compile(r"\b(?:%s)\b" % "|".join(PROSE_IDENTIFIERS))
+# `tools/s0_report.py`, `reports/report.json`: a file name has an extension from the
+# set this bundle uses, and it has to exist (see known_paths). A number with no
+# extension attached is not a file.
+FILE_EXT = "py|json|txt|md|patch|sha256"
+FILE_RE = re.compile(r"\b(?=[\w.-]*[A-Za-z])[\w.-]*\.(?:%s)\b" % FILE_EXT)
 
 # Inline code holds paths, commit ids, tag names and field names. Their digits belong
-# to a name, so they are ignored -- but only when the span matches one of these kinds,
-# and every span ignored is printed in the audit with its kind so a reviewer sees what
-# was waved through. A span containing a digit that matches nothing is *not* ignored:
-# its digits fall back into the ledger and have to be accounted for like any other,
-# which is how a 19.2 cannot hide inside backticks.
-SPAN_KINDS = (
-    ("commit id", re.compile(r"^[0-9a-f]{6,40}(?:\.\.[0-9a-f]{6,40})?$")),
-    ("task or tag id", re.compile(r"^(?:DATA|POC)-[0-9A-Za-z._-]+$|^data-\d+-[a-z0-9-]+$")),
-    ("versioned field name", re.compile(r"^[a-z_]+=\d+$")),
-    ("short identifier", re.compile(r"^[A-Za-z]+\d+$")),
-    ("path or file name", re.compile(r"^(?=[\w./-]*[A-Za-z])[\w./-]+$")),
-)
+# to a name, so they are ignored -- but only when the span is a name *by construction*,
+# and every span ignored is printed in the audit so a reviewer sees what was waved
+# through. Two shapes are typed: a git object id, and a path whose extension is one the
+# bundle uses *and* which resolves to a file this bundle ships. Everything else has to
+# be declared in SPAN_ALLOW with an exact string and an occurrence count.
+#
+# The earlier rule here was `^(?=[\w./-]*[A-Za-z])[\w./-]+$`, which accepted any run of
+# word characters, dots and slashes: `unreviewed19.2` was a "path or file name" and its
+# 19.2 disappeared with it. That is the hole this round closes, so the rules below are
+# closed shapes rather than plausible-looking strings.
+SPAN_COMMIT_RE = re.compile(r"^[0-9a-f]{7,40}$|^[0-9a-f]{7,40}\.\.(?:[0-9a-f]{7,40}|\^)$")
+SPAN_PATH_RE = re.compile(r"^(?:[\w.-]+/)*[\w.-]+\.(?:%s)$" % FILE_EXT)
+
+# Names that are neither commit ids nor files in the bundle: a branch, a product-side
+# directory, a field with a version. Exact strings with a pinned count, so an entry
+# cannot silently spread to a second claim, and a disguised string (`unknown192`) has
+# nowhere to stand: not hex, not a shipped file, not on this list.
+SPAN_ALLOW = {
+    "task/DATA-002-S0": ("product branch", 1),
+    "poc/POC-DATA-002-S0": ("product directory", 1),
+    "poc/POC-DATA-002-S0/docs/DATA-002-S0-R1-统计边界修正.md": ("product file, not shipped", 1),
+    "DATA-002-S0-R1/": ("bundle directory", 1),
+    "schema_version=1": ("versioned field name", 1),
+}
+
+# Written by the build after the audit runs, so they cannot be found on disk when the
+# audit looks. Naming them here is a declaration, not a wildcard.
+LATE_FILES = frozenset({"CHECKSUMS.sha256", "MANIFEST.txt", "REVIEW-NOTES.md"})
+
 
 # What tools/test_s0.py reports. test_r1 asserts that suite still reaches this, so the
 # number is a checked constant rather than a typed one.
@@ -136,12 +159,41 @@ def _tokens(text):
             if m.group(0).rstrip(",")]
 
 
-def _normalise(line):
+def known_paths(root):
+    """Every file the bundle actually ships, relative to its root, plus the two the
+    build writes after the audit.
+
+    A path in inline code is only a name if it resolves. Without that test
+    `evidence/pair-sufficiency19.2.txt` is a well-formed file name and its digits
+    vanish with it -- the same failure mode as the loose span regex, one level subtler.
+    """
+    found = set(LATE_FILES)
+    for dirpath, _dirs, files in os.walk(root):
+        for f in files:
+            rel = os.path.relpath(os.path.join(dirpath, f), root)
+            found.add(rel.replace(os.sep, "/"))
+    return found
+
+
+def _classify(inner, paths):
+    """The kind this inline-code span is a name by, or None if it is not one."""
+    if SPAN_COMMIT_RE.match(inner):
+        return "commit id"
+    if SPAN_PATH_RE.match(inner) and inner in paths:
+        return "shipped file"
+    if inner in SPAN_ALLOW:
+        return SPAN_ALLOW[inner][0]
+    return None
+
+
+def _normalise(line, paths):
     """Strip what is a name; keep every digit that is a quantity.
 
-    Returns (text, spans) where spans lists (content, kind) for each digit-bearing
-    backtick span, with kind None when nothing recognised it. A None kind means the
-    span's digits were left in the text, so they still have to be accounted for.
+    Returns (text, spans, idents, files) where spans lists (content, kind) for each
+    digit-bearing backtick span, with kind None when nothing recognised it -- a None
+    kind means the span's digits were left in the text, so they still have to be
+    accounted for. idents/files are what the prose rules removed, so the audit can
+    check the allowlist is still in use and that a prose file name resolves.
     """
     s = re.sub(r"\]\([^)]*\)", "", line)        # link target
     s = re.sub(r"https?://\S+", "", s)          # bare url
@@ -152,17 +204,16 @@ def _normalise(line):
         inner = m.group(1)
         if not NUM_RE.search(inner):
             return ""
-        for kind, pat in SPAN_KINDS:
-            if pat.match(inner):
-                spans.append((inner, kind))
-                return ""
-        spans.append((inner, None))
-        return inner
+        kind = _classify(inner, paths)
+        spans.append((inner, kind))
+        return "" if kind else inner
 
     s = re.sub(r"`([^`]*)`", _span, s)
+    files = FILE_RE.findall(s)
     s = FILE_RE.sub("", s)
+    idents = IDENT_RE.findall(s)
     s = IDENT_RE.sub("", s)
-    return s, spans
+    return s, spans, idents, files
 
 
 def prose_rules(r, tr, nsamples, n_r1, n_probes):
@@ -213,7 +264,7 @@ def prose_rules(r, tr, nsamples, n_r1, n_probes):
     ]
 
 
-def audit_index(index, r, s, f12, w52, tr, nsamples, n_r1, n_probes):
+def audit_index(index, r, s, f12, w52, tr, nsamples, n_r1, n_probes, paths):
     """Refuse to ship an INDEX whose numbers are not the ones the report produces.
 
     Three checks, and the point of the third is that it is positional:
@@ -221,12 +272,16 @@ def audit_index(index, r, s, f12, w52, tr, nsamples, n_r1, n_probes):
       A. the summary table is exactly the declared rows -- header, rule line, fourteen
          rows, each label once, in order, nothing extra. A correct table plus one
          unannounced row is a document that makes a claim nobody checked.
-      B. each row's value cells equal the recomputed string exactly. Containment
-         (`want in got`) would pass a cell holding the right number beside a wrong
-         one, which is the shape of the defect this guards.
+      B. all three cells of each row equal the recomputed (or declared) string exactly.
+         Containment (`want in got`) would pass a cell holding the right number beside a
+         wrong one, which is the shape of the defect this guards. The `Where` column is
+         checked too: it names the evidence file, so a wrong pointer is a number a
+         reader cannot find, and an earlier cut left that cell entirely unexamined --
+         the structure check saw it, the value check did not.
       C. every digit outside that table is attributed *where it stands*: a backtick
-         span it can name, a prose line whose digit slots it can fill from the report,
-         or a constant whose occurrence count is pinned. A number that merely exists
+         span that is a name by construction (a git id, a shipped file, a declared
+         string), a prose line whose digit slots it can fill from the report, or a
+         constant whose occurrence count is pinned. A number that merely exists
          somewhere allowed does not pass -- an earlier version of this check asked
          that question and then reported "62/62 accounted for", which was true and
          meant much less than it sounded.
@@ -240,41 +295,54 @@ def audit_index(index, r, s, f12, w52, tr, nsamples, n_r1, n_probes):
     s0 = s["revision_vs_s0"]
     rows = [
         ("Immortal bracket, settled week",
-         "%s matches/week" % format(t["immortal_weekly_matches"], ",.0f")),
+         "%s matches/week" % format(t["immortal_weekly_matches"], ",.0f"),
+         "`evidence/denominator.txt`"),
         ("of which gameMode All Pick Ranked",
          "%s matches/week (%s)" % (format(t["alp_weekly_matches"], ",.0f"),
-                                   format(t["alp_share_of_bracket"], ".2%"))),
-        ("of which lobbyType RANKED", "**not measurable**"),
+                                   format(t["alp_share_of_bracket"], ".2%")),
+         "`evidence/denominator.txt`"),
+        ("of which lobbyType RANKED", "**not measurable**", "`evidence/denominator.txt`"),
         ("sample's ranked share inside All Pick Ranked",
-         "%s, biased upward" % format(t["sample_ranked_share"], ".1%")),
-        ("current patch", "%d = %s" % (v["constant_table_max_id"], v["constant_table_max_name"])),
+         "%s, biased upward" % format(t["sample_ranked_share"], ".1%"),
+         "`evidence/denominator.txt`"),
+        ("current patch", "%d = %s" % (v["constant_table_max_id"], v["constant_table_max_name"]),
+         "`evidence/version.txt`"),
         ("sample matches on current patch",
          "%d (%s obs per hero-position cell)" % (
              v["sample_matches_on_current_patch"],
-             format(v["observations_per_hero_position_cell_on_current_patch"], ".2f"))),
+             format(v["observations_per_hero_position_cell_on_current_patch"], ".2f")),
+         "`evidence/version.txt`"),
         ("aggregate rows for current patch",
-         "%d" % v["population_aggregate_rows_for_current_patch"]),
+         "%d" % v["population_aggregate_rows_for_current_patch"],
+         "`evidence/version.txt`"),
         ("sample representativeness",
          "TV %s-%s vs noise %s-%s" % (
              format(min(x["tv_distance"] for x in rp["tv_vs_population"]), ".2f"),
              format(max(x["tv_distance"] for x in rp["tv_vs_population"]), ".2f"),
              format(min(x["noise_band_p95"] for x in rp["tv_vs_population"]), ".2f"),
-             format(max(x["noise_band_p95"] for x in rp["tv_vs_population"]), ".2f"))),
+             format(max(x["noise_band_p95"] for x in rp["tv_vs_population"]), ".2f")),
+         "`evidence/representativeness.txt`"),
         ("effective independent clusters",
-         "%s behind %d matches" % (rp["effective_independent_clusters"], rp["sample_matches"])),
+         "%s behind %d matches" % (rp["effective_independent_clusters"], rp["sample_matches"]),
+         "`evidence/representativeness.txt`"),
         ("facing pairs at n>=30, 12 weeks, s=0.85",
-         "%s of pairs" % format(f12["share_of_pairs"], ".1%")),
+         "%s of pairs" % format(f12["share_of_pairs"], ".1%"),
+         "`evidence/pair-sufficiency.txt`"),
         ("facing observations covered, 12 weeks, s=0.85",
-         format(f12["share_of_observations"], ".1%")),
+         format(f12["share_of_observations"], ".1%"),
+         "`evidence/pair-sufficiency.txt`"),
         ("weeks to cover 50/80/90/95% of observations",
-         "%d/%d/%d/%d" % (w52["50pct"], w52["80pct"], w52["90pct"], w52["95pct"])),
+         "%d/%d/%d/%d" % (w52["50pct"], w52["80pct"], w52["90pct"], w52["95pct"]),
+         "`evidence/pair-sufficiency.txt`"),
         ("S0's published median / p90",
          "%.1f / %.1f weeks" % (s0["s0_reported"]["median_weeks"],
-                                s0["s0_reported"]["p90_weeks"])),
+                                s0["s0_reported"]["p90_weeks"]),
+         "`evidence/s0-correction.txt`"),
         ("the Laplace prior's own implied figure",
-         "%d weeks" % round(s0["why_s0_tail_was_an_artifact"]["prior_implied_weeks"])),
+         "%d weeks" % round(s0["why_s0_tail_was_an_artifact"]["prior_implied_weeks"]),
+         "`evidence/s0-correction.txt`"),
     ]
-    labels = [label for label, _ in rows]
+    labels = [row[0] for row in rows]
     lines = index.splitlines()
 
     out = ["INDEX number audit.",
@@ -316,13 +384,13 @@ def audit_index(index, r, s, f12, w52, tr, nsamples, n_r1, n_probes):
         if len(cells) != 3:
             structural.append("line %d has %d cells, not 3: %r" % (i + 1, len(cells), line[:60]))
             continue
-        parsed.append((i, cells[0], cells[1]))
+        parsed.append((i, cells[0], cells[1], cells[2]))
     cell_by_label = {}
-    for _i, label, value in parsed:
-        cell_by_label.setdefault(label, value)
+    for _i, label, value, where in parsed:
+        cell_by_label.setdefault(label, (value, where))
 
     seen_labels = {}
-    for i, label, _value in parsed:
+    for i, label, _value, _where in parsed:
         if label in seen_labels:
             structural.append("row %r appears twice (lines %d and %d)"
                               % (label, seen_labels[label] + 1, i + 1))
@@ -332,7 +400,7 @@ def audit_index(index, r, s, f12, w52, tr, nsamples, n_r1, n_probes):
         if label not in labels:
             structural.append("unexpected row %r -- not one of the %d declared"
                               % (label, len(labels)))
-    got_order = [label for _i, label, _v in parsed]
+    got_order = [label for _i, label, _v, _w in parsed]
     if got_order != labels:
         for pos, (got, want) in enumerate(zip(got_order, labels)):
             if got != want:
@@ -365,44 +433,70 @@ def audit_index(index, r, s, f12, w52, tr, nsamples, n_r1, n_probes):
     out.append("")
 
     # -- B. exact cell match -------------------------------------------------
-    out += ["B. each row's two value cells equal the recomputed string exactly. The table is",
-            "   never used as its own source, and agreement is equality rather than",
-            "   containment, so a cell cannot carry the right number beside a wrong one.",
+    out += ["B. all three cells of each row equal their declared string exactly: the value",
+            "   recomputed from the report, the Where pointer declared, and that pointer",
+            "   required to name a file this bundle actually ships. The table is never used",
+            "   as its own source, and agreement is equality rather than containment, so a",
+            "   cell cannot carry the right number beside a wrong one. The Where column was",
+            "   the gap in the previous cut: the structure check counted it, the value check",
+            "   never read it, so a row could point at the wrong file and still pass.",
             "",
-            "%-4s | %-46s | %-40s | printed" % ("", "row", "recomputed from the report")]
+            "%-4s | %-44s | %-38s | %s" % ("", "row", "recomputed value", "declared Where")]
     bad_cells = []
-    for label, want in rows:
-        got = cell_by_label.get(label, "<row missing>")
-        ok = got == want
-        out.append("%-4s | %-46s | %-40s | %s" % ("PASS" if ok else "FAIL", label, want, got))
+    bad_refs = []
+    for label, want, want_where in rows:
+        got, got_where = cell_by_label.get(label, ("<row missing>", "<row missing>"))
+        ok = got == want and got_where == want_where
+        out.append("%-4s | %-44s | %-38s | %s"
+                   % ("PASS" if ok else "FAIL", label, want, got_where))
         if not ok:
-            bad_cells.append((label, want, got))
-    out += ["", "%d/%d cells exact" % (len(rows) - len(bad_cells), len(rows)), ""]
+            bad_cells.append((label, want, got, want_where, got_where))
+        target = want_where[1:-1] if want_where.startswith("`") and want_where.endswith("`") else ""
+        if target not in paths:
+            bad_refs.append((label, want_where, target or "<not a backticked path>"))
+    bad_value = [b for b in bad_cells if b[1] != b[2]]
+    bad_where = [b for b in bad_cells if b[3] != b[4]]
+    out += ["", "%d/%d value cells exact, %d/%d Where cells exact, %d/%d Where pointers "
+                "resolve to a shipped file"
+            % (len(rows) - len(bad_value), len(rows),
+               len(rows) - len(bad_where), len(rows),
+               len(rows) - len(bad_refs), len(rows)), ""]
 
     # -- C. every digit outside the table, at the position it occupies --------
     table_span = set(range(start, end))
     rules = prose_rules(r, tr, nsamples, n_r1, n_probes)
+    # A prose file name is usually just the last component -- link text says
+    # `[evidence/version.txt]`, the reproduce block says `tools/r1_report.py` -- so it
+    # resolves when some shipped path ends in it. Still a closed test: a name no file
+    # carries is a name with no referent.
+    basenames = {p.rsplit("/", 1)[-1] for p in paths}
     rule_hits = {anchor: [] for anchor, _frag in rules}
     expected = {}
     for anchor, fragment in rules:
-        expected[anchor] = _tokens(_normalise(fragment)[0])
+        expected[anchor] = _tokens(_normalise(fragment, paths)[0])
 
     unresolved = []
     wrong = []
     span_ledger = {}
-    allowed_digits = {}
     used_declared = {}
+    used_ident = {}
     rule_lines = []
     for i, raw in enumerate(lines):
         if i in table_span:
             continue
-        text, spans = _normalise(raw)
+        text, spans, idents, files = _normalise(raw, paths)
         for content, kind in spans:
             if kind is None:
                 unresolved.append((i + 1, "backtick span %r is not a name this audit knows, "
                                           "so its digits still need a source" % content))
             else:
                 span_ledger[(content, kind)] = span_ledger.get((content, kind), 0) + 1
+        for name in files:
+            if name not in paths and name not in basenames:
+                unresolved.append((i + 1, "prose file name %r does not resolve to a file "
+                                          "this bundle ships" % name))
+        for name in idents:
+            used_ident[name] = used_ident.get(name, 0) + 1
         toks = _tokens(text)
         if not toks:
             continue
@@ -441,21 +535,46 @@ def audit_index(index, r, s, f12, w52, tr, nsamples, n_r1, n_probes):
             count_problems.append("%r appears %d time(s), declared %d (%s)"
                                   % (tok, got_n, want_n, reason))
 
+    span_problems = []
+    for content, (kind, want_n) in sorted(SPAN_ALLOW.items()):
+        got_n = span_ledger.get((content, kind), 0)
+        if got_n != want_n:
+            span_problems.append("%r (%s) appears %d time(s), declared %d"
+                                 % (content, kind, got_n, want_n))
+    for name in PROSE_IDENTIFIERS:
+        if not used_ident.get(name):
+            unresolved.append((0, "prose identifier %r is on the allowlist but appears in "
+                                  "no line -- a permission nobody uses is one nobody "
+                                  "reviewed" % name))
+
     out += ["C. every digit outside the table is attributed where it stands: an inline-code",
-            "   span the audit can name, a prose line whose digit slots it fills from the",
-            "   report, or a constant whose occurrence count is pinned. A number that merely",
-            "   exists somewhere allowed does not pass.",
+            "   span that is a name by construction (a git object id, a file this bundle",
+            "   ships, a declared string with a pinned count), a prose line whose digit slots",
+            "   it fills from the report, or a constant whose occurrence count is pinned. A",
+            "   number that merely exists somewhere allowed does not pass, and a span that",
+            "   only looks like a name does not count as one.",
             "",
             "   inline code, ignored as names:"]
     if span_ledger:
         for (content, kind), n in sorted(span_ledger.items(), key=lambda kv: (kv[0][1], kv[0][0])):
-            out.append("     %-22s %-24s x%d" % (kind, content, n))
+            out.append("     %-26s %-56s x%d" % (kind, content, n))
     else:
-        out.append("     %-22s %-24s x%d" % ("-", "none", 0))
+        out.append("     %-26s %-56s x%d" % ("-", "none", 0))
+
+    out += ["", "   declared names, with the count each must appear:"]
+    for content, (kind, want_n) in sorted(SPAN_ALLOW.items()):
+        got_n = span_ledger.get((content, kind), 0)
+        out.append("     %-4s %-56s x%d (declared x%d)  %s"
+                   % ("PASS" if got_n == want_n else "FAIL", content, got_n, want_n, kind))
+
+    out += ["", "   prose identifiers on the allowlist:"]
+    for name in PROSE_IDENTIFIERS:
+        out.append("     %-4s %-6s x%d" % ("PASS" if used_ident.get(name) else "FAIL",
+                                          name, used_ident.get(name, 0)))
 
     out += ["", "   prose lines bound to a rule:"]
     for i in rule_lines:
-        text, _spans = _normalise(lines[i])
+        text = _normalise(lines[i], paths)[0]
         anchor = [a for a in expected if a in text][0]
         ok = not [w for w in wrong if w[0] == i + 1]
         out.append("     %-4s line %-4d %-30s %s" % ("PASS" if ok else "FAIL", i + 1,
@@ -475,6 +594,9 @@ def audit_index(index, r, s, f12, w52, tr, nsamples, n_r1, n_probes):
     if count_problems:
         out += ["", "   constant counts that do not match:"]
         out += ["     %s" % c for c in count_problems]
+    if span_problems:
+        out += ["", "   declared names whose count does not match:"]
+        out += ["     %s" % c for c in span_problems]
     if unresolved:
         out += ["", "   digits or spans with no source:"]
         for line_no, msg in unresolved:
@@ -487,27 +609,38 @@ def audit_index(index, r, s, f12, w52, tr, nsamples, n_r1, n_probes):
         prose_bad_slots += max(len(want), len(got)) - matched
     const_ok = sum(1 for tok, (_r, want_n) in DECLARED.items()
                    if used_declared.get(tok, 0) == want_n)
+    span_ok = sum(1 for content, (kind, want_n) in SPAN_ALLOW.items()
+                  if span_ledger.get((content, kind), 0) == want_n)
+    ident_ok = sum(1 for name in PROSE_IDENTIFIERS if used_ident.get(name))
     out += ["",
             "D. all asserts below run before CHECKSUMS.sha256, MANIFEST.txt, the commit and",
             "   the tag. A mismatch stops the build at the assert: no checksums are written",
             "   for material that failed its own audit.",
             "",
-            "%d/%d table rows present, %d/%d cells exact, %d/%d prose digits at the position "
-            "their line calls for, %d/%d constants at their declared count"
+            "%d/%d table rows present, %d/%d values and %d/%d Where pointers exact, "
+            "%d/%d prose digits at the position their line calls for, %d/%d constants at "
+            "their declared count, %d/%d declared names likewise, %d/%d prose identifiers "
+            "in use"
             % (len(parsed) if not structural else 0, len(labels),
-               len(rows) - len(bad_cells), len(rows),
+               len(rows) - len(bad_value), len(rows),
+               len(rows) - len(bad_where), len(rows),
                prose_total - prose_bad_slots, prose_total,
-               const_ok, len(DECLARED))]
+               const_ok, len(DECLARED),
+               span_ok, len(SPAN_ALLOW),
+               ident_ok, len(PROSE_IDENTIFIERS))]
 
     assert not structural, "INDEX summary table is not the declared shape: %r" % (structural,)
-    assert not bad_cells, "INDEX cells do not equal the recomputed values: %r" % (bad_cells,)
+    assert not bad_cells, "INDEX cells do not equal the declared values: %r" % (bad_cells,)
+    assert not bad_refs, "INDEX Where cells do not resolve to a shipped file: %r" % (bad_refs,)
     assert not wrong, "INDEX digits do not match their line's values: %r" % (wrong,)
     assert not count_problems, "INDEX constants appear the wrong number of times: %r" \
         % (count_problems,)
+    assert not span_problems, "INDEX declared names appear the wrong number of times: %r" \
+        % (span_problems,)
     assert not unresolved, (
         "INDEX has digits or spans with no source: %r. Every digit is either recomputed "
         "from the report, counted from an artefact, pinned as a constant, or part of a "
-        "name the audit can classify." % (unresolved,))
+        "name that is a git id, a shipped file, or a declared string." % (unresolved,))
     return out
 
 
@@ -960,20 +1093,28 @@ and `worktree_dirty` fields, protected by `CHECKSUMS.sha256`.
 | the Laplace prior's own implied figure | {priorw:.0f} weeks | `evidence/s0-correction.txt` |
 
 Every value above equals, byte for byte, a string recomputed from `reports/report.json` at
-build time -- not "contains", equals. Outside this table every digit is attributed **where it
-stands**, not merely somewhere: an inline-code span the audit can name by kind (commit id,
-path, tag, field name), a prose line whose digit slots it fills from the report, or a
-constant whose occurrence count is pinned. A number that exists somewhere allowed does not
-pass; an earlier version of this audit asked that weaker question and reported every token
-"accounted for", which was true and meant much less than it sounded. `evidence/index-number-audit.txt`
-shows each of those decisions with the value it was checked against, and
-`build/audit-selftest.py` runs ten deliberate corruptions of this file -- a scaled cell, an
-extra row, a duplicated row, a changed label, an altered and a repeated prose value, a number
-hidden in inline code, a repeated constant, an orphaned rule -- and requires each to be caught
-by the check meant to catch it. The build stops before it writes `CHECKSUMS.sha256` if the
-audit or that self-test fails, so this bundle cannot ship a number it did not account for. No
-value in this table is typed by hand, and the script that does the checking ships as
-`build/bundle-builder.py`, copied from the running file before the checksums were computed.
+build time -- not "contains", equals. So does every `Where` pointer, and each one must name a
+file the bundle actually ships: a row that points at the wrong evidence file is a number a
+reader cannot check, and leaving that column out of the comparison was a gap in the previous
+cut. Outside this table every digit is attributed **where it stands**, not merely somewhere:
+an inline-code span that is a name by construction -- a git object id, a file that resolves
+inside this bundle, or a declared string with a pinned count -- a prose line whose digit slots
+it fills from the report, or a constant whose occurrence count is pinned. A number that exists
+somewhere allowed does not pass, and neither does a span that merely looks like a name: an
+earlier cut accepted any run of letters, digits, dots and slashes as a "path", so a digit-bearing
+string that is not a file at all was waved through as one.
+`evidence/index-number-audit.txt` shows each of those decisions with the value it was checked
+against, and `build/audit-selftest.py` runs sixteen deliberate corruptions of this file -- a
+scaled cell, a swapped `Where` pointer (it names the wrong but existing evidence file), a
+`Where` cell with digits appended, an extra row, a duplicated row, a missing row, a changed
+label, an altered and a repeated prose value, a number hidden in inline code, three spans that
+only look like names (a file-shaped string that does not exist, a bare path-shaped string, an
+identifier), a repeated constant, a repeated declared name, an orphaned rule -- and requires
+each to be caught by the check meant to catch it. The build stops before it writes
+`CHECKSUMS.sha256` if the audit or that self-test fails, so this bundle cannot ship a number it
+did not account for. No value in this table is typed by hand, and the script that does the
+checking ships as `build/bundle-builder.py`, copied from the running file before the checksums
+were computed.
 
 ## The three findings that should survive this round
 
@@ -1041,7 +1182,7 @@ Byte-identical copies; the patch carries the repo path.
     open(os.path.join(out, "INDEX.md"), "w", encoding="utf-8", newline="\n").write(index)
 
     audit = audit_index(index, r, s, f12, w52, tr, nsamples, r1_samples,
-                        len(matrix()["probes"]))
+                        len(matrix()["probes"]), known_paths(out))
     w(os.path.join(out, "evidence"), "index-number-audit.txt", audit)
     print(audit[-1])
 
@@ -1143,42 +1284,40 @@ stated rather than left to be discovered.
     if staged:
         subprocess.check_call(["git", "-c", "user.name=ds-flash", "-c", "user.email=ds-flash@local",
                                "commit", "-q", "-m",
-                               "DATA-002-S0-R1-FIX-006: attribute every digit, prove the guard bites, publish no paths\n\n"
-                               "The audit reported that every numeric token was accounted for. It was\n"
-                               "true only as a set-membership claim: a token passed if the same value\n"
-                               "appeared in some allowed collection, so a correct 19.2 printed in a\n"
-                               "place that called for something else passed, and a number repeated ten\n"
-                               "times needed one source. It also deleted every backtick span, so a\n"
-                               "digit inside inline code was invisible, and it never noticed an extra\n"
-                               "table row: fourteen correct rows plus a fifteenth claim nobody checked\n"
-                               "read as 14/14.\n\n"
-                               "The audit is now positional. The table must be exactly the declared\n"
-                               "rows -- header, rule, fourteen rows, each label once, in order -- and\n"
-                               "each cell must equal its recomputed string. Outside the table, every\n"
-                               "digit must be attributed where it stands: an inline-code span the\n"
-                               "audit can name by kind, a prose line whose digit slots it fills from\n"
-                               "the report, or a constant whose occurrence count is pinned. A span\n"
-                               "that is not a recognised name keeps its digits and fails. A rule that\n"
-                               "no longer matches a line fails, because a check that stopped running\n"
-                               "is worse than none.\n\n"
+                               "DATA-002-S0-R1-FIX-007: check the Where column, and only call a span a name when it is one\n\n"
+                               "fix-006 made the audit positional, but a reviewer found two inputs the\n"
+                               "new rules still did not read. Both are the same mistake one level down:\n"
+                               "a check that asks whether something is plausible instead of whether it\n"
+                               "is the declared thing.\n\n"
+                               "One: the summary table's third column. The parser split each row into\n"
+                               "three cells and then kept two; the structure check counted the cells\n"
+                               "and never read the third, and the value check compared only the first\n"
+                               "two. A row could name the wrong evidence file, or carry a stray number\n"
+                               "in that column, and pass. Now all three cells are compared exactly,\n"
+                               "and every Where pointer must resolve to a file this bundle ships -- a\n"
+                               "pointer to nothing is a number a reader cannot check.\n\n"
+                               "Two: the backtick-span rules. `^(?=[\\w./-]*[A-Za-z])[\\w./-]+$`\n"
+                               "accepted any run of word characters, dots and slashes as a path, so\n"
+                               "`unreviewed19.2` was a file name and its 19.2 vanished with it. Only\n"
+                               "two shapes are typed now -- a git object id, and a path whose\n"
+                               "extension is one the bundle uses and which resolves to a file that\n"
+                               "exists -- and everything else must be a declared string with a pinned\n"
+                               "occurrence count. The prose identifier filter is a closed allowlist\n"
+                               "too, and an entry nothing uses is itself a failure.\n\n"
                                "The guard also ships its own negative tests, and the build runs them\n"
-                               "before writing checksums: ten corruptions of this INDEX -- scaled\n"
-                               "cell, extra row, duplicated row, missing row, relabelled row, altered\n"
-                               "and repeated prose value, a number hidden in inline code, a repeated\n"
-                               "constant, an orphaned rule -- each required to fail under the check\n"
-                               "meant to catch it.\n\n"
+                               "before writing checksums: sixteen corruptions of this INDEX -- scaled\n"
+                               "cell, swapped Where pointer, Where cell with digits appended, extra\n"
+                               "row, duplicated row, missing row, relabelled row, altered and repeated\n"
+                               "prose value, a number hidden in inline code, three spans that only\n"
+                               "look like names, a repeated constant, a repeated declared name, an\n"
+                               "orphaned rule -- each required to fail under the check meant to\n"
+                               "catch it.\n\n"
                                "The published script no longer carries this machine: the product\n"
                                "checkout, the scratch clone and any ssh identity come from the\n"
                                "environment (DOTA_BP_PRODUCT, DOTA_BP_WORK, DOTA_BP_GIT_SSH_KEY,\n"
                                "DOTA_BP_REMOTE) instead of a home directory and a key filename.\n\n"
-                               "The first cut of this round shipped its own evidence with the build\n"
-                               "machine in it: the self-test printed the absolute path it ran from, and\n"
-                               "that line went into evidence/index-audit-selftest.txt under the\n"
-                               "checksum. It now prints the bundle name only, and the build refuses to\n"
-                               "write the file if an absolute path appears in its output. fix-005 stays\n"
-                               "published with the leak so the correction is visible.\n\n"
                                "Statistics, assertions, samples, evidence and S0 are untouched; the\n"
-                               "fourteen printed values are the same strings as fix-004.\n\n"
+                               "fourteen printed values are the same strings as fix-006.\n\n"
                                "Snapshot supersedes data-002-s0-r1-fix-004 (%s), which stays published." % PREV_TAG[1]],
                               cwd=WORK, env=ENV)
         subprocess.check_call(["git", "push", REMOTE, "main"], cwd=WORK, env=ENV)
@@ -1188,28 +1327,30 @@ stated rather than left to be discovered.
     print("bundle head %s (staged this run: %s)" % (head[:7], staged))
     subprocess.check_call(["git", "-c", "user.name=ds-flash", "-c", "user.email=ds-flash@local",
                            "tag", "-a", TAG, "-m",
-                           "DATA-002-S0-R1-FIX-006 review bundle (snapshot)\n\n"
-                           "Supersedes snapshot data-002-s0-r1-fix-004 (%s), which is kept as published.\n"
+                           "DATA-002-S0-R1-FIX-007 review bundle (snapshot)\n\n"
+                           "Supersedes snapshot data-002-s0-r1-fix-006 (%s), which is kept as published.\n"
                            "Lineage: data-002-s0-r1 printed 1918.0%% and 9493.0%% (one value scaled\n"
                            "twice); fix-001 corrected the cells; fix-002 replaced containment with exact\n"
                            "equality; fix-003 corrected that inventory's own wording; fix-004 shipped the\n"
-                           "builder. This snapshot corrects what the audit actually guarantees. It used\n"
-                           "to test membership -- a token passed if the same value existed in some\n"
-                           "allowed collection -- so a correct number in a wrong place passed, repeats\n"
-                           "needed one source, every backtick span was deleted unseen, and an extra\n"
-                           "table row went unexamined. The audit is now positional: table structure is\n"
-                           "pinned, each cell must equal its recomputed string, and every digit outside\n"
-                           "the table is attributed where it stands -- a named inline-code span, a prose\n"
-                           "line whose digit slots are filled from the report, or a constant with a\n"
-                           "pinned occurrence count. It ships ten negative tests and the build runs them\n"
-                           "before CHECKSUMS.sha256, so the guard's bite is evidence rather than a claim.\n"
+                           "builder; fix-005 and fix-006 made the audit positional and proved it bites.\n\n"
+                           "fix-006 still left two inputs unread, and a reviewer found both. First, the\n"
+                           "summary table's third column: the parser split each row into three cells and\n"
+                           "kept two, so the structure check counted the Where cell and no check ever\n"
+                           "compared it -- a row could point at the wrong evidence file, or carry a\n"
+                           "stray number there, and pass. All three cells are now compared exactly, and\n"
+                           "every Where pointer must resolve to a file this bundle ships. Second, the\n"
+                           "backtick-span rule for paths: `^(?=[\\w./-]*[A-Za-z])[\\w./-]+$` accepted any\n"
+                           "run of word characters, dots and slashes, so `unreviewed19.2` was classified\n"
+                           "as a file name and its 19.2 went out with it. Only two shapes are typed now\n"
+                           "-- a git object id, and a path with an extension the bundle uses that\n"
+                           "resolves to a file that exists -- and every other span must be a declared\n"
+                           "string with a pinned occurrence count. The prose identifier filter is a\n"
+                           "closed allowlist as well, and an entry nothing uses is a failure.\n"
+                           "It ships sixteen negative tests, including the two disguises above and a\n"
+                           "swapped Where pointer, and the build runs them before CHECKSUMS.sha256.\n"
                            "The published script carries no local paths and no key filename; those come\n"
-                           "from the environment. Both asserts still run ahead of the checksum write.\n"
-                           "fix-005 printed the absolute path it ran from into its own evidence file,\n"
-                           "which is the same hygiene problem the builder had; that output now names\n"
-                           "the bundle only, and the build fails if any absolute path reaches the\n"
-                           "evidence. fix-005 stays published so the correction is visible. The\n"
-                           "fourteen printed values, the statistics, the assertions, the samples and\n"
+                           "from the environment. Every assert still runs ahead of the checksum write.\n"
+                           "The fourteen printed values, the statistics, the assertions, the samples and\n"
                            "S0 are unchanged since fix-004.\n\n"
                            "Product branch task/DATA-002-S0 = %s, parent S0 = %s, main = %s.\n"
                            "Verdict PARTIAL GO: Immortal All Pick Ranked is measurable at\n"

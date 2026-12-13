@@ -2,9 +2,14 @@
 
 The audit makes a claim about the document: every digit is either recomputed from the
 report, counted from an artefact, pinned as a constant with an occurrence count, or part
-of a name it can classify. A guard is only worth what it catches, so this runs the
-audit against deliberately broken copies of the shipped INDEX and requires each one to
-fail -- and to fail for the reason it was built to fail for.
+of a name it can classify by construction. A guard is only worth what it catches, so this
+runs the audit against deliberately broken copies of the shipped INDEX and requires each
+one to fail -- and to fail for the reason it was built to fail for, not merely to fail.
+
+Two of the corruptions exist because an earlier cut of the audit did not read what it
+counted: a Where cell that names the wrong evidence file (the column was parsed and then
+dropped), and a span that only looks like a name (the path rule accepted any run of word
+characters, dots and slashes, so a digit could ride inside one).
 
 Run from the bundle root, or from build/:
 
@@ -22,9 +27,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 CATEGORY = {
     "INDEX summary table is not the declared shape": "A structure",
-    "INDEX cells do not equal the recomputed values": "B cells",
+    "INDEX cells do not equal the declared values": "B cells",
+    "INDEX Where cells do not resolve to a shipped file": "B where",
     "INDEX digits do not match their line's values": "C position",
     "INDEX constants appear the wrong number of times": "C constant count",
+    "INDEX declared names appear the wrong number of times": "C name count",
     "INDEX has digits or spans with no source": "C no source",
 }
 
@@ -51,7 +58,7 @@ def _load_builder(path):
     return mod
 
 
-def context(bundle, jload):
+def context(bundle, jload, known_paths):
     r = jload(os.path.join(bundle, "reports", "report.json"))
     tr = jload(os.path.join(bundle, "reports", "tests.json"))
     probes = len(jload(os.path.join(bundle, "reports", "probe-matrix.json"))["probes"])
@@ -65,14 +72,15 @@ def context(bundle, jload):
         "nsamples": len(samples),
         "n_r1": len([n for n in samples if n.startswith("r1_")]),
         "n_probes": probes,
+        "paths": known_paths(bundle),
     }
 
 
 def run(mod, index, ctx):
     """Return (category, message) for the assertion this index trips, or None."""
     try:
-        mod.audit_index(index, ctx["r"], ctx["s"], ctx["f12"], ctx["w52"],
-                        ctx["tr"], ctx["nsamples"], ctx["n_r1"], ctx["n_probes"])
+        mod.audit_index(index, ctx["r"], ctx["s"], ctx["f12"], ctx["w52"], ctx["tr"],
+                        ctx["nsamples"], ctx["n_r1"], ctx["n_probes"], ctx["paths"])
     except AssertionError as e:
         msg = str(e)
         for prefix, category in CATEGORY.items():
@@ -87,7 +95,9 @@ def _replace_once(text, old, new):
     return text.replace(old, new)
 
 
-# Each mutation is (name, what it breaks, intended category, function).
+# Each mutation is (name, function, intended category, string that must appear in the
+# failure message). Naming the intended check is not decoration: an index that fails for
+# the wrong reason is an index whose real defect went unnoticed.
 def mutations(index):
     facing_row = ("| facing pairs at n>=30, 12 weeks, s=0.85 | 19.2% of pairs | "
                   "`evidence/pair-sufficiency.txt` |")
@@ -95,6 +105,20 @@ def mutations(index):
     def cell_scaled(t):
         # The original defect, reproduced: the share scaled by 100 twice.
         return _replace_once(t, "| 19.2% of pairs |", "| 1918.0% of pairs |")
+
+    def where_swapped(t):
+        # Right row, wrong evidence file -- and the file it now names does exist, so only
+        # an exact comparison of the third cell catches this. The previous cut split the
+        # row into three cells, counted them, and then compared two.
+        return _replace_once(t, facing_row,
+                             "| facing pairs at n>=30, 12 weeks, s=0.85 | 19.2% of pairs | "
+                             "`evidence/version.txt` |")
+
+    def where_digits(t):
+        # A number appended to the Where cell. The value column is untouched, so this is
+        # the claim that a digit can ride along in the column nobody compared.
+        return _replace_once(t, "| 1/3/6/16 | `evidence/pair-sufficiency.txt` |",
+                             "| 1/3/6/16 | `evidence/pair-sufficiency.txt` 19.2 |")
 
     def extra_row(t):
         # A fifteenth row that makes a claim nobody checks. The cell check would never
@@ -129,8 +153,27 @@ def mutations(index):
         # digits have to be attributed and there is nothing to attribute them to.
         return _replace_once(t, "= `0cf85f1`\n", "= `19.2`\n")
 
+    def disguised_file(t):
+        # File-shaped: real directory, allowed extension, plausible stem -- and no such
+        # file. Accepting this is how a digit gets out of the ledger.
+        return t.rstrip("\n") + ("\n\nA file-shaped span: "
+                                 "`evidence/pair-sufficiency19.2.txt`.\n")
+
+    def disguised_path(t):
+        # The exact shape the old rule accepted: letters, digits, a dot, no extension.
+        return t.rstrip("\n") + "\n\nThe old span rule took this for a path: `unreviewed19.2`.\n"
+
+    def disguised_identifier(t):
+        return t.rstrip("\n") + "\n\nSo would this pass as a designator: `unknown192`.\n"
+
     def constant_repeated(t):
         return t.rstrip("\n") + "\n\nA third look at the 2v2 shape.\n"
+
+    def declared_repeated(t):
+        # A declared name printed twice: the second occurrence is a new claim about the
+        # document, and the pinned count is what notices.
+        return _replace_once(t, "`schema_version=1`",
+                             "`schema_version=1` and again `schema_version=1`")
 
     def rule_orphaned(t):
         # The phrase a rule keys on is reworded, so the rule governs nothing. A rule that
@@ -140,6 +183,8 @@ def mutations(index):
 
     return [
         ("cell value scaled twice", cell_scaled, "B cells", "1918.0% of pairs"),
+        ("Where pointer swapped", where_swapped, "B cells", "evidence/version.txt"),
+        ("Where cell given a digit", where_digits, "B cells", "19.2"),
         ("extra table row", extra_row, "A structure", "not one of the 14 declared"),
         ("duplicated table row", duplicate_row, "A structure", "appears twice"),
         ("missing table row", missing_row, "A structure", "expected 16 table lines"),
@@ -148,7 +193,14 @@ def mutations(index):
         ("prose value repeated", prose_repeat, "C no source", "have no rule"),
         ("number inside backticks", number_in_backticks, "C no source",
          "not a name this audit knows"),
+        ("number disguised as file", disguised_file, "C no source",
+         "not a name this audit knows"),
+        ("number disguised as path", disguised_path, "C no source",
+         "not a name this audit knows"),
+        ("number disguised as identifier", disguised_identifier, "C no source",
+         "not a name this audit knows"),
         ("constant repeated", constant_repeated, "C constant count", "'2' appears 4"),
+        ("declared name repeated", declared_repeated, "C name count", "appears 2 time(s)"),
         ("rule orphaned", rule_orphaned, "C no source", "matches no line"),
     ]
 
@@ -156,8 +208,7 @@ def mutations(index):
 def main(argv):
     bundle = argv[2] if len(argv) > 2 and argv[1] == "--bundle" else _bundle_path()
     mod = _load_builder(_builder_path())
-    jload = mod.jload
-    ctx = context(bundle, jload)
+    ctx = context(bundle, mod.jload, mod.known_paths)
     index = open(os.path.join(bundle, "INDEX.md"), encoding="utf-8").read()
 
     print("INDEX audit negative tests")
@@ -176,28 +227,28 @@ def main(argv):
     print("  %-4s %-30s the untouched document" % ("PASS", "control"))
 
     failures = 0
+    total = mutations(index)
     print("")
-    print("  %-4s %-30s %-20s %s" % ("", "mutation", "intended check", "result"))
-    for name, fn, want, why in mutations(index):
+    print("  %-4s %-31s %-20s %s" % ("", "mutation", "intended check", "result"))
+    for name, fn, want, why in total:
         mutated = fn(index)
         assert mutated != index, "%s did not change the document" % name
         got = run(mod, mutated, ctx)
         if got is None:
-            print("  %-4s %-30s %-20s survived -- the audit did not notice"
+            print("  %-4s %-31s %-20s survived -- the audit did not notice"
                   % ("FAIL", name, want))
             failures += 1
             continue
         category, msg = got
         ok = category == want and why in msg
-        print("  %-4s %-30s %-20s %s" % ("PASS" if ok else "FAIL", name, want, category))
+        print("  %-4s %-31s %-20s %s" % ("PASS" if ok else "FAIL", name, want, category))
         if not ok:
             print("       expected category %r with %r in the message" % (want, why))
             print("       got %r" % (msg[:200],))
             failures += 1
 
     print("")
-    print("%d/%d mutations caught by the intended check"
-          % (len(mutations(index)) - failures, len(mutations(index))))
+    print("%d/%d mutations caught by the intended check" % (len(total) - failures, len(total)))
     return 0 if failures == 0 else 1
 
 

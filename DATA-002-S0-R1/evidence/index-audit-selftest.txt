@@ -4,16 +4,22 @@ INDEX audit negative tests
 
   PASS control                        the untouched document
 
-       mutation                       intended check       result
-  PASS cell value scaled twice        B cells              B cells
-  PASS extra table row                A structure          A structure
-  PASS duplicated table row           A structure          A structure
-  PASS missing table row              A structure          A structure
-  PASS row label digit changed        A structure          A structure
-  PASS prose value changed            C position           C position
-  PASS prose value repeated           C no source          C no source
-  PASS number inside backticks        C no source          C no source
-  PASS constant repeated              C constant count     C constant count
-  PASS rule orphaned                  C no source          C no source
+       mutation                        intended check       result
+  PASS cell value scaled twice         B cells              B cells
+  PASS Where pointer swapped           B cells              B cells
+  PASS Where cell given a digit        B cells              B cells
+  PASS extra table row                 A structure          A structure
+  PASS duplicated table row            A structure          A structure
+  PASS missing table row               A structure          A structure
+  PASS row label digit changed         A structure          A structure
+  PASS prose value changed             C position           C position
+  PASS prose value repeated            C no source          C no source
+  PASS number inside backticks         C no source          C no source
+  PASS number disguised as file        C no source          C no source
+  PASS number disguised as path        C no source          C no source
+  PASS number disguised as identifier  C no source          C no source
+  PASS constant repeated               C constant count     C constant count
+  PASS declared name repeated          C name count         C name count
+  PASS rule orphaned                   C no source          C no source
 
-10/10 mutations caught by the intended check
+16/16 mutations caught by the intended check
